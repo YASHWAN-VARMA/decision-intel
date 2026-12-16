@@ -71,8 +71,11 @@ export default function App() {
   const [now, setNow] = useState(Date.now());
   const [revealed, setRevealed] = useState(99);
 
-  const latest = versions.length ? versions[versions.length - 1] : null;
-  const prior = versions.length > 1 ? versions[versions.length - 2] : null;
+  // an ablation run is evidence about memory, not a version of the analyst's prediction: keep it out
+  // of the evolution and outcome panels and show it only in its own comparison
+  const liveVersions = versions.filter((v) => !(v as any).ablation);
+  const latest = liveVersions.length ? liveVersions[liveVersions.length - 1] : null;
+  const prior = liveVersions.length > 1 ? liveVersions[liveVersions.length - 2] : null;
   const running = busy === "analysing" || busy === "revising";
   const elapsed = runStart ? Math.max(0, (now - runStart) / 1000) : 0;
 
