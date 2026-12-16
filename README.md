@@ -43,16 +43,15 @@ seeds the recorded two-version analysis, starts the app on the development memor
 so the memory panel has something in it, and prints the URL. The recorded run is real output from an earlier
 live run of this pipeline, and every screen carrying it says so.
 
-![First load: a filled sample scenario and the memory panel](docs/screenshots/06-first-load.png)
+![First load: a filled sample scenario and the memory panel](docs/screenshots/10-first-load.png)
 
-![The memory-on against memory-off comparison, and the five-step path](docs/screenshots/07-loaded-top.png)
-
-![Comparable cases, impacts, and the confidence with its baseline](docs/screenshots/08-loaded-bottom.png)
+![The memory-on against memory-off comparison and the five-step path](docs/screenshots/11-ablation-and-path.png)
 
 | | |
 |---|---|
-| ![Workspace](docs/screenshots/01-workspace.png) | ![Evidence and cases](docs/screenshots/02-evidence.png) |
-| ![Prediction evolution](docs/screenshots/03-evolution.png) | ![Outcome and memory](docs/screenshots/04-outcome-and-memory.png) |
+| ![Evidence: the situation, the adaptations and the cases](docs/screenshots/12-evidence.png) | ![The revision: before and after, and the memory behind the change](docs/screenshots/13-evolution.png) |
+
+![Comparable cases, impacts, the confidence with its baseline, and the memory panel](docs/screenshots/14-cases-and-memory.png)
 
 A live run with your own key is the next section.
 
