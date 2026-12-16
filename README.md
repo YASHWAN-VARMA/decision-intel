@@ -7,6 +7,27 @@ documented cases that share its causal mechanism, says which parts of the compar
 not, and predicts what each affected group is likely to do. Memory is the spine: every analysis is retrieved
 memory plus new evidence, and the evolution view names the exact memory that moved the call.
 
+## The claim, measured
+
+Memory is not a feature bolted on beside the prediction; it is where the prediction comes from. The
+comparison below is the same scenario and the same constraint run twice, with one difference.
+
+![Memory on against memory off, and the five-step path](docs/screenshots/05-ablation-and-path.png)
+
+| | Memory on | Memory off |
+|---|---|---|
+| Banks queried | case, lesson and scenario banks | none at all |
+| Cases retrieved | 3 | 0 |
+| Memories cited | 8 | 0 |
+| Confidence | 48% | 24% |
+| Credited with the change | 2 memories | none |
+
+Same model, same prompt shape, same constraint; the memory-off run is stored with `ablation: "memory-off"`
+so it can never be counted as a normal version. The answer changes too: with memory it names the precedents
+and the case that disagrees on direction, without it produces generic actor-level reasoning with nothing to
+check it against. That is the whole argument for the memory layer, and it takes one query to reproduce:
+`POST /api/scenarios/{id}/ablate`.
+
 ## See it without a key
 
 ```bash
