@@ -44,6 +44,11 @@ export default function App() {
     const params = new URLSearchParams(window.location.search);
     const existing = params.get("scenario");
     if (existing) {
+      api.scenario(existing).then((sc: any) => {
+        if (sc?.title) setTitle(sc.title);
+        if (sc?.decision) setDecision(sc.decision);
+        if (sc?.context) setContext(sc.context);
+      }).catch(() => {});
       api.versions(existing).then(setVersions).catch((e) => setError(String(e)));
       setScenarioId(existing);
       return;
