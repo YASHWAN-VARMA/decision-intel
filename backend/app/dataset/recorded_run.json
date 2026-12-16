@@ -1388,6 +1388,8 @@
   "outcome": {
     "outcome": "After 12 months, output held in services, but two continuous-process plants added overtime and the government granted manufacturing a phased exemption.",
     "verified": true,
-    "source": "Ministry of Labour review, 2026"
+    "source": "Ministry of Labour review, 2026",
+    "memory_id": "outcome:out-cf434308",
+    "memory_note": "the id of the lesson this outcome was retained as in the live run it was recorded from"
   }
 }

@@ -40,7 +40,9 @@ memory plus new evidence, and the evolution view names the exact memory that mov
 
 ## The morning of the demo
 
-One command, before anything else:
+Three steps, in this order. Each one is a single command or a single screen.
+
+### 1. Check the machine: `./scripts/preflight.sh`
 
 ```bash
 ./scripts/preflight.sh
@@ -48,26 +50,39 @@ One command, before anything else:
 
 It stops stale backend and Hindsight processes from earlier runs (a leftover `uvicorn` holding a few
 hundred MB is enough to make Hindsight hang while it loads its embedding model), starts Hindsight and
-waits for `/health`, starts the backend and waits for `/api/health`, then runs one real analysis end to
-end and prints the status and timing of every pipeline stage with its retry count. Exit 0 means the demo
-will work. Exit 1 names the step that failed and tails the log. Exit 2 means the stack is up but a stage
-came back degraded, which in practice means the model is rate-limiting: wait a minute and run it again.
+waits for its `/health`, starts the backend and waits for `/api/health`, refuses to run if another
+program already holds either port, fails if the memory backend is not Hindsight, then runs one real
+analysis end to end and prints every pipeline stage with its status, timing, retry count and provider.
+
+- Exit 0: the demo will work. Open `http://127.0.0.1:8010`.
+- Exit 1: the message names the step that failed and tails the relevant log.
+- Exit 2: the stack is up but a stage came back degraded. That usually means the model is rate-limiting
+  or slow. Wait a minute and run it again before you start.
 
 Overrides: `API_PORT`, `HINDSIGHT_PORT`, `HINDSIGHT_TIMEOUT`, `API_TIMEOUT`, and for a non-standard
 layout `HINDSIGHT_BIN`, `HINDSIGHT_ENV`, `APP_ENV`, `LOG_DIR`.
 
-### If the network or the keys fail: the recorded run
+### 2. Then run the demo live
+
+Open `http://127.0.0.1:8010`, type a scenario in panel 1 (scenario, decision, context), press
+**Analyse**, then add one piece of new information and press **Recompute prediction**. That is the whole
+flow: retrieval, the prediction, the revision, the memory behind the change, and the outcome panel where
+a verified result goes back into memory. `?demo=2` runs the same sequence automatically with a fixed
+scenario if you would rather not type on stage.
+
+### 3. If the network or the keys fail: the recorded run
 
 ```bash
 .venv/bin/python scripts/seed_demo.py
 ```
 
-That inserts a real analysis pair (two versions, a revision, retrieved memory, a verified outcome)
-from `backend/app/dataset/recorded_run.json` into the SQLite store, so every panel can be walked
-through with no model calls and no Hindsight. The analyses carry `recorded: true`, so the evidence
-panel shows a "recorded run" badge and a note that it is a replay of an earlier live run. It is a
-separate scenario: anything you analyse on it afterwards is a new live version, labelled as live.
-`--print` shows what the recording contains and when it was made.
+That inserts a real analysis pair (two versions, a revision, retrieved memory, a verified outcome) from
+`backend/app/dataset/recorded_run.json` into the SQLite store, so every panel can be walked through with
+no model calls and no Hindsight. The analyses carry `recorded: true`, so the evidence panel shows a
+"recorded run" badge and a note that it is a replay of an earlier live run. It is its own scenario:
+anything analysed on it afterwards is a new live version, labelled as live. `--print` shows what the
+recording contains and when it was made, without touching the database. Run it before you need it, so
+the scenario is already in the list when the wifi dies.
 
 ## Run it from a clean checkout
 
@@ -103,6 +118,7 @@ set -a && . ./.hindsight.env && set +a
 # 2. Backend (after the frontend build if the API should serve the UI)
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python fastapi "uvicorn[standard]" pydantic httpx python-dotenv
+cp .env.example .env      # then put your keys in it; the file lists every variable the app reads
 cat > .env <<'ENV'
 LLM_PROVIDER=gemini
 LLM_MODEL=gemini-3.5-flash-lite

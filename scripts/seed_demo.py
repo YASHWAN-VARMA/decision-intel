@@ -72,7 +72,13 @@ def main() -> int:
         seed["outcome"]["source"],
     )
 
-    print(f"seeded scenario {scenario.scenario_id} with {len(saved)} recorded versions and outcome {outcome_id}")
+    memory_id = seed["outcome"].get("memory_id")
+    if memory_id:
+        # the id the lesson was retained as during the run this recording came from
+        store.attach_outcome_memory(outcome_id, memory_id)
+
+    print(f"seeded scenario {scenario.scenario_id} with {len(saved)} recorded versions and outcome {outcome_id}"
+          + (f" (recorded memory id {memory_id})" if memory_id else ""))
     print(f"open http://127.0.0.1:8010/?scenario={scenario.scenario_id}")
     print("the evidence panel will show a 'recorded run' badge: it is a replay, not a live analysis")
     return 0
