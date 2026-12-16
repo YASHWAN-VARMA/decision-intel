@@ -259,17 +259,29 @@ and years, in the same file as the rest.
 
 ## Phrasing stability, measured
 
-The same decision, worded two ways, everything else identical:
+The same decision, worded two ways, everything else identical. Two framings is a smoke test, not a calibration
+set; it is here because an unmeasured claim of stability is worth nothing.
 
-| Wording | Confidence | Cases retrieved |
-|---|---|---|
-| "Introduce a statutory four-day working week at full pay for all employees" | 0.59 | France 35-hour week, Iceland shorter-week trials, South Korea 52-hour week |
-| "Cut standard working hours to 32 per week without reducing pay" | 0.51 | the same three cases |
+| Retrieval | Framing | Confidence | Cases retrieved |
+|---|---|---|---|
+| raw wording (before) | "Introduce a statutory four-day working week at full pay for all employees" | 0.59 | France 35-hour week, Iceland shorter-week trials, South Korea 52-hour week |
+| raw wording (before) | "Cut standard working hours to 32 per week without reducing pay" | 0.51 | the same three cases |
+| canonical structure + rank fusion (after) | framing A above | 0.57 | France 35-hour week, South Korea 52-hour week, Iceland shorter-week trials |
+| canonical structure + rank fusion (after) | framing B above | 0.61 | France 35-hour week, South Korea 52-hour week, Germany Kurzarbeit |
 
-Case overlap was 3 of 3, and every stage was ok on both runs. The confidence moved 8 points on wording alone,
-which is real and worth stating plainly: the number is sensitive to how the decision is phrased, mostly through
-which claims the understand stage labels verified or inference. Retrieval was stable; the score was not
-perfectly so. Treat a difference of under ten points between two runs as within phrasing noise.
+Before: a gap of 8 confidence points with 3 of 3 cases shared. After: a gap of 4 points with 2 of 4 cases
+shared. Both after-runs had every stage ok, and each was run on a different free key so the two did not contend
+for one per-minute budget.
+
+Read that honestly: the confidence gap halved, and case agreement fell, because each framing now contributes its
+own canonical form to the fused query and the fourth slot differs (Iceland against Kurzarbeit). Retrieval on
+structure did not make the two runs identical; it made the score less dependent on which words were typed. Treat
+a difference of under ten points between two runs of the same decision as within phrasing noise.
+
+Two further caveats a reviewer should weigh. A run whose understand stage degrades produces a different case set
+and a lower score regardless of phrasing; one such run was discarded rather than published here. And the case
+base, the weights and the fusion constant were not tuned against this pair, which is why the pair is reported as
+a measurement rather than as a result.
 
 ## Honest status
 
