@@ -43,7 +43,11 @@ seeds the recorded two-version analysis, starts the app on the development memor
 so the memory panel has something in it, and prints the URL. The recorded run is real output from an earlier
 live run of this pipeline, and every screen carrying it says so.
 
-![The four panels and the memory panel, side by side](docs/screenshots/00-full-page.png)
+![First load: a filled sample scenario and the memory panel](docs/screenshots/06-first-load.png)
+
+![The memory-on against memory-off comparison, and the five-step path](docs/screenshots/07-loaded-top.png)
+
+![Comparable cases, impacts, and the confidence with its baseline](docs/screenshots/08-loaded-bottom.png)
 
 | | |
 |---|---|
