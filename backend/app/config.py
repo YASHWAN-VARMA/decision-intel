@@ -30,7 +30,7 @@ class Settings:
     llm_fallback_provider: str = _env("LLM_FALLBACK_PROVIDER", "groq")
     llm_fallback_model: str = _env("LLM_FALLBACK_MODEL")
     llm_base_url: str = _env("LLM_BASE_URL", "")
-    llm_timeout_s: float = float(_env("LLM_TIMEOUT_S", "90"))
+    llm_timeout_s: float = float(_env("LLM_TIMEOUT_S", "120"))
     # Minimum seconds between two provider calls across the whole process. The free tiers cap
     # requests per minute, so the pipeline paces itself instead of discovering the cap by failing.
     # 4.5s is about 13 calls a minute, just under Gemini's free 15 RPM.

@@ -31,7 +31,7 @@ from .store import Store
 
 DIMENSIONS = "psychological, cultural, economic, material_geographic, political_institutional, historical"
 
-STAGE_TIMEOUT_S = 190.0  # one paced call plus a 429 wait must fit; the LLM gives up at 150s
+STAGE_TIMEOUT_S = 200.0  # one paced call plus a 429 wait must fit; the LLM gives up at 150s
 
 SYSTEM = """You are the reasoning engine of an adaptive decision intelligence system used by analysts.
 Rules you never break:
@@ -255,7 +255,12 @@ class Pipeline:
                 "affected groups) and adaptations (at most 3 that fit the current environment). One short bullet per field. Terse.")),
             fallback=TransferOut())
 
-        actors_text = "; ".join(f"{a.name} ({a.level.value})" for a in understand.situation.actors) or "not extracted"
+        actors_text = "; ".join(f"{a.name} ({a.level.value})" for a in understand.situation.actors)
+        # Never feed a placeholder in as an actor name: the model echoes it verbatim and the panel renders
+        # "not extracted" as if it were a real affected group.
+        if not actors_text:
+            actors_text = ("none were extracted; name 3 to 5 affected groups yourself, using the decision's own "
+                           "words for the people or bodies it touches")
         impact = await run("impact", "Predicting impacts and alternative futures",
             lambda: self.llm.json(stage="impact", system=SYSTEM, schema=ImpactOut, max_tokens=2000, user=(
                 f"DECISION: {scenario.decision}\nSITUATION: {understand.situation.summary[:400]}\n"
@@ -284,6 +289,11 @@ class Pipeline:
 
         _audit_labels(impact.impacts)
         impacts = _valid(impact.impacts, ImpactItem)
+        _placeholders = {"", "not extracted", "unknown", "n/a", "none", "null", "undefined"}
+        impacts = [i for i in impacts if (i.group or "").strip().lower() not in _placeholders]
+        if not impacts and understand.situation.actors:
+            impacts = [ImpactItem(group=a.name, level=a.level,
+                                  benefits=[], disadvantages=[]) for a in understand.situation.actors[:5]]
         branches = _valid(impact.branches, ScenarioBranch)
         if transfer.adaptations:
             branches.append(ScenarioBranch(
@@ -580,8 +590,16 @@ class Pipeline:
         inference = sum(1 for x in labelled if x.label.value in ("inference", "hypothesis"))
         filled = {c.dimension.value for c in understand.situation.circumstances if c.statement.strip()}
         strength = {"high": 1.0, "medium": 0.6, "low": 0.25}
-        case_support = min(1.0, sum(strength.get(m.transferability.value, 0.5)
-                                    for m in matches if m.shared_mechanisms) / 2.0)
+        # Support counts cases that share a causal mechanism with this decision. That gate needs the
+        # mechanisms the understand stage extracted; when it extracted none (a degraded run) the gate
+        # cannot fire, and reporting 0.00 would say "no supporting case" when the truth is "no mechanism
+        # was available to match on". Score the cases retrieval did return, and label it in the breakdown.
+        mechanisms_available = bool(getattr(understand, "mechanisms", None))
+        if mechanisms_available:
+            supporting = [m for m in matches if m.shared_mechanisms]
+        else:
+            supporting = list(matches)
+        case_support = min(1.0, sum(strength.get(m.transferability.value, 0.5) for m in supporting) / 2.0)
         favours = sum(1 for d in transfer.differences if d.direction == "favours")
         undermines = sum(1 for d in transfer.differences if d.direction == "undermines")
         direction = 0.5 if (favours + undermines) == 0 else favours / (favours + undermines)
@@ -613,7 +631,9 @@ class Pipeline:
         breakdown = (
             f"Computed from: {verified} of {total} claims verified against a cited source, "
             f"{inference} inference, {unverified} unverified (user claim or hypothetical); "
-            f"case support {components['case_support']:.2f}, dimension coverage {components['dimension_coverage']:.2f}, "
+            f"case support {components['case_support']:.2f}"
+            f"{'' if mechanisms_available else ' (no mechanisms extracted, scored from the cases retrieval returned)'}, "
+            f"dimension coverage {components['dimension_coverage']:.2f}, "
             f"case-vs-current balance {components['case_vs_current_direction']:.2f}, "
             f"unresolved items {components['unresolved_items']:.2f}, "
             f"new unverified information {components['new_unverified_information']:.2f}, "

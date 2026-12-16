@@ -26,14 +26,14 @@ from .config import settings
 
 T = TypeVar("T", bound=BaseModel)
 
-MAX_RETRIES = 2          # two retries after the first attempt
+MAX_RETRIES = 3          # three retries after the first attempt: a per-minute window needs the third
 BACKOFF_BASE_S = 0.8     # 0.8s, then 1.6s
 BACKOFF_CAP_S = 4.0      # ordinary errors
 JITTER_S = 0.4
 # A 429 on a per-minute cap needs to outlast the window, not 2 seconds. These govern that path.
 RATE_LIMIT_WAIT_S = 22.0   # first wait after a 429 without a usable Retry-After
 RATE_LIMIT_CAP_S = 65.0    # never sleep longer than one full minute window
-STAGE_BUDGET_S = 150.0     # must stay under the pipeline's stage timeout, and fit one 429 wait
+STAGE_BUDGET_S = 170.0     # must stay under the pipeline's stage timeout, and fit one 429 wait
 _pace_lock: asyncio.Lock | None = None
 _last_call_at: float = 0.0
 

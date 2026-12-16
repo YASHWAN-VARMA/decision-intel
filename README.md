@@ -1,16 +1,21 @@
 # Praxis — decision intelligence for policy work
 
-Praxis is built for the consultant who has to hand a minister or a client a recommendation and defend it
-under questioning. You describe the decision and the client's circumstances; Praxis retrieves the
+Praxis is built for the person in a minister's office, a city administration or a campaign team who has to
+recommend a policy on thin evidence, and defend it in a room where someone will ask what it is based on and
+what happened last time it was tried somewhere else. You describe the decision and the client's circumstances; Praxis retrieves the
 documented cases that share its causal mechanism, says which parts of the comparison transfer and which do
 not, and predicts what each affected group is likely to do. Memory is the spine: every analysis is retrieved
 memory plus new evidence, and the evolution view names the exact memory that moved the call.
 
 ## What is actually implemented
 
-- **Curated case base** — 45 documented decisions with sources, documented outcomes, success and failure
+- **Curated case base** — 59 documented decisions with sources, documented outcomes, success and failure
   factors, transferable mechanisms, limits on transfer, and an evidence-quality grade
-  (`backend/app/dataset/cases.jsonl`). Add a case by appending one JSON line.
+  (`backend/app/dataset/cases.jsonl`). Add a case by appending one JSON line. The base is weighted toward
+  government and political decisions because that is the demo's subject: 11 of 59 cases are Indian,
+  the rest are mostly European, Latin American, African and Australian policy episodes, plus a handful of
+  firm-level cases that show the same mechanisms outside government. Every case carries a source with a
+  publisher and a year; where no stable public URL was verified the link is left null rather than guessed.
 - **Hybrid retrieval** (`retrieval.py`, `embedder.py`) — three deterministic channels fused by reciprocal
   rank: shared causal mechanisms (weighted by how rare each is in the case base), lexical overlap over the
   title, tags, decision and outcomes (stemmed, with a synonym map so "wage guarantee" reaches "employment

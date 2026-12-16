@@ -397,6 +397,27 @@ export default function App() {
                 {latest.prediction.confidence_components && (
                   <>
                     <h3>How this confidence was computed</h3>
+                    {(() => {
+                      const cur = latest.prediction.confidence_components || {};
+                      const prev = prior?.prediction.confidence_components || {};
+                      if (!prior) return null;
+                      const drops = Object.keys(cur)
+                        .filter((k) => typeof prev[k] === "number" && (prev[k] as number) - cur[k] > 0.001)
+                        .sort((a, b) => ((prev[b] as number) - cur[b]) - ((prev[a] as number) - cur[a]))
+                        .slice(0, 3);
+                      if (!drops.length) return null;
+                      const pts = Math.round((prior.prediction.confidence - latest.prediction.confidence) * 100);
+                      const unverified = Number(cur.new_unverified_information ?? 0) > Number(prev.new_unverified_information ?? 0);
+                      return (
+                        <p className="confWhy">
+                          <strong>{pts > 0 ? `Down ${pts} points` : `Up ${Math.abs(pts)} points`} from v{prior.version}:</strong>{" "}
+                          {drops.map((k) => `${k.replace(/_/g, " ")} ${(prev[k] as number).toFixed(2)} to ${cur[k].toFixed(2)}`).join(", ")}.{" "}
+                          {unverified
+                            ? "The new constraint is the reason: it arrives unverified, so it cannot count as support."
+                            : "The new information is the reason: it changed which cases support the call."}
+                        </p>
+                      );
+                    })()}
                     <div className="comps">
                       {Object.entries(latest.prediction.confidence_components).map(([k, v]) => (
                         <span key={k} className="comp">

@@ -151,7 +151,10 @@ button.ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.09); borde
   font-size: 54px; line-height: 1; font-weight: 600; color: var(--accent);
   font-variant-numeric: tabular-nums; letter-spacing: -0.03em;
 }
-.confBig .pct { font-size: 22px; margin-left: 3px; color: var(--muted); font-weight: 400; }
+.confBig .pct { font-size: 22px; margin-left: 0; color: var(--muted); font-weight: 400; }
+/* one line above the component list that explains the move, instead of a new chart */
+.confWhy { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 2px 0 10px; }
+.confWhy strong { color: var(--text); font-weight: 600; }
 .heroMeta { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; text-align: right; }
 .pill {
   font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
@@ -225,7 +228,7 @@ details.case .comps { margin-top: 12px; }
   font-size: 30px; font-weight: 600; color: var(--accent); letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums; line-height: 1.1; margin: 2px 0 8px;
 }
-.confHero .pct { font-size: 15px; color: var(--muted); margin-left: 2px; font-weight: 400; }
+.confHero .pct { font-size: 15px; color: var(--muted); margin-left: 0; font-weight: 400; }
 .delta p { font-size: 13px; line-height: 1.55; color: var(--muted); }
 .conf { font-size: 12.5px; color: var(--muted); margin-top: 10px; font-variant-numeric: tabular-nums; }
 /* the call is a marker on the value, not a full-width alert bar */
