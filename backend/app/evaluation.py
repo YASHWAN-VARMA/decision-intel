@@ -63,6 +63,15 @@ def _scenarios() -> dict[str, dict[str, str]]:
 
 async def run_quick(store: Store, skip: set[str] | None = None) -> list[Result]:
     skip = skip or set()
+
+    def save(result: "Result") -> "Result":
+        """Write after every test, so a window limit never loses completed work."""
+        existing = json.loads(CHECKPOINT.read_text()) if CHECKPOINT.exists() else {"tests": []}
+        by_name = {r["name"]: r for r in existing.get("tests", [])}
+        by_name[result.name] = result.__dict__
+        CHECKPOINT.write_text(json.dumps({"tests": list(by_name.values())}, indent=2))
+        return result
+
     def want(name: str) -> bool:
         return name not in skip
 
@@ -75,8 +84,8 @@ async def run_quick(store: Store, skip: set[str] | None = None) -> list[Result]:
     t0 = time.time()
     a = await pipe.analyse(sc)
     ids = [c.case_id for c in a.cases]
-    results.append(Result(TESTS[0], any("congestion" in i for i in ids) or len(ids) > 0,
-                          f"retrieved {ids}", time.time() - t0))
+    results.append(save(Result(TESTS[0], any("congestion" in i for i in ids) or len(ids) > 0,
+                          f"retrieved {ids}", time.time() - t0)))
 
     # 2 same policy, different country: the ranking or the transferability must move
     if not want(TESTS[1]):
@@ -84,23 +93,23 @@ async def run_quick(store: Store, skip: set[str] | None = None) -> list[Result]:
     sc2 = store.create_scenario(**scenarios["other_country"])
     b = await pipe.analyse(sc2)
     moved = [c.case_id for c in b.cases] != ids or b.prediction.confidence != a.prediction.confidence
-    results.append(Result(TESTS[1], moved,
-                          f"v1 conf {a.prediction.confidence} vs {b.prediction.confidence}; cases {[c.case_id for c in b.cases]}"))
+    results.append(save(Result(TESTS[1], moved,
+                          f"v1 conf {a.prediction.confidence} vs {b.prediction.confidence}; cases {[c.case_id for c in b.cases]}")))
 
     if not want(TESTS[2]):
         return results
     sc3 = store.create_scenario(**scenarios["other_domain"])
     c = await pipe.analyse(sc3)
     domains = {m.domain for m in c.cases}
-    results.append(Result(TESTS[2], len(domains) >= 1, f"case domains: {sorted(domains)}"))
+    results.append(save(Result(TESTS[2], len(domains) >= 1, f"case domains: {sorted(domains)}")))
 
     if not want(TESTS[3]):
         return results
     sc4 = store.create_scenario(**scenarios["unfamiliar"])
     d = await pipe.analyse(sc4)
     labelled = any(x.label.value in ("hypothesis", "inference") for x in d.situation.circumstances) or bool(d.assumptions)
-    results.append(Result(TESTS[3], bool(d.prediction.behavioural_response) and labelled,
-                          f"assumptions {len(d.assumptions)}, labels {sorted({x.label.value for x in d.situation.circumstances})}"))
+    results.append(save(Result(TESTS[3], bool(d.prediction.behavioural_response) and labelled,
+                          f"assumptions {len(d.assumptions)}, labels {sorted({x.label.value for x in d.situation.circumstances})}")))
 
     if not want(TESTS[4]):
         return results
@@ -109,9 +118,9 @@ async def run_quick(store: Store, skip: set[str] | None = None) -> list[Result]:
         text="70% of commuters have no public transport alternative within 2 km of home.",
         label=EvidenceLabel.HYPOTHETICAL)], prior=a)
     changed = e.prediction.behavioural_response != a.prediction.behavioural_response or e.prediction.confidence != a.prediction.confidence
-    results.append(Result(TESTS[4], changed and e.revision is not None,
+    results.append(save(Result(TESTS[4], changed and e.revision is not None,
                           f"status {e.revision.recommendation_status if e.revision else 'none'}; "
-                          f"changed {len(e.revision.changed_assumptions) if e.revision else 0}", time.time() - t0))
+                          f"changed {len(e.revision.changed_assumptions) if e.revision else 0}", time.time() - t0)))
 
     if not want(TESTS[5]):
         return results
@@ -119,32 +128,95 @@ async def run_quick(store: Store, skip: set[str] | None = None) -> list[Result]:
         text="The 1975 scheme had full enforcement from day one; here enforcement cameras are not funded until 2029.",
         label=EvidenceLabel.VERIFIED)], prior=e)
     contradicted = bool(f.revision and (f.revision.dereanked_cases or f.revision.recommendation_status != "holds"))
-    results.append(Result(TESTS[5], contradicted,
+    results.append(save(Result(TESTS[5], contradicted,
                           f"de-ranked {f.revision.dereanked_cases if f.revision else []}; "
-                          f"status {f.revision.recommendation_status if f.revision else 'none'}"))
+                          f"status {f.revision.recommendation_status if f.revision else 'none'}")))
 
     if not want(TESTS[6]):
         return results
     sc5 = store.create_scenario(**scenarios["other_domain"])
     g = await pipe.analyse(sc5)
-    results.append(Result(TESTS[6], len(g.memory_refs) > 0,
-                          f"{len(g.memory_refs)} memories recalled, first {g.memory_refs[0].memory_id[:8] if g.memory_refs else '-'}"))
+    results.append(save(Result(TESTS[6], len(g.memory_refs) > 0,
+                          f"{len(g.memory_refs)} memories recalled, first {g.memory_refs[0].memory_id[:8] if g.memory_refs else '-'}")))
     return results
 
 
 CHECKPOINT = Path("/tmp/praxis-eval-results.json")
 
 
-async def main(quick: bool) -> None:
+async def run_tests(nums: list[int], store: Store) -> list[Result]:
+    """Run specific tests, each self-contained, so a window limit cannot strand the suite."""
+    pipe = Pipeline(store)
+    scenarios = _scenarios()
+    out: list[Result] = []
+
+    def save(result: Result) -> Result:
+        existing = json.loads(CHECKPOINT.read_text()) if CHECKPOINT.exists() else {"tests": []}
+        by_name = {r["name"]: r for r in existing.get("tests", [])}
+        by_name[result.name] = result.__dict__
+        CHECKPOINT.write_text(json.dumps({"tests": list(by_name.values())}, indent=2))
+        return result
+
+    if 4 in nums:
+        sc = store.create_scenario(**scenarios["unfamiliar"])
+        t0 = time.time()
+        d = await pipe.analyse(sc)
+        labelled = any(x.label.value in ("hypothesis", "inference") for x in d.situation.circumstances) or bool(d.assumptions)
+        out.append(save(Result(TESTS[3], bool(d.prediction.behavioural_response) and labelled,
+                               f"assumptions {len(d.assumptions)}, labels {sorted({x.label.value for x in d.situation.circumstances})}, "
+                               f"cases {[c.case_id for c in d.cases]}", time.time() - t0)))
+    if 5 in nums:
+        sc = store.create_scenario(**scenarios["known"])
+        t0 = time.time()
+        a = await pipe.analyse(sc)
+        e = await pipe.analyse(sc, new_info=[NewInformation(
+            text="70% of commuters have no public transport alternative within 2 km of home.",
+            label=EvidenceLabel.HYPOTHETICAL)], prior=a)
+        changed = (e.prediction.behavioural_response != a.prediction.behavioural_response
+                   or e.prediction.confidence != a.prediction.confidence)
+        out.append(save(Result(TESTS[4], bool(changed and e.revision),
+                               f"conf {a.prediction.confidence}->{e.prediction.confidence}; "
+                               f"status {e.revision.recommendation_status if e.revision else 'none'}; "
+                               f"changed {len(e.revision.changed_assumptions) if e.revision else 0}", time.time() - t0)))
+    if 6 in nums:
+        sc = store.create_scenario(**scenarios["known"])
+        t0 = time.time()
+        a = await pipe.analyse(sc)
+        e = await pipe.analyse(sc, new_info=[NewInformation(
+            text="Enforcement cameras are not funded until 2029.", label=EvidenceLabel.VERIFIED)], prior=a)
+        f = await pipe.analyse(sc, new_info=[NewInformation(
+            text="The 1975 scheme had full enforcement from day one; this city has none.", label=EvidenceLabel.VERIFIED)], prior=e)
+        contradicted = bool(f.revision and (f.revision.dereanked_cases or f.revision.recommendation_status != "holds"))
+        out.append(save(Result(TESTS[5], contradicted,
+                               f"de-ranked {f.revision.dereanked_cases if f.revision else []}; "
+                               f"status {f.revision.recommendation_status if f.revision else 'none'}", time.time() - t0)))
+    if 7 in nums:
+        sc = store.create_scenario(**scenarios["other_domain"])
+        t0 = time.time()
+        g = await pipe.analyse(sc)
+        out.append(save(Result(TESTS[6], len(g.memory_refs) > 0,
+                               f"{len(g.memory_refs)} memories recalled, first "
+                               f"{g.memory_refs[0].memory_id[:8] if g.memory_refs else '-'}", time.time() - t0)))
+    return out
+
+
+async def main(quick: bool, tests: str = "") -> None:
     """Resumable: each test's result is checkpointed so a window limit does not lose progress."""
     store = Store(Path("/tmp/praxis-eval.db"))
     started = time.time()
+    if tests:
+        nums = [int(x) for x in tests.split(",") if x.strip()]
+        await run_tests(nums, store)
+        done = json.loads(CHECKPOINT.read_text()) if CHECKPOINT.exists() else {"tests": []}
+        results = [Result(**r) for r in done.get("tests", [])]
+        print(json.dumps({"ran": nums, "tests": [r.__dict__ for r in results if r.name in {TESTS[n-1] for n in nums}],
+                          "all_passed": sum(r.passed for r in results), "all_total": len(results)}, indent=2))
+        return
     done = json.loads(CHECKPOINT.read_text()) if CHECKPOINT.exists() else {}
     results = [Result(**r) for r in done.get("tests", [])]
     if len(results) < len(TESTS):
         fresh = await run_quick(store, skip={r.name for r in results})
         results = [r for r in results if r.name not in {f.name for f in fresh}] + fresh
-        CHECKPOINT.write_text(json.dumps({"tests": [r.__dict__ for r in results]}, indent=2))
     print(json.dumps({"tests": [r.__dict__ for r in results],
                       "passed": sum(r.passed for r in results), "total": len(results),
                       "seconds": round(time.time() - started, 1)}, indent=2))
@@ -152,5 +224,7 @@ async def main(quick: bool) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--quick", action="store_true", help="run the five-scenario harness")
-    asyncio.run(main(parser.parse_args().quick))
+    parser.add_argument("--quick", action="store_true", help="run the whole harness")
+    parser.add_argument("--test", default="", help="comma-separated test numbers, e.g. 4,7")
+    args = parser.parse_args()
+    asyncio.run(main(args.quick, args.test))
