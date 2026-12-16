@@ -3,7 +3,6 @@ __pycache__/
 node_modules/
 *.db
 .env
-frontend/dist/
 .hindsight-venv/
 .hindsight.env
 .models/

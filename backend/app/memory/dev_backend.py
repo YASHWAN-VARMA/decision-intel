@@ -57,6 +57,14 @@ class DevBackend:
             )
         return memory_id
 
+    def memories(self, *, bank_id: str, limit: int = 100) -> list[dict]:
+        """The stored items themselves, for the read-only 'what I remember' list."""
+        with self._conn() as conn:
+            rows = conn.execute(
+                "SELECT * FROM dev_memories WHERE bank = ? ORDER BY created_at DESC LIMIT ?", (bank_id, limit)
+            ).fetchall()
+        return [{"id": r["id"], "text": r["content"], "metadata": json.loads(r["metadata"] or "{}")} for r in rows]
+
     def recall(self, *, bank_id: str, query: str, tags: list[str] | None = None,
                max_tokens: int = 3000) -> list[MemoryRef]:
         with self._conn() as conn:
