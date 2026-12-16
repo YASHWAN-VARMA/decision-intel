@@ -59,9 +59,9 @@ export default function App() {
   const [askError, setAskError] = useState<string | null>(null);
   const [askBusy, setAskBusy] = useState(false);
   const [showAllCases, setShowAllCases] = useState(false);
-  const [title, setTitle] = useState("");
-  const [decision, setDecision] = useState("");
-  const [context, setContext] = useState("");
+  const [title, setTitle] = useState(DEMO.title);
+  const [decision, setDecision] = useState(DEMO.decision);
+  const [context, setContext] = useState(DEMO.context);
   const [scenarioId, setScenarioId] = useState<string | null>(null);
   const [versions, setVersions] = useState<Analysis[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
@@ -597,14 +597,17 @@ export default function App() {
                         </p>
                       );
                     })()}
-                    <div className="comps">
+                    <details className="compsFold">
+                      <summary>Show the nine components</summary>
+                      <div className="comps">
                       {Object.entries(latest.prediction.confidence_components).map(([k, v]) => (
                         <span key={k} className="comp">
                           <span className="comp-label">{k.replace(/_/g, " ")}</span>
                           <span className="comp-value">{Number(v).toFixed(2)}</span>
                         </span>
                       ))}
-                    </div>
+                      </div>
+                    </details>
                   </>
                 )}
               </>
