@@ -519,7 +519,7 @@ export default function App() {
                   <p>{o.outcome}</p>
                   <div className="meta">
                     source: {o.source} · {o.verified ? "verified" : "unverified"}
-                    {o.memory_id ? <> · memory <code>{o.memory_id}</code></> : null}
+                    {o.memory_id ? <> · memory <code className="memId">{o.memory_id}</code></> : null}
                   </div>
                 </div>
               ))}
