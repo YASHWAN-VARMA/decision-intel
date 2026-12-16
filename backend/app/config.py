@@ -30,6 +30,9 @@ class Settings:
 
     # --- Hindsight (persistent memory) ---
     hindsight_base_url: str = _env("HINDSIGHT_BASE_URL", "http://127.0.0.1:8888")
+    # Hindsight Cloud (or any authenticated instance): sent as "Authorization: Bearer <key>".
+    # Empty for a local server, which needs no auth.
+    hindsight_api_key: str = _env("HINDSIGHT_API_KEY")
     hindsight_bank_prefix: str = _env("HINDSIGHT_BANK_PREFIX", "decision-intel")
     hindsight_timeout_s: float = float(_env("HINDSIGHT_TIMEOUT_S", "120"))
     # "hindsight" (real server) or "dev" (clearly labelled local fallback, never claimed as Hindsight)

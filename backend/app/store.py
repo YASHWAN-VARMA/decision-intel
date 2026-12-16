@@ -104,14 +104,32 @@ class Store:
             return conn.execute("SELECT count(*) FROM ingested").fetchone()[0]
 
     # --- outcomes ---
-    def record_outcome(self, scenario_id: str, analysis_id: str, outcome: str, verified: bool, source: str | None) -> str:
+    def _ensure_outcome_memory_column(self) -> None:
+        with self._conn() as conn:
+            columns = {row["name"] for row in conn.execute("PRAGMA table_info(outcomes)")}
+            if "memory_id" not in columns:
+                conn.execute("ALTER TABLE outcomes ADD COLUMN memory_id TEXT DEFAULT ''")
+
+    def record_outcome(self, scenario_id: str, analysis_id: str, outcome: str, verified: bool, source: str | None,
+                       observed_at: str | None = None) -> str:
+        self._ensure_outcome_memory_column()
         outcome_id = f"out-{uuid.uuid4().hex[:8]}"
         with self._conn() as conn:
-            conn.execute("INSERT INTO outcomes VALUES (?,?,?,?,?,?,?)",
-                         (outcome_id, scenario_id, analysis_id, outcome, int(verified), source or "", _now()))
+            conn.execute(
+                "INSERT INTO outcomes(id, scenario_id, analysis_id, outcome, verified, source, created_at, memory_id) "
+                "VALUES (?,?,?,?,?,?,?,?)",
+                (outcome_id, scenario_id, analysis_id, outcome, int(verified), source or "", _now(), ""))
+            if observed_at:
+                conn.execute("UPDATE outcomes SET created_at = ? WHERE id = ?", (observed_at, outcome_id))
         return outcome_id
 
+    def attach_outcome_memory(self, outcome_id: str, memory_id: str) -> None:
+        self._ensure_outcome_memory_column()
+        with self._conn() as conn:
+            conn.execute("UPDATE outcomes SET memory_id = ? WHERE id = ?", (memory_id, outcome_id))
+
     def list_outcomes(self, scenario_id: str | None = None) -> list[dict]:
+        self._ensure_outcome_memory_column()
         query = "SELECT * FROM outcomes" + (" WHERE scenario_id = ?" if scenario_id else "") + " ORDER BY created_at DESC LIMIT 100"
         with self._conn() as conn:
             rows = conn.execute(query, ((scenario_id,) if scenario_id else ())).fetchall()

@@ -12,6 +12,7 @@ from fastapi.staticfiles import StaticFiles
 from .config import settings
 from .dataset.loader import load_cases
 from .llm import LLMError, LLMUnavailable
+from .memory.base import MemoryUnavailable
 from .memory import get_memory
 from .pipeline import Pipeline
 from .schemas import Analysis, NewInformation, OutcomeReport, ReviseRequest, Scenario, ScenarioCreate
@@ -39,6 +40,9 @@ async def health():
             model = await pipeline.llm.resolve_model()
         except LLMUnavailable as exc:
             llm_ok, model = False, str(exc)[:160]
+    state = dict(state)
+    state["authenticated"] = bool(settings.hindsight_api_key)
+    state["base_url"] = settings.hindsight_base_url
     return {"llm": {"configured": llm_ok, "provider": settings.llm_provider, "model": model},
             "memory": state, "cases": len(load_cases()), "memory_events": store.ingested_count()}
 
@@ -73,7 +77,8 @@ async def analyse(scenario_id: str):
         raise HTTPException(404, "scenario not found")
     async with _lock(scenario_id):
         try:
-            return await pipeline.analyse(scenario)
+            # a second plain analysis is a new version, not a duplicate of version 1
+            return await pipeline.analyse(scenario, prior=store.latest_analysis(scenario_id))
         except LLMUnavailable as exc:
             raise HTTPException(503, f"model unavailable: {exc}") from exc
         except LLMError as exc:
@@ -114,11 +119,38 @@ async def report_outcome(scenario_id: str, payload: OutcomeReport):
     latest = store.latest_analysis(scenario_id)
     if not latest:
         raise HTTPException(409, "no analysis to attach an outcome to")
-    outcome_id = store.record_outcome(scenario_id, latest.analysis_id, payload.outcome, payload.verified, payload.source)
+    outcome_id = store.record_outcome(scenario_id, latest.analysis_id, payload.outcome, payload.verified,
+                                      payload.source, payload.observed_at)
+    memory_id = None
+    memory_ids: list[str] = []
+    reason = ""
     if payload.verified:
-        await pipeline.remember_lesson(scenario_id, payload.outcome, payload.source or "user-reported verified outcome")
-    return {"outcome_id": outcome_id, "learned": bool(payload.verified),
-            "note": "Verified outcomes are written to memory as lessons; unverified ones are stored but not learned from."}
+        try:
+            retained = await pipeline.remember_lesson(
+                scenario_id, payload.outcome, payload.source,
+                analysis_id=latest.analysis_id, outcome_id=outcome_id,
+                subject=f"{scenario.title}: {scenario.decision}")
+            memory_id = retained["document_id"]
+            memory_ids = retained["memory_ids"]
+            store.attach_outcome_memory(outcome_id, memory_id)
+        except MemoryUnavailable as exc:
+            reason = str(exc)
+    if not payload.verified:
+        return {"outcome_id": outcome_id, "memory_id": None, "learned": False,
+                "note": "Stored as an unverified outcome. It is not written to memory until a source is added and it is marked verified."}
+    return {"outcome_id": outcome_id, "memory_id": memory_id, "memory_ids": memory_ids,
+            "learned": bool(memory_id),
+            "note": (f"Verified outcome retained in the lessons bank as {memory_id}"
+                     + (f" (Hindsight memories {', '.join(memory_ids)})" if memory_ids else "")) if memory_id
+            else ("Stored, but not learned from: " + reason)}
+
+
+@app.get("/api/scenarios/{scenario_id}/outcomes")
+async def outcomes(scenario_id: str):
+    scenario = store.get_scenario(scenario_id)
+    if not scenario:
+        raise HTTPException(404, "scenario not found")
+    return [{"outcome_id": o["id"], **o} for o in store.list_outcomes(scenario_id)]
 
 
 @app.get("/api/memory/search")
@@ -136,12 +168,16 @@ async def memory_search(q: str, limit: int = 8):
 
 
 DIST = Path(__file__).resolve().parents[2] / "frontend" / "dist"
-if DIST.exists():
-    app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")
 
-    @app.get("/{path:path}")
-    async def spa(path: str):
-        candidate = DIST / path
-        if path and candidate.is_file():
+
+@app.get("/{path:path}")
+async def spa(path: str):
+    """Serve the built frontend if it exists, checked per request so building after start works."""
+    index = DIST / "index.html"
+    if not index.exists():
+        raise HTTPException(404, "frontend not built yet: run `npm run build` in frontend/, then reload")
+    if path:
+        candidate = (DIST / path).resolve()
+        if str(candidate).startswith(str(DIST.resolve())) and candidate.is_file():
             return FileResponse(candidate)
-        return FileResponse(DIST / "index.html")
+    return FileResponse(index)

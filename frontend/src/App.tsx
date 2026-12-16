@@ -11,6 +11,10 @@ const LABELS: { key: EvidenceLabel; text: string }[] = [
 export default function App() {
   const [health, setHealth] = useState<{ llm: { configured: boolean; provider: string; model: string }; memory: { backend: string; note: string }; cases: number } | null>(null);
   const [caseIndex, setCaseIndex] = useState<Record<string, any>>({});
+  const [outcomeText, setOutcomeText] = useState("");
+  const [outcomeSource, setOutcomeSource] = useState("");
+  const [outcomeVerified, setOutcomeVerified] = useState(true);
+  const [outcomes, setOutcomes] = useState<any[]>([]);
   const [title, setTitle] = useState("Four-day week in a manufacturing-heavy economy");
   const [decision, setDecision] = useState("Introduce a statutory four-day working week at full pay for all employees.");
   const [context, setContext] = useState("A middle-income country whose capital is services-heavy, with a large industrial base and a statutory 48-hour week.");
@@ -25,6 +29,11 @@ export default function App() {
   const prior = versions.length > 1 ? versions[versions.length - 2] : null;
 
   useEffect(() => { api.health().then(setHealth).catch((e) => setError(String(e))); }, []);
+  useEffect(() => {
+    if (!scenarioId) return;
+    api.outcomes(scenarioId).then(setOutcomes).catch(() => {});
+  }, [scenarioId]);
+
   useEffect(() => {
     api.cases().then((cs: any[]) => setCaseIndex(Object.fromEntries(cs.map((c) => [c.case_id, c])))).catch(() => {});
   }, []);
@@ -67,6 +76,16 @@ export default function App() {
     } catch (e) { setError(String(e)); } finally { setBusy(null); }
   }
 
+  async function recordOutcome() {
+    if (!scenarioId) return;
+    setBusy("outcome"); setError(null);
+    try {
+      await api.recordOutcome(scenarioId, { outcome: outcomeText, source: outcomeSource, verified: outcomeVerified });
+      setOutcomes(await api.outcomes(scenarioId));
+      setOutcomeText("");
+    } catch (e) { setError(String(e)); } finally { setBusy(null); }
+  }
+
   async function revise() {
     if (!scenarioId) return;
     setBusy("revising"); setError(null);
@@ -83,7 +102,7 @@ export default function App() {
       <header>
         <div>
           <h1>Praxis</h1>
-          <p className="sub">Adaptive decision intelligence — every prediction is retrieved memory plus new evidence.</p>
+          <p className="sub">Which historical comparison transfers to this client's situation, and which does not. Every prediction is retrieved memory plus new evidence.</p>
         </div>
         <div className="status">
           {health ? (
@@ -131,7 +150,7 @@ export default function App() {
 
         <section className="panel">
           <h2>2 · Evidence</h2>
-          {!latest && <p className="hint">Run an analysis to see which cases were retrieved and why.</p>}
+          {!latest && <p className="hint">No analysis yet. Enter the client's decision and circumstances, then run it to see which comparisons transfer, which do not, and on what evidence.</p>}
           {latest && (
             <>
               <p className="summary">{latest.situation.summary}</p>
@@ -239,6 +258,35 @@ export default function App() {
                 </div>
               ))}
             </>
+          )}
+        </section>
+
+        <section className="panel">
+          <h2>4 · What actually happened</h2>
+          <p className="hint">Record the real outcome. A verified outcome is kept in memory as a lesson, with its source, and later analyses recall it.</p>
+          <textarea rows={3} value={outcomeText} onChange={(e) => setOutcomeText(e.target.value)}
+            placeholder="What actually happened, and when" />
+          <input value={outcomeSource} onChange={(e) => setOutcomeSource(e.target.value)}
+            placeholder="Source: report, authority, date" />
+          <label className="inline">
+            <input type="checkbox" checked={outcomeVerified} onChange={(e) => setOutcomeVerified(e.target.checked)} /> verified
+          </label>
+          <button onClick={recordOutcome} disabled={!!busy || !scenarioId || outcomeText.trim().length < 10 || outcomeSource.trim().length < 3}>
+            {busy === "outcome" ? "Recording…" : "Record outcome"}
+          </button>
+          {outcomes.length > 0 && (
+            <div className="outcomes">
+              <h3>Recorded outcomes</h3>
+              {outcomes.map((o) => (
+                <div key={o.id} className="outcome">
+                  <p>{o.outcome}</p>
+                  <div className="meta">
+                    source: {o.source} · {o.verified ? "verified" : "unverified"}
+                    {o.memory_id ? <> · memory <code>{o.memory_id}</code></> : null}
+                  </div>
+                </div>
+              ))}
+            </div>
           )}
         </section>
       </div>

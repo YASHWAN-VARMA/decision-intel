@@ -14,8 +14,10 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
 
+from .config import settings
 from .dataset.loader import case_by_id, load_cases
 from .llm import LLM, LLMError, LLMUnavailable
+from .memory.base import MemoryUnavailable
 from .memory import get_memory
 from .retrieval import retrieve, tokens
 from .schemas import (
@@ -123,9 +125,10 @@ class Pipeline:
         self.llm = LLM()
         self.memory, self.memory_state = get_memory()
         self.cases = load_cases()
-        self.bank_cases = f"{'decision-intel'}-cases"
-        self.bank_lessons = f"{'decision-intel'}-lessons"
-        self.bank_scenarios = f"{'decision-intel'}-scenarios"
+        prefix = settings.hindsight_bank_prefix or "decision-intel"
+        self.bank_cases = f"{prefix}-cases"
+        self.bank_lessons = f"{prefix}-lessons"
+        self.bank_scenarios = f"{prefix}-scenarios"
 
     # ---------- public ----------
     async def analyse(self, scenario, new_info: list[NewInformation] | None = None,
@@ -154,7 +157,9 @@ class Pipeline:
 
         vocab = ", ".join(sorted({m for c in self.cases for m in c.mechanisms}))
         understand = await run("understand", "Reading the situation and the decision",
-            lambda: self.llm.json(stage="understand", system=SYSTEM, schema=UnderstandOut, max_tokens=1500, user=(
+            # temperature 0: the mechanisms this stage emits decide what evidence the run retrieves, so the
+            # same scenario should not retrieve a different case set on a second run.
+            lambda: self.llm.json(stage="understand", system=SYSTEM, schema=UnderstandOut, max_tokens=1500, temperature=0.0, user=(
                 f"SCENARIO: {scenario.title}\nDECISION: {scenario.decision}\nCONTEXT: {scenario.context}\n{extra}\n\n"
                 "Return one JSON object with these keys.\n"
                 "situation: {summary (2 sentences), actors (3 objects, each {name, level: one of individual|household|group|"
@@ -165,7 +170,8 @@ class Pipeline:
                 "missing_information (2 real gaps)}\n"
                 "decision: {title, description, objective, decision_maker, alternatives_considered[], constraints[]}\n"
                 "mechanisms: exactly 3 objects, each {name, description, domain, why_it_matters}; name is a lowercase hyphenated "
-                f"slug, reuse one from this vocabulary when it fits, else coin a new one: {vocab}\n"
+                f"slug. Choose names from this vocabulary wherever any of them fits the causal story; coin a new slug only "
+                f"when none does, and at most one: {vocab}\n"
                 "assumptions: 2 strings.\n"
                 "Label rules: a figure or claim the user supplied is user_claim, never verified. A claim taken from a comparable "
                 "case is verified and names that case. Anything you assume is hypothetical; your own conclusions are inference. "
@@ -216,6 +222,8 @@ class Pipeline:
         transfer = await run("transfer", "Analysing comparable cases and adapting the idea",
             lambda: self.llm.json(stage="transfer", system=SYSTEM, schema=TransferOut, max_tokens=1500, user=(
                 f"PROPOSED DECISION: {scenario.decision}\nCIRCUMSTANCES: {understand.situation.summary[:500]}\n{extra}\n\n"
+                f"RECALLED MEMORY (verified outcomes and earlier predictions for related decisions; treat a verified "
+                f"outcome as evidence and name its source when you rely on it):\n{_memory_brief(memory_refs)}\n\n"
                 f"COMPARABLE CASES:\n{cases_text}\n\n"
                 "Return case_analyses (one per case, case_id exactly as given: why_succeeded, why_failed, "
                 "essential_conditions, incidental_conditions, transferable_lessons, non_transferable; at most 2 bullets each), "
@@ -273,7 +281,8 @@ class Pipeline:
         # Confidence is computed here from countable things, never asked of the model. The model's
         # own sentence is kept as prose underneath the auditable breakdown.
         counts = self._evidence_summary(understand, prediction)
-        components, confidence, breakdown = self._score_confidence(understand, prediction, matches, transfer, new_info)
+        components, confidence, breakdown = self._score_confidence(understand, prediction, matches, transfer,
+                                                                    new_info, memory_refs)
         model_note = impact.confidence_note.strip()
         prediction.confidence = confidence
         prediction.confidence_components = components
@@ -411,19 +420,44 @@ class Pipeline:
         except Exception:
             pass
 
-    async def remember_lesson(self, scenario_id: str, lesson: str, source: str) -> None:
+    async def remember_lesson(self, scenario_id: str, lesson: str, source: str, *,
+                              analysis_id: str = "", outcome_id: str = "", subject: str = "") -> dict:
+        """Retain a verified outcome as its own document in the lessons bank, and return its memory id."""
+        if self.memory_state.get("backend") != "hindsight":
+            raise MemoryUnavailable("the memory backend is not Hindsight, so nothing can be learned from this outcome")
         try:
-            kwargs = dict(bank_id=self.bank_lessons, content=lesson,
-                          context=f"verified lesson from scenario {scenario_id}",
-                          metadata={"scenario_id": scenario_id, "source": source, "verified": "true"},
-                          tags=["lesson", f"scenario:{scenario_id}"])
+            ensure = getattr(self.memory, "aensure_bank", None)
+            if ensure:
+                pending = ensure(bank_id=self.bank_lessons,
+                                 mission="Verified lessons from outcomes of analysed decisions.")
+                if asyncio.iscoroutine(pending):
+                    await pending
+            content = (
+                f"Verified outcome for the decision: {subject or scenario_id}\n"
+                f"What actually happened: {lesson}\n"
+                f"Source: {source}\n"
+                f"Recorded against analysis {analysis_id or 'unknown'} of scenario {scenario_id}."
+            )
+            document_id = f"outcome:{outcome_id or analysis_id or scenario_id}"
+            kwargs = dict(bank_id=self.bank_lessons, content=content,
+                          context=f"verified outcome recorded for scenario {scenario_id}",
+                          document_id=document_id,
+                          metadata={"scenario_id": scenario_id, "analysis_id": analysis_id,
+                                    "outcome_id": outcome_id, "source": source, "verified": "true"},
+                          tags=["lesson", "verified-outcome", f"scenario:{scenario_id}"])
             retain = getattr(self.memory, "aretain", None)
             if retain:
                 await retain(**kwargs)
             else:
                 await asyncio.to_thread(self.memory.retain, **kwargs)
-        except Exception:
-            return
+            self.store.mark_ingested(document_id, self.bank_lessons)
+            resolve = getattr(self.memory, "amemory_ids_for_document", None)
+            memory_ids = await resolve(self.bank_lessons, document_id) if resolve else []
+            return {"document_id": document_id, "memory_ids": memory_ids}
+        except MemoryUnavailable:
+            raise
+        except Exception as exc:
+            raise MemoryUnavailable(f"retaining the lesson failed: {str(exc)[:300]}") from exc
 
     async def _revision(self, scenario, prior: Analysis, current: Analysis, new_info: list[NewInformation],
                         memory_refs: list[MemoryRef]):
@@ -496,7 +530,8 @@ class Pipeline:
     # ---------- helpers ----------
     @staticmethod
     def _score_confidence(understand: UnderstandOut, prediction: Prediction, matches: list[CaseMatch],
-                          transfer: TransferOut, new_info: list[NewInformation]) -> tuple[dict[str, float], float, str]:
+                          transfer: TransferOut, new_info: list[NewInformation],
+                          memory_refs: list[MemoryRef] | None = None) -> tuple[dict[str, float], float, str]:
         """Auditable confidence: every input is a count, and adding a constraining fact can lower it."""
         labelled = list(understand.situation.circumstances) + list(prediction.impacts)
         total = max(1, len(labelled))
@@ -513,8 +548,11 @@ class Pipeline:
         unresolved = min(1.0, (len(understand.assumptions) + len(understand.situation.missing_information)) / 4.0)
         unverified_share = unverified / total
         new_unverified = min(1.0, len([n for n in new_info if n.label.value != "verified"]) / 2.0)
+        lesson_score, lessons_direct, lessons_recalled = Pipeline._lesson_support(
+            memory_refs or [], understand, prediction)
         components = {
             "verified_claims": round(verified / total, 3),
+            "verified_lessons": round(lesson_score, 3),
             "unverified_claims": round(unverified_share, 3),
             "inference_claims": round(inference / total, 3),
             "case_support": round(case_support, 3),
@@ -523,13 +561,14 @@ class Pipeline:
             "unresolved_items": round(unresolved, 3),
             "new_unverified_information": round(new_unverified, 3),
         }
-        score = (0.22 * components["verified_claims"]
-                 + 0.22 * components["case_support"]
-                 + 0.10 * components["dimension_coverage"]
-                 + 0.14 * components["case_vs_current_direction"]
-                 + 0.10 * (1 - components["unresolved_items"])
-                 + 0.10 * (1 - components["unverified_claims"])
-                 + 0.12 * (1 - components["new_unverified_information"]))
+        score = (0.20 * components["verified_claims"]
+                 + 0.20 * components["case_support"]
+                 + 0.08 * components["dimension_coverage"]
+                 + 0.12 * components["case_vs_current_direction"]
+                 + 0.08 * (1 - components["unresolved_items"])
+                 + 0.08 * (1 - components["unverified_claims"])
+                 + 0.10 * (1 - components["new_unverified_information"])
+                 + 0.14 * components["verified_lessons"])
         confidence = round(min(0.90, max(0.15, score)), 2)
         breakdown = (
             f"Computed from: {verified} of {total} claims verified against a cited source, "
@@ -537,8 +576,29 @@ class Pipeline:
             f"case support {components['case_support']:.2f}, dimension coverage {components['dimension_coverage']:.2f}, "
             f"case-vs-current balance {components['case_vs_current_direction']:.2f}, "
             f"unresolved items {components['unresolved_items']:.2f}, "
-            f"new unverified information {components['new_unverified_information']:.2f}.")
+            f"new unverified information {components['new_unverified_information']:.2f}, "
+            f"verified lessons recalled {lessons_direct} direct of {lessons_recalled}.")
         return components, confidence, breakdown
+
+    @staticmethod
+    def _lesson_support(memory_refs: list[MemoryRef], understand: UnderstandOut, prediction: Prediction):
+        """A verified outcome counts only if it is verified and bears on this decision; a lesson that is
+        merely recalled counts a little, an unverified outcome counts for nothing."""
+        query = set(tokens(" ".join([understand.decision.title, understand.decision.description,
+                                     understand.situation.summary] + [i.group for i in prediction.impacts])))
+        direct = 0
+        recalled = 0
+        for ref in memory_refs:
+            meta = ref.metadata or {}
+            verified = str(meta.get("verified", "")).lower() == "true"
+            is_outcome = str(meta.get("document_id", "")).startswith("outcome:") or "verified-outcome" in str(ref.kind)
+            if not (verified or is_outcome):
+                continue
+            recalled += 1
+            if len(query & set(tokens(ref.text))) >= 3:
+                direct += 1
+        score = min(1.0, 0.75 * direct + 0.15 * max(0, recalled - direct))
+        return score, direct, recalled
 
     @staticmethod
     def _evidence_summary(understand: UnderstandOut, prediction: Prediction) -> dict[str, int]:

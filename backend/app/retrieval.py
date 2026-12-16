@@ -137,15 +137,23 @@ def retrieve(
         else:
             mech_score = 0.0
         # No shared mechanism and no lexical hook: this case is not evidence, it is noise.
-        # A single generic mechanism (shared by much of the case base) also needs some lexical support.
-        if keyword < 0.10 and (not shared or mech_score < 0.60):
+        # One shared mechanism on its own is how an unrelated case gets in (Wells Fargo for a cordon
+        # charge via "measurement-gaming"): require a second mechanism or real lexical support.
+        if len(shared) < 2 and keyword < 0.10:
             continue
         dim_overlap = len(query_dimensions & set(case.circumstances.keys())) / max(1, len(query_dimensions))
         quality = {"high": 1.0, "medium": 0.6, "low": 0.3}[case.evidence_quality]
-        score = 0.42 * mech_score + 0.33 * keyword + 0.15 * dim_overlap + 0.10 * quality
+        # A case whose title or tags use the decision's own distinctive words is more likely to be the
+        # comparison the analyst wants, and it stops a case with two generic mechanisms outranking it.
+        query_terms = set(query)
+        title_terms = set(tokens(case.title + " " + " ".join(case.tags)))
+        title_hit = min(1.0, len(query_terms & title_terms) / 3.0)
+        score = 0.38 * mech_score + 0.28 * keyword + 0.12 * title_hit + 0.12 * dim_overlap + 0.10 * quality
         if score < min_score:
             continue
         reasons: list[str] = []
+        if title_hit >= 0.33:
+            reasons.append(f"Title or tags use the decision's own words ({', '.join(sorted(query_terms & title_terms))[:60]})")
         if shared:
             reasons.append(f"Shares the mechanism{'s' if len(shared) > 1 else ''}: {', '.join(shared)}")
         if keyword > 0.12:

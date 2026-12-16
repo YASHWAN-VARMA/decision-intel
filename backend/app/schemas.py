@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from datetime import datetime
 from enum import Enum
-from typing import Literal
+from typing import Literal, get_args, get_origin
 
 import re
 
@@ -34,6 +34,9 @@ FIELD_ALIASES = {
     "why": "why_it_matters", "why_it_matters_here": "why_it_matters", "observable_in": "domain",
     "other_domain": "domain", "text": "statement", "statement_text": "statement", "dimension_name": "dimension",
     "case": "case_id", "id": "case_id", "source_name": "source", "mechanism": "name",
+    "adaptation": "change", "adjustment": "change", "modification": "change", "proposed_change": "change",
+    "reason": "rationale", "why": "rationale", "effect": "expected_effect", "addresses": "addresses_difference",
+    "risk_note": "risk", "lesson": "transferable_lessons", "condition": "case_condition",
 }
 
 
@@ -155,8 +158,31 @@ class Loose(BaseModel):
                 data[name] = _coerce_dimension(value)
             elif isinstance(value, str) and name == "likelihood":
                 data[name] = _coerce_likelihood(value)
-            elif isinstance(value, str) and name == "direction" and value not in ("favours", "undermines", "neutral"):
-                data[name] = "neutral"
+        # Literal fields (direction, branch name) have no enum class to default from, and a model that
+        # omits or paraphrases them would fail validation outright. Coerce them here.
+        for name, field in cls.model_fields.items():
+            ann = field.annotation
+            if get_origin(ann) is not Literal:
+                continue
+            allowed = [str(a) for a in get_args(ann)]
+            if not allowed:
+                continue
+            value = data.get(name)
+            lowered = str(value).strip().lower() if value is not None else ""
+            if not lowered:
+                data[name] = "neutral" if "neutral" in allowed else allowed[0]
+            elif lowered in allowed:
+                data[name] = lowered
+            else:
+                synonyms = {"favours": ("favour", "support", "help", "strengthen", "reinforce"),
+                            "undermines": ("undermin", "weak", "hurt", "erode", "against", "harm"),
+                            "neutral": ("neutral", "mixed", "unclear", "none")}
+                match = next((a for a in allowed if a in lowered), None)
+                if not match:
+                    match = next((target for target, words in synonyms.items()
+                                  if target in allowed and any(w in lowered for w in words)), None)
+                data[name] = match or ("neutral" if "neutral" in allowed else allowed[0])
+
         for name, field in cls.model_fields.items():
             if name in data:
                 continue
@@ -462,6 +488,17 @@ class ReviseRequest(Loose):
 
 
 class OutcomeReport(Loose):
-    outcome: str = Field(min_length=3, max_length=4000)
+    """What actually happened, where that can be checked, and whether it is verified."""
+
+    outcome: str = Field(min_length=10, max_length=4000)
+    source: str = Field(min_length=3, max_length=500)
     verified: bool = False
-    source: str | None = None
+    observed_at: str | None = None
+
+    @model_validator(mode="after")
+    def _verified_needs_source(self):
+        if self.verified and not self.source.strip():
+            raise ValueError("a verified outcome needs a source that can be checked")
+        if self.verified and len(self.source.strip()) < 3:
+            raise ValueError("a verified outcome needs a real source, not a placeholder")
+        return self

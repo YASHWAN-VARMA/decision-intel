@@ -52,5 +52,9 @@ export const api = {
   revise: (id: string, new_information: string, label: EvidenceLabel) =>
     call<Analysis>(`/api/scenarios/${id}/revise`, { method: "POST", body: JSON.stringify({ new_information, label }) }),
   versions: (id: string) => call<Analysis[]>(`/api/scenarios/${id}/analyses`),
-  cases: () => call<CaseMatch[]>("/api/cases"),
+  cases: () => call<any[]>("/api/cases"),
+  recordOutcome: (id: string, body: { outcome: string; source: string; verified: boolean }) =>
+    call<{ outcome_id: string; memory_id: string | null; learned: boolean; note: string }>(
+      `/api/scenarios/${id}/outcome`, { method: "POST", body: JSON.stringify(body) }),
+  outcomes: (id: string) => call<any[]>(`/api/scenarios/${id}/outcomes`),
 };
