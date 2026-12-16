@@ -123,6 +123,8 @@ export default function App() {
     })();
   }, []);
 
+  // a recorded run is a replay: it must not start a live run from the demo machine
+  const replayMode = !!(latest?.recorded);
   const canRun = title.trim().length > 2 && decision.trim().length > 2 && context.trim().length > 2;
 
   async function run() {
@@ -198,7 +200,10 @@ export default function App() {
           <label>Scenario<input value={title} onChange={(e) => setTitle(e.target.value)} /></label>
           <label>Decision<textarea rows={3} value={decision} onChange={(e) => setDecision(e.target.value)} /></label>
           <label>Context<textarea rows={4} value={context} onChange={(e) => setContext(e.target.value)} /></label>
-          <button onClick={run} disabled={!!busy || !canRun}>{busy === "analysing" ? "Analysing…" : "Analyse"}</button>
+          <button onClick={run} disabled={!!busy || !canRun || replayMode}>{busy === "analysing" ? "Analysing…" : "Analyse"}</button>
+          {replayMode && (
+            <p className="hint replayNote">This is a recorded run, so Analyse is inert. Restart without replay to analyse a new scenario.</p>
+          )}
 
           {!latest && (
             <div className="empty">

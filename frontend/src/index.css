@@ -106,12 +106,15 @@ label.inline input { width: auto; }
 /* primary action: conFluX's gradient pill */
 button {
   margin-top: 14px; width: 100%; border: 0; border-radius: 999px; padding: 11px 20px;
-  background: var(--grad); color: #202020; font-weight: 600; font-size: 14px;
-  box-shadow: 0 6px 24px rgba(245, 245, 245, 0.09);
+  background: var(--grad); color: #161616; font-weight: 700; font-size: 14px;
+  /* enough separation that the primary action never reads as a disabled control */
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 26px rgba(245, 245, 245, 0.22);
   transition: transform .18s, box-shadow .25s, opacity .2s;
 }
 button:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 10px 32px rgba(245, 245, 245, 0.15); }
-button:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+button:disabled { opacity: 0.32; cursor: not-allowed; box-shadow: none; border-color: rgba(255,255,255,0.25); }
+.replayNote { margin-top: 8px; font-size: 12px; }
 button.ghost {
   background: rgba(255, 255, 255, 0.05); color: var(--text); border: 1px solid var(--line-2);
   font-weight: 500; box-shadow: none;
