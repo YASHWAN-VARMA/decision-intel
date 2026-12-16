@@ -7,7 +7,7 @@
 - Hybrid retrieval (mechanisms, lexical, embeddings) with a published benchmark: hit@1 0.951, hit@3 1.000.
 - Three-call reasoning pipeline plus a revision call, with confidence computed in Python from nine named
   components and every claim labelled.
-- Hindsight persistent memory: 45 case documents and the extracted memories, recalled on every analysis,
+- Hindsight persistent memory: 59 case documents and the extracted memories, recalled on every analysis,
   with the memory id and source shown in the evolution view.
 - Offline regression suite (`cd backend && python -m unittest discover -s tests`), no network, no keys.
 - Recorded run for the fallback path: `backend/app/dataset/recorded_run.json`.

@@ -98,7 +98,7 @@ the scenario is already in the list when the wifi dies.
 
 Hindsight derives memories from each retained case, which normally costs LLM calls. For the demo the
 Hindsight instance runs with `HINDSIGHT_API_RETAIN_EXTRACTION_MODE=chunks`, so a case is stored and
-embedded as verbatim chunks with no LLM call at all: 45 cases took about 15 seconds in total, and it
+embedded as verbatim chunks with no LLM call at all: the last 14 cases took well under a minute, and it
 works with every provider key exhausted. Set that variable in `.hindsight.env`. Ingestion is resumable
 and idempotent - each case is recorded in the ingest log only after Hindsight accepted it - so a
 re-run picks up where the last one stopped. `--reset` starts the log over, `--force` re-retains
@@ -223,7 +223,7 @@ first request instead of surfacing as an empty memory panel.
 - Retrieval still produces the occasional weak analogy: a case can enter on one rare shared mechanism with
   no lexical support (e.g. Wells Fargo for a cordon charge via `measurement-gaming`). The score breakdown and
   the shared mechanisms are shown so the weak link is visible, but there is no manual relevance veto yet.
-- The case base holds 45 documented decisions drawing on 70 distinct sources, 68 of them with a link
+- The case base holds 59 documented decisions drawing on 99 source entries, 76 of them with a link
   that was checked to resolve on 2026-12-16. The other two are books cited by title.
 - The evaluation harness asserts on observable behaviour, and several of its assertions are weak by design
   (a confidence change counts as "the prediction moved"). It is a smoke test, not a benchmark.
