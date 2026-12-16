@@ -331,3 +331,15 @@ p, li, td, .meta, .summary, .status { overflow-wrap: anywhere; }
 
 /* the baseline is part of what the number means, so it sits under every confidence figure */
 .baseLine { font-size: 12.5px; color: var(--muted); margin: 2px 0 6px; }
+
+/* three lines of a memory, then a fold: the card stays scannable */
+.clamp3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.moreBtn { width: auto; margin: 6px 0 10px; padding: 7px 14px; font-size: 12.5px; }
+.compsFold { margin: 4px 0 0; }
+.compsFold > summary { cursor: pointer; font-size: 12.5px; color: var(--muted); margin-bottom: 6px; }
+/* more air between sections and inside cards */
+.panel { padding: 26px 28px; }
+.panel > h3 { margin-top: 22px; }
+.grid { column-gap: 22px; }
+.grid > .panel { margin-bottom: 22px; }
+.memory { padding: 14px 16px; margin-bottom: 12px; }

@@ -58,6 +58,7 @@ export default function App() {
   const [answer, setAnswer] = useState<any>(null);
   const [askError, setAskError] = useState<string | null>(null);
   const [askBusy, setAskBusy] = useState(false);
+  const [showAllCases, setShowAllCases] = useState(false);
   const [title, setTitle] = useState("");
   const [decision, setDecision] = useState("");
   const [context, setContext] = useState("");
@@ -220,7 +221,8 @@ export default function App() {
   const replayMode = !!(latest?.recorded);
 
   // the ablation: the same scenario and constraint, with the banks switched off
-  const memoryOff = (versions as any[]).find((v) => v.ablation === "memory-off") || null;
+  // the most recent ablation, so the panel never shows a number from an older scorer
+  const memoryOff = (versions as any[]).filter((v) => v.ablation === "memory-off").slice(-1)[0] || null;
   const memoryOn = (versions as any[]).filter((v) => !v.ablation && v.version > 1).slice(-1)[0]
     || (versions as any[]).filter((v) => !v.ablation).slice(-1)[0] || null;
   // a plain progress strip, not a tour: it names the next step and marks where you are
@@ -491,7 +493,12 @@ export default function App() {
 
                 <h3>Comparable cases</h3>
                 <p className="hint">Open a case to see why it was retrieved and what it scored on.</p>
-                {latest.cases.map((c, idx) => {
+                {latest.cases.length > 1 && !showAllCases && (
+                  <button className="ghost moreBtn" onClick={() => setShowAllCases(true)}>
+                    Show {latest.cases.length - 1} more {latest.cases.length === 2 ? "case" : "cases"}
+                  </button>
+                )}
+                {latest.cases.slice(0, showAllCases ? latest.cases.length : 1).map((c, idx) => {
                   const analysis = latest.case_analyses.find((a) => a.case_id === c.case_id);
                   const sources = caseIndex[c.case_id]?.sources ?? [];
                   const breakdown = Object.entries(c.score_breakdown ?? {});
@@ -642,7 +649,7 @@ export default function App() {
               {latest.revision.memory_attributions.map((m) => (
                 <div key={m.memory_id} className="memory">
                   <p className="memSource">{m.source || "no source recorded"}</p>
-                  <p className="memText">{m.text}</p>
+                  <p className="memText clamp3">{m.text}</p>
                   {provenanceLine(m) && <p className="memProvenance">{provenanceLine(m)}</p>}
                   <div className="memFoot">
                     <span className="meta">changed: {m.changed.join(", ") || "—"}</span>
@@ -654,7 +661,7 @@ export default function App() {
               {latest.memory_refs.map((m) => (
                 <div key={m.memory_id} className="memory small">
                   <p className="memSource">{m.source || "no source recorded"}</p>
-                  <p className="memText">{m.text}</p>
+                  <p className="memText clamp3">{m.text}</p>
                   {provenanceLine(m) && <p className="memProvenance">{provenanceLine(m)}</p>}
                   <div className="memFoot">
                     <span className="meta">{m.backend} · {m.kind} · {m.score.toFixed(2)}</span>
