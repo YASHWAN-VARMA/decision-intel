@@ -420,17 +420,19 @@ export default function App() {
               <div className="delta">
                 <div>
                   <h3>v{prior.version}</h3>
+                  <div className="confHero">{(prior.prediction.confidence * 100).toFixed(0)}<span className="pct">%</span></div>
                   <p>{prior.prediction.behavioural_response}</p>
-                  <div className="conf">confidence {(prior.prediction.confidence * 100).toFixed(0)}%</div>
                 </div>
                 <div>
                   <h3>v{latest.version}</h3>
+                  <div className="confHero">{(latest.prediction.confidence * 100).toFixed(0)}<span className="pct">%</span></div>
                   <p>{latest.prediction.behavioural_response}</p>
-                  <div className="conf">confidence {(latest.prediction.confidence * 100).toFixed(0)}%</div>
                 </div>
               </div>
-              <p className={`verdict ${latest.revision.recommendation_status}`}>
-                {latest.revision.recommendation_status.replace("_", " ")} — {latest.revision.recommendation_note}
+              <p className="callLine">
+                <span className={`dotMark ${latest.revision.recommendation_status}`} />
+                <span className="callLabel">{latest.revision.recommendation_status.replace(/_/g, " ")}</span>
+                <span className="callNote">{latest.revision.recommendation_note}</span>
               </p>
               <h3>What changed</h3>
               <ul>{latest.revision.changed_assumptions.map((c) => <li key={c}>{c}</li>)}</ul>
@@ -440,16 +442,23 @@ export default function App() {
               {latest.revision.memory_attributions.length === 0 && <p className="hint">No retrieved memory was credited with this change.</p>}
               {latest.revision.memory_attributions.map((m) => (
                 <div key={m.memory_id} className="memory">
-                  <code>{m.memory_id}</code>
-                  <p>{m.text}</p>
-                  <div className="meta">source: {m.source || "—"} · changed: {m.changed.join(", ") || "—"}</div>
+                  <p className="memSource">{m.source || "no source recorded"}</p>
+                  <p className="memText">{m.text}</p>
+                  <div className="memFoot">
+                    <span className="meta">changed: {m.changed.join(", ") || "—"}</span>
+                    <code className="memId">{m.memory_id}</code>
+                  </div>
                 </div>
               ))}
               <h3>Retrieved memory</h3>
               {latest.memory_refs.map((m) => (
                 <div key={m.memory_id} className="memory small">
-                  <code>{m.memory_id}</code> <span className="meta">{m.backend} · {m.kind} · {m.score.toFixed(2)}</span>
-                  <p>{m.text}</p>
+                  <p className="memSource">{m.source || "no source recorded"}</p>
+                  <p className="memText">{m.text}</p>
+                  <div className="memFoot">
+                    <span className="meta">{m.backend} · {m.kind} · {m.score.toFixed(2)}</span>
+                    <code className="memId">{m.memory_id}</code>
+                  </div>
                 </div>
               ))}
             </>

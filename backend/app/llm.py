@@ -28,9 +28,14 @@ T = TypeVar("T", bound=BaseModel)
 
 MAX_RETRIES = 2          # two retries after the first attempt
 BACKOFF_BASE_S = 0.8     # 0.8s, then 1.6s
-BACKOFF_CAP_S = 4.0
+BACKOFF_CAP_S = 4.0      # ordinary errors
 JITTER_S = 0.4
-STAGE_BUDGET_S = 75.0    # must stay under the pipeline's 90s stage timeout
+# A 429 on a per-minute cap needs to outlast the window, not 2 seconds. These govern that path.
+RATE_LIMIT_WAIT_S = 22.0   # first wait after a 429 without a usable Retry-After
+RATE_LIMIT_CAP_S = 65.0    # never sleep longer than one full minute window
+STAGE_BUDGET_S = 150.0     # must stay under the pipeline's stage timeout, and fit one 429 wait
+_pace_lock: asyncio.Lock | None = None
+_last_call_at: float = 0.0
 
 DEFAULT_MODELS = {"gemini": "gemini-3.5-flash-lite", "groq": "openai/gpt-oss-20b"}
 BASE_URLS = {"gemini": "https://generativelanguage.googleapis.com/v1beta/openai",
@@ -220,19 +225,52 @@ class LLM:
                                  retries=retries, fell_back=fell_back, raw=raw[:2000])
 
     @staticmethod
-    def _retry_wait(retries: int, response: httpx.Response | None) -> float:
-        """Exponential backoff with jitter; honour a short Retry-After when the provider sends one."""
-        if response is not None:
-            for header in ("retry-after", "x-ratelimit-reset-tokens"):
-                raw = (response.headers.get(header) or "").strip().rstrip("s")
-                try:
-                    suggested = float(raw)
-                except ValueError:
-                    continue
-                if 0 < suggested <= BACKOFF_CAP_S:
-                    return suggested
-                break
+    def _retry_after(response: httpx.Response | None) -> float | None:
+        """The wait the provider asked for, when it sent one we can honour."""
+        if response is None:
+            return None
+        for header in ("retry-after", "x-ratelimit-reset-requests", "x-ratelimit-reset-tokens"):
+            raw = (response.headers.get(header) or "").strip().rstrip("s")
+            try:
+                suggested = float(raw)
+            except ValueError:
+                continue
+            if 0 < suggested <= RATE_LIMIT_CAP_S:
+                return suggested
+        return None
+
+    @classmethod
+    def _retry_wait(cls, retries: int, response: httpx.Response | None, rate_limited: bool = False) -> float:
+        """Wait long enough to be useful: a 429 has to clear a per-minute window, so it waits for the
+        provider's Retry-After when there is one, and otherwise backs off from RATE_LIMIT_WAIT_S."""
+        asked = cls._retry_after(response)
+        if asked is not None:
+            return min(RATE_LIMIT_CAP_S, asked + random.uniform(0, JITTER_S))
+        if rate_limited:
+            wait = RATE_LIMIT_WAIT_S * (2 ** (retries - 1))
+            return min(RATE_LIMIT_CAP_S, wait) + random.uniform(0, JITTER_S)
         return min(BACKOFF_CAP_S, BACKOFF_BASE_S * (2 ** (retries - 1))) + random.uniform(0, JITTER_S)
+
+    @staticmethod
+    async def _pace() -> None:
+        """At most one provider call every settings.llm_min_interval_s, process-wide.
+
+        The pipeline makes several calls in quick succession; without this a live run trips the
+        per-minute cap and every stage after the first degrades. Pacing costs a few seconds per
+        run and removes that failure mode entirely.
+        """
+        global _pace_lock, _last_call_at
+        interval = max(0.0, float(getattr(settings, "llm_min_interval_s", 0.0) or 0.0))
+        if interval <= 0:
+            return
+        if _pace_lock is None:
+            _pace_lock = asyncio.Lock()
+        async with _pace_lock:
+            now = time.perf_counter()
+            wait = (_last_call_at + interval) - now
+            if wait > 0:
+                await asyncio.sleep(wait)
+            _last_call_at = time.perf_counter()
 
     async def _complete(self, route: dict, model: str, system: str, user: str, temperature: float, max_tokens: int,
                         deadline: float) -> tuple[str, int]:
@@ -250,6 +288,7 @@ class LLM:
             remaining = deadline - time.perf_counter()
             if remaining <= 1.0:
                 raise LLMTimeout(f"stage budget of {STAGE_BUDGET_S:.0f}s ran out before the provider answered")
+            await self._pace()
             try:
                 resp = await route["client"].post("/chat/completions", json=payload,
                                                   timeout=min(self._timeout, remaining))
@@ -268,7 +307,7 @@ class LLM:
                         raise LLMRateLimited(f"{route['provider']}: {reason} after {retries} retries")
                     raise LLMError(f"{route['provider']}: {reason} after {retries} retries")
                 retries += 1
-                wait = self._retry_wait(retries, resp)
+                wait = self._retry_wait(retries, resp, rate_limited=resp.status_code == 429)
                 if time.perf_counter() + wait >= deadline - 1.0:
                     raise LLMRateLimited(f"{route['provider']}: {reason}; retry {retries} would not fit the stage budget")
                 await asyncio.sleep(wait)

@@ -31,7 +31,7 @@ from .store import Store
 
 DIMENSIONS = "psychological, cultural, economic, material_geographic, political_institutional, historical"
 
-STAGE_TIMEOUT_S = 90.0  # the LLM gives up at 75s so a rate-limited stage reports as such
+STAGE_TIMEOUT_S = 190.0  # one paced call plus a 429 wait must fit; the LLM gives up at 150s
 
 SYSTEM = """You are the reasoning engine of an adaptive decision intelligence system used by analysts.
 Rules you never break:
