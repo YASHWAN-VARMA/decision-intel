@@ -390,6 +390,7 @@ class Prediction(Loose):
     confidence: float = Field(0.5, ge=0, le=1)
     confidence_note: str = ""
     confidence_components: dict[str, float] = Field(default_factory=dict)
+    confidence_baseline: float | None = None  # the same score with no comparable case
     uncertainty_notes: list[str] = Field(default_factory=list)
     what_would_change: list[str] = Field(default_factory=list)
 

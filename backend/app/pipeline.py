@@ -31,7 +31,21 @@ from .store import Store
 
 DIMENSIONS = "psychological, cultural, economic, material_geographic, political_institutional, historical"
 
-STAGE_TIMEOUT_S = 200.0  # one paced call plus a 429 wait must fit; the LLM gives up at 150s
+STAGE_TIMEOUT_S = 200.0
+
+# One sentence per weight, and the reason each is the size it is. The score is normalised over the
+# components that apply to the run, so these are shares of the evidence that exists, not of a fixed set.
+WEIGHTS = {
+    "verified_claims": 0.20,          # a claim checked against a cited case is the strongest evidence there is
+    "case_support": 0.20,             # the retrieved precedents are what the call actually rests on
+    "verified_lessons": 0.14,         # a lesson from a recorded outcome is the only feedback signal available
+    "case_vs_current_direction": 0.12,  # whether those precedents favour or undermine this decision
+    "new_unverified_information": 0.10,  # a constraint that arrived unverified should lower the number
+    "unverified_claims": 0.08,        # the share of claims resting on assertion rather than a source
+    "unresolved_items": 0.08,         # open assumptions and missing information make the answer less usable
+    "dimension_coverage": 0.08,       # how much of the situation is actually characterised
+    "inference_claims": 0.00,         # reported for transparency; it is the complement of the claim split
+}  # one paced call plus a 429 wait must fit; the LLM gives up at 150s
 
 SYSTEM = """You are the reasoning engine of an adaptive decision intelligence system used by analysts.
 Rules you never break:
@@ -320,11 +334,12 @@ class Pipeline:
         # Confidence is computed here from countable things, never asked of the model. The model's
         # own sentence is kept as prose underneath the auditable breakdown.
         counts = self._evidence_summary(understand, prediction)
-        components, confidence, breakdown = self._score_confidence(understand, prediction, matches, transfer,
-                                                                    new_info, memory_refs)
+        components, confidence, breakdown, baseline = self._score_confidence(
+            understand, prediction, matches, transfer, new_info, memory_refs)
         model_note = impact.confidence_note.strip()
         prediction.confidence = confidence
         prediction.confidence_components = components
+        prediction.confidence_baseline = baseline
         prediction.confidence_note = f"{breakdown} Model's own reading: {model_note}" if model_note else breakdown
 
         analysis = Analysis(
@@ -593,9 +608,9 @@ class Pipeline:
         depending on the words the analyst happened to type. Several forms are produced and fused.
         """
         mechanisms = ", ".join(m.name for m in understand.mechanisms) or "no mechanism extracted"
-        levels = sorted({a.level.value for a in understand.situation.actors}) or ["unspecified"]
-        groups = "; ".join(a.name for a in understand.situation.actors[:5])
-        constraints = "; ".join(understand.decision.constraints[:4]) or "none stated"
+        levels = sorted({a.level.value for a in (understand.situation.actors or [])}) or ["unspecified"]
+        groups = "; ".join(a.name for a in (understand.situation.actors or [])[:5])
+        constraints = "; ".join(understand.decision.constraints or []).strip() or "none stated"
         objective = understand.decision.objective or understand.decision.title
         return [
             f"{mechanisms}. {objective}",
@@ -665,15 +680,38 @@ class Pipeline:
             "unresolved_items": round(unresolved, 3),
             "new_unverified_information": round(new_unverified, 3),
         }
-        score = (0.20 * components["verified_claims"]
-                 + 0.20 * components["case_support"]
-                 + 0.08 * components["dimension_coverage"]
-                 + 0.12 * components["case_vs_current_direction"]
-                 + 0.08 * (1 - components["unresolved_items"])
-                 + 0.08 * (1 - components["unverified_claims"])
-                 + 0.10 * (1 - components["new_unverified_information"])
-                 + 0.14 * components["verified_lessons"])
-        confidence = round(min(0.90, max(0.15, score)), 2)
+
+        # Every weight has a sentence behind it, in WEIGHTS below and in the README. A component that
+        # cannot carry signal for this run is dropped from the denominator rather than scored zero:
+        # a fresh decision has nothing verified yet, and charging it for that made every new scenario
+        # start in the forties regardless of the evidence.
+        applicable = {
+            "verified_claims": verified > 0 or bool(matches),
+            "verified_lessons": True,
+            "unverified_claims": True,
+            "inference_claims": True,
+            "case_support": True,
+            "dimension_coverage": bool(understand.situation.circumstances),
+            "case_vs_current_direction": (favours + undermines) > 0,
+            "unresolved_items": True,
+            "new_unverified_information": bool(new_info),
+        }
+
+        def _score(comps: dict[str, float], applies: dict[str, bool]) -> float:
+            num = sum(WEIGHTS[k] * comps[k] for k in WEIGHTS if applies.get(k, True))
+            den = sum(WEIGHTS[k] for k in WEIGHTS if applies.get(k, True)) or 1.0
+            return round(min(0.90, max(0.15, num / den)), 2)
+
+        score = _score(components, applicable)
+
+        # the baseline: the same decision scored with no comparable case and no lesson recalled
+        baseline_components = dict(components, case_support=0.0, verified_lessons=0.0,
+                                   case_vs_current_direction=0.5)
+        baseline_applicable = dict(applicable, verified_claims=verified > 0,
+                                   case_vs_current_direction=(favours + undermines) > 0)
+        baseline = _score(baseline_components, baseline_applicable)
+
+        confidence = score
         breakdown = (
             f"Computed from: {verified} of {total} claims verified against a cited source, "
             f"{inference} inference, {unverified} unverified (user claim or hypothetical); "
@@ -683,8 +721,9 @@ class Pipeline:
             f"case-vs-current balance {components['case_vs_current_direction']:.2f}, "
             f"unresolved items {components['unresolved_items']:.2f}, "
             f"new unverified information {components['new_unverified_information']:.2f}, "
-            f"verified lessons recalled {lessons_direct} direct of {lessons_recalled}.")
-        return components, confidence, breakdown
+            f"verified lessons recalled {lessons_direct} direct of {lessons_recalled}. "
+            f"Scored {score:.2f} against a {baseline:.2f} baseline for the same decision with no comparable case.")
+        return components, confidence, breakdown, baseline
 
     @staticmethod
     def _lesson_support(memory_refs: list[MemoryRef], understand: UnderstandOut, prediction: Prediction):

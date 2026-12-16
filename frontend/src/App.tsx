@@ -556,6 +556,13 @@ export default function App() {
                 {latest.prediction.confidence_components && (
                   <>
                     <h3>How this confidence was computed</h3>
+                    {typeof latest.prediction.confidence_baseline === "number" && (
+                      <p className="confWhy">
+                        <strong>{(latest.prediction.confidence * 100).toFixed(0)}%</strong> against a{" "}
+                        <strong>{(latest.prediction.confidence_baseline * 100).toFixed(0)}% baseline</strong> for the same
+                        decision with no comparable case: the difference is what memory and precedent add.
+                      </p>
+                    )}
                     {(() => {
                       const cur = latest.prediction.confidence_components || {};
                       const prev = prior?.prediction.confidence_components || {};
