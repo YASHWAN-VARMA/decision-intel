@@ -83,6 +83,32 @@ class HindsightBackend:
             return {"backend": "hindsight", "reachable": False, "error": str(exc)[:200],
                     "base_url": settings.hindsight_base_url}
 
+    # --- banks ---
+    async def aensure_bank(self, bank_id: str, mission: str = "") -> None:
+        """PUT creates the bank; recall against a bank that was never created returns 404."""
+        if bank_id in self._banks:
+            return
+        try:
+            resp = await self._client.put(f"/v1/default/banks/{bank_id}", json={"mission": mission})
+            if resp.status_code >= 400:
+                raise MemoryUnavailable(f"bank create {bank_id} -> {resp.status_code}: {resp.text[:200]}")
+        except MemoryUnavailable:
+            raise
+        except Exception as exc:
+            raise MemoryUnavailable(f"bank create {bank_id} failed: {exc}") from exc
+        self._banks.add(bank_id)
+
+    def ensure_bank(self, bank_id: str, mission: str = "") -> None:
+        if bank_id in self._banks:
+            return
+        try:
+            resp = httpx.put(f"{settings.hindsight_base_url.rstrip('/')}/v1/default/banks/{bank_id}",
+                             json={"mission": mission}, timeout=10)
+            if resp.status_code < 400:
+                self._banks.add(bank_id)
+        except Exception:
+            return
+
     # --- writes ---
     async def aretain(self, *, bank_id: str, content: str, context: str, document_id: str | None = None,
                       metadata: dict[str, str] | None = None, tags: list[str] | None = None,
@@ -115,6 +141,8 @@ class HindsightBackend:
         try:
             data = await self._post(f"/v1/default/banks/{bank_id}/memories/recall", payload)
         except Exception as exc:
+            if "404" in str(exc):
+                return []  # the bank does not exist yet: no memories, not an error
             raise MemoryUnavailable(f"recall failed: {exc}") from exc
         items = data.get("results") or data.get("memories") or []
         return [ref for ref in (_to_ref(i) for i in items) if ref is not None]

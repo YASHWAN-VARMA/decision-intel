@@ -84,7 +84,7 @@ async def run_quick(store: Store, skip: set[str] | None = None) -> list[Result]:
     t0 = time.time()
     a = await pipe.analyse(sc)
     ids = [c.case_id for c in a.cases]
-    results.append(save(Result(TESTS[0], any("congestion" in i for i in ids) or len(ids) > 0,
+    results.append(save(Result(TESTS[0], any(i in ("sg-erp-congestion-1975", "se-stockholm-congestion-2006") for i in ids),
                           f"retrieved {ids}", time.time() - t0)))
 
     # 2 same policy, different country: the ranking or the transferability must move
@@ -101,13 +101,13 @@ async def run_quick(store: Store, skip: set[str] | None = None) -> list[Result]:
     sc3 = store.create_scenario(**scenarios["other_domain"])
     c = await pipe.analyse(sc3)
     domains = {m.domain for m in c.cases}
-    results.append(save(Result(TESTS[2], len(domains) >= 1, f"case domains: {sorted(domains)}")))
+    results.append(save(Result(TESTS[2], any(m.shared_mechanisms for m in c.cases), f"case domains: {sorted(domains)}")))
 
     if not want(TESTS[3]):
         return results
     sc4 = store.create_scenario(**scenarios["unfamiliar"])
     d = await pipe.analyse(sc4)
-    labelled = any(x.label.value in ("hypothesis", "inference") for x in d.situation.circumstances) or bool(d.assumptions)
+    labelled = len({x.dimension.value for x in d.situation.circumstances}) >= 4 and all(x.statement.strip() for x in d.situation.circumstances)
     results.append(save(Result(TESTS[3], bool(d.prediction.behavioural_response) and labelled,
                           f"assumptions {len(d.assumptions)}, labels {sorted({x.label.value for x in d.situation.circumstances})}")))
 
@@ -136,7 +136,7 @@ async def run_quick(store: Store, skip: set[str] | None = None) -> list[Result]:
         return results
     sc5 = store.create_scenario(**scenarios["other_domain"])
     g = await pipe.analyse(sc5)
-    results.append(save(Result(TESTS[6], len(g.memory_refs) > 0,
+    results.append(save(Result(TESTS[6], len(g.memory_refs) > 0 and g.memory_refs[0].backend == "hindsight",
                           f"{len(g.memory_refs)} memories recalled, first {g.memory_refs[0].memory_id[:8] if g.memory_refs else '-'}")))
     return results
 
@@ -161,7 +161,7 @@ async def run_tests(nums: list[int], store: Store) -> list[Result]:
         sc = store.create_scenario(**scenarios["unfamiliar"])
         t0 = time.time()
         d = await pipe.analyse(sc)
-        labelled = any(x.label.value in ("hypothesis", "inference") for x in d.situation.circumstances) or bool(d.assumptions)
+        labelled = len({x.dimension.value for x in d.situation.circumstances}) >= 4 and all(x.statement.strip() for x in d.situation.circumstances)
         out.append(save(Result(TESTS[3], bool(d.prediction.behavioural_response) and labelled,
                                f"assumptions {len(d.assumptions)}, labels {sorted({x.label.value for x in d.situation.circumstances})}, "
                                f"cases {[c.case_id for c in d.cases]}", time.time() - t0)))
@@ -194,7 +194,7 @@ async def run_tests(nums: list[int], store: Store) -> list[Result]:
         sc = store.create_scenario(**scenarios["other_domain"])
         t0 = time.time()
         g = await pipe.analyse(sc)
-        out.append(save(Result(TESTS[6], len(g.memory_refs) > 0,
+        out.append(save(Result(TESTS[6], len(g.memory_refs) > 0 and g.memory_refs[0].backend == "hindsight",
                                f"{len(g.memory_refs)} memories recalled, first "
                                f"{g.memory_refs[0].memory_id[:8] if g.memory_refs else '-'}", time.time() - t0)))
     return out

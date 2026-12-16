@@ -20,11 +20,14 @@ from .memory import get_memory
 from .retrieval import retrieve, tokens
 from .schemas import (
     Loose,
+    EvidenceLabel,
     Adaptation, Analysis, CaseAnalysis, CaseMatch, ContextDifference, Decision, Dimension,
     ImpactItem, Mechanism, MemoryAttribution, MemoryRef, NewInformation, Prediction, Revision,
     ScenarioBranch, Situation, StageTrace,
 )
 from .store import Store
+
+DIMENSIONS = "psychological, cultural, economic, material_geographic, political_institutional, historical"
 
 SYSTEM = """You are the reasoning engine of an adaptive decision intelligence system used by analysts.
 Rules you never break:
@@ -137,7 +140,7 @@ class Pipeline:
         async def run(name: str, label: str, factory, fallback=None):
             t0 = time.perf_counter()
             try:
-                value, _ = await asyncio.wait_for(factory(), timeout=60)
+                value, _ = await asyncio.wait_for(factory(), timeout=90)
                 stages.append(StageTrace(stage=name, label=label, latency_ms=int((time.perf_counter() - t0) * 1000)))
                 return value
             except Exception as exc:
@@ -149,14 +152,24 @@ class Pipeline:
                     raise
                 return fallback
 
+        vocab = ", ".join(sorted({m for c in self.cases for m in c.mechanisms}))
         understand = await run("understand", "Reading the situation and the decision",
             lambda: self.llm.json(stage="understand", system=SYSTEM, schema=UnderstandOut, max_tokens=1500, user=(
                 f"SCENARIO: {scenario.title}\nDECISION: {scenario.decision}\nCONTEXT: {scenario.context}\n{extra}\n\n"
-                "Return: situation (summary of 2 sentences; 3 actors with interests, resources, constraints; 4 circumstances "
-                "across the dimensions; missing_information), decision (title, description, objective, decision_maker, "
-                "alternatives_considered, constraints), mechanisms (3, each a domain-neutral name like price-elasticity with how "
-                "it produces the effect and another domain where it is observable), assumptions (2 strings). "
-                "Label user claims user_claim, assumptions hypothetical, your conclusions inference. Terse.")),
+                "Return one JSON object with these keys.\n"
+                "situation: {summary (2 sentences), actors (3 objects, each {name, level: one of individual|household|group|"
+                "organization|institution|society, interests[], resources[], constraints[]}), circumstances (a LIST of exactly 6 "
+                f"objects, one per dimension in this order: {DIMENSIONS}. Each object is {{\"dimension\": <one of those six exact "
+                "names>, \"statement\": <what the material says about that dimension, one sentence>, \"label\": "
+                "<verified|user_claim|hypothetical|hypothesis|inference>, \"source\": <where it came from, or null>}), "
+                "missing_information (2 real gaps)}\n"
+                "decision: {title, description, objective, decision_maker, alternatives_considered[], constraints[]}\n"
+                "mechanisms: exactly 3 objects, each {name, description, domain, why_it_matters}; name is a lowercase hyphenated "
+                f"slug, reuse one from this vocabulary when it fits, else coin a new one: {vocab}\n"
+                "assumptions: 2 strings.\n"
+                "Label rules: a figure or claim the user supplied is user_claim, never verified. A claim taken from a comparable "
+                "case is verified and names that case. Anything you assume is hypothetical; your own conclusions are inference. "
+                "Never invent a statistic. Terse, no preamble.")),
             fallback=UnderstandOut(
                 situation=Situation(summary=(scenario.decision + " " + scenario.context)[:600],
                                     missing_information=["Situation extraction was degraded; treat the summary as raw input."]),
@@ -164,9 +177,34 @@ class Pipeline:
                                   objective="not extracted", decision_maker="not extracted"),
                 assumptions=["Situation stage degraded to the raw scenario text."]))
 
+        # Coercion fills missing fields with "", so drop the empties instead of rendering blank lines,
+        # and never let "unknown" reach the UI as a finding.
+        understand.situation.circumstances = [c for c in understand.situation.circumstances if c.statement.strip()]
+        understand.situation.actors = [a for a in understand.situation.actors if a.name.strip()]
+        understand.situation.missing_information = [
+            m for m in understand.situation.missing_information if m.strip().lower() not in ("unknown", "n/a", "none", "")]
+        understand.decision.alternatives_considered = [
+            m for m in understand.decision.alternatives_considered if m.strip().lower() not in ("unknown", "n/a", "none", "")]
+        understand.assumptions = [a for a in understand.assumptions if a.strip()]
+
         query = " ".join([scenario.decision, scenario.context, understand.situation.summary] + [n.text for n in new_info])
         matches = retrieve(self.cases, decision_text=scenario.decision + " " + understand.decision.objective,
                            situation=understand.situation, mechanisms=understand.mechanisms, limit=3)
+        # A claim may only be called verified if it names a case that was actually retrieved.
+        # Otherwise the model can self-certify, and confidence would reward its own assertion.
+        retrieved_ids = {m.case_id for m in matches}
+
+        def _audit_labels(items) -> None:
+            for item in items:
+                if item.label.value != "verified":
+                    continue
+                source = (item.source or "").lower()
+                if not any(case_id in source for case_id in retrieved_ids):
+                    item.label = EvidenceLabel.INFERENCE
+                    item.source = (item.source or "no source given") + " [demoted from verified: no retrieved case cited]"
+
+        _audit_labels(understand.situation.circumstances)
+
         async def _mem():
             refs, notes = await self._recall_memory(query)
             return (refs, notes), None
@@ -185,15 +223,23 @@ class Pipeline:
                 "affected groups) and adaptations (at most 3 that fit the current environment). One short bullet per field. Terse.")),
             fallback=TransferOut())
 
+        actors_text = "; ".join(f"{a.name} ({a.level.value})" for a in understand.situation.actors) or "not extracted"
         impact = await run("impact", "Predicting impacts and alternative futures",
-            lambda: self.llm.json(stage="impact", system=SYSTEM, schema=ImpactOut, max_tokens=1500, user=(
-                f"DECISION: {scenario.decision}\nSITUATION: {understand.situation.summary[:400]}\n{extra}\n\n"
+            lambda: self.llm.json(stage="impact", system=SYSTEM, schema=ImpactOut, max_tokens=2000, user=(
+                f"DECISION: {scenario.decision}\nSITUATION: {understand.situation.summary[:400]}\n"
+                f"ACTORS AFFECTED (use these exact names as group): {actors_text}\n{extra}\n\n"
                 f"TRANSFER: {transfer.model_dump_json()[:700]}\n\n"
-                "Return: behavioural_response (2 sentences). impacts: exactly 2 entries, one at level individual and one at "
-                "level organization, each with group and one short bullet each for benefits, disadvantages, direct, indirect, "
-                "short_term, long_term, behavioural_responses, adaptation_possibilities. branches: exactly 3 with names "
-                "proposed, optimistic, adverse, each with description, 2 conditions, likelihood, 1 key_risk. confidence 0-1, "
-                "confidence_note, 2 uncertainty_notes, 2 what_would_change. JSON only, no reasoning.")))
+                "Return: behavioural_response (2 sentences). impacts: one entry per actor above (3 to 5 entries), each with "
+                "group = that actor's own name and level = that actor's level, plus one short bullet each for benefits, "
+                "disadvantages, direct, indirect, short_term, long_term, behavioural_responses, adaptation_possibilities. "
+                "branches: exactly 3 with names proposed, optimistic, adverse, each with description, 2 conditions, likelihood, "
+                "1 key_risk. confidence 0-1, confidence_note, 2 uncertainty_notes, 2 what_would_change. JSON only, no reasoning.")),
+            fallback=ImpactOut(
+                behavioural_response=("Impact prediction was degraded in this run. The decision under analysis is unchanged: "
+                                      + scenario.decision[:240]),
+                confidence=0.35,
+                confidence_note="The impact stage failed or timed out, so no forecast was produced. The run is marked degraded.",
+                uncertainty_notes=["Impact prediction unavailable: the reasoning call failed or timed out."]))
 
         def _valid(items, model):
             out = []
@@ -204,6 +250,7 @@ class Pipeline:
                     continue
             return out
 
+        _audit_labels(impact.impacts)
         impacts = _valid(impact.impacts, ImpactItem)
         branches = _valid(impact.branches, ScenarioBranch)
         if transfer.adaptations:
@@ -223,13 +270,22 @@ class Pipeline:
             what_would_change=impact.what_would_change,
         )
 
+        # Confidence is computed here from countable things, never asked of the model. The model's
+        # own sentence is kept as prose underneath the auditable breakdown.
+        counts = self._evidence_summary(understand, prediction)
+        components, confidence, breakdown = self._score_confidence(understand, prediction, matches, transfer, new_info)
+        model_note = impact.confidence_note.strip()
+        prediction.confidence = confidence
+        prediction.confidence_components = components
+        prediction.confidence_note = f"{breakdown} Model's own reading: {model_note}" if model_note else breakdown
+
         analysis = Analysis(
             analysis_id=f"an-{uuid.uuid4().hex[:10]}", scenario_id=scenario.scenario_id, version=version,
             created_at=datetime.now(timezone.utc), situation=understand.situation, decision=understand.decision,
             mechanisms=understand.mechanisms, cases=matches, case_analyses=transfer.case_analyses,
             context_differences=transfer.differences, adaptations=transfer.adaptations,
             prediction=prediction, memory_refs=memory_refs, memory_notes=memory_notes,
-            assumptions=understand.assumptions, evidence_summary=self._evidence_summary(understand, prediction),
+            assumptions=understand.assumptions, evidence_summary=counts,
             provider=self.llm.provider, model=self.llm.model, is_stub=False,
             latency_ms=int((time.perf_counter() - started) * 1000), stages=stages,
         )
@@ -262,7 +318,18 @@ class Pipeline:
         notes: list[str] = []
         refs: list[MemoryRef] = []
         per_bank_cap = {self.bank_lessons: 3, self.bank_cases: 4, self.bank_scenarios: 2}
+        missions = {self.bank_cases: "Case base of documented decisions with their measured outcomes.",
+                    self.bank_lessons: "Verified lessons from outcomes of analysed decisions.",
+                    self.bank_scenarios: "Earlier predictions and their revisions."}
         for bank in (self.bank_lessons, self.bank_cases, self.bank_scenarios):
+            try:
+                ensure = getattr(self.memory, "aensure_bank", None) or getattr(self.memory, "ensure_bank", None)
+                if ensure:
+                    pending = ensure(bank_id=bank, mission=missions.get(bank, ""))
+                    if asyncio.iscoroutine(pending):
+                        await pending
+            except Exception as exc:
+                notes.append(f"{bank}: could not create bank ({str(exc)[:120]})")
             try:
                 recall = getattr(self.memory, "arecall", None)
                 got = await (recall(bank_id=bank, query=query, max_tokens=2000) if recall
@@ -386,6 +453,13 @@ class Pipeline:
             "and which gained, likelihood shifts, groups affected differently, whether the recommendation still holds, "
             "and what did not change. For memory_attributions you MUST name at least one memory from the list above that "
             "moved your reasoning, with the analysis elements it changed."))
+        # deterministic guards: a case that was never retrieved cannot be de-ranked or promoted, and a
+        # bare evidence label is not an assumption.
+        allowed_cases = {c.case_id for c in prior.cases} | {c.case_id for c in current.cases}
+        out.dereanked_cases = [c for c in out.dereanked_cases if any(cid in c for cid in allowed_cases)]
+        out.promoted_cases = [c for c in out.promoted_cases if any(cid in c for cid in allowed_cases)]
+        out.changed_assumptions = [a for a in out.changed_assumptions
+                                   if a.strip().lower() not in ("hypothetical", "inference", "verified", "user_claim", "hypothesis")]
         # deterministic guard: a citation that was never retrieved cannot appear
         out.memory_attributions = [a for a in out.memory_attributions if a.memory_id in allowed]
         if not out.memory_attributions and memory_refs:
@@ -404,6 +478,10 @@ class Pipeline:
                     changed=["revision reasoning"],
                     note=f"Attributed by evidence overlap ({overlap} shared terms), not chosen by the model."))
         for attribution in out.memory_attributions:
+            if not attribution.changed:
+                attribution.changed = ["revision reasoning"]
+                attribution.note = (attribution.note + " " if attribution.note else "") + \
+                    "The model named this memory but did not itemise what it changed."
             match = next((r for r in memory_refs if r.memory_id == attribution.memory_id), None)
             if match and not attribution.source:
                 attribution.source = match.source or match.metadata.get("source", "")
@@ -416,6 +494,52 @@ class Pipeline:
                         narrative=out.narrative)
 
     # ---------- helpers ----------
+    @staticmethod
+    def _score_confidence(understand: UnderstandOut, prediction: Prediction, matches: list[CaseMatch],
+                          transfer: TransferOut, new_info: list[NewInformation]) -> tuple[dict[str, float], float, str]:
+        """Auditable confidence: every input is a count, and adding a constraining fact can lower it."""
+        labelled = list(understand.situation.circumstances) + list(prediction.impacts)
+        total = max(1, len(labelled))
+        verified = sum(1 for x in labelled if x.label.value == "verified")
+        unverified = sum(1 for x in labelled if x.label.value in ("user_claim", "hypothetical"))
+        inference = sum(1 for x in labelled if x.label.value in ("inference", "hypothesis"))
+        filled = {c.dimension.value for c in understand.situation.circumstances if c.statement.strip()}
+        strength = {"high": 1.0, "medium": 0.6, "low": 0.25}
+        case_support = min(1.0, sum(strength.get(m.transferability.value, 0.5)
+                                    for m in matches if m.shared_mechanisms) / 2.0)
+        favours = sum(1 for d in transfer.differences if d.direction == "favours")
+        undermines = sum(1 for d in transfer.differences if d.direction == "undermines")
+        direction = 0.5 if (favours + undermines) == 0 else favours / (favours + undermines)
+        unresolved = min(1.0, (len(understand.assumptions) + len(understand.situation.missing_information)) / 4.0)
+        unverified_share = unverified / total
+        new_unverified = min(1.0, len([n for n in new_info if n.label.value != "verified"]) / 2.0)
+        components = {
+            "verified_claims": round(verified / total, 3),
+            "unverified_claims": round(unverified_share, 3),
+            "inference_claims": round(inference / total, 3),
+            "case_support": round(case_support, 3),
+            "dimension_coverage": round(len(filled) / 6.0, 3),
+            "case_vs_current_direction": round(direction, 3),
+            "unresolved_items": round(unresolved, 3),
+            "new_unverified_information": round(new_unverified, 3),
+        }
+        score = (0.22 * components["verified_claims"]
+                 + 0.22 * components["case_support"]
+                 + 0.10 * components["dimension_coverage"]
+                 + 0.14 * components["case_vs_current_direction"]
+                 + 0.10 * (1 - components["unresolved_items"])
+                 + 0.10 * (1 - components["unverified_claims"])
+                 + 0.12 * (1 - components["new_unverified_information"]))
+        confidence = round(min(0.90, max(0.15, score)), 2)
+        breakdown = (
+            f"Computed from: {verified} of {total} claims verified against a cited source, "
+            f"{inference} inference, {unverified} unverified (user claim or hypothetical); "
+            f"case support {components['case_support']:.2f}, dimension coverage {components['dimension_coverage']:.2f}, "
+            f"case-vs-current balance {components['case_vs_current_direction']:.2f}, "
+            f"unresolved items {components['unresolved_items']:.2f}, "
+            f"new unverified information {components['new_unverified_information']:.2f}.")
+        return components, confidence, breakdown
+
     @staticmethod
     def _evidence_summary(understand: UnderstandOut, prediction: Prediction) -> dict[str, int]:
         counts = {"verified": 0, "user_claim": 0, "hypothetical": 0, "hypothesis": 0, "inference": 0}
