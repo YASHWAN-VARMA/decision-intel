@@ -34,13 +34,16 @@ class Settings:
     # Minimum seconds between two provider calls across the whole process. The free tiers cap
     # requests per minute, so the pipeline paces itself instead of discovering the cap by failing.
     # 4.5s is about 13 calls a minute, just under Gemini's free 15 RPM.
-    llm_min_interval_s: float = float(_env("LLM_MIN_INTERVAL_S", "4.5"))
+    llm_min_interval_s: float = float(_env("LLM_MIN_INTERVAL_S", "10"))
 
     # --- Hindsight (persistent memory) ---
     hindsight_base_url: str = _env("HINDSIGHT_BASE_URL", "http://127.0.0.1:8888")
     # Hindsight Cloud (or any authenticated instance): sent as "Authorization: Bearer <key>".
     # Empty for a local server, which needs no auth.
     hindsight_api_key: str = _env("HINDSIGHT_API_KEY")
+    # The key the memory service uses for its own LLM calls. Unset means it shares the app key,
+    # which puts both processes in one per-minute budget; set it to a second key to split them.
+    hindsight_llm_api_key: str = _env("HINDSIGHT_API_LLM_API_KEY")
     hindsight_bank_prefix: str = _env("HINDSIGHT_BANK_PREFIX", "decision-intel")
     hindsight_timeout_s: float = float(_env("HINDSIGHT_TIMEOUT_S", "120"))
     # "hindsight" (real server) or "dev" (clearly labelled local fallback, never claimed as Hindsight)

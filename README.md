@@ -190,6 +190,25 @@ produces the revision, so a screenshot or a rehearsal lands on a populated scree
 | `HINDSIGHT_API_KEY` | optional bearer token, sent as `Authorization: Bearer <key>`; empty for a local server |
 | `DB_PATH` | SQLite file for scenarios, analysis versions, outcomes |
 
+## Splitting the app and the memory service onto two keys
+
+The app paces its own provider calls (`LLM_MIN_INTERVAL_S`, default 10 seconds, process-wide), but
+Hindsight makes its own calls and does not know about that pace. On one free key the two draw on the same
+per-minute budget, and a paced run can still collide with a recall.
+
+Set `HINDSIGHT_API_LLM_API_KEY` to a second free key and generate the memory service's env from it:
+
+```bash
+.venv/bin/python scripts/hindsight_env.py        # writes ./.hindsight.env, mode 600
+set -a && . ./.hindsight.env && set +a
+.hindsight-venv/bin/hindsight-api &
+```
+
+Leave it unset and the script falls back to the app's `GEMINI_API_KEY`, so a single-key setup behaves
+exactly as before. With the two split, a full two-version run at the default pace is seven provider calls
+(three for the first version, four for the revision): about 60 seconds of pacing plus call latency, so
+roughly two minutes end to end, and 2.5 minutes if one call has to wait out a per-minute window.
+
 ## Running the memory layer against Hindsight Cloud
 
 Nothing in the app needs a local server if the cloud instance is reachable. The only variables are:

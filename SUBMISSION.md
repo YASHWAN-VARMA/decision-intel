@@ -34,4 +34,8 @@
 7. Point at the evolution panel: the verdict, the two confidences, the one line explaining which components
    moved, and the memory ids with their sources that moved the call.
 8. Record an outcome as verified, then re-run an analysis to show the lesson recalled from memory.
-9. If the network or a key fails: open `?recorded=1` for the recorded two-version run.
+9. If the live run degrades or the network fails: seed and open the recorded run
+   (`.venv/bin/python scripts/seed_demo.py`, then the scenario it prints). Say this, in this order:
+   "The live model is rate-limited right now, so I am going to show you the same two versions from a
+   recorded run of this exact pipeline - nothing here is mocked, it is the real output, just captured
+   earlier." Then walk the same four panels.
