@@ -35,6 +35,10 @@ Prerequisites: Python 3.11+ (Hindsight's server needs it), Node 20+, and `uv`.
 uv python install 3.13
 uv venv --python 3.13 .hindsight-venv
 uv pip install --python .hindsight-venv/bin/python "hindsight-api-slim[embedded-db,local-onnx]==1.3.2"
+# The extras above (embedded-db, local-onnx) carry the whole dependency set. If the install is
+# interrupted, the venv looks installed but the server dies on a missing import (frozenlist, numpy,
+# asyncpg, ...): re-run the line and wait for it to finish. Verified 2026-12-16: clean install,
+# boot in ~12-20s, first start runs migrations, /health 200, /v1/version 1.3.2.
 cat > .hindsight.env <<'ENV'
 HINDSIGHT_API_LLM_PROVIDER=gemini
 HINDSIGHT_API_LLM_MODEL=gemini-3.5-flash-lite
@@ -91,3 +95,10 @@ produces the revision, so a screenshot or a rehearsal lands on a populated scree
 - The evaluation suite covers the seven test types but is a development harness, not a published benchmark.
 - Not built: authentication, multi-user isolation, and streaming progress (the UI shows a busy state, then
   the finished analysis).
+- Retrieval still produces the occasional weak analogy: a case can enter on one rare shared mechanism with
+  no lexical support (e.g. Wells Fargo for a cordon charge via `measurement-gaming`). The score breakdown and
+  the shared mechanisms are shown so the weak link is visible, but there is no manual relevance veto yet.
+- The case base cites 20 documented decisions from 32 sources, 29 of them with a link that was checked to
+  resolve on 2026-12-16. The remaining three are books or regulator documents cited by title.
+- The evaluation harness asserts on observable behaviour, and several of its assertions are weak by design
+  (a confidence change counts as "the prediction moved"). It is a smoke test, not a benchmark.

@@ -65,12 +65,37 @@ def _cosine(a: dict[str, float], b: dict[str, float]) -> float:
     return sum(v * b.get(term, 0.0) for term, v in a.items())
 
 
+def _norm_key(text: str) -> str:
+    """'Price elasticity' / 'price_elasticity' / 'price-elasticity' all become the case-base slug."""
+    return re.sub(r"[^a-z0-9]+", "-", (text or "").lower()).strip("-")
+
+
+MECH_SYNONYMS = {
+    "price-elasticity-of-demand": "price-elasticity", "demand-elasticity": "price-elasticity",
+    "pricing-signal": "price-elasticity", "price-signal": "price-elasticity",
+    "enforcement": "enforcement-capacity", "regulatory-enforcement": "enforcement-capacity",
+    "substitution": "substitute-capacity", "capacity-substitution": "substitute-capacity",
+    "coordination-cost": "coordination-overhead", "bureaucratic-overhead": "coordination-overhead",
+    "incentive-design": "incentive-misalignment", "perverse-incentives": "incentive-misalignment",
+    "measurement": "measurement-gaming", "gaming-metrics": "measurement-gaming",
+    "norms": "norm-enforcement", "social-norms": "norm-enforcement",
+    "legitimacy": "trial-and-legitimacy", "pilot-and-legitimacy": "trial-and-legitimacy",
+    "collective-bargaining": "union-voice", "labour-voice": "union-voice", "labor-voice": "union-voice",
+    "autonomy": "worker-autonomy", "job-control": "worker-autonomy",
+    "skills-retention": "skill-retention", "cost-shift": "cost-shifting", "cost-transfer": "cost-shifting",
+    "time-price": "time-price-substitution", "default-effects": "default-effects",
+    "fixed-cost": "fixed-cost-labour", "fixed-costs": "fixed-cost-labour",
+    "work-intensification": "work-intensification", "informal-negotiation": "informal-negotiation",
+}
+
+
 def mechanism_keys(mechanisms: list[Mechanism]) -> set[str]:
     keys: set[str] = set()
     for mech in mechanisms:
-        keys.add(mech.name.lower().strip())
-        keys.add(mech.domain.lower().strip())
-    return {k for k in keys if k}
+        key = _norm_key(mech.name)
+        if key:
+            keys.add(MECH_SYNONYMS.get(key, key))
+    return keys
 
 
 def retrieve(
@@ -80,7 +105,7 @@ def retrieve(
     situation: Situation,
     mechanisms: list[Mechanism],
     limit: int = 6,
-    min_score: float = 0.05,
+    min_score: float = 0.30,
 ) -> list[CaseMatch]:
     query = tokens(decision_text + " " + situation.summary + " " + " ".join(m.name + " " + m.description for m in mechanisms))
     corpus = [tokens(_case_text(c)) for c in cases]
@@ -89,13 +114,32 @@ def retrieve(
 
     wanted_keys = mechanism_keys(mechanisms)
     query_dimensions = {c.dimension.value for c in situation.circumstances}
-    mechanism_vocab = {m for c in cases for m in c.mechanisms}
+
+    # A mechanism shared by half the case base is not evidence of similarity. Weight each
+    # shared mechanism by how rare it is across the case base, so one specific match beats
+    # two generic ones.
+    df: Counter[str] = Counter()
+    for c in cases:
+        for m in set(c.mechanisms):
+            df[m] += 1
+    total = max(1, len(cases))
+
+    def rarity(m: str) -> float:
+        return math.log(1.0 + total / max(1, df.get(m, 1)))
 
     matches: list[CaseMatch] = []
     for case, vec in zip(cases, case_vecs):
         keyword = _cosine(query_vec, vec)
         shared = sorted(set(case.mechanisms) & wanted_keys)
-        mech_score = min(1.0, len(shared) / 2.0) if shared else 0.0
+        if shared:
+            weights = sorted((rarity(m) for m in shared), reverse=True)
+            mech_score = min(1.0, weights[0] / 2.4 + 0.15 * (len(weights) - 1))
+        else:
+            mech_score = 0.0
+        # No shared mechanism and no lexical hook: this case is not evidence, it is noise.
+        # A single generic mechanism (shared by much of the case base) also needs some lexical support.
+        if keyword < 0.10 and (not shared or mech_score < 0.60):
+            continue
         dim_overlap = len(query_dimensions & set(case.circumstances.keys())) / max(1, len(query_dimensions))
         quality = {"high": 1.0, "medium": 0.6, "low": 0.3}[case.evidence_quality]
         score = 0.42 * mech_score + 0.33 * keyword + 0.15 * dim_overlap + 0.10 * quality

@@ -28,12 +28,31 @@ def _parse_pseudo_dict(text: str) -> dict | None:
     return found or None
 
 
+FIELD_ALIASES = {
+    "actor": "name", "actor_name": "name", "group_name": "group", "affected_group": "group",
+    "how_it_produces_effect": "description", "how_it_works": "description", "mechanism_description": "description",
+    "why": "why_it_matters", "why_it_matters_here": "why_it_matters", "observable_in": "domain",
+    "other_domain": "domain", "text": "statement", "statement_text": "statement", "dimension_name": "dimension",
+    "case": "case_id", "id": "case_id", "source_name": "source", "mechanism": "name",
+}
+
+
+def _alias(item: dict, model) -> dict:
+    """Map the key names models actually use onto the schema's own field names."""
+    fields = getattr(model, "model_fields", {})
+    out = dict(item)
+    for key, target in FIELD_ALIASES.items():
+        if key in out and target in fields and not out.get(target):
+            out[target] = out.pop(key)
+    return out
+
+
 def _as_model_dict(item, model):
     """A model sometimes answers a list of sentences where a list of objects was asked for."""
     if isinstance(item, model):
         return item.model_dump()
     if isinstance(item, dict):
-        return item
+        return _alias(item, model)
     if isinstance(item, str):
         parsed = _parse_pseudo_dict(item)
         if parsed:
@@ -115,6 +134,10 @@ class Loose(BaseModel):
                 if hasattr(item_type, "model_fields") and "name" in getattr(item_type, "model_fields", {}) \
                         and all(isinstance(v, dict) for v in value.values()):
                     data[name] = [{"name": k, **v} for k, v in value.items()]
+                elif hasattr(item_type, "model_fields") and "statement" in getattr(item_type, "model_fields", {}) \
+                        and value and all(isinstance(v, str) for v in value.values()):
+                    # {"economic": "...", "cultural": "..."} -> one circumstance per dimension
+                    data[name] = [{"dimension": k, "statement": v} for k, v in value.items()]
                 else:
                     data[name] = [value]
             elif ann is str and isinstance(value, list):
@@ -124,6 +147,8 @@ class Loose(BaseModel):
                     data[name] = [_stringify_item(item) for item in value]
                 elif hasattr(item_type, "model_fields") and any(not isinstance(item, (dict, item_type)) for item in value):
                     data[name] = [_as_model_dict(item, item_type) for item in value]
+                elif hasattr(item_type, "model_fields"):
+                    data[name] = [_alias(item, item_type) if isinstance(item, dict) else item for item in value]
             elif isinstance(value, str) and name == "level":
                 data[name] = _coerce_level(value)
             elif isinstance(value, str) and name == "dimension":

@@ -10,6 +10,7 @@ const LABELS: { key: EvidenceLabel; text: string }[] = [
 
 export default function App() {
   const [health, setHealth] = useState<{ llm: { configured: boolean; provider: string; model: string }; memory: { backend: string; note: string }; cases: number } | null>(null);
+  const [caseIndex, setCaseIndex] = useState<Record<string, any>>({});
   const [title, setTitle] = useState("Four-day week in a manufacturing-heavy economy");
   const [decision, setDecision] = useState("Introduce a statutory four-day working week at full pay for all employees.");
   const [context, setContext] = useState("A middle-income country whose capital is services-heavy, with a large industrial base and a statutory 48-hour week.");
@@ -24,6 +25,9 @@ export default function App() {
   const prior = versions.length > 1 ? versions[versions.length - 2] : null;
 
   useEffect(() => { api.health().then(setHealth).catch((e) => setError(String(e))); }, []);
+  useEffect(() => {
+    api.cases().then((cs: any[]) => setCaseIndex(Object.fromEntries(cs.map((c) => [c.case_id, c])))).catch(() => {});
+  }, []);
 
   // demo mode: ?demo=1 runs one analysis, ?demo=2 also adds new information, so a
   // screenshot or a rehearsed walkthrough lands on a populated screen.
@@ -141,6 +145,18 @@ export default function App() {
                       <span className="score">{c.score.toFixed(2)}</span>
                     </div>
                     <div className="meta">{c.domain} · transfer {c.transferability} · evidence {c.evidence_quality}</div>
+                    {(caseIndex[c.case_id]?.sources ?? []).length > 0 && (
+                      <div className="meta sources">
+                        Source{caseIndex[c.case_id].sources.length > 1 ? "s" : ""}:{" "}
+                        {caseIndex[c.case_id].sources.map((s: any, i: number) => (
+                          <span key={i}>
+                            {i > 0 && "; "}
+                            {s.url ? <a href={s.url} target="_blank" rel="noreferrer">{s.title}</a> : s.title}
+                            {s.publisher ? `, ${s.publisher}` : ""}{s.year ? ` (${s.year})` : ""}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                     <ul>{c.retrieval_reasons.map((r) => <li key={r}>{r}</li>)}</ul>
                     {analysis && (
                       <div className="caseBody">
