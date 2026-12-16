@@ -319,3 +319,12 @@ p, li, td, .meta, .summary, .status { overflow-wrap: anywhere; }
 .ablCol h3 { margin-top: 0; }
 .ablQuote { font-size: 12.5px; line-height: 1.5; color: var(--muted); font-style: italic; margin: 6px 0 0; }
 .ablConfig { font-size: 11px; line-height: 1.5; color: rgba(194, 194, 194, 0.75); margin: 12px 0 0; }
+
+/* the guided path: a strip, not a tour overlay */
+.strip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 18px 0 2px; }
+.step { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted);
+  border: 1px solid var(--line-2); border-radius: 999px; padding: 4px 10px; }
+.step .stepNum { font-variant-numeric: tabular-nums; font-size: 10px; color: var(--muted); }
+.step.done { color: var(--good); border-color: rgba(110, 231, 183, 0.45); }
+.step.next { color: var(--text); border-color: rgba(245, 245, 245, 0.5); }
+.stripNext { font-size: 11px; color: var(--muted); margin-left: auto; }

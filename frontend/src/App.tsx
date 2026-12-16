@@ -223,6 +223,16 @@ export default function App() {
   const memoryOff = (versions as any[]).find((v) => v.ablation === "memory-off") || null;
   const memoryOn = (versions as any[]).filter((v) => !v.ablation && v.version > 1).slice(-1)[0]
     || (versions as any[]).filter((v) => !v.ablation).slice(-1)[0] || null;
+  // a plain progress strip, not a tour: it names the next step and marks where you are
+  const steps = [
+    { key: "analyse", label: "Analyse the scenario", done: liveVersions.length > 0 },
+    { key: "constraint", label: "Introduce a constraint", done: liveVersions.length > 1 },
+    { key: "revision", label: "Read what changed", done: !!(latest?.revision) },
+    { key: "outcome", label: "Record the outcome", done: outcomes.length > 0 },
+    { key: "chat", label: "Ask the memory panel", done: !!answer },
+  ];
+  const nextStep = steps.find((x) => !x.done) || null;
+
   const firstSentence = (t: string) => {
     const clean = String(t || "").trim();
     const cut = clean.indexOf(". ");
@@ -296,6 +306,15 @@ export default function App() {
         <div className="banner warn">Memory is running on the labelled development adapter. {health.memory.note}</div>
       )}
       {error && <div className="banner error">{error}</div>}
+
+      <div className="strip" role="list" aria-label="Demo path">
+        {steps.map((st, i) => (
+          <span key={st.key} role="listitem" className={`step ${st.done ? "done" : ""} ${nextStep?.key === st.key ? "next" : ""}`}>
+            <span className="stepNum">{st.done ? "✓" : i + 1}</span>{st.label}
+          </span>
+        ))}
+        <span className="stripNext">{nextStep ? `Next: ${nextStep.label}` : "All five steps done"}</span>
+      </div>
 
       <div className="grid">
         {memoryOn && memoryOff && (
