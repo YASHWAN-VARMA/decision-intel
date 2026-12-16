@@ -148,7 +148,7 @@ class Pipeline:
 
     # ---------- public ----------
     async def analyse(self, scenario, new_info: list[NewInformation] | None = None,
-                      prior: Analysis | None = None) -> Analysis:
+                      prior: Analysis | None = None, memory_off: bool = False) -> Analysis:
         """Three model calls: read, transfer, predict. One more for a revision."""
         started = time.perf_counter()
         stages: list[StageTrace] = []
@@ -218,8 +218,12 @@ class Pipeline:
         understand.assumptions = [a for a in understand.assumptions if a.strip()]
 
         query = " ".join([scenario.decision, scenario.context, understand.situation.summary] + [n.text for n in new_info])
-        matches = retrieve(self.cases, decision_text=scenario.decision + " " + understand.decision.objective,
-                           situation=understand.situation, mechanisms=understand.mechanisms, limit=3)
+        if memory_off:
+            # the ablation: no case base, no lesson bank. Same model, same prompt shape, no precedent.
+            matches = []
+        else:
+            matches = retrieve(self.cases, decision_text=scenario.decision + " " + understand.decision.objective,
+                               situation=understand.situation, mechanisms=understand.mechanisms, limit=3)
         # A claim may only be called verified if it names a case that was actually retrieved.
         # Otherwise the model can self-certify, and confidence would reward its own assertion.
         retrieved_ids = {m.case_id for m in matches}
@@ -236,6 +240,8 @@ class Pipeline:
         _audit_labels(understand.situation.circumstances)
 
         async def _mem():
+            if memory_off:
+                return ([], ["memory disabled for this ablation: no bank was queried"]), None
             refs, notes = await self._recall_memory(query)
             return (refs, notes), None
 
@@ -331,6 +337,7 @@ class Pipeline:
             assumptions=understand.assumptions, evidence_summary=counts,
             provider=self.llm.provider, model=self.llm.model, is_stub=False,
             latency_ms=int((time.perf_counter() - started) * 1000), stages=stages,
+            ablation="memory-off" if memory_off else "",
         )
 
         if prior:

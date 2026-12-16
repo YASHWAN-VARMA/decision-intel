@@ -19,7 +19,8 @@ from .llm import LLMError, LLMUnavailable
 from .memory.base import MemoryUnavailable
 from .memory import get_memory
 from .pipeline import Pipeline
-from .schemas import Analysis, NewInformation, OutcomeReport, ReviseRequest, Scenario, ScenarioCreate
+from .schemas import (Analysis, EvidenceLabel, NewInformation, OutcomeReport, ReviseRequest, Scenario,
+                      ScenarioCreate)
 from .store import Store
 
 app = FastAPI(title="Decision Intelligence", version="1.0.0")
@@ -108,6 +109,33 @@ async def revise(scenario_id: str, payload: ReviseRequest):
             raise HTTPException(503, f"model unavailable: {exc}") from exc
         except LLMError as exc:
             raise HTTPException(502, f"reasoning stage failed: {exc}") from exc
+
+
+class AblateRequest(BaseModel):
+    new_information: str
+    label: EvidenceLabel = EvidenceLabel.HYPOTHETICAL
+
+
+@app.post("/api/scenarios/{scenario_id}/ablate")
+async def ablate(scenario_id: str, payload: AblateRequest):
+    """The same scenario and the same constraint, with the case and lesson banks switched off.
+
+    A real ablation, not a mocked answer: no case is retrieved and no bank is queried, so the
+    comparison against the memory-on run is the model's own difference, not ours.
+    """
+    scenario = store.get_scenario(scenario_id)
+    if scenario is None:
+        raise HTTPException(404, "no such scenario")
+    async with _lock(scenario_id):
+        prior = store.latest_analysis(scenario_id)
+        try:
+            analysis = await pipeline.analyse(
+                scenario, new_info=[NewInformation(text=payload.new_information, label=payload.label)],
+                prior=prior, memory_off=True)
+        except (LLMError, LLMUnavailable) as exc:
+            raise HTTPException(503, f"the ablation could not run: {str(exc)[:200]}")
+        store.save_analysis(analysis)
+    return analysis
 
 
 @app.get("/api/scenarios/{scenario_id}/analyses", response_model=list[Analysis])

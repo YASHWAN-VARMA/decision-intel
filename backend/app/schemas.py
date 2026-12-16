@@ -446,6 +446,7 @@ class StageTrace(Loose):
 
 
 class Analysis(Loose):
+    ablation: str = ""  # "" for a normal run, "memory-off" for the ablation
     analysis_id: str
     scenario_id: str
     version: int
