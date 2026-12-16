@@ -8,15 +8,15 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PORT="${PORT:-8010}"
-PY="$ROOT/.venv-demo/bin/python"
+PY="$ROOT/.venv-demo/Scripts/python"
 
 cd "$ROOT"
 
 if [ ! -x "$PY" ]; then
   echo "== creating a virtual environment in .venv-demo"
   python3 -m venv .venv-demo
-  "$ROOT/.venv-demo/bin/pip" install --quiet --upgrade pip
-  "$ROOT/.venv-demo/bin/pip" install --quiet -r requirements.txt
+  "$ROOT/.venv-demo/Scripts/pip" install --quiet --upgrade pip
+  "$ROOT/.venv-demo/Scripts/pip" install --quiet -r requirements.txt
 fi
 
 if [ ! -f frontend/dist/index.html ]; then

@@ -6,3 +6,4 @@ node_modules/
 .hindsight-venv/
 .hindsight.env
 .models/
+agent_config.yaml
