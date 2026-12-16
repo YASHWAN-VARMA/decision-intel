@@ -67,6 +67,7 @@ details.case > summary::after { content:"▸"; color:var(--muted); font-size:11p
 details.case[open] > summary::after { content:"▾"; }
 details.case[open] > summary { margin-bottom:4px; }
 details.case .comps { margin-top:8px; }
+.channel-off { color:var(--muted); font-style:italic; font-size:11px; }
 .barMini { display:inline-block; width:42px; height:4px; border-radius:2px; background:#1b2431; margin-right:7px; vertical-align:middle; overflow:hidden; }
 .barMini > span { display:block; height:100%; background:var(--accent); }
 .adapt { border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:8px; padding:10px; margin-bottom:10px; }

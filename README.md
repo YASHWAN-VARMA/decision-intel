@@ -8,11 +8,20 @@ memory plus new evidence, and the evolution view names the exact memory that mov
 
 ## What is actually implemented
 
-- **Curated case base** — 20 documented decisions with sources, documented outcomes, success and failure
+- **Curated case base** — 45 documented decisions with sources, documented outcomes, success and failure
   factors, transferable mechanisms, limits on transfer, and an evidence-quality grade
   (`backend/app/dataset/cases.jsonl`). Add a case by appending one JSON line.
-- **Mechanism-first retrieval** (`retrieval.py`) — cases are matched on shared causal mechanisms, keyword
-  overlap, dimension overlap and evidence quality. The score breakdown and the reasons are shown in the UI.
+- **Hybrid retrieval** (`retrieval.py`, `embedder.py`) — three deterministic channels fused by reciprocal
+  rank: shared causal mechanisms (weighted by how rare each is in the case base), lexical overlap over the
+  title, tags, decision and outcomes (stemmed, with a synonym map so "wage guarantee" reaches "employment
+  guarantee"), and embedding similarity from multilingual-e5-small over ONNX Runtime. Relevance is gated on
+  absolute signals, so a query with no relevant precedent returns nothing rather than the least-bad case. A
+  title/tag overlap bonus breaks ties. Every channel's score is in the breakdown the UI shows, and if the
+  embedding model is not installed that channel reports itself unavailable instead of scoring zero.
+- **Retrieval benchmark** (`backend/tests/retrieval_bench.json`) — 41 queries with the cases an analyst
+  would expect, plus three nonsense queries that must return nothing. `python -m app.evaluation` reports
+  hit@1, hit@3 and recall@3 for it; `backend/tests/test_regressions.py` fails the build if hit@3 drops
+  below 0.90 or a nonsense query starts returning cases.
 - **Three-call reasoning pipeline** (`pipeline.py`) — read the situation and decision; analyse comparable
   cases and derive adaptations; predict impacts and branches. A fourth call explains a revision. The model
   does language work only: retrieval, scoring, revision arithmetic and memory-id validation are Python.
@@ -24,8 +33,10 @@ memory plus new evidence, and the evolution view names the exact memory that mov
   retained as lessons. Recall is balanced across banks so case evidence is not crowded out.
 - **Degradation that is visible** — a stage that fails is marked `degraded` (or `error`) in the run trace
   with its reason and timing, and the analysis continues with a labelled fallback. Nothing pretends.
-- **Three panels** (React 19 + TypeScript + Vite): workspace with new-information injection, evidence with
-  why each case was selected and what transfers, prediction evolution with the memory behind each change.
+- **Four panels** (React 19 + TypeScript + Vite): workspace with new-information injection and a per-stage
+  run trace, evidence with the confidence and its components, the suggested adaptations, and why each case
+  was selected, prediction evolution with the memory behind each change, and a panel for recording the real
+  outcome so a verified lesson goes back into memory.
 
 ## Run it from a clean checkout
 
@@ -74,8 +85,21 @@ ENV
 cd frontend && npm install && npm run build   # then open http://localhost:8010
 # or for development with hot reload: npm run dev  -> http://localhost:5173 (it proxies /api to :8010)
 
-# 4. Evaluation suite
+# 4. Optional but recommended: the embedding channel of retrieval
+.venv/bin/pip install onnxruntime tokenizers numpy
+mkdir -p .models/e5-small
+curl -L -o .models/e5-small/model.onnx \
+  https://huggingface.co/Xenova/multilingual-e5-small/resolve/main/onnx/model_quantized.onnx
+curl -L -o .models/e5-small/tokenizer.json \
+  https://huggingface.co/Xenova/multilingual-e5-small/resolve/main/tokenizer.json
+# 118 MB quantized. The fp32 file (470 MB, same URL without model_quantized) scores hit@1 0.951 against
+# the quantized 0.927 on the bundled bench, if bandwidth is not the constraint.
+# Set EMBEDDING_MODEL_DIR to load the files from somewhere else. Without them retrieval runs on the
+# mechanism and lexical channels and the breakdown says the embedding channel is unavailable.
+
+# 5. Evaluation suite and regression tests
 .venv/bin/python -m app.evaluation --quick      # from backend/
+.venv/bin/python -m unittest discover -s tests -v
 ```
 
 `?demo=1` on the app URL runs one analysis automatically; `?demo=2` also adds the new information and
@@ -110,10 +134,13 @@ first request instead of surfacing as an empty memory panel.
 
 ## Honest status
 
-- Working: case base, retrieval, three-call pipeline, revisions with memory attribution, Hindsight
-  retain/recall, the three panels, `/api/health` reporting the live provider and memory backend.
+- Working: case base, hybrid retrieval, three-call pipeline, revisions with memory attribution, Hindsight
+  retain/recall, the four panels, `/api/health` reporting the live provider and memory backend.
 - `reflect` is implemented against the documented endpoint but is not on the critical path.
 - The evaluation suite covers the seven test types but is a development harness, not a published benchmark.
+- Retrieval numbers on the bundled 41-query bench, measured 2026-12-16: hit@1 0.951 with the fp32 embedding
+  model, 0.927 with the quantized one, 0.854 with no embedding model at all; hit@3 1.000 in all three cases,
+  and the nonsense queries return nothing in all three.
 - Not built: authentication, multi-user isolation, and streaming progress (the UI shows a busy state, then
   the finished analysis).
 - Retrieval still produces the occasional weak analogy: a case can enter on one rare shared mechanism with

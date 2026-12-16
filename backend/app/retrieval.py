@@ -1,8 +1,17 @@
-"""Deterministic case retrieval.
+"""Deterministic hybrid case retrieval.
 
-Mechanism-first: cases are matched on the causal mechanisms they share with the proposed
-decision, not on keyword overlap alone. Keyword similarity, dimension overlap and evidence
-quality break ties. Everything here is inspectable arithmetic, so the UI can explain a match.
+Three channels, fused with reciprocal rank fusion:
+  1. mechanism  - shared causal mechanisms, weighted by how rare each is in the case base
+  2. lexical    - TF-IDF cosine over stemmed, synonym-expanded text (title, tags, decision, outcomes)
+  3. embedding  - multilingual-e5-small cosine over the same text, via ONNX Runtime (optional)
+
+The channels are fused by rank, but relevance is gated on absolute signals: a case enters only if
+it shares two mechanisms, or one specific mechanism plus some lexical support, or enough lexical
+overlap, or a strong embedding match. A query with no relevant precedent therefore returns nothing
+rather than the least-bad case. A title/tag overlap bonus is the tie-breaker, because a case whose
+title uses the decision's own words is usually the comparison an analyst wants.
+
+Everything here is inspectable arithmetic, so the UI can explain a match.
 """
 from __future__ import annotations
 
@@ -10,6 +19,7 @@ import math
 import re
 from collections import Counter
 
+from .embedder import Embedder
 from .schemas import Case, CaseMatch, Mechanism, Situation, Transferability
 
 STOPWORDS = set(
@@ -22,9 +32,68 @@ STOPWORDS = set(
 
 WORD = re.compile(r"[a-z0-9]+")
 
+# Light suffix stripping: enough to make "employment/employ", "pricing/price" and
+# "guarantee/guaranteed" meet without pulling in a stemmer dependency.
+SUFFIXES = ("ational", "ization", "fulness", "iveness", "ousness", "ement", "ments", "ingly",
+            "edly", "ations", "ation", "ings", "ies", "ing", "ers", "er", "ed", "es", "ly", "s")
+
+SYNONYM_GROUPS = [
+    {"wage", "pay", "salary", "earning", "income"},
+    {"guarantee", "entitlement", "right", "assurance", "assured"},
+    {"employment", "job", "work", "labour", "labor"},
+    {"levy", "tax", "charge", "fee", "tariff", "pricing", "price"},
+    {"cordon", "zone", "area", "boundary", "ring", "central"},
+    {"congestion", "traffic", "crowding", "jam", "road"},
+    {"fertiliser", "fertilizer", "nutrient", "input", "chemical"},
+    {"school", "schooling", "education", "classroom", "pupil", "learning"},
+    {"nurse", "nursing", "care", "carer", "patient"},
+    {"bag", "carrier", "plastic", "litter"},
+    {"homeless", "homelessness", "shelter", "rough", "housing"},
+    {"polio", "immunisation", "immunization", "vaccination", "vaccine", "immunize"},
+    {"land", "tenure", "record", "title", "plot", "cadastre"},
+    {"dairy", "milk", "cattle", "cooperative", "coop"},
+    {"mobile", "phone", "telecom", "money", "remittance", "payment"},
+    {"saving", "retirement", "pension", "enrolment", "enrollment", "401k"},
+    {"smog", "pollution", "air", "emission", "quality"},
+    {"plate", "licence", "license", "number", "registration"},
+    {"corruption", "bribe", "graft", "integrity", "anticorruption"},
+    {"school", "enrolment", "attendance", "teacher"},
+    {"price", "tariff", "subsidy", "subsidise", "subsidize"},
+    {"diamond", "mineral", "resource", "royalty", "extraction"},
+    {"flat", "uniform", "rate", "single"},
+    {"air", "smoke", "emission", "coal", "clean"},
+    {"drive", "driving", "car", "vehicle", "motorist"},
+]
+
+SYNONYMS: dict[str, set[str]] = {}
+for group in SYNONYM_GROUPS:
+    for word in group:
+        SYNONYMS.setdefault(word, set()).update(group - {word})
+
+
+def stem(word: str) -> str:
+    for suffix in SUFFIXES:
+        if word.endswith(suffix) and len(word) - len(suffix) >= 3:
+            return word[: -len(suffix)]
+    return word
+
 
 def tokens(text: str) -> list[str]:
-    return [w for w in WORD.findall(text.lower()) if w not in STOPWORDS and len(w) > 2]
+    return [w for w in WORD.findall((text or "").lower()) if w not in STOPWORDS and len(w) > 2]
+
+
+def expand(words: list[str]) -> list[str]:
+    out: list[str] = []
+    for word in words:
+        root = stem(word)
+        out.append(root)
+        for synonym in SYNONYMS.get(word, set()) | SYNONYMS.get(root, set()):
+            out.append(stem(synonym))
+    return out
+
+
+def lexical_tokens(text: str) -> list[str]:
+    return expand(tokens(text))
 
 
 def _case_text(case: Case) -> str:
@@ -34,12 +103,19 @@ def _case_text(case: Case) -> str:
         case.context,
         case.decision,
         " ".join(case.objectives),
+        " ".join(case.documented_outcomes),
         " ".join(case.transferable_mechanisms),
         " ".join(case.mechanisms),
         " ".join(case.tags),
         " ".join(case.circumstances.values()),
     ]
     return " ".join(parts)
+
+
+def _case_lexical_text(case: Case) -> str:
+    """The fields an analyst would recognise the case by."""
+    return " ".join([case.title, " ".join(case.tags), case.decision,
+                     " ".join(case.documented_outcomes), case.context])
 
 
 def _tfidf_vectors(docs: list[list[str]]) -> tuple[list[dict[str, float]], dict[str, float]]:
@@ -83,9 +159,8 @@ MECH_SYNONYMS = {
     "collective-bargaining": "union-voice", "labour-voice": "union-voice", "labor-voice": "union-voice",
     "autonomy": "worker-autonomy", "job-control": "worker-autonomy",
     "skills-retention": "skill-retention", "cost-shift": "cost-shifting", "cost-transfer": "cost-shifting",
-    "time-price": "time-price-substitution", "default-effects": "default-effects",
-    "fixed-cost": "fixed-cost-labour", "fixed-costs": "fixed-cost-labour",
-    "work-intensification": "work-intensification", "informal-negotiation": "informal-negotiation",
+    "time-price": "time-price-substitution", "fixed-cost": "fixed-cost-labour", "fixed-costs": "fixed-cost-labour",
+    "compliance-cost": "enforcement-capacity", "administrative-capacity": "enforcement-capacity",
 }
 
 
@@ -98,6 +173,19 @@ def mechanism_keys(mechanisms: list[Mechanism]) -> set[str]:
     return keys
 
 
+def _rank(scores: dict[str, float]) -> dict[str, int]:
+    ordered = sorted(scores.items(), key=lambda pair: pair[1], reverse=True)
+    return {case_id: position + 1 for position, (case_id, _) in enumerate(ordered)}
+
+
+def _rrf(rank_lists: list[dict[str, int]], k: int = 60) -> dict[str, float]:
+    fused: Counter[str] = Counter()
+    for ranks in rank_lists:
+        for case_id, position in ranks.items():
+            fused[case_id] += 1.0 / (k + position)
+    return dict(fused)
+
+
 def retrieve(
     cases: list[Case],
     *,
@@ -105,65 +193,108 @@ def retrieve(
     situation: Situation,
     mechanisms: list[Mechanism],
     limit: int = 6,
-    min_score: float = 0.30,
+    min_score: float | None = None,
 ) -> list[CaseMatch]:
-    query = tokens(decision_text + " " + situation.summary + " " + " ".join(m.name + " " + m.description for m in mechanisms))
-    corpus = [tokens(_case_text(c)) for c in cases]
-    vectors, _ = _tfidf_vectors([query] + corpus)
-    query_vec, case_vecs = vectors[0], vectors[1:]
+    query_text = " ".join([decision_text, situation.summary] + [f"{m.name} {m.description}" for m in mechanisms])
+    query_tokens = tokens(query_text)
 
+    # --- channel 1: mechanisms, rarity weighted -------------------------------------------
     wanted_keys = mechanism_keys(mechanisms)
-    query_dimensions = {c.dimension.value for c in situation.circumstances}
-
-    # A mechanism shared by half the case base is not evidence of similarity. Weight each
-    # shared mechanism by how rare it is across the case base, so one specific match beats
-    # two generic ones.
     df: Counter[str] = Counter()
-    for c in cases:
-        for m in set(c.mechanisms):
-            df[m] += 1
+    for case in cases:
+        for name in set(case.mechanisms):
+            df[name] += 1
     total = max(1, len(cases))
 
-    def rarity(m: str) -> float:
-        return math.log(1.0 + total / max(1, df.get(m, 1)))
+    def rarity(name: str) -> float:
+        return math.log(1.0 + total / max(1, df.get(name, 1)))
 
-    matches: list[CaseMatch] = []
-    for case, vec in zip(cases, case_vecs):
-        keyword = _cosine(query_vec, vec)
+    # --- channel 2: lexical over the recognisable fields ----------------------------------
+    corpus = [lexical_tokens(_case_lexical_text(c)) for c in cases]
+    query_lex = lexical_tokens(query_text)
+    vectors, _ = _tfidf_vectors([query_lex] + corpus)
+    query_vec, case_vecs = vectors[0], vectors[1:]
+
+    # --- channel 3: embeddings ------------------------------------------------------------
+    embedder = Embedder.get()
+    case_vectors = None
+    if embedder.available:
+        passages = [_case_lexical_text(c)[:2000] for c in cases]
+        case_vectors = embedder.encode(passages)
+    query_vector = embedder.encode([query_text[:2000]], query=True) if embedder.available else None
+
+    query_dimensions = {c.dimension.value for c in situation.circumstances}
+    query_terms = set(query_tokens)
+
+    rows: dict[str, dict] = {}
+    mech_scores: dict[str, float] = {}
+    lex_scores: dict[str, float] = {}
+    emb_scores: dict[str, float] = {}
+    for index, (case, vec) in enumerate(zip(cases, case_vecs)):
         shared = sorted(set(case.mechanisms) & wanted_keys)
         if shared:
-            weights = sorted((rarity(m) for m in shared), reverse=True)
+            weights = sorted((rarity(name) for name in shared), reverse=True)
             mech_score = min(1.0, weights[0] / 2.4 + 0.15 * (len(weights) - 1))
         else:
             mech_score = 0.0
-        # No shared mechanism and no lexical hook: this case is not evidence, it is noise.
-        # One shared mechanism on its own is how an unrelated case gets in (Wells Fargo for a cordon
-        # charge via "measurement-gaming"): require a second mechanism or real lexical support.
-        if len(shared) < 2 and keyword < 0.10:
-            continue
-        dim_overlap = len(query_dimensions & set(case.circumstances.keys())) / max(1, len(query_dimensions))
-        quality = {"high": 1.0, "medium": 0.6, "low": 0.3}[case.evidence_quality]
-        # A case whose title or tags use the decision's own distinctive words is more likely to be the
-        # comparison the analyst wants, and it stops a case with two generic mechanisms outranking it.
-        query_terms = set(query)
+        lex_score = _cosine(query_vec, vec)
+        emb_score = 0.0
+        if case_vectors is not None and query_vector is not None:
+            emb_score = float((case_vectors[index] @ query_vector[0]))
         title_terms = set(tokens(case.title + " " + " ".join(case.tags)))
         title_hit = min(1.0, len(query_terms & title_terms) / 3.0)
-        score = 0.38 * mech_score + 0.28 * keyword + 0.12 * title_hit + 0.12 * dim_overlap + 0.10 * quality
-        if score < min_score:
+
+        # --- relevance gate: absolute signals, not ranks ---
+        mech_ok = (len(shared) >= 2 and mech_score >= 0.45) or (
+            len(shared) == 1 and mech_score >= 0.60 and lex_score >= 0.08)
+        lex_ok = lex_score >= 0.12
+        emb_ok = emb_score >= 0.80
+        if not (mech_ok or lex_ok or emb_ok):
+            continue
+
+        mech_scores[case.case_id] = mech_score
+        lex_scores[case.case_id] = lex_score
+        emb_scores[case.case_id] = emb_score
+        rows[case.case_id] = {
+            "case": case, "shared": shared, "title_hit": title_hit, "dim_overlap":
+                len(query_dimensions & set(case.circumstances.keys())) / max(1, len(query_dimensions)),
+        }
+
+    if not rows:
+        return []
+
+    rank_lists = [_rank(mech_scores), _rank(lex_scores)]
+    if any(score > 0 for score in emb_scores.values()):
+        rank_lists.append(_rank(emb_scores))
+    fused = _rrf(rank_lists)
+
+    # Rank fusion alone throws away how far ahead a match is, which lets three weak-but-listed
+    # cases tie at the top. Keep the fusion for ordering and blend in the channel magnitudes.
+    best_fused = max(fused.values()) or 1.0
+    matches: list[CaseMatch] = []
+    for case_id, row in rows.items():
+        case = row["case"]
+        shared = row["shared"]
+        title_hit = row["title_hit"]
+        dim_overlap = row["dim_overlap"]
+        rrf_norm = fused[case_id] / best_fused
+        lexical_scaled = min(1.0, lex_scores.get(case_id, 0.0) / 0.45)
+        embedding_scaled = min(1.0, max(0.0, (emb_scores.get(case_id, 0.0) - 0.72) / 0.20))
+        score = (0.40 * rrf_norm + 0.26 * lexical_scaled + 0.22 * embedding_scaled + 0.12 * title_hit)
+        if min_score is not None and score < min_score:
             continue
         reasons: list[str] = []
-        if title_hit >= 0.33:
-            reasons.append(f"Title or tags use the decision's own words ({', '.join(sorted(query_terms & title_terms))[:60]})")
         if shared:
             reasons.append(f"Shares the mechanism{'s' if len(shared) > 1 else ''}: {', '.join(shared)}")
-        if keyword > 0.12:
-            reasons.append(f"High lexical overlap with the proposal ({keyword:.2f} cosine)")
-        if dim_overlap:
-            overlap = sorted(query_dimensions & set(case.circumstances.keys()))
-            reasons.append(f"Describes the same circumstances: {', '.join(overlap)}")
+        if lex_scores[case_id] >= 0.12:
+            reasons.append(f"Overlapping wording with the proposal ({lex_scores[case_id]:.2f} cosine)")
+        if emb_scores.get(case_id, 0) >= 0.80:
+            reasons.append(f"Close in meaning to the proposal ({emb_scores[case_id]:.2f} cosine)")
+        if title_hit >= 0.33:
+            reasons.append(f"Title or tags use the decision's own words "
+                           f"({', '.join(sorted(query_terms & set(tokens(case.title + ' ' + ' '.join(case.tags)))))[:60]})")
         if not reasons:
             reasons.append("Weak but non-zero overlap; kept as a distant analogy")
-        transferability = _transferability(case, shared, dim_overlap)
         matches.append(
             CaseMatch(
                 case_id=case.case_id,
@@ -171,14 +302,16 @@ def retrieve(
                 domain=case.domain,
                 score=round(score, 4),
                 score_breakdown={
-                    "mechanism": round(mech_score, 3),
-                    "keyword": round(keyword, 3),
+                    "mechanism": round(mech_scores.get(case_id, 0.0), 3),
+                    "lexical": round(lex_scores.get(case_id, 0.0), 3),
+                    "embedding": (round(emb_scores.get(case_id, 0.0), 3) if embedder.available else "unavailable"),
+                    "fused": round(fused[case_id], 4),
+                    "title": round(title_hit, 3),
                     "dimensions": round(dim_overlap, 3),
-                    "evidence_quality": round(quality, 3),
                 },
                 retrieval_reasons=reasons,
                 shared_mechanisms=shared,
-                transferability=transferability,
+                transferability=_transferability(case, shared, dim_overlap),
                 transferability_note=_transferability_note(case, shared, dim_overlap),
                 evidence_quality=case.evidence_quality,
             )

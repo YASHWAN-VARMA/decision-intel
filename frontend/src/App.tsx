@@ -10,10 +10,13 @@ const LABELS: { key: EvidenceLabel; text: string }[] = [
 
 const COMPONENT_LABELS: Record<string, string> = {
   mechanism: "mechanism match",
+  lexical: "lexical match",
   keyword: "lexical match",
+  embedding: "embedding match",
+  fused: "fused rank score",
   dimensions: "dimension match",
   evidence_quality: "evidence quality",
-  title: "title / tag match",
+  title: "title / tag bonus",
   rarity: "rarity",
 };
 
@@ -310,8 +313,14 @@ export default function App() {
                             <span key={k} className="comp">
                               <span className="comp-label">{COMPONENT_LABELS[k] ?? k.replace(/_/g, " ")}</span>
                               <span className="comp-value">
-                                <span className="barMini"><span style={{ width: `${Math.max(0, Math.min(1, Number(v))) * 100}%` }} /></span>
-                                {Number(v).toFixed(2)}
+                                {typeof v === "number" ? (
+                                  <>
+                                    <span className="barMini"><span style={{ width: `${Math.max(0, Math.min(1, v)) * 100}%` }} /></span>
+                                    {v.toFixed(2)}
+                                  </>
+                                ) : (
+                                  <span className="channel-off">{String(v)}</span>
+                                )}
                               </span>
                             </span>
                           ))}

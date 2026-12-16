@@ -6,3 +6,4 @@ node_modules/
 frontend/dist/
 .hindsight-venv/
 .hindsight.env
+.models/

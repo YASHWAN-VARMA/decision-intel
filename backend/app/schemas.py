@@ -324,7 +324,7 @@ class CaseMatch(Loose):
     title: str
     domain: str
     score: float
-    score_breakdown: dict[str, float] = Field(default_factory=dict)
+    score_breakdown: dict[str, float | str] = Field(default_factory=dict)
     retrieval_reasons: list[str] = Field(default_factory=list)
     shared_mechanisms: list[str] = Field(default_factory=list)
     transferability: Transferability = Transferability.MEDIUM

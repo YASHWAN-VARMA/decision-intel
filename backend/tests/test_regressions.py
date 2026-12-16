@@ -1,0 +1,142 @@
+"""Regression tests for defects found during the independent audit.
+
+Run from backend/:  python -m unittest discover -s tests -v
+No network, no LLM, no Hindsight server: everything here is deterministic Python.
+"""
+from __future__ import annotations
+
+import json
+import unittest
+from pathlib import Path
+
+from app.dataset.loader import load_cases
+from app.pipeline import ImpactOut, TransferOut
+from app.retrieval import retrieve
+from app.schemas import ContextDifference, ImpactItem, ScenarioBranch, Situation, Circumstance, Dimension, Mechanism
+
+BENCH_FILE = Path(__file__).with_name("retrieval_bench.json")
+
+
+def _mechs(names):
+    return [Mechanism(name=n, description="", domain="policy", why_it_matters="") for n in names]
+
+
+def _situation(summary, dimensions):
+    return Situation(summary=summary,
+                     circumstances=[Circumstance(dimension=Dimension(d), statement="s") for d in dimensions])
+
+
+class LiteralFieldCoercion(unittest.TestCase):
+    """Bug 1: a missing or paraphrased `direction` used to fail the whole transfer stage."""
+
+    def test_missing_direction_defaults_to_neutral(self):
+        out = TransferOut.model_validate({"differences": [
+            {"dimension": "economic", "case_condition": "a", "current_condition": "b", "note": "n"}]})
+        self.assertEqual(out.differences[0].direction, "neutral")
+
+    def test_paraphrased_direction_is_mapped(self):
+        cases = {"weakens it": "undermines", "supports the case": "favours", "Neutral": "neutral", "erodes": "undermines"}
+        for text, expected in cases.items():
+            out = TransferOut.model_validate({"differences": [
+                {"dimension": "economic", "case_condition": "a", "current_condition": "b",
+                 "direction": text, "note": "n"}]})
+            self.assertEqual(out.differences[0].direction, expected, text)
+
+    def test_paraphrased_branch_name_is_mapped(self):
+        branch = ScenarioBranch.model_validate({"name": "Adverse scenario", "description": "d"})
+        self.assertEqual(branch.name, "adverse")
+
+
+class AliasAndCoercion(unittest.TestCase):
+    """Bug 2: adaptations and case lessons returned under other keys rendered as blank strings."""
+
+    def test_adaptation_aliases(self):
+        out = TransferOut.model_validate({"adaptations": [
+            {"adaptation": "Stagger days off by sector", "reason": "coverage holds",
+             "effect": "no service loss", "risk_note": "complex rota"}]})
+        adaptation = out.adaptations[0]
+        self.assertEqual(adaptation.change, "Stagger days off by sector")
+        self.assertEqual(adaptation.rationale, "coverage holds")
+        self.assertEqual(adaptation.expected_effect, "no service loss")
+        self.assertEqual(adaptation.risk, "complex rota")
+
+    def test_string_adaptation_lands_in_change(self):
+        out = TransferOut.model_validate({"adaptations": ["Stagger days off by sector"]})
+        self.assertEqual(out.adaptations[0].change, "Stagger days off by sector")
+
+    def test_lesson_alias_reaches_transferable_lessons(self):
+        out = TransferOut.model_validate({"case_analyses": [
+            {"case_id": "x", "lesson": "coordination overhead is what to cut"}]})
+        self.assertEqual(out.case_analyses[0].transferable_lessons, ["coordination overhead is what to cut"])
+
+    def test_dict_keyed_circumstances_become_a_list(self):
+        """The model answering circumstances as an object used to collapse into one empty item."""
+        from app.pipeline import UnderstandOut
+        out = UnderstandOut.model_validate({
+            "situation": {"summary": "s", "circumstances": {
+                "economic": "tight labour market", "cultural": "long-hours norm",
+                "material_geographic": "compact city", "political_institutional": "strong unions"}},
+            "decision": {"title": "t", "description": "d", "objective": "o", "decision_maker": "m"}})
+        statements = [c.statement for c in out.situation.circumstances]
+        self.assertEqual(len(statements), 4)
+        self.assertTrue(all(statements))
+
+    def test_impact_level_and_label_coerce(self):
+        item = ImpactItem.model_validate({"group": "nurses", "level": "frontline staff"})
+        self.assertEqual(item.level.value, "group")
+        self.assertEqual(item.label.value, "inference")
+
+    def test_impact_out_with_only_a_sentence(self):
+        out = ImpactOut.model_validate({"behavioural_response": "Drivers shift to the metro."})
+        self.assertEqual(out.behavioural_response, "Drivers shift to the metro.")
+
+
+class RetrievalGuarantees(unittest.TestCase):
+    """Bug 3 and the relevance floor: no precedent must mean no result, and the apt case must surface."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.cases = load_cases()
+        cls.bench = json.loads(BENCH_FILE.read_text())
+
+    def test_nonsense_returns_nothing(self):
+        for row in self.bench["nonsense"]:
+            got = retrieve(self.cases, decision_text=row["query"],
+                           situation=_situation(row["context"], row["dimensions"]),
+                           mechanisms=_mechs(row["mechanisms"]), limit=3)
+            self.assertEqual(got, [], row["query"])
+
+    def test_benchmark_hit_at_three(self):
+        hits = 0
+        for row in self.bench["queries"]:
+            got = [m.case_id for m in retrieve(self.cases, decision_text=row["query"],
+                                               situation=_situation(row["context"], row["dimensions"]),
+                                               mechanisms=_mechs(row["mechanisms"]), limit=3)]
+            if any(case_id in row["expected"] for case_id in got):
+                hits += 1
+        ratio = hits / len(self.bench["queries"])
+        self.assertGreaterEqual(ratio, 0.90, f"hit@3 fell to {ratio:.3f}")
+
+    def test_mechanism_slug_naming_does_not_change_the_ranking(self):
+        row = self.bench["queries"][0]
+        spaced = [name.replace("-", " ") for name in row["mechanisms"]]
+        a = [m.case_id for m in retrieve(self.cases, decision_text=row["query"],
+                                         situation=_situation(row["context"], row["dimensions"]),
+                                         mechanisms=_mechs(row["mechanisms"]), limit=3)]
+        b = [m.case_id for m in retrieve(self.cases, decision_text=row["query"],
+                                         situation=_situation(row["context"], row["dimensions"]),
+                                         mechanisms=_mechs(spaced), limit=3)]
+        self.assertEqual(a, b)
+
+    def test_score_breakdown_names_every_channel(self):
+        row = self.bench["queries"][0]
+        got = retrieve(self.cases, decision_text=row["query"],
+                       situation=_situation(row["context"], row["dimensions"]),
+                       mechanisms=_mechs(row["mechanisms"]), limit=1)
+        self.assertTrue(got)
+        for key in ("mechanism", "lexical", "embedding", "fused", "title"):
+            self.assertIn(key, got[0].score_breakdown)
+
+
+if __name__ == "__main__":
+    unittest.main()

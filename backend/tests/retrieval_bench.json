@@ -1,0 +1,654 @@
+{
+ "queries": [
+  {
+   "query": "charge drivers to enter the city centre at peak times",
+   "context": "A dense city with a compact centre, rising car ownership and a metro.",
+   "mechanisms": [
+    "price-elasticity",
+    "enforcement-capacity"
+   ],
+   "dimensions": [
+    "economic",
+    "material_geographic"
+   ],
+   "expected": [
+    "sg-erp-congestion-1975",
+    "uk-london-congestion-charge-2003"
+   ]
+  },
+  {
+   "query": "restrict private cars to alternate days by licence plate to cut winter smog",
+   "context": "A huge polluted metropolis with weak enforcement.",
+   "mechanisms": [
+    "enforcement-capacity",
+    "substitute-capacity"
+   ],
+   "dimensions": [
+    "economic",
+    "political_institutional"
+   ],
+   "expected": [
+    "in-delhi-odd-even-2016",
+    "mx-hoy-no-circula-1989"
+   ]
+  },
+  {
+   "query": "put a small charge on plastic shopping bags at the till",
+   "context": "A high-consumption economy with visible litter.",
+   "mechanisms": [
+    "price-elasticity",
+    "default-effects"
+   ],
+   "dimensions": [
+    "economic",
+    "cultural"
+   ],
+   "expected": [
+    "ie-plastic-bag-levy-2002"
+   ]
+  },
+  {
+   "query": "ban imports of chemical fertiliser with immediate effect",
+   "context": "A country with a large farm sector and thin foreign reserves.",
+   "mechanisms": [
+    "cost-shifting",
+    "enforcement-capacity"
+   ],
+   "dimensions": [
+    "economic",
+    "political_institutional"
+   ],
+   "expected": [
+    "lk-fertiliser-import-ban-2021"
+   ]
+  },
+  {
+   "query": "make a four-day week the legal standard at full pay",
+   "context": "A middle-income country with a large industrial base.",
+   "mechanisms": [
+    "time-price-substitution",
+    "fixed-cost-labour"
+   ],
+   "dimensions": [
+    "economic",
+    "political_institutional"
+   ],
+   "expected": [
+    "fr-35-hour-week-1998",
+    "uk-four-day-week-pilot-2022"
+   ]
+  },
+  {
+   "query": "move care staff onto six-hour shifts on full pay",
+   "context": "A municipal elderly care service that needs round-the-clock cover.",
+   "mechanisms": [
+    "fixed-cost-labour",
+    "substitute-capacity"
+   ],
+   "dimensions": [
+    "economic",
+    "material_geographic"
+   ],
+   "expected": [
+    "se-six-hour-day-2015"
+   ]
+  },
+  {
+   "query": "cut contracted hours for public-sector staff without cutting pay",
+   "context": "A small economy with strong unions and a tight labour market.",
+   "mechanisms": [
+    "time-price-substitution",
+    "union-voice"
+   ],
+   "dimensions": [
+    "economic",
+    "political_institutional"
+   ],
+   "expected": [
+    "isl-shorter-week-2015"
+   ]
+  },
+  {
+   "query": "subsidise short-time work so firms keep skilled staff through a slump",
+   "context": "An export manufacturer hit by a sudden order collapse.",
+   "mechanisms": [
+    "cost-shifting",
+    "skill-retention"
+   ],
+   "dimensions": [
+    "economic",
+    "political_institutional"
+   ],
+   "expected": [
+    "de-kurzarbeit-2008"
+   ]
+  },
+  {
+   "query": "combine easy dismissal with generous benefits and mandatory retraining",
+   "context": "A small open economy with high tax capacity.",
+   "mechanisms": [
+    "cost-shifting",
+    "enforcement-capacity"
+   ],
+   "dimensions": [
+    "economic",
+    "political_institutional"
+   ],
+   "expected": [
+    "dk-flexicurity-1990s"
+   ]
+  },
+  {
+   "query": "normalise part-time work and protect part-timers against pay penalties",
+   "context": "A corporatist economy with a one-and-a-half earner household norm.",
+   "mechanisms": [
+    "norm-enforcement",
+    "union-voice"
+   ],
+   "dimensions": [
+    "cultural",
+    "economic"
+   ],
+   "expected": [
+    "nl-part-time-norm-1980s"
+   ]
+  },
+  {
+   "query": "cap the legal working week at 52 hours with phased coverage",
+   "context": "An export economy with entrenched long-hours norms.",
+   "mechanisms": [
+    "overtime-cap",
+    "enforcement-capacity"
+   ],
+   "dimensions": [
+    "cultural",
+    "economic"
+   ],
+   "expected": [
+    "kr-52-hour-week-2018"
+   ]
+  },
+  {
+   "query": "transfer a team-based production system into a closed car plant",
+   "context": "An experienced workforce and a joint-venture owner willing to run operations.",
+   "mechanisms": [
+    "worker-autonomy",
+    "norm-enforcement"
+   ],
+   "dimensions": [
+    "economic",
+    "cultural"
+   ],
+   "expected": [
+    "us-nummi-1984"
+   ]
+  },
+  {
+   "query": "set aggressive cross-selling targets for branch staff",
+   "context": "Retail banking with thin margins and weak internal audit.",
+   "mechanisms": [
+    "incentive-misalignment",
+    "measurement-gaming"
+   ],
+   "dimensions": [
+    "economic",
+    "psychological"
+   ],
+   "expected": [
+    "us-wells-fargo-2016"
+   ]
+  },
+  {
+   "query": "replace middle managers with small self-managing care teams",
+   "context": "Professionalised nursing workforce funded by national insurance.",
+   "mechanisms": [
+    "worker-autonomy",
+    "coordination-overhead"
+   ],
+   "dimensions": [
+    "economic",
+    "cultural"
+   ],
+   "expected": [
+    "nl-buurtzorg-2006"
+   ]
+  },
+  {
+   "query": "give homeless people permanent housing first, with support attached",
+   "context": "A high-cost housing market with a strong welfare state.",
+   "mechanisms": [
+    "default-effects",
+    "cost-shifting"
+   ],
+   "dimensions": [
+    "economic",
+    "political_institutional"
+   ],
+   "expected": [
+    "fi-housing-first-2008"
+   ]
+  },
+  {
+   "query": "extend health coverage to informal workers through a tax-funded scheme",
+   "context": "A middle-income country with an existing district hospital network.",
+   "mechanisms": [
+    "substitute-capacity",
+    "cost-shifting"
+   ],
+   "dimensions": [
+    "economic",
+    "political_institutional"
+   ],
+   "expected": [
+    "th-uhc-2002"
+   ]
+  },
+  {
+   "query": "teach children in groups by their current learning level rather than by grade",
+   "context": "Rural schools where many pupils are far behind their grade.",
+   "mechanisms": [
+    "measurement-gaming",
+    "norm-enforcement"
+   ],
+   "dimensions": [
+    "cultural",
+    "economic"
+   ],
+   "expected": [
+    "in-tarl-pratham-2001"
+   ]
+  },
+  {
+   "query": "build a mass programme of primary school classrooms",
+   "context": "A large country with low enrolment and a sudden oil windfall.",
+   "mechanisms": [
+    "fixed-cost-labour",
+    "substitute-capacity"
+   ],
+   "dimensions": [
+    "economic",
+    "material_geographic"
+   ],
+   "expected": [
+    "id-inpres-schools-1973"
+   ]
+  },
+  {
+   "query": "let farm households keep what they produce above their quota",
+   "context": "Collectivised agriculture with weak incentives and poor harvests.",
+   "mechanisms": [
+    "incentive-misalignment",
+    "worker-autonomy"
+   ],
+   "dimensions": [
+    "economic",
+    "political_institutional"
+   ],
+   "expected": [
+    "cn-household-responsibility-1978"
+   ]
+  },
+  {
+   "query": "create an independent anti-corruption commission with powers of arrest",
+   "context": "A city where corruption is routine inside the police.",
+   "mechanisms": [
+    "enforcement-capacity",
+    "norm-enforcement"
+   ],
+   "dimensions": [
+    "political_institutional",
+    "cultural"
+   ],
+   "expected": [
+    "hk-icac-1974"
+   ]
+  },
+  {
+   "query": "open the economy to private enterprise and foreign investment",
+   "context": "A poor centrally planned economy with failing output.",
+   "mechanisms": [
+    "incentive-misalignment",
+    "cost-shifting"
+   ],
+   "dimensions": [
+    "economic",
+    "political_institutional"
+   ],
+   "expected": [
+    "vn-doi-moi-1986"
+   ]
+  },
+  {
+   "query": "let unbanked people send and store money using a basic mobile phone",
+   "context": "High mobile penetration and very few bank branches.",
+   "mechanisms": [
+    "substitute-capacity",
+    "default-effects"
+   ],
+   "dimensions": [
+    "economic",
+    "material_geographic"
+   ],
+   "expected": [
+    "ke-mpesa-2007"
+   ]
+  },
+  {
+   "query": "renegotiate the fiscal terms on mineral extraction",
+   "context": "A newly independent state with one dominant export commodity.",
+   "mechanisms": [
+    "cost-shifting",
+    "enforcement-capacity"
+   ],
+   "dimensions": [
+    "economic",
+    "political_institutional"
+   ],
+   "expected": [
+    "bw-diamond-terms-1975"
+   ]
+  },
+  {
+   "query": "pay mothers a cash transfer if their children attend school and clinics",
+   "context": "Rural poverty and poor uptake of health and schooling.",
+   "mechanisms": [
+    "cost-shifting",
+    "default-effects"
+   ],
+   "dimensions": [
+    "economic",
+    "cultural"
+   ],
+   "expected": [
+    "mx-progresa-1997"
+   ]
+  },
+  {
+   "query": "let neighbourhood assemblies decide a share of the city budget",
+   "context": "A city with organised neighbourhood associations and a left city government.",
+   "mechanisms": [
+    "trial-and-legitimacy",
+    "norm-enforcement"
+   ],
+   "dimensions": [
+    "political_institutional",
+    "cultural"
+   ],
+   "expected": [
+    "br-porto-alegre-pb-1989"
+   ]
+  },
+  {
+   "query": "ban coal burning in the city after a lethal smog episode",
+   "context": "A capital city where coal fires cause lethal winter smog.",
+   "mechanisms": [
+    "norm-enforcement",
+    "enforcement-capacity"
+   ],
+   "dimensions": [
+    "material_geographic",
+    "political_institutional"
+   ],
+   "expected": [
+    "uk-clean-air-act-1956"
+   ]
+  },
+  {
+   "query": "switch the whole country from driving on the left to driving on the right",
+   "context": "A small country coordinating a single-day national changeover.",
+   "mechanisms": [
+    "norm-enforcement",
+    "coordination-overhead"
+   ],
+   "dimensions": [
+    "cultural",
+    "political_institutional"
+   ],
+   "expected": [
+    "se-dagen-h-1967"
+   ]
+  },
+  {
+   "query": "enrol employees into a retirement savings plan by default",
+   "context": "Workers who never get round to joining a savings plan.",
+   "mechanisms": [
+    "default-effects",
+    "incentive-misalignment"
+   ],
+   "dimensions": [
+    "psychological",
+    "economic"
+   ],
+   "expected": [
+    "us-401k-auto-enrolment-2000"
+   ]
+  },
+  {
+   "query": "replace a progressive income tax with one flat rate",
+   "context": "A post-communist economy building a tax system from scratch.",
+   "mechanisms": [
+    "incentive-misalignment",
+    "norm-enforcement"
+   ],
+   "dimensions": [
+    "economic",
+    "political_institutional"
+   ],
+   "expected": [
+    "ee-flat-tax-1994"
+   ]
+  },
+  {
+   "query": "exit a declining memory chip business to concentrate on processors",
+   "context": "A manufacturer losing money in a commodity line it pioneered.",
+   "mechanisms": [
+    "cost-shifting",
+    "incentive-misalignment"
+   ],
+   "dimensions": [
+    "economic",
+    "psychological"
+   ],
+   "expected": [
+    "us-intel-dram-exit-1985"
+   ]
+  },
+  {
+   "query": "guarantee every rural household 100 days of paid work on demand",
+   "context": "Seasonal rural unemployment and weak local administration.",
+   "mechanisms": [
+    "cost-shifting",
+    "enforcement-capacity"
+   ],
+   "dimensions": [
+    "economic",
+    "political_institutional"
+   ],
+   "expected": [
+    "in-mgnrega-2005"
+   ]
+  },
+  {
+   "query": "computerise village land records so farmers can get them without paying the clerk",
+   "context": "Land records held by village accountants and easy to alter.",
+   "mechanisms": [
+    "enforcement-capacity",
+    "measurement-gaming"
+   ],
+   "dimensions": [
+    "economic",
+    "political_institutional"
+   ],
+   "expected": [
+    "in-bhoomi-land-records-1998"
+   ]
+  },
+  {
+   "query": "devolve a third of the state development budget to village councils",
+   "context": "A state with strong local political mobilisation.",
+   "mechanisms": [
+    "trial-and-legitimacy",
+    "norm-enforcement"
+   ],
+   "dimensions": [
+    "political_institutional",
+    "cultural"
+   ],
+   "expected": [
+    "in-kerala-peoples-plan-1996"
+   ]
+  },
+  {
+   "query": "pay women a cash incentive to give birth in a health facility",
+   "context": "High maternal mortality and low facility births in poor districts.",
+   "mechanisms": [
+    "cost-shifting",
+    "default-effects"
+   ],
+   "dimensions": [
+    "economic",
+    "cultural"
+   ],
+   "expected": [
+    "in-janani-suraksha-2005"
+   ]
+  },
+  {
+   "query": "run repeated national vaccination rounds until a disease is eliminated",
+   "context": "A large country with weak routine health services.",
+   "mechanisms": [
+    "substitute-capacity",
+    "enforcement-capacity"
+   ],
+   "dimensions": [
+    "economic",
+    "material_geographic"
+   ],
+   "expected": [
+    "in-pulse-polio-1994"
+   ]
+  },
+  {
+   "query": "replicate a village dairy cooperative model across the country",
+   "context": "Smallholders selling milk through middlemen at poor prices.",
+   "mechanisms": [
+    "coordination-overhead",
+    "norm-enforcement"
+   ],
+   "dimensions": [
+    "economic",
+    "cultural"
+   ],
+   "expected": [
+    "in-operation-flood-1970"
+   ]
+  },
+  {
+   "query": "give farmers high-yielding seed varieties with irrigation and fertiliser",
+   "context": "A food-short country with irrigated wheat areas.",
+   "mechanisms": [
+    "substitute-capacity",
+    "price-elasticity"
+   ],
+   "dimensions": [
+    "economic",
+    "material_geographic"
+   ],
+   "expected": [
+    "in-green-revolution-punjab-1966"
+   ]
+  },
+  {
+   "query": "move state offices to four ten-hour days and close on Fridays",
+   "context": "Budget pressure and long rural commutes.",
+   "mechanisms": [
+    "schedule-compression",
+    "cost-shifting"
+   ],
+   "dimensions": [
+    "economic",
+    "material_geographic"
+   ],
+   "expected": [
+    "us-utah-4-10-2008"
+   ]
+  },
+  {
+   "query": "put factory workers on six-hour shifts at eight-hour pay",
+   "context": "Mass unemployment and a plant that can add shifts.",
+   "mechanisms": [
+    "fixed-cost-labour",
+    "substitute-capacity"
+   ],
+   "dimensions": [
+    "economic",
+    "cultural"
+   ],
+   "expected": [
+    "us-kellogg-six-hour-1930"
+   ]
+  },
+  {
+   "query": "give staff five Fridays off in one month and cap meetings",
+   "context": "A sales-driven office where long hours signal commitment.",
+   "mechanisms": [
+    "coordination-overhead",
+    "schedule-compression"
+   ],
+   "dimensions": [
+    "cultural",
+    "economic"
+   ],
+   "expected": [
+    "jp-microsoft-2019"
+   ]
+  },
+  {
+   "query": "try a four-day week in a professional services firm for eight weeks",
+   "context": "A white-collar firm with measurable output and a willing founder.",
+   "mechanisms": [
+    "output-based-accounting",
+    "time-price-substitution"
+   ],
+   "dimensions": [
+    "economic",
+    "psychological"
+   ],
+   "expected": [
+    "nz-perpetual-guardian-2018"
+   ]
+  }
+ ],
+ "nonsense": [
+  {
+   "query": "standardise the colour of postboxes across Belgium",
+   "context": "A small country with a postal service.",
+   "mechanisms": [
+    "norm-enforcement"
+   ],
+   "dimensions": [
+    "cultural"
+   ]
+  },
+  {
+   "query": "repaint every municipal bus the same shade of blue",
+   "context": "A mid-sized city with a bus fleet.",
+   "mechanisms": [
+    "norm-enforcement"
+   ],
+   "dimensions": [
+    "cultural"
+   ]
+  },
+  {
+   "query": "rename the national football stadium after a sponsor",
+   "context": "A country with a national stadium.",
+   "mechanisms": [
+    "norm-enforcement"
+   ],
+   "dimensions": [
+    "cultural"
+   ]
+  }
+ ]
+}
