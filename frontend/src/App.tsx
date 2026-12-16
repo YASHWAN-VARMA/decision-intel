@@ -619,15 +619,17 @@ export default function App() {
             <>
               <div className="delta">
                 <div>
-                  <h3>v{prior.version}</h3>
+                  <h3>Before <span className="meta">v{prior.version} · {prior.analysis_id}</span></h3>
                   <div className="confHero">{(prior.prediction.confidence * 100).toFixed(0)}<span className="pct">%</span></div>
-                  {typeof prior.prediction.confidence_baseline === "number" && (
+                  {typeof prior.prediction.confidence_baseline === "number" ? (
                     <p className="baseLine">baseline {(prior.prediction.confidence_baseline * 100).toFixed(0)}% with no comparable case</p>
+                  ) : (
+                    <p className="baseLine">recorded before the baseline existed</p>
                   )}
                   <p>{prior.prediction.behavioural_response}</p>
                 </div>
                 <div>
-                  <h3>v{latest.version}</h3>
+                  <h3>After <span className="meta">v{latest.version} · {latest.analysis_id}</span></h3>
                   <div className="confHero">{(latest.prediction.confidence * 100).toFixed(0)}<span className="pct">%</span></div>
                   {typeof latest.prediction.confidence_baseline === "number" && (
                     <p className="baseLine">baseline {(latest.prediction.confidence_baseline * 100).toFixed(0)}% with no comparable case</p>
