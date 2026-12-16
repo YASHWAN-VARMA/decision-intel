@@ -272,6 +272,26 @@ self-hosted instance only; a cloud instance already has them. `/api/health` repo
 base URL and whether a key is in use (never the key itself), so a misconfigured cloud URL is visible on the
 first request instead of surfacing as an empty memory panel.
 
+## Answering in Band
+
+The hackathon requires the agent to live in Band, so `scripts/band_agent.py` connects one there. It uses
+Band's no-model LangGraph pattern: a single node replies through the `band_send_message` room tool, so no
+model provider key is needed inside the agent. That node strips the leading @mention, forwards the question to
+this app's memory-chat endpoint, and posts back the answer with the memory ids it cited, or a readable sentence
+when the backend is not running.
+
+```bash
+# register a remote agent at app.band.ai (Agents -> Connect remote agent), then put its ID and key in
+# agent_config.yaml next to the script; that file is gitignored and the key never enters the repo
+uv run --with-requirements requirements-band.txt scripts/band_agent.py
+
+# the same backend call without Band, to check the path this script uses
+python scripts/band_agent.py --ask "what do we know about the four-day week?"
+```
+
+The backend URL comes from `PRAXIS_BACKEND_URL` (default `http://127.0.0.1:8010`). Band's SDK is imported only
+on the Band path, so `--ask` runs in the app's own environment with nothing extra installed.
+
 ## Who else this is for
 
 The engine is not specific to government. The same four panels answer a founder's version of the question, on

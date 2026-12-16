@@ -1,0 +1,4 @@
+# Only the Band agent needs these; the app itself never imports them.
+# Pinned to the versions in Band's own quickstart. Unverified here: the SDK is not installable in
+# this build environment, so these are the documented pins, not versions this repo has run.
+band-sdk[langgraph]==9.3.0
