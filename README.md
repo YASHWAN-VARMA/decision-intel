@@ -246,6 +246,31 @@ self-hosted instance only; a cloud instance already has them. `/api/health` repo
 base URL and whether a key is in use (never the key itself), so a misconfigured cloud URL is visible on the
 first request instead of surfacing as an empty memory panel.
 
+## Who else this is for
+
+The engine is not specific to government. The same four panels answer a founder's version of the question, on
+the same case base with a startup pack added: launch a connected kitchen device on a $30 a month subscription
+with the hardware included, or sell it outright at $299. Retrieval returned the Quibi subscription post-mortem,
+Segway's launch and ClassPass's repricing; confidence came out at 37% from the same nine components, and the
+impact panel named the consumer base, existing device owners and the manufacturing partner as the affected
+groups. No component was changed for this domain. The startup cases are twelve documented failures and pivots
+(Quibi, Juicero, MoviePass, Zume, WeWork, Vine, Google+, Segway, Friendster, Qwikster, ClassPass) with sources
+and years, in the same file as the rest.
+
+## Phrasing stability, measured
+
+The same decision, worded two ways, everything else identical:
+
+| Wording | Confidence | Cases retrieved |
+|---|---|---|
+| "Introduce a statutory four-day working week at full pay for all employees" | 0.59 | France 35-hour week, Iceland shorter-week trials, South Korea 52-hour week |
+| "Cut standard working hours to 32 per week without reducing pay" | 0.51 | the same three cases |
+
+Case overlap was 3 of 3, and every stage was ok on both runs. The confidence moved 8 points on wording alone,
+which is real and worth stating plainly: the number is sensitive to how the decision is phrased, mostly through
+which claims the understand stage labels verified or inference. Retrieval was stable; the score was not
+perfectly so. Treat a difference of under ten points between two runs as within phrasing noise.
+
 ## Honest status
 
 - Working: case base, hybrid retrieval, three-call pipeline, revisions with memory attribution, Hindsight
