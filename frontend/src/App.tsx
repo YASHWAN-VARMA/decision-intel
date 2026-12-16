@@ -159,11 +159,21 @@ export default function App() {
           {latest && (
             <>
               <p className="summary">{latest.situation.summary}</p>
-              <div className="conf">confidence {(latest.prediction.confidence * 100).toFixed(0)}% · {latest.prediction.confidence_note}</div>
+              <div className="conf">confidence {(latest.prediction.confidence * 100).toFixed(0)}%</div>
+              {(() => {
+                const note = latest.prediction.confidence_note ?? "";
+                const reading = note.includes("Model's own reading:")
+                  ? note.split("Model's own reading:")[1].trim()
+                  : note;
+                return reading ? <p className="meta reading">Model's own reading: {reading}</p> : null;
+              })()}
               {latest.prediction.confidence_components && (
                 <div className="meta comps">
                   {Object.entries(latest.prediction.confidence_components).map(([k, v]) => (
-                    <span key={k} className="comp">{k.replace(/_/g, " ")} {Number(v).toFixed(2)}</span>
+                    <span key={k} className="comp">
+                      <span className="comp-label">{k.replace(/_/g, " ")}</span>
+                      <span className="comp-value">{Number(v).toFixed(2)}</span>
+                    </span>
                   ))}
                 </div>
               )}
