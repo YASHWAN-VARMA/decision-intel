@@ -215,6 +215,16 @@ export default function App() {
   };
 
   const replayMode = !!(latest?.recorded);
+
+  // the ablation: the same scenario and constraint, with the banks switched off
+  const memoryOff = (versions as any[]).find((v) => v.ablation === "memory-off") || null;
+  const memoryOn = (versions as any[]).filter((v) => !v.ablation && v.version > 1).slice(-1)[0]
+    || (versions as any[]).filter((v) => !v.ablation).slice(-1)[0] || null;
+  const firstSentence = (t: string) => {
+    const clean = String(t || "").trim();
+    const cut = clean.indexOf(". ");
+    return cut > 40 ? clean.slice(0, cut + 1) : clean;
+  };
   const canRun = title.trim().length > 2 && decision.trim().length > 2 && context.trim().length > 2;
 
   async function run() {
@@ -285,6 +295,38 @@ export default function App() {
       {error && <div className="banner error">{error}</div>}
 
       <div className="grid">
+        {memoryOn && memoryOff && (
+          <section className="panel ablPanel">
+            <h2>Memory on, memory off</h2>
+            <p className="ablSentence">
+              Same scenario, same constraint, same model. With memory the answer cites{" "}
+              {memoryOn.memory_refs.length} memories and holds at {(memoryOn.prediction.confidence * 100).toFixed(0)}%;
+              with every bank switched off it cites nothing and falls to{" "}
+              {(memoryOff.prediction.confidence * 100).toFixed(0)}%.
+            </p>
+            <div className="ablGrid">
+              <div className="ablCol">
+                <h3>Memory on</h3>
+                <div className="confHero">{(memoryOn.prediction.confidence * 100).toFixed(0)}<span className="pct">%</span></div>
+                <p className="meta">{memoryOn.memory_refs.length} memories cited · {memoryOn.cases.length} cases matched · {(memoryOn.revision?.memory_attributions || []).length} credited with the change</p>
+                <p className="ablQuote">{firstSentence(memoryOn.prediction.behavioural_response)}</p>
+              </div>
+              <div className="ablCol">
+                <h3>Memory off</h3>
+                <div className="confHero">{(memoryOff.prediction.confidence * 100).toFixed(0)}<span className="pct">%</span></div>
+                <p className="meta">{memoryOff.memory_refs.length} memories cited · {memoryOff.cases.length} cases matched · {(memoryOff.revision?.memory_attributions || []).length} credited with the change</p>
+                <p className="ablQuote">{firstSentence(memoryOff.prediction.behavioural_response)}</p>
+              </div>
+            </div>
+            <p className="ablConfig">
+              Memory on: the case, lesson and scenario banks were queried, {memoryOn.cases.length} cases retrieved,
+              confidence computed from the same nine components. Memory off: no bank was queried at all and no case
+              was retrieved; the run is stored with ablation "memory-off" so it is never counted as a normal version.
+              Both runs used the same model, the same prompt shape and the same constraint.
+            </p>
+          </section>
+        )}
+
         <section className="panel">
           <h2>1 · Workspace</h2>
           <label>Scenario<input value={title} onChange={(e) => setTitle(e.target.value)} /></label>

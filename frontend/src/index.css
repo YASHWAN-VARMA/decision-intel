@@ -310,3 +310,12 @@ p, li, td, .meta, .summary, .status { overflow-wrap: anywhere; }
 .memList { margin-top: 12px; }
 .memItem { font-size: 12px; line-height: 1.5; color: var(--text); margin: 0 0 8px; padding-left: 9px; border-left: 2px solid var(--line-2); }
 .memItem .meta { display: block; font-size: 10px; }
+
+/* the ablation: two equal columns, so nobody reads one side as handicapped */
+.ablPanel { border-color: rgba(245, 245, 245, 0.28); }
+.ablSentence { font-size: 13.5px; line-height: 1.55; color: var(--text); margin: 4px 0 12px; }
+.ablGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ablCol { border: 1px solid var(--line-2); border-radius: var(--radius-inner); padding: 14px 16px; background: var(--surface-2); min-width: 0; }
+.ablCol h3 { margin-top: 0; }
+.ablQuote { font-size: 12.5px; line-height: 1.5; color: var(--muted); font-style: italic; margin: 6px 0 0; }
+.ablConfig { font-size: 11px; line-height: 1.5; color: rgba(194, 194, 194, 0.75); margin: 12px 0 0; }
