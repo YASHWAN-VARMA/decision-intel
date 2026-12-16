@@ -330,12 +330,18 @@ export default function App() {
               <div className="ablCol">
                 <h3>Memory on</h3>
                 <div className="confHero">{(memoryOn.prediction.confidence * 100).toFixed(0)}<span className="pct">%</span></div>
+                {typeof memoryOn.prediction.confidence_baseline === "number" && (
+                  <p className="baseLine">baseline {(memoryOn.prediction.confidence_baseline * 100).toFixed(0)}%</p>
+                )}
                 <p className="meta">{memoryOn.memory_refs.length} memories cited · {memoryOn.cases.length} cases matched · {(memoryOn.revision?.memory_attributions || []).length} credited with the change</p>
                 <p className="ablQuote">{firstSentence(memoryOn.prediction.behavioural_response)}</p>
               </div>
               <div className="ablCol">
                 <h3>Memory off</h3>
                 <div className="confHero">{(memoryOff.prediction.confidence * 100).toFixed(0)}<span className="pct">%</span></div>
+                {typeof memoryOff.prediction.confidence_baseline === "number" && (
+                  <p className="baseLine">baseline {(memoryOff.prediction.confidence_baseline * 100).toFixed(0)}%</p>
+                )}
                 <p className="meta">{memoryOff.memory_refs.length} memories cited · {memoryOff.cases.length} cases matched · {(memoryOff.revision?.memory_attributions || []).length} credited with the change</p>
                 <p className="ablQuote">{firstSentence(memoryOff.prediction.behavioural_response)}</p>
               </div>
@@ -608,11 +614,17 @@ export default function App() {
                 <div>
                   <h3>v{prior.version}</h3>
                   <div className="confHero">{(prior.prediction.confidence * 100).toFixed(0)}<span className="pct">%</span></div>
+                  {typeof prior.prediction.confidence_baseline === "number" && (
+                    <p className="baseLine">baseline {(prior.prediction.confidence_baseline * 100).toFixed(0)}% with no comparable case</p>
+                  )}
                   <p>{prior.prediction.behavioural_response}</p>
                 </div>
                 <div>
                   <h3>v{latest.version}</h3>
                   <div className="confHero">{(latest.prediction.confidence * 100).toFixed(0)}<span className="pct">%</span></div>
+                  {typeof latest.prediction.confidence_baseline === "number" && (
+                    <p className="baseLine">baseline {(latest.prediction.confidence_baseline * 100).toFixed(0)}% with no comparable case</p>
+                  )}
                   <p>{latest.prediction.behavioural_response}</p>
                 </div>
               </div>

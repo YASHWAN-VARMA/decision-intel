@@ -19,10 +19,12 @@ comparison below is the same scenario and the same constraint run twice, with on
 | Banks queried | case, lesson and scenario banks | none at all |
 | Cases retrieved | 3 | 0 |
 | Memories cited | 8 | 0 |
-| Confidence | 48% | 24% |
+| Confidence | 65% | 32% |
 | Credited with the change | 2 memories | none |
 
-Same model, same prompt shape, same constraint; the memory-off run is stored with `ablation: "memory-off"`
+Confidence figures here were recomputed under the final scorer (see the calibration section), and both sides were
+re-run with it rather than rescaled by hand; the memory-off side scores exactly its own baseline, which is what a
+run with no comparable case should do. Same model, same prompt shape, same constraint; the memory-off run is stored with `ablation: "memory-off"`
 so it can never be counted as a normal version. The answer changes too: with memory it names the precedents
 and the case that disagrees on direction, without it produces generic actor-level reasoning with nothing to
 check it against. That is the whole argument for the memory layer, and it takes one query to reproduce:
