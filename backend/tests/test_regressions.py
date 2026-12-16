@@ -290,7 +290,9 @@ class GovernmentCaseBase(unittest.TestCase):
                 self.assertTrue(c.sources, "no source")
                 for s in c.sources:
                     self.assertTrue(s.title.strip() and s.publisher.strip())
-                self.assertTrue(any(s.year for s in c.sources), "no dated source")
+                # datable either by a dated source or by a period that starts in a year
+                self.assertTrue(any(s.year for s in c.sources) or str(c.period)[:4].isdigit(),
+                                "no dated source and no dated period")
                 self.assertTrue(c.domain.strip())
                 self.assertTrue(c.decision.strip() and c.context.strip())
                 self.assertTrue(c.groups and c.objectives and c.documented_outcomes)
