@@ -7,6 +7,28 @@ documented cases that share its causal mechanism, says which parts of the compar
 not, and predicts what each affected group is likely to do. Memory is the spine: every analysis is retrieved
 memory plus new evidence, and the evolution view names the exact memory that moved the call.
 
+## See it without a key
+
+```bash
+git clone https://github.com/YASHWAN-VARMA/decision-intel.git
+cd decision-intel && git checkout feat/praxis-app-v2
+./scripts/demo.sh
+```
+
+One command, no key, no signup, no node: it creates a virtual environment, installs `requirements.txt`,
+seeds the recorded two-version analysis, starts the app on the development memory adapter, stores two notes
+so the memory panel has something in it, and prints the URL. The recorded run is real output from an earlier
+live run of this pipeline, and every screen carrying it says so.
+
+![The four panels and the memory panel, side by side](docs/screenshots/00-full-page.png)
+
+| | |
+|---|---|
+| ![Workspace](docs/screenshots/01-workspace.png) | ![Evidence and cases](docs/screenshots/02-evidence.png) |
+| ![Prediction evolution](docs/screenshots/03-evolution.png) | ![Outcome and memory](docs/screenshots/04-outcome-and-memory.png) |
+
+A live run with your own key is the next section.
+
 ## What is actually implemented
 
 - **Curated case base** — 59 documented decisions with sources, documented outcomes, success and failure
