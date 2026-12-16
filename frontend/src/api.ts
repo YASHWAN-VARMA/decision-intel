@@ -58,4 +58,11 @@ export const api = {
     call<{ outcome_id: string; memory_id: string | null; learned: boolean; note: string }>(
       `/api/scenarios/${id}/outcome`, { method: "POST", body: JSON.stringify(body) }),
   outcomes: (id: string) => call<any[]>(`/api/scenarios/${id}/outcomes`),
+  memoryNote: (text: string, session_id: string) =>
+    call<{ stored: boolean; recorded_at: string; document_id: string; session_id: string }>("/api/memory/note",
+      { method: "POST", body: JSON.stringify({ text, session_id }) }),
+  memoryNotes: () => call<{ count: number; notes: { memory_id: string; text: string; recorded_at: string; session_id: string }[] }>("/api/memory/notes"),
+  memoryAsk: (question: string) =>
+    call<{ answer: string | null; refs: any[]; note?: string; latency_ms?: number; provider?: string }>(
+      "/api/memory/ask", { method: "POST", body: JSON.stringify({ question }) }),
 };

@@ -38,6 +38,26 @@ export default function App() {
   const [outcomeSource, setOutcomeSource] = useState("");
   const [outcomeVerified, setOutcomeVerified] = useState(true);
   const [outcomes, setOutcomes] = useState<any[]>([]);
+  // a retrieved lesson points at the outcome it was learned from, which may belong to another
+  // scenario: fetch those once so the card can name the outcome, its date and its source
+  const [lessonOutcomes, setLessonOutcomes] = useState<Record<string, any>>({});
+  // memory chat: one sentence in, one receipt back, one question answered from memory
+  const [noteText, setNoteText] = useState("");
+  const [noteReceipt, setNoteReceipt] = useState<string | null>(null);
+  const [noteError, setNoteError] = useState<string | null>(null);
+  const [noteBusy, setNoteBusy] = useState(false);
+  // one id per browser session: the bank is persistent, the label just says when it was said
+  const [sessionId] = useState(() => {
+    const key = "praxis-session";
+    let v = localStorage.getItem(key);
+    if (!v) { v = `s-${Math.random().toString(36).slice(2, 8)}`; localStorage.setItem(key, v); }
+    return v;
+  });
+  const [storedNotes, setStoredNotes] = useState<any[]>([]);
+  const [question, setQuestion] = useState("");
+  const [answer, setAnswer] = useState<any>(null);
+  const [askError, setAskError] = useState<string | null>(null);
+  const [askBusy, setAskBusy] = useState(false);
   const [title, setTitle] = useState("");
   const [decision, setDecision] = useState("");
   const [context, setContext] = useState("");
@@ -72,6 +92,28 @@ export default function App() {
     const t = setInterval(() => setNow(Date.now()), 200);
     return () => clearInterval(t);
   }, [busy]);
+
+  useEffect(() => {
+    const wanted = new Set<string>();
+    const refs = [...(latest?.memory_refs || []), ...((latest?.revision?.memory_attributions as any[]) || [])];
+    for (const m of refs as any[]) {
+      const md = m?.metadata || {};
+      if (md.outcome_id && md.scenario_id && !lessonOutcomes[md.outcome_id]) wanted.add(md.scenario_id);
+    }
+    if (wanted.size === 0) return;
+    let cancelled = false;
+    (async () => {
+      const found: Record<string, any> = {};
+      for (const sid of wanted) {
+        try {
+          const list = await api.outcomes(sid);
+          for (const o of list as any[]) found[o.outcome_id || o.id] = o;
+        } catch { /* provenance is a nicety; a missing fetch just hides the line */ }
+      }
+      if (!cancelled && Object.keys(found).length) setLessonOutcomes((prev) => ({ ...prev, ...found }));
+    })();
+    return () => { cancelled = true; };
+  }, [latest?.analysis_id]);
 
   // the pipeline reports every stage when the run returns; the rows appear in
   // order with their real status and timing rather than all at once
@@ -124,6 +166,54 @@ export default function App() {
   }, []);
 
   // a recorded run is a replay: it must not start a live run from the demo machine
+  const remember = async () => {
+    const text = noteText.trim();
+    if (text.length < 3) return;
+    setNoteBusy(true); setNoteError(null); setNoteReceipt(null);
+    try {
+      const r = await api.memoryNote(text, sessionId);
+      const when = new Date(r.recorded_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      setNoteReceipt(`remembered at ${when} · ${r.session_id}`);
+      setNoteText("");
+      api.memoryNotes().then((d) => setStoredNotes(d.notes)).catch(() => {});
+    } catch (e: any) {
+      setNoteError(String(e?.message || e).slice(0, 240));
+    } finally { setNoteBusy(false); }
+  };
+
+  const ask = async () => {
+    const q = question.trim();
+    if (q.length < 3) return;
+    setAskBusy(true); setAskError(null); setAnswer(null);
+    try {
+      setAnswer(await api.memoryAsk(q));
+    } catch (e: any) {
+      setAskError(String(e?.message || e).slice(0, 240));
+    } finally { setAskBusy(false); }
+  };
+
+  // the bank is persistent, so show it: everything stored, oldest first, with its time and session
+  useEffect(() => { api.memoryNotes().then((d) => setStoredNotes(d.notes)).catch(() => {}); }, []);
+
+  // "memory is the star" has to be visible: a lesson names the outcome it was learned from
+  // attributions do not carry metadata; the same memory does in the retrieved list, so look it up there
+  const metaById: Record<string, any> = {};
+  for (const r of (latest?.memory_refs || []) as any[]) metaById[r.memory_id] = r.metadata || {};
+
+  const provenanceLine = (m: any): string | null => {
+    const md = m?.metadata || metaById[m?.memory_id] || {};
+    if (!md.outcome_id) return null;
+    if (String(md.verified) !== "true" && String(md.verified) !== "1") return null;
+    const o = lessonOutcomes[md.outcome_id];
+    const source = o?.source || m?.source || md.source || "a source you recorded";
+    const when = o?.created_at
+      ? new Date(o.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "long" })
+      : null;
+    const text = String(o?.outcome || m?.text || "").split(" | ")[0].split(". ")[0].replace(/\.$/, "");
+    if (!text) return null;
+    return `Learned from the outcome you recorded${when ? ` on ${when}` : ""} (${source}): ${text}. This is why the prediction moved.`;
+  };
+
   const replayMode = !!(latest?.recorded);
   const canRun = title.trim().length > 2 && decision.trim().length > 2 && context.trim().length > 2;
 
@@ -470,6 +560,7 @@ export default function App() {
                 <div key={m.memory_id} className="memory">
                   <p className="memSource">{m.source || "no source recorded"}</p>
                   <p className="memText">{m.text}</p>
+                  {provenanceLine(m) && <p className="memProvenance">{provenanceLine(m)}</p>}
                   <div className="memFoot">
                     <span className="meta">changed: {m.changed.join(", ") || "—"}</span>
                     <code className="memId">{m.memory_id}</code>
@@ -481,6 +572,7 @@ export default function App() {
                 <div key={m.memory_id} className="memory small">
                   <p className="memSource">{m.source || "no source recorded"}</p>
                   <p className="memText">{m.text}</p>
+                  {provenanceLine(m) && <p className="memProvenance">{provenanceLine(m)}</p>}
                   <div className="memFoot">
                     <span className="meta">{m.backend} · {m.kind} · {m.score.toFixed(2)}</span>
                     <code className="memId">{m.memory_id}</code>
@@ -526,6 +618,57 @@ export default function App() {
                     source: {o.source} · {o.verified ? "verified" : "unverified"}
                     {o.memory_id ? <> · memory <code className="memId">{o.memory_id}</code></> : null}
                   </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+
+        <section className="panel">
+          <h2>5 · Memory, on demand</h2>
+          <p className="hint">Anything you tell Praxis here is stored as a memory the moment you send it, and later answers are recalled from it. Storage costs no model call; only the answer does.</p>
+          <label>Tell it something about your situation
+            <textarea rows={2} value={noteText} onChange={(e) => setNoteText(e.target.value)}
+              placeholder="A fact or a condition: a budget ceiling, a deadline, a political constraint" />
+          </label>
+          <button onClick={remember} disabled={noteBusy || noteText.trim().length < 3}>
+            {noteBusy ? "Storing…" : "Remember this"}
+          </button>
+          {noteReceipt && <p className="receipt">{noteReceipt}</p>}
+          {storedNotes.length > 0 && (
+            <div className="memList">
+              <h3>What I remember <span className="meta">· {storedNotes.length} stored, oldest first</span></h3>
+              {storedNotes.map((n) => (
+                <p key={n.memory_id} className="memItem">
+                  <span className="meta">{new Date(n.recorded_at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} · {n.session_id}</span>
+                  {n.text}
+                </p>
+              ))}
+            </div>
+          )}
+          {noteError && <p className="receipt bad">not stored: {noteError}</p>}
+
+          <label>Ask what it knows
+            <input value={question} onChange={(e) => setQuestion(e.target.value)}
+              placeholder="What do we know that bears on this decision?" />
+          </label>
+          <button onClick={ask} disabled={askBusy || question.trim().length < 3}>
+            {askBusy ? "Recalling…" : "Answer from memory"}
+          </button>
+          {askError && <p className="receipt bad">{askError}</p>}
+          {answer && (
+            <div className="answer">
+              {answer.answer ? <p>{answer.answer}</p> : <p className="hint">{answer.note}</p>}
+              {answer.refs?.length > 0 && (
+                <div className="memFoot">
+                  <span className="meta">from {answer.refs.length} memories{answer.latency_ms ? ` · ${(answer.latency_ms / 1000).toFixed(1)}s` : ""}</span>
+                </div>
+              )}
+              {answer.refs?.slice(0, 4).map((r: any) => (
+                <div key={r.memory_id} className="memory small">
+                  <p className="memSource">{r.source || "no source recorded"}</p>
+                  <p className="memText">{String(r.text).slice(0, 240)}</p>
+                  <div className="memFoot"><code className="memId">{r.memory_id}</code></div>
                 </div>
               ))}
             </div>

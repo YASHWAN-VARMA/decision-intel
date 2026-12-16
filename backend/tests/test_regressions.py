@@ -386,3 +386,48 @@ class CaseSupportDefinition(unittest.TestCase):
     def test_case_support_stays_zero_when_mechanisms_do_not_overlap(self):
         components, _ = self._score(_mechs(["unrelated-slug"]))
         self.assertEqual(components["case_support"], 0.0)
+
+
+class MemoryAnswerRefusal(unittest.TestCase):
+    """A question with nothing recalled must say so, never let the model fill the gap."""
+
+    def test_nothing_recalled_means_no_invented_fact(self):
+        from app.main import answer_from_memory
+        calls = []
+        out = answer_from_memory("What is the budget ceiling?", [], lambda **k: calls.append(k))
+        self.assertIsNotNone(out)
+        self.assertIsNone(out["answer"])
+        self.assertIn("nothing stored", out["note"])
+        self.assertEqual(calls, [], "the model must not be called when nothing was recalled")
+
+    def test_recalled_memory_goes_to_the_model(self):
+        from app.main import answer_from_memory
+        self.assertIsNone(answer_from_memory("What is the ceiling?", [object()], None))
+
+
+class OutcomesAreAppendOnly(unittest.TestCase):
+    """A verified outcome with its source is evidence: it cannot be rewritten or deleted."""
+
+    def test_a_recorded_outcome_cannot_be_rewritten_or_deleted(self):
+        import sqlite3
+        import tempfile
+        from pathlib import Path
+        from app.store import Store
+
+        with tempfile.TemporaryDirectory() as tmp:
+            store = Store(path=str(Path(tmp) / "t.sqlite"))
+            scenario_id = store.create_scenario("A four-day week", "Introduce it", "context").scenario_id
+            first = store.record_outcome(scenario_id, "an-1", "Output held in services.", True, "Ministry review, 2026")
+            second = store.record_outcome(scenario_id, "an-1", "Two plants added overtime.", True, "Plant audit, 2026")
+            self.assertNotEqual(first, second, "a second record appends, it does not overwrite")
+            rows = {r["id"]: r for r in store.list_outcomes(scenario_id)}
+            self.assertEqual(rows[first]["outcome"], "Output held in services.")
+            conn = sqlite3.connect(str(Path(tmp) / "t.sqlite"))
+            with self.assertRaises(sqlite3.IntegrityError):
+                conn.execute("UPDATE outcomes SET outcome = 'rewritten' WHERE id = ?", (first,))
+            with self.assertRaises(sqlite3.IntegrityError):
+                conn.execute("DELETE FROM outcomes WHERE id = ?", (first,))
+            conn.close()
+            # the memory link is the one column that may still be set
+            store.attach_outcome_memory(first, "outcome:out-test")
+            self.assertEqual({r["id"]: r for r in store.list_outcomes(scenario_id)}[first]["memory_id"], "outcome:out-test")

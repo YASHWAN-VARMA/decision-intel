@@ -67,10 +67,9 @@ h1::before {
 
 /* ── layout ─────────────────────────────────────────────────────────────── */
 /* columns flow independently, so a tall panel never leaves an empty gutter beside it */
-.grid { column-count: 3; column-gap: 16px; margin-top: 20px; }
+.grid { column-count: 2; column-gap: 18px; margin-top: 20px; }
 .grid > .panel { break-inside: avoid; width: 100%; display: inline-block; margin: 0 0 16px; }
-@media (max-width: 1240px) { .grid { column-count: 2; } }
-@media (max-width: 820px) { .grid { column-count: 1; } }
+@media (max-width: 900px) { .grid { column-count: 1; } }
 .panel {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 20px 22px; min-width: 0; overflow-wrap: anywhere; align-self: start;
@@ -253,6 +252,11 @@ details.case .comps { margin-top: 12px; }
   max-width: 100%; word-break: normal; overflow-wrap: normal;
 }
 .memory.small .memText { font-size: 12px; }
+/* provenance of a lesson: the outcome it was learned from, on the card itself */
+.memProvenance {
+  font-size: 12px; line-height: 1.5; color: var(--text); margin: 6px 0 0;
+  border-left: 2px solid rgba(110, 231, 183, 0.55); padding-left: 9px;
+}
 /* any id in a footer is one token, even outside the memory cards */
 .memFoot code, .recordedOutcome code { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 
@@ -297,3 +301,12 @@ p, li, td, .meta, .summary, .status { overflow-wrap: anywhere; }
   .confBig { font-size: 42px; }
   .panel { padding: 16px; }
 }
+
+/* memory chat receipts */
+.receipt { font-size: 12px; color: var(--good); margin: 8px 0 0; }
+.receipt.bad { color: var(--bad); }
+.answer { margin-top: 10px; }
+.answer > p { font-size: 13px; line-height: 1.55; color: var(--text); margin: 0 0 8px; }
+.memList { margin-top: 12px; }
+.memItem { font-size: 12px; line-height: 1.5; color: var(--text); margin: 0 0 8px; padding-left: 9px; border-left: 2px solid var(--line-2); }
+.memItem .meta { display: block; font-size: 10px; }

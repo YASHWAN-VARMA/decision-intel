@@ -200,6 +200,32 @@ class LLM:
             return parsed, result
         raise last_error or LLMError("no provider could serve this stage")
 
+    async def text(self, *, stage: str, system: str, user: str, temperature: float = 0.2,
+                   max_tokens: int = 700, budget_s: float | None = None) -> tuple[str, LLMResult]:
+        """One plain-text answer, on the same pacing and retry path as the JSON calls."""
+        started = time.perf_counter()
+        budget = budget_s if budget_s is not None else STAGE_BUDGET_S
+        last_error: LLMError | None = None
+        for index, route in enumerate(self.routes):
+            deadline = time.perf_counter() + budget
+            try:
+                model = await self.resolve_model(route)
+                content, retries = await self._complete(route, model, system, user, temperature, max_tokens, deadline)
+            except LLMRateLimited as exc:
+                last_error = exc
+                if index + 1 < len(self.routes):
+                    continue
+                raise
+            except LLMError as exc:
+                if "provider error 5" in str(exc) and index + 1 < len(self.routes):
+                    last_error = exc
+                    continue
+                raise
+            return content, LLMResult(model=model, provider=route["provider"],
+                                      latency_ms=int((time.perf_counter() - started) * 1000),
+                                      retries=retries, fell_back=index > 0, raw=content[:2000])
+        raise last_error or LLMError("no provider could serve this stage")
+
     async def _json_on(self, route: dict, *, stage: str, system: str, user: str, schema: Type[T],
                        temperature: float, max_tokens: int, deadline: float, fell_back: bool) -> tuple[T, LLMResult]:
         model = await self.resolve_model(route)

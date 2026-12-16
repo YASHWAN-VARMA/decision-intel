@@ -167,6 +167,14 @@ class HindsightBackend:
         items = data.get("items") or data.get("memories") or []
         return [str(i.get("id")) for i in items if str(i.get("document_id")) == document_id and i.get("id")]
 
+    async def amemories(self, *, bank_id: str, limit: int = 100) -> list[dict]:
+        """The stored memories themselves, newest first as the service returns them. Read-only."""
+        resp = await self._client_for_loop().get(f"/v1/default/banks/{bank_id}/memories/list?limit={limit}")
+        if resp.status_code >= 400:
+            raise MemoryUnavailable(f"list failed: {resp.status_code}")
+        data = resp.json()
+        return list(data.get("items") or data.get("memories") or [])
+
     async def abank_is_empty(self, bank_id: str) -> bool | None:
         """True when the bank holds no memories, False when it holds some, None when we could not
         tell. Callers use this to catch a store that lost its data while a local log still claims

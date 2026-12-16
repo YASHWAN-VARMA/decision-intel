@@ -117,9 +117,23 @@ class Store:
             if "memory_id" not in columns:
                 conn.execute("ALTER TABLE outcomes ADD COLUMN memory_id TEXT DEFAULT ''")
 
+    def _ensure_outcome_guards(self) -> None:
+        """A verified outcome with its source is evidence: the database refuses to rewrite or drop it.
+
+        The only column that may change after insert is the memory link, which records where the
+        lesson was stored. Predictions and lessons name the exact outcome id they learned from.
+        """
+        self._ensure_outcome_memory_column()
+        with self._conn() as conn:
+            conn.execute("CREATE TRIGGER IF NOT EXISTS outcomes_no_rewrite "
+                         "BEFORE UPDATE OF outcome, verified, source ON outcomes "
+                         "BEGIN SELECT RAISE(ABORT, 'recorded outcomes are append-only'); END")
+            conn.execute("CREATE TRIGGER IF NOT EXISTS outcomes_no_delete BEFORE DELETE ON outcomes "
+                         "BEGIN SELECT RAISE(ABORT, 'recorded outcomes are append-only'); END")
+
     def record_outcome(self, scenario_id: str, analysis_id: str, outcome: str, verified: bool, source: str | None,
                        observed_at: str | None = None) -> str:
-        self._ensure_outcome_memory_column()
+        self._ensure_outcome_guards()
         outcome_id = f"out-{uuid.uuid4().hex[:8]}"
         with self._conn() as conn:
             conn.execute(
