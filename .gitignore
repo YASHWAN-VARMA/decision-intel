@@ -1,0 +1,7 @@
+GROQ_API_KEY=<redacted>
+.venv/
+__pycache__/
+node_modules/
+*.db
+.env
+frontend/dist/
