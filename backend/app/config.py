@@ -1,0 +1,62 @@
+"""Runtime configuration. Secrets come from the environment only, never from code."""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+BACKEND_DIR = Path(__file__).resolve().parents[1]
+PROJECT_DIR = BACKEND_DIR.parent
+DATA_DIR = BACKEND_DIR / "data"
+DATA_DIR.mkdir(exist_ok=True)
+
+load_dotenv(PROJECT_DIR / ".env")
+load_dotenv(BACKEND_DIR / ".env")
+
+
+def _env(name: str, default: str = "") -> str:
+    return os.getenv(name, default).strip()
+
+
+class Settings:
+    # --- LLM (app reasoning) ---
+    llm_provider: str = _env("LLM_PROVIDER", "groq")
+    groq_api_key: str = _env("GROQ_API_KEY")
+    llm_model: str = _env("LLM_MODEL", "openai/gpt-oss-20b")  # resolved at startup from the provider's model list
+    gemini_api_key: str = _env("GEMINI_API_KEY")
+    llm_base_url: str = _env("LLM_BASE_URL", "")
+    llm_timeout_s: float = float(_env("LLM_TIMEOUT_S", "90"))
+
+    # --- Hindsight (persistent memory) ---
+    hindsight_base_url: str = _env("HINDSIGHT_BASE_URL", "http://127.0.0.1:8888")
+    hindsight_bank_prefix: str = _env("HINDSIGHT_BANK_PREFIX", "decision-intel")
+    hindsight_timeout_s: float = float(_env("HINDSIGHT_TIMEOUT_S", "120"))
+    # "hindsight" (real server) or "dev" (clearly labelled local fallback, never claimed as Hindsight)
+    memory_backend: str = _env("MEMORY_BACKEND", "hindsight")
+
+    # --- app ---
+    db_path: Path = Path(_env("DB_PATH", str(DATA_DIR / "decision_intel.db")))
+    cors_origins: list[str] = [
+        o.strip() for o in _env("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",") if o.strip()
+    ]
+    case_file: Path = Path(_env("CASE_FILE", str(BACKEND_DIR / "app" / "dataset" / "cases.jsonl")))
+
+    @property
+    def provider_base_url(self) -> str:
+        if self.llm_base_url:
+            return self.llm_base_url
+        if self.llm_provider == "gemini":
+            return "https://generativelanguage.googleapis.com/v1beta/openai"
+        return "https://api.groq.com/openai/v1"
+
+    @property
+    def llm_key(self) -> str:
+        return self.gemini_api_key if self.llm_provider == "gemini" else self.groq_api_key
+
+    @property
+    def llm_configured(self) -> bool:
+        return bool(self.llm_key)
+
+
+settings = Settings()

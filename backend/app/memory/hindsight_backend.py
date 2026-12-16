@@ -1,0 +1,140 @@
+"""Hindsight backend, over its documented REST API.
+
+Endpoints (verified against a running 1.3.2 server):
+  POST /v1/default/banks/{bank}/memories            retain one or more items
+  POST /v1/default/banks/{bank}/memories/recall     multi-strategy recall
+  POST /v1/default/banks/{bank}/reflect             agentic reflection (needs a roomier model)
+  GET  /health, GET /v1/version
+The Python client is not used: its timeout handling raises "Timeout context manager should be
+used inside a task" under an async server, so the app talks to the same documented endpoints
+directly with httpx.
+"""
+from __future__ import annotations
+
+from typing import Any
+
+import httpx
+
+from ..config import settings
+from ..schemas import MemoryRef
+from .base import MemoryUnavailable
+
+
+def _to_ref(item: Any) -> MemoryRef | None:
+    if not isinstance(item, dict):
+        return None
+    text = item.get("text") or item.get("content") or item.get("memory")
+    memory_id = item.get("id") or item.get("memory_id")
+    if not text or not memory_id:
+        return None
+    scores = item.get("scores") or {}
+    score = item.get("score") or (scores.get("final") if isinstance(scores, dict) else 0) or 0.0
+    try:
+        score = float(score)
+    except (TypeError, ValueError):
+        score = 0.0
+    metadata = item.get("metadata") or {}
+    if not isinstance(metadata, dict):
+        metadata = {}
+    return MemoryRef(
+        memory_id=str(memory_id), backend="hindsight",
+        kind=str(item.get("type") or item.get("fact_type") or "memory"),
+        text=str(text), score=score,
+        source=str(metadata.get("source") or item.get("context") or ""),
+        metadata={str(k): str(v) for k, v in metadata.items()},
+    )
+
+
+class HindsightBackend:
+    name = "hindsight"
+
+    def __init__(self) -> None:
+        self._client = httpx.AsyncClient(base_url=settings.hindsight_base_url.rstrip("/"),
+                                         timeout=settings.hindsight_timeout_s)
+        self._banks: set[str] = set()
+
+    async def _post(self, path: str, payload: dict) -> dict:
+        resp = await self._client.post(path, json=payload)
+        if resp.status_code >= 400:
+            raise MemoryUnavailable(f"{path} -> {resp.status_code}: {resp.text[:300]}")
+        return resp.json()
+
+    # --- health ---
+    async def ahealth(self) -> dict:
+        try:
+            resp = await self._client.get("/health")
+            resp.raise_for_status()
+            version = (await self._client.get("/v1/version")).json()
+            return {"backend": "hindsight", "reachable": True,
+                    "version": str(version.get("api_version", ""))[:40],
+                    "base_url": settings.hindsight_base_url}
+        except Exception as exc:
+            return {"backend": "hindsight", "reachable": False, "error": str(exc)[:200],
+                    "base_url": settings.hindsight_base_url}
+
+    def health(self) -> dict:
+        try:
+            resp = httpx.get(f"{settings.hindsight_base_url.rstrip('/')}/health", timeout=5)
+            ok = resp.status_code == 200
+            version = httpx.get(f"{settings.hindsight_base_url.rstrip('/')}/v1/version", timeout=5).json()
+            return {"backend": "hindsight", "reachable": ok, "version": str(version.get("api_version", ""))[:40],
+                    "base_url": settings.hindsight_base_url}
+        except Exception as exc:
+            return {"backend": "hindsight", "reachable": False, "error": str(exc)[:200],
+                    "base_url": settings.hindsight_base_url}
+
+    # --- writes ---
+    async def aretain(self, *, bank_id: str, content: str, context: str, document_id: str | None = None,
+                      metadata: dict[str, str] | None = None, tags: list[str] | None = None,
+                      timestamp: str | None = None) -> str:
+        item: dict[str, Any] = {"content": content, "context": context}
+        if document_id:
+            item["document_id"] = document_id
+        if metadata:
+            item["metadata"] = {k: str(v) for k, v in metadata.items()}
+        if tags:
+            item["tags"] = tags
+        if timestamp:
+            item["timestamp"] = timestamp
+        try:
+            data = await self._post(f"/v1/default/banks/{bank_id}/memories", {"items": [item], "async": False})
+        except Exception as exc:
+            raise MemoryUnavailable(f"retain failed: {exc}") from exc
+        self._banks.add(bank_id)
+        return str(data.get("operation_id") or data.get("bank_id") or "retained")
+
+    def retain(self, **kwargs) -> str:
+        raise MemoryUnavailable("use aretain in async code")
+
+    # --- reads ---
+    async def arecall(self, *, bank_id: str, query: str, tags: list[str] | None = None,
+                      max_tokens: int = 3000) -> list[MemoryRef]:
+        payload: dict[str, Any] = {"query": query, "budget": "mid", "max_tokens": max_tokens}
+        if tags:
+            payload["tags"] = tags
+        try:
+            data = await self._post(f"/v1/default/banks/{bank_id}/memories/recall", payload)
+        except Exception as exc:
+            raise MemoryUnavailable(f"recall failed: {exc}") from exc
+        items = data.get("results") or data.get("memories") or []
+        return [ref for ref in (_to_ref(i) for i in items) if ref is not None]
+
+    def recall(self, *, bank_id: str, query: str, tags: list[str] | None = None,
+               max_tokens: int = 3000) -> list[MemoryRef]:
+        payload: dict[str, Any] = {"query": query, "budget": "mid", "max_tokens": max_tokens}
+        if tags:
+            payload["tags"] = tags
+        resp = httpx.post(f"{settings.hindsight_base_url.rstrip('/')}/v1/default/banks/{bank_id}/memories/recall",
+                          json=payload, timeout=settings.hindsight_timeout_s)
+        resp.raise_for_status()
+        return [ref for ref in (_to_ref(i) for i in resp.json().get("results", [])) if ref is not None]
+
+    async def areflect(self, *, bank_id: str, query: str) -> dict:
+        return await self._post(f"/v1/default/banks/{bank_id}/reflect",
+                                {"query": query, "budget": "low", "max_tokens": 700})
+
+    def reflect(self, *, bank_id: str, query: str) -> dict:
+        raise MemoryUnavailable("use areflect in async code")
+
+    async def aclose(self) -> None:
+        await self._client.aclose()

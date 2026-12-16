@@ -1,0 +1,426 @@
+"""The reasoning pipeline: six typed stages, each testable on its own.
+
+Stage order follows the spec's workflow. Deterministic work (retrieval, scoring, revision
+arithmetic, memory-id validation) stays in Python; the model does language understanding
+and synthesis only, and every stage's output is schema-checked.
+"""
+from __future__ import annotations
+
+import asyncio
+import time
+import uuid
+from datetime import datetime, timezone
+from typing import Literal
+
+from pydantic import BaseModel, Field, field_validator
+
+from .dataset.loader import case_by_id, load_cases
+from .llm import LLM, LLMError, LLMUnavailable
+from .memory import get_memory
+from .retrieval import retrieve, tokens
+from .schemas import (
+    Loose,
+    Adaptation, Analysis, CaseAnalysis, CaseMatch, ContextDifference, Decision, Dimension,
+    ImpactItem, Mechanism, MemoryAttribution, MemoryRef, NewInformation, Prediction, Revision,
+    ScenarioBranch, Situation, StageTrace,
+)
+from .store import Store
+
+SYSTEM = """You are the reasoning engine of an adaptive decision intelligence system used by analysts.
+Rules you never break:
+- Never assume the same decision produces the same outcome in different circumstances.
+- Never treat historical similarity as contextual similarity.
+- Never invent facts, sources, statistics or probabilities. If a fact is not in the material you were given, say it is unknown.
+- Label claims: verified (present in a cited source you were given), user_claim, hypothetical, hypothesis, inference.
+- Separate essential conditions from incidental ones, and say which lessons transfer and which do not.
+- Prefer qualitative likelihood over invented probabilities.
+- Be terse and concrete. No preamble, no filler. Return JSON only."""
+
+
+class UnderstandOut(Loose):
+    situation: Situation
+    decision: Decision
+    mechanisms: list[Mechanism] = Field(default_factory=list)
+    assumptions: list[str] = Field(default_factory=list)
+
+
+class TransferOut(Loose):
+    case_analyses: list[CaseAnalysis] = Field(default_factory=list)
+    differences: list[ContextDifference] = Field(default_factory=list)
+    adaptations: list[Adaptation] = Field(default_factory=list)
+
+
+class ImpactOut(Loose):
+    behavioural_response: str
+    impacts: list[ImpactItem] = Field(default_factory=list)
+    branches: list[ScenarioBranch] = Field(default_factory=list)
+    confidence: float = Field(0.5, ge=0, le=1)
+    confidence_note: str = ""
+    uncertainty_notes: list[str] = Field(default_factory=list)
+    what_would_change: list[str] = Field(default_factory=list)
+
+
+class RevisionOut(Loose):
+    @field_validator("recommendation_status", mode="before")
+    @classmethod
+    def _status(cls, value):
+        text = str(value).lower()
+        if "revers" in text or "abandon" in text or "withdraw" in text:
+            return "reversed"
+        if "adapt" in text or "modif" in text or "adjust" in text or "restructur" in text:
+            return "needs_adaptation"
+        if "hold" in text or "stand" in text or "maintain" in text or "unchanged" in text:
+            return "holds"
+        return "needs_adaptation"
+
+    @field_validator("likelihood_shifts", mode="before")
+    @classmethod
+    def _shifts(cls, value):
+        if isinstance(value, list):
+            return [item if isinstance(item, dict) else {"change": str(item)} for item in value]
+        return value
+
+    changed_assumptions: list[str] = Field(default_factory=list)
+    dereanked_cases: list[str] = Field(default_factory=list)
+    promoted_cases: list[str] = Field(default_factory=list)
+    likelihood_shifts: list[dict[str, str]] = Field(default_factory=list)
+    groups_affected_differently: list[str] = Field(default_factory=list)
+    recommendation_status: Literal["holds", "needs_adaptation", "reversed"] = "holds"
+    recommendation_note: str = ""
+    memory_attributions: list[MemoryAttribution] = Field(default_factory=list)
+    what_did_not_change: list[str] = Field(default_factory=list)
+    narrative: str = ""
+
+
+def _case_brief(case) -> str:
+    return (
+        f"[{case.case_id}] {case.title} ({case.location}, {case.period}; {case.domain}). "
+        f"Decision: {case.decision} "
+        f"Outcomes: {case.documented_outcomes[0] if case.documented_outcomes else ''} "
+        f"Worked because: {case.success_factors[0] if case.success_factors else ''} "
+        f"Failed because: {case.failure_factors[0] if case.failure_factors else ''} "
+        f"Mechanisms: {', '.join(case.mechanisms)}. "
+        f"Transfer limits: {case.contextual_limitations[0] if case.contextual_limitations else ''}. "
+        f"Evidence: {case.evidence_quality}."
+    )
+
+
+def _memory_brief(refs: list[MemoryRef]) -> str:
+    if not refs:
+        return "No prior memories were retrieved for this scenario."
+    lines = []
+    for ref in refs:
+        lines.append(f"[{ref.memory_id}] ({ref.backend}/{ref.kind}, score {ref.score:.2f}) {ref.text[:400]}")
+    return "\n".join(lines)
+
+
+class Pipeline:
+    def __init__(self, store: Store) -> None:
+        self.store = store
+        self.llm = LLM()
+        self.memory, self.memory_state = get_memory()
+        self.cases = load_cases()
+        self.bank_cases = f"{'decision-intel'}-cases"
+        self.bank_lessons = f"{'decision-intel'}-lessons"
+        self.bank_scenarios = f"{'decision-intel'}-scenarios"
+
+    # ---------- public ----------
+    async def analyse(self, scenario, new_info: list[NewInformation] | None = None,
+                      prior: Analysis | None = None) -> Analysis:
+        """Three model calls: read, transfer, predict. One more for a revision."""
+        started = time.perf_counter()
+        stages: list[StageTrace] = []
+        version = (prior.version + 1) if prior else 1
+        new_info = new_info or []
+        extra = "\n".join(f"NEW INFORMATION ({n.label.value}): {n.text}" for n in new_info)
+
+        async def run(name: str, label: str, factory, fallback=None):
+            t0 = time.perf_counter()
+            try:
+                value, _ = await asyncio.wait_for(factory(), timeout=60)
+                stages.append(StageTrace(stage=name, label=label, latency_ms=int((time.perf_counter() - t0) * 1000)))
+                return value
+            except Exception as exc:
+                detail = str(exc)[:300]
+                status = "error" if fallback is None else "degraded"
+                stages.append(StageTrace(stage=name, label=label, status=status, detail=detail,
+                                         latency_ms=int((time.perf_counter() - t0) * 1000)))
+                if fallback is None:
+                    raise
+                return fallback
+
+        understand = await run("understand", "Reading the situation and the decision",
+            lambda: self.llm.json(stage="understand", system=SYSTEM, schema=UnderstandOut, max_tokens=1500, user=(
+                f"SCENARIO: {scenario.title}\nDECISION: {scenario.decision}\nCONTEXT: {scenario.context}\n{extra}\n\n"
+                "Return: situation (summary of 2 sentences; 3 actors with interests, resources, constraints; 4 circumstances "
+                "across the dimensions; missing_information), decision (title, description, objective, decision_maker, "
+                "alternatives_considered, constraints), mechanisms (3, each a domain-neutral name like price-elasticity with how "
+                "it produces the effect and another domain where it is observable), assumptions (2 strings). "
+                "Label user claims user_claim, assumptions hypothetical, your conclusions inference. Terse.")),
+            fallback=UnderstandOut(
+                situation=Situation(summary=(scenario.decision + " " + scenario.context)[:600],
+                                    missing_information=["Situation extraction was degraded; treat the summary as raw input."]),
+                decision=Decision(title=scenario.title, description=scenario.decision,
+                                  objective="not extracted", decision_maker="not extracted"),
+                assumptions=["Situation stage degraded to the raw scenario text."]))
+
+        query = " ".join([scenario.decision, scenario.context, understand.situation.summary] + [n.text for n in new_info])
+        matches = retrieve(self.cases, decision_text=scenario.decision + " " + understand.decision.objective,
+                           situation=understand.situation, mechanisms=understand.mechanisms, limit=3)
+        async def _mem():
+            refs, notes = await self._recall_memory(query)
+            return (refs, notes), None
+
+        memory_refs, memory_notes = await run("memory", "Retrieving prior memory", _mem,
+                                              fallback=([], ["Memory recall failed for this run."]))
+
+        cases_text = "\n\n".join(_case_brief(case_by_id(m.case_id)) for m in matches if case_by_id(m.case_id))
+        transfer = await run("transfer", "Analysing comparable cases and adapting the idea",
+            lambda: self.llm.json(stage="transfer", system=SYSTEM, schema=TransferOut, max_tokens=1500, user=(
+                f"PROPOSED DECISION: {scenario.decision}\nCIRCUMSTANCES: {understand.situation.summary[:500]}\n{extra}\n\n"
+                f"COMPARABLE CASES:\n{cases_text}\n\n"
+                "Return case_analyses (one per case, case_id exactly as given: why_succeeded, why_failed, "
+                "essential_conditions, incidental_conditions, transferable_lessons, non_transferable; at most 2 bullets each), "
+                "then differences (at most 3: dimension, case_condition, current_condition, favours/undermines/neutral, note, "
+                "affected groups) and adaptations (at most 3 that fit the current environment). One short bullet per field. Terse.")),
+            fallback=TransferOut())
+
+        impact = await run("impact", "Predicting impacts and alternative futures",
+            lambda: self.llm.json(stage="impact", system=SYSTEM, schema=ImpactOut, max_tokens=1500, user=(
+                f"DECISION: {scenario.decision}\nSITUATION: {understand.situation.summary[:400]}\n{extra}\n\n"
+                f"TRANSFER: {transfer.model_dump_json()[:700]}\n\n"
+                "Return: behavioural_response (2 sentences). impacts: exactly 2 entries, one at level individual and one at "
+                "level organization, each with group and one short bullet each for benefits, disadvantages, direct, indirect, "
+                "short_term, long_term, behavioural_responses, adaptation_possibilities. branches: exactly 3 with names "
+                "proposed, optimistic, adverse, each with description, 2 conditions, likelihood, 1 key_risk. confidence 0-1, "
+                "confidence_note, 2 uncertainty_notes, 2 what_would_change. JSON only, no reasoning.")))
+
+        def _valid(items, model):
+            out = []
+            for item in items or []:
+                try:
+                    out.append(model.model_validate(item.model_dump() if hasattr(item, "model_dump") else item))
+                except Exception:
+                    continue
+            return out
+
+        impacts = _valid(impact.impacts, ImpactItem)
+        branches = _valid(impact.branches, ScenarioBranch)
+        if transfer.adaptations:
+            branches.append(ScenarioBranch(
+                name="adapted", description="The decision as modified by the adaptations above.",
+                conditions=[a.change for a in transfer.adaptations[:2]],
+                likelihood=impact.branches[0].likelihood if impact.branches else "moderate",
+                key_risks=[a.risk for a in transfer.adaptations[:1]]))
+        prediction = Prediction(
+            behavioural_response=impact.behavioural_response,
+            affected_groups=[i.group for i in impacts],
+            impacts=impacts,
+            branches=branches,
+            confidence=impact.confidence,
+            confidence_note=impact.confidence_note,
+            uncertainty_notes=impact.uncertainty_notes,
+            what_would_change=impact.what_would_change,
+        )
+
+        analysis = Analysis(
+            analysis_id=f"an-{uuid.uuid4().hex[:10]}", scenario_id=scenario.scenario_id, version=version,
+            created_at=datetime.now(timezone.utc), situation=understand.situation, decision=understand.decision,
+            mechanisms=understand.mechanisms, cases=matches, case_analyses=transfer.case_analyses,
+            context_differences=transfer.differences, adaptations=transfer.adaptations,
+            prediction=prediction, memory_refs=memory_refs, memory_notes=memory_notes,
+            assumptions=understand.assumptions, evidence_summary=self._evidence_summary(understand, prediction),
+            provider=self.llm.provider, model=self.llm.model, is_stub=False,
+            latency_ms=int((time.perf_counter() - started) * 1000), stages=stages,
+        )
+
+        if prior:
+            fallback_revision = Revision(
+                from_version=prior.version, to_version=version, new_information=new_info,
+                recommendation_status="needs_adaptation",
+                recommendation_note="The revision explanation could not be generated in this run; compare the two versions directly.",
+                narrative="Revision narrative unavailable: the explanation stage was degraded.")
+
+            async def _rev():
+                return await self._revision(scenario, prior, analysis, new_info, memory_refs), None
+
+            try:
+                analysis.revision = await run("revision", "Explaining what changed and why", _rev)
+            except Exception as exc:
+                fallback_revision.recommendation_note += f" Reason: {str(exc)[:180]}"
+                analysis.revision = fallback_revision
+
+        analysis.stages = list(stages)  # pydantic copies on validation; keep the full trace
+
+        await self._remember_analysis(analysis, scenario)
+        self.store.save_analysis(analysis)
+        self.store.touch_scenario(scenario.scenario_id)
+        return analysis
+
+    # ---------- memory ----------
+    async def _recall_memory(self, query: str) -> tuple[list[MemoryRef], list[str]]:
+        notes: list[str] = []
+        refs: list[MemoryRef] = []
+        per_bank_cap = {self.bank_lessons: 3, self.bank_cases: 4, self.bank_scenarios: 2}
+        for bank in (self.bank_lessons, self.bank_cases, self.bank_scenarios):
+            try:
+                recall = getattr(self.memory, "arecall", None)
+                got = await (recall(bank_id=bank, query=query, max_tokens=2000) if recall
+                             else asyncio.to_thread(self.memory.recall, bank_id=bank, query=query, max_tokens=2000))
+                refs.extend(sorted(got, key=lambda r: r.score, reverse=True)[: per_bank_cap.get(bank, 3)])
+            except Exception as exc:
+                notes.append(f"{bank}: {str(exc)[:160]}")
+        if self.memory_state.get("backend") != "hindsight":
+            notes.append(self.memory_state.get("note", ""))
+        refs.sort(key=lambda r: r.score, reverse=True)
+        seen, unique = set(), []
+        for ref in refs:
+            if ref.memory_id in seen:
+                continue
+            seen.add(ref.memory_id)
+            unique.append(ref)
+        return unique[:8], [n for n in notes if n]
+
+    async def _ensure_cases_ingested(self, matches: list[CaseMatch]) -> None:
+        if self.memory_state.get("backend") != "hindsight":
+            return
+        mission = "Case base of documented decisions with their measured outcomes, for transfer reasoning."
+        for match in matches:
+            doc_id = f"case:{match.case_id}"
+            if self.store.already_ingested(doc_id):
+                continue
+            case = case_by_id(match.case_id)
+            if not case:
+                continue
+            content = (
+                f"Historical case {case.case_id}: {case.title} ({case.location}, {case.period}).\n"
+                f"Context: {case.context}\nDecision: {case.decision}\nObjectives: {'; '.join(case.objectives)}\n"
+                f"Documented outcomes: {'; '.join(case.documented_outcomes)}\n"
+                f"Success factors: {'; '.join(case.success_factors)}\nFailure factors: {'; '.join(case.failure_factors)}\n"
+                f"Transferable mechanisms: {'; '.join(case.transferable_mechanisms)}\n"
+                f"Limits on transfer: {'; '.join(case.contextual_limitations)}\n"
+                f"Evidence quality: {case.evidence_quality}. {case.evidence_note}"
+            )
+            try:
+                retain = getattr(self.memory, "aretain", None)
+                ret = (retain(bank_id=self.bank_cases, content=content,
+                              context="curated historical case base", document_id=doc_id,
+                              metadata={"case_id": case.case_id, "source": (case.sources[0].title if case.sources else ""),
+                                        "evidence_quality": case.evidence_quality},
+                              tags=["case", case.domain]) if retain else
+                       asyncio.to_thread(self.memory.retain, bank_id=self.bank_cases, content=content,
+                                        context="curated historical case base", document_id=doc_id,
+                                        metadata={"case_id": case.case_id, "source": (case.sources[0].title if case.sources else ""),
+                                                  "evidence_quality": case.evidence_quality},
+                                        tags=["case", case.domain]))
+                await ret
+                self.store.mark_ingested(doc_id, self.bank_cases)
+            except Exception:
+                return
+
+    async def _remember_analysis(self, analysis: Analysis, scenario) -> None:
+        await self._ensure_cases_ingested(analysis.cases)
+        if self.memory_state.get("backend") != "hindsight":
+            return
+        content = (
+            f"Scenario '{scenario.title}' (analysis v{analysis.version}). Proposed decision: {scenario.decision}\n"
+            f"Predicted behavioural response: {analysis.prediction.behavioural_response}\n"
+            f"Confidence: {analysis.prediction.confidence:.2f}. Key uncertainty: {'; '.join(analysis.prediction.uncertainty_notes[:2])}\n"
+            f"Adaptations proposed: {'; '.join(a.change for a in analysis.adaptations[:3])}"
+        )
+        try:
+            retain = getattr(self.memory, "aretain", None)
+            kwargs = dict(bank_id=self.bank_scenarios, content=content,
+                          context=f"prediction for scenario {scenario.scenario_id}",
+                          document_id=f"analysis:{analysis.analysis_id}",
+                          metadata={"scenario_id": scenario.scenario_id, "analysis_id": analysis.analysis_id,
+                                    "version": str(analysis.version), "source": "system prediction"},
+                          tags=[f"scenario:{scenario.scenario_id}", "prediction"])
+            if retain:
+                await retain(**kwargs)
+            else:
+                await asyncio.to_thread(self.memory.retain, **kwargs)
+            self.store.mark_ingested(f"analysis:{analysis.analysis_id}", self.bank_scenarios)
+        except Exception:
+            pass
+
+    async def remember_lesson(self, scenario_id: str, lesson: str, source: str) -> None:
+        try:
+            kwargs = dict(bank_id=self.bank_lessons, content=lesson,
+                          context=f"verified lesson from scenario {scenario_id}",
+                          metadata={"scenario_id": scenario_id, "source": source, "verified": "true"},
+                          tags=["lesson", f"scenario:{scenario_id}"])
+            retain = getattr(self.memory, "aretain", None)
+            if retain:
+                await retain(**kwargs)
+            else:
+                await asyncio.to_thread(self.memory.retain, **kwargs)
+        except Exception:
+            return
+
+    async def _revision(self, scenario, prior: Analysis, current: Analysis, new_info: list[NewInformation],
+                        memory_refs: list[MemoryRef]):
+        prior_brief = {
+            "version": prior.version,
+            "behavioural_response": prior.prediction.behavioural_response,
+            "confidence": prior.prediction.confidence,
+            "cases": [c.case_id for c in prior.cases],
+            "groups": [i.group for i in prior.prediction.impacts],
+            "adaptations": [a.change for a in prior.adaptations][:4],
+            "uncertainties": prior.prediction.uncertainty_notes[:4],
+        }
+        current_brief = {
+            "version": current.version,
+            "behavioural_response": current.prediction.behavioural_response,
+            "confidence": current.prediction.confidence,
+            "cases": [c.case_id for c in current.cases],
+            "groups": [i.group for i in current.prediction.impacts],
+            "adaptations": [a.change for a in current.adaptations][:4],
+        }
+        allowed = {r.memory_id for r in memory_refs}
+        out, _ = await self.llm.json(stage="revision", system=SYSTEM, schema=RevisionOut, max_tokens=1200, user=(
+            f"NEW INFORMATION ADDED ({[n.label.value for n in new_info]}): " + "; ".join(n.text for n in new_info) + "\n\n"
+            f"PRIOR ANALYSIS (v{prior.version}): {prior_brief}\n\nREVISED ANALYSIS (v{current.version}): {current_brief}\n\n"
+            f"RETRIEVED MEMORIES (cite only these ids):\n{_memory_brief(memory_refs)}\n\n"
+            "Explain exactly what changed between the two analyses and why: changed assumptions, which cases lost relevance "
+            "and which gained, likelihood shifts, groups affected differently, whether the recommendation still holds, "
+            "and what did not change. For memory_attributions you MUST name at least one memory from the list above that "
+            "moved your reasoning, with the analysis elements it changed."))
+        # deterministic guard: a citation that was never retrieved cannot appear
+        out.memory_attributions = [a for a in out.memory_attributions if a.memory_id in allowed]
+        if not out.memory_attributions and memory_refs:
+            # the model declined to name one; attribute by evidence overlap, and say so
+            changed_text = " ".join(out.changed_assumptions + out.dereanked_cases + out.promoted_cases + [out.narrative])
+            changed_tokens = set(tokens(changed_text))
+            scored = []
+            for ref in memory_refs:
+                overlap = len(changed_tokens & set(tokens(ref.text)))
+                if overlap:
+                    scored.append((overlap, ref))
+            scored.sort(key=lambda pair: pair[0], reverse=True)
+            for overlap, ref in scored[:2]:
+                out.memory_attributions.append(MemoryAttribution(
+                    memory_id=ref.memory_id, text=ref.text[:300], source=ref.source,
+                    changed=["revision reasoning"],
+                    note=f"Attributed by evidence overlap ({overlap} shared terms), not chosen by the model."))
+        for attribution in out.memory_attributions:
+            match = next((r for r in memory_refs if r.memory_id == attribution.memory_id), None)
+            if match and not attribution.source:
+                attribution.source = match.source or match.metadata.get("source", "")
+        return Revision(from_version=prior.version, to_version=current.version, new_information=new_info,
+                        changed_assumptions=out.changed_assumptions, dereanked_cases=out.dereanked_cases,
+                        promoted_cases=out.promoted_cases, likelihood_shifts=out.likelihood_shifts,
+                        groups_affected_differently=out.groups_affected_differently,
+                        recommendation_status=out.recommendation_status, recommendation_note=out.recommendation_note,
+                        memory_attributions=out.memory_attributions, what_did_not_change=out.what_did_not_change,
+                        narrative=out.narrative)
+
+    # ---------- helpers ----------
+    @staticmethod
+    def _evidence_summary(understand: UnderstandOut, prediction: Prediction) -> dict[str, int]:
+        counts = {"verified": 0, "user_claim": 0, "hypothetical": 0, "hypothesis": 0, "inference": 0}
+        for circumstance in understand.situation.circumstances:
+            counts[circumstance.label.value] = counts.get(circumstance.label.value, 0) + 1
+        for impact in prediction.impacts:
+            counts[impact.label.value] = counts.get(impact.label.value, 0) + 1
+        return counts
