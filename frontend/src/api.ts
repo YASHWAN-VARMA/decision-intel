@@ -18,9 +18,9 @@ export interface ImpactItem {
 export interface Branch { name: string; description: string; conditions: string[]; likelihood: string; key_risks: string[] }
 export interface MemoryRef { memory_id: string; backend: string; kind: string; text: string; score: number; source: string }
 export interface MemoryAttribution { memory_id: string; text: string; source: string; changed: string[]; note: string }
-export interface Stage { stage: string; label: string; status: string; latency_ms: number; detail: string }
+export interface Stage { stage: string; label: string; status: string; latency_ms: number; detail: string; retries?: number; provider?: string; model?: string }
 export interface Analysis {
-  analysis_id: string; scenario_id: string; version: number; created_at: string;
+  analysis_id: string; scenario_id: string; version: number; created_at: string; recorded?: boolean;
   situation: { summary: string; missing_information: string[]; circumstances: { dimension: string; statement: string; label: EvidenceLabel }[] };
   decision: { title: string; description: string; objective: string; decision_maker: string };
   mechanisms: { name: string; description: string; domain: string; why_it_matters: string }[];

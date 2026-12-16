@@ -439,6 +439,9 @@ class StageTrace(Loose):
     label: str
     status: Literal["ok", "error", "skipped", "degraded"] = "ok"
     latency_ms: int = 0
+    retries: int = 0
+    provider: str = ""   # which provider actually answered this stage
+    model: str = ""
     detail: str = ""
 
 
@@ -447,6 +450,8 @@ class Analysis(Loose):
     scenario_id: str
     version: int
     created_at: datetime
+    # true only for a run replayed from the bundled recording; the UI labels it
+    recorded: bool = False
     situation: Situation
     decision: Decision
     mechanisms: list[Mechanism] = Field(default_factory=list)

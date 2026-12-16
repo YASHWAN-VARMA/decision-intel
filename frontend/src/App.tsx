@@ -235,7 +235,17 @@ export default function App() {
               {latest.stages.slice(0, revealed).map((s) => (
                 <div key={s.stage} className={`stage ${s.status}`}>
                   <span><span className="tick">{s.status === "ok" ? "✓" : s.status === "degraded" ? "!" : "×"}</span>{s.label}</span>
-                  <span className="meta">{s.status} · {s.latency_ms}ms</span>
+                  <span className="meta">
+                    {s.provider && s.provider !== health?.llm.provider && (
+                      <span className="fallbackBadge" title="a fallback provider answered this stage">
+                        {s.provider}{s.model ? ` · ${s.model}` : ""}
+                      </span>
+                    )}
+                    {(s.retries ?? 0) > 0 && (
+                      <span className="retryBadge">{(s.retries ?? 0) === 1 ? "1 retry" : `${s.retries} retries`}</span>
+                    )}
+                    {s.status} · {s.latency_ms}ms
+                  </span>
                 </div>
               ))}
               {degraded.length > 0 && <p className="hint warnText">Degraded: {degraded.map((d) => d.stage).join(", ")}</p>}
@@ -262,8 +272,19 @@ export default function App() {
                   <div className="heroMeta">
                     <span className={`pill ${status}`}>{status.replace(/_/g, " ")}</span>
                     <span className="meta">confidence · v{latest.version}</span>
+                    {latest.recorded && (
+                      <span className="recordedBadge" title="This analysis is a recording of an earlier live run, replayed from a bundled file. Nothing here was produced just now.">
+                        recorded run
+                      </span>
+                    )}
                   </div>
                 </div>
+                {latest.recorded && (
+                  <p className="hint recordedNote">
+                    Recorded run: this is a replay of a real analysis captured earlier, stored so the demo works with
+                    no network. The panels, the memory ids and the outcome are that run's own output.
+                  </p>
+                )}
                 <p className="summary">{latest.situation.summary}</p>
                 {reading && <p className="meta reading">Model's own reading: {reading}</p>}
 

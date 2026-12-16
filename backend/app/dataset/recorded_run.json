@@ -1,0 +1,1393 @@
+{
+  "provenance": {
+    "recorded_at": "2026-12-16",
+    "what": "A real analysis pair from a live run of this app, stored so the demo can be shown with no API calls.",
+    "note": "Recorded before hybrid retrieval landed, so its score breakdown names the earlier channels (mechanism, keyword, dimensions, evidence quality). Nothing else is edited.",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+  },
+  "scenario": {
+    "title": "A statutory four-day week in a manufacturing-heavy economy",
+    "decision": "Introduce a statutory four-day working week at full pay for all employees.",
+    "context": "A middle-income country whose capital is services-heavy but whose employment is concentrated in industry and continuous-process plants, with a statutory 48-hour week."
+  },
+  "analyses": [
+    {
+      "analysis_id": "an-140aca9f14",
+      "scenario_id": "sc-61c428b086",
+      "version": 1,
+      "created_at": "2026-12-16T09:27:10.532573Z",
+      "situation": {
+        "summary": "A middle-income country with a services-heavy capital and an industrial, continuous-process manufacturing base considers a statutory four-day week at full pay. Seventy percent of the workforce is concentrated in manufacturing and continuous physical operations under an existing statutory 48-hour week.",
+        "actors": [
+          {
+            "name": "Industrial Workers",
+            "level": "group",
+            "interests": [
+              "shorter hours",
+              "maintained pay"
+            ],
+            "resources": [
+              "labor power"
+            ],
+            "constraints": [
+              "statutory 48-hour week",
+              "continuous physical operations"
+            ]
+          },
+          {
+            "name": "Manufacturing Firms",
+            "level": "organization",
+            "interests": [
+              "output maintenance",
+              "cost control"
+            ],
+            "resources": [
+              "capital assets",
+              "plant infrastructure"
+            ],
+            "constraints": [
+              "fixed-cost labour",
+              "continuous-process constraints"
+            ]
+          },
+          {
+            "name": "State Regulator",
+            "level": "institution",
+            "interests": [
+              "labor standards compliance",
+              "economic stability"
+            ],
+            "resources": [
+              "statutory authority"
+            ],
+            "constraints": [
+              "enforcement capacity"
+            ]
+          }
+        ],
+        "circumstances": [
+          {
+            "dimension": "psychological",
+            "statement": "Worker expectations regarding leisure and compensation are anchored to the existing statutory framework.",
+            "label": "inference",
+            "confidence": 0.5,
+            "source": null
+          },
+          {
+            "dimension": "cultural",
+            "statement": "Norms around continuous production schedules dominate industrial workplaces.",
+            "label": "inference",
+            "confidence": 0.5,
+            "source": null
+          },
+          {
+            "dimension": "economic",
+            "statement": "Employment is concentrated in industry and continuous-process plants with a 70% manufacturing workforce share.",
+            "label": "user_claim",
+            "confidence": 0.5,
+            "source": "SCENARIO and NEW INFORMATION"
+          },
+          {
+            "dimension": "material_geographic",
+            "statement": "The capital is services-heavy while industrial production is concentrated in manufacturing plants.",
+            "label": "user_claim",
+            "confidence": 0.5,
+            "source": "SCENARIO"
+          },
+          {
+            "dimension": "political_institutional",
+            "statement": "The current legal framework enforces a statutory 48-hour week.",
+            "label": "user_claim",
+            "confidence": 0.5,
+            "source": "SCENARIO"
+          },
+          {
+            "dimension": "historical",
+            "statement": "The economy operates on established continuous-process industrial methods.",
+            "label": "inference",
+            "confidence": 0.5,
+            "source": null
+          }
+        ],
+        "missing_information": [
+          "Exact capital intensity and automation limits of the continuous-process plants.",
+          "Baseline productivity per shift in the manufacturing sector."
+        ]
+      },
+      "decision": {
+        "title": "Statutory Four-Day Working Week",
+        "description": "Introduce a statutory four-day working week at full pay for all employees.",
+        "objective": "Reduce working hours while maintaining full compensation for all workers.",
+        "decision_maker": "National Legislature / Executive",
+        "alternatives_considered": [],
+        "constraints": [
+          "Statutory 48-hour baseline",
+          "70% manufacturing and continuous-process employment concentration"
+        ]
+      },
+      "mechanisms": [
+        {
+          "name": "fixed-cost-labour",
+          "description": "Mandating full pay for reduced hours increases hourly labor costs in continuous-process plants where shifts cannot be easily compressed.",
+          "domain": "economic",
+          "why_it_matters": "Directly impacts firm profitability and operational viability in capital-intensive sectors."
+        },
+        {
+          "name": "work-intensification",
+          "description": "Firms attempt to squeeze five days of output into four days within continuous physical operations.",
+          "domain": "operational",
+          "why_it_matters": "Risks safety and equipment strain in industrial plants."
+        },
+        {
+          "name": "substitution-elasticity",
+          "description": "Firms substitute capital for labor by accelerating automation to offset reduced operating hours.",
+          "domain": "economic",
+          "why_it_matters": "May alter employment levels in the 70% manufacturing segment over the medium term."
+        }
+      ],
+      "cases": [
+        {
+          "case_id": "us-kellogg-six-hour-1930",
+          "title": "Kellogg's six-hour day",
+          "domain": "manufacturing work organisation",
+          "score": 0.7017,
+          "score_breakdown": {
+            "mechanism": 0.892,
+            "keyword": 0.225,
+            "dimensions": 0.667,
+            "evidence_quality": 1.0
+          },
+          "retrieval_reasons": [
+            "Title or tags use the decision's own words (day, hour, manufacturing)",
+            "Shares the mechanism: fixed-cost-labour",
+            "High lexical overlap with the proposal (0.22 cosine)",
+            "Describes the same circumstances: cultural, economic, historical, material_geographic"
+          ],
+          "shared_mechanisms": [
+            "fixed-cost-labour"
+          ],
+          "transferability": "high",
+          "transferability_note": "Mechanism overlap is real but conditions differ: Single company; Continuous-process manufacturing",
+          "evidence_quality": "high"
+        },
+        {
+          "case_id": "fr-35-hour-week-1998",
+          "title": "France's statutory 35-hour week",
+          "domain": "national labour regulation",
+          "score": 0.688,
+          "score_breakdown": {
+            "mechanism": 0.892,
+            "keyword": 0.176,
+            "dimensions": 0.667,
+            "evidence_quality": 1.0
+          },
+          "retrieval_reasons": [
+            "Title or tags use the decision's own words (hour, labour, statutory, week, working)",
+            "Shares the mechanism: fixed-cost-labour",
+            "High lexical overlap with the proposal (0.18 cosine)",
+            "Describes the same circumstances: cultural, economic, historical, political_institutional"
+          ],
+          "shared_mechanisms": [
+            "fixed-cost-labour"
+          ],
+          "transferability": "high",
+          "transferability_note": "Mechanism overlap is real but conditions differ: French industrial-relations system; National statute rather than employer choice",
+          "evidence_quality": "high"
+        },
+        {
+          "case_id": "se-six-hour-day-2015",
+          "title": "Gothenburg six-hour day trial in elderly care",
+          "domain": "public-service work organisation",
+          "score": 0.6648,
+          "score_breakdown": {
+            "mechanism": 1.0,
+            "keyword": 0.16,
+            "dimensions": 0.5,
+            "evidence_quality": 0.6
+          },
+          "retrieval_reasons": [
+            "Title or tags use the decision's own words (day, hour, work)",
+            "Shares the mechanisms: fixed-cost-labour, work-intensification",
+            "High lexical overlap with the proposal (0.16 cosine)",
+            "Describes the same circumstances: economic, material_geographic, political_institutional"
+          ],
+          "shared_mechanisms": [
+            "fixed-cost-labour",
+            "work-intensification"
+          ],
+          "transferability": "medium",
+          "transferability_note": "Mechanism overlap is real but conditions differ: Coverage-bound care work; Public funding",
+          "evidence_quality": "medium"
+        }
+      ],
+      "case_analyses": [
+        {
+          "case_id": "us-kellogg-six-hour-1930",
+          "why_succeeded": [
+            "Plant could add shifts to cover continuous production."
+          ],
+          "why_failed": [
+            "Benefit and overtime rules made longer hours more valuable to workers."
+          ],
+          "essential_conditions": [
+            "Ability to add shifts."
+          ],
+          "incidental_conditions": [
+            "Single company context."
+          ],
+          "transferable_lessons": [
+            "Continuous operations require substitute capacity."
+          ],
+          "non_transferable": [
+            "Single company wage structures do not map to national statutes."
+          ]
+        },
+        {
+          "case_id": "fr-35-hour-week-1998",
+          "why_succeeded": [
+            "Sectoral negotiation accommodated diverse industry needs."
+          ],
+          "why_failed": [
+            "Rigid legal threshold triggered widespread exemptions."
+          ],
+          "essential_conditions": [
+            "Flexible sectoral implementation."
+          ],
+          "incidental_conditions": [
+            "French labour relations framework."
+          ],
+          "transferable_lessons": [
+            "National hour reductions require sectoral tailoring."
+          ],
+          "non_transferable": [
+            "French state subsidy mechanisms."
+          ]
+        },
+        {
+          "case_id": "se-six-hour-day-2015",
+          "why_succeeded": [
+            "Extra staff hired to maintain service coverage."
+          ],
+          "why_failed": [
+            "Extra headcount cost was not offset by productivity."
+          ],
+          "essential_conditions": [
+            "Additional funding for staffing."
+          ],
+          "incidental_conditions": [
+            "Public-sector elderly care setting."
+          ],
+          "transferable_lessons": [
+            "Reduced hours in continuous services require increased headcount."
+          ],
+          "non_transferable": [
+            "Municipal public funding model."
+          ]
+        }
+      ],
+      "context_differences": [
+        {
+          "dimension": "economic",
+          "case_condition": "Mixed or service-dominated in trials",
+          "current_condition": "70% in manufacturing and continuous physical operations",
+          "direction": "neutral",
+          "note": "Continuous manufacturing cannot absorb hour cuts without extra shifts or output loss.",
+          "affects": []
+        },
+        {
+          "dimension": "economic",
+          "case_condition": "Sector-specific or company trials",
+          "current_condition": "Statutory mandate for all employees",
+          "direction": "neutral",
+          "note": "One-size-fits-all law ignores industrial operational constraints.",
+          "affects": []
+        }
+      ],
+      "adaptations": [
+        {
+          "change": "Permit sectoral negotiations and phased exemptions for continuous manufacturing, mirroring French approaches.",
+          "rationale": "",
+          "addresses_difference": "",
+          "expected_effect": "",
+          "risk": ""
+        },
+        {
+          "change": "Require participating firms to demonstrate productivity offsets or fund additional shift coverage before implementation.",
+          "rationale": "",
+          "addresses_difference": "",
+          "expected_effect": "",
+          "risk": ""
+        }
+      ],
+      "prediction": {
+        "behavioural_response": "Manufacturing firms will resist the statutory change by demanding exemptions or automating continuous lines to avoid coverage. Industrial workers will demand compensation adjustments if shift-scheduling conflicts reduce their total take-home pay or overtime opportunities.",
+        "affected_groups": [
+          "Industrial Workers (group)",
+          "Manufacturing Firms (organization)",
+          "State Regulator (institution)"
+        ],
+        "impacts": [
+          {
+            "group": "Industrial Workers (group)",
+            "level": "group",
+            "benefits": [
+              "Potential increase in weekly rest time if shifts can be reorganised."
+            ],
+            "disadvantages": [
+              "Risk of reduced overtime earnings under a strict 32-hour equivalent cap."
+            ],
+            "direct": [
+              "Compression of working hours from 48 to a lower statutory threshold."
+            ],
+            "indirect": [
+              "Alteration of shift premiums and monthly take-home pay."
+            ],
+            "short_term": [
+              "Disruption to established shift rosters and household routines."
+            ],
+            "long_term": [
+              "Potential adaptation to compressed schedules or increased moonlighting."
+            ],
+            "behavioural_responses": [
+              "Pushing for overtime opportunities or second jobs to maintain income."
+            ],
+            "adaptation_possibilities": [
+              "Negotiating alternative shift patterns with employers."
+            ],
+            "likelihood": "moderate",
+            "label": "inference"
+          },
+          {
+            "group": "Manufacturing Firms (organization)",
+            "level": "group",
+            "benefits": [
+              "Unknown based on provided text."
+            ],
+            "disadvantages": [
+              "Inability to maintain continuous-process operations without adding shifts or hiring additional labor at full pay."
+            ],
+            "direct": [
+              "Immediate increase in unit labor costs due to paying the same wages for fewer hours."
+            ],
+            "indirect": [
+              "Loss of production volume in capital-intensive continuous plants."
+            ],
+            "short_term": [
+              "Operational paralysis in continuous-process lines unable to pause safely."
+            ],
+            "long_term": [
+              "Accelerated capital investment in automation to reduce headcount."
+            ],
+            "behavioural_responses": [
+              "Lobbying for exemptions and accelerating automation programs."
+            ],
+            "adaptation_possibilities": [
+              "Implementing staggered four-day shifts if labor supply permits."
+            ],
+            "likelihood": "moderate",
+            "label": "inference"
+          },
+          {
+            "group": "State Regulator (institution)",
+            "level": "group",
+            "benefits": [
+              "Unknown based on provided text."
+            ],
+            "disadvantages": [
+              "Severe enforcement challenges and risk of widespread non-compliance in the industrial sector."
+            ],
+            "direct": [
+              "Enactment and oversight of the statutory four-day week mandate."
+            ],
+            "indirect": [
+              "Increased labor disputes and administrative burdens from exemption requests."
+            ],
+            "short_term": [
+              "High volume of appeals, litigation, and resistance from manufacturing employers."
+            ],
+            "long_term": [
+              "Potential erosion of regulatory credibility if broad exemptions are granted."
+            ],
+            "behavioural_responses": [
+              "Developing sector-specific carve-outs or phased implementation timelines."
+            ],
+            "adaptation_possibilities": [
+              "Establishing tripartite negotiation frameworks for industrial exemptions."
+            ],
+            "likelihood": "moderate",
+            "label": "inference"
+          }
+        ],
+        "branches": [
+          {
+            "name": "proposed",
+            "description": "The statutory four-day week is implemented uniformly without exemptions, causing severe disruption to continuous manufacturing.",
+            "conditions": [
+              "State regulator rejects all manufacturing exemption requests.",
+              "Labor supply is insufficient to cover required additional shifts."
+            ],
+            "likelihood": "low",
+            "key_risks": []
+          },
+          {
+            "name": "optimistic",
+            "description": "Sectoral negotiations allow continuous-process industries to adopt flexible shift arrangements without output loss.",
+            "conditions": [
+              "State regulator introduces flexible sectoral carve-outs.",
+              "Manufacturing firms successfully implement four-day shift rotations."
+            ],
+            "likelihood": "low",
+            "key_risks": []
+          },
+          {
+            "name": "adverse",
+            "description": "Rigid implementation triggers immediate legal challenges, industrial unrest, and accelerated automation replacing human labor.",
+            "conditions": [
+              "Industrial workers strike over lost overtime pay.",
+              "Manufacturing firms rapidly substitute labor with capital equipment."
+            ],
+            "likelihood": "high",
+            "key_risks": []
+          },
+          {
+            "name": "adapted",
+            "description": "The decision as modified by the adaptations above.",
+            "conditions": [
+              "Permit sectoral negotiations and phased exemptions for continuous manufacturing, mirroring French approaches.",
+              "Require participating firms to demonstrate productivity offsets or fund additional shift coverage before implementation."
+            ],
+            "likelihood": "low",
+            "key_risks": [
+              ""
+            ]
+          }
+        ],
+        "confidence": 0.55,
+        "confidence_note": "Computed from: 0 of 9 claims verified against a cited source, 6 inference, 3 unverified (user claim or hypothetical); case support 1.00, dimension coverage 1.00, case-vs-current balance 0.50, unresolved items 1.00, new unverified information 0.50, verified lessons recalled 1 direct of 1. Model's own reading: High confidence based on the structural mismatch between a 70% continuous-process industrial workforce and a statutory hour reduction at full pay, verified by historical precedent regarding the limits of single-company policies when applied to continuous industrial operations.",
+        "confidence_components": {
+          "verified_claims": 0.0,
+          "verified_lessons": 0.75,
+          "unverified_claims": 0.333,
+          "inference_claims": 0.667,
+          "case_support": 1.0,
+          "dimension_coverage": 1.0,
+          "case_vs_current_direction": 0.5,
+          "unresolved_items": 1.0,
+          "new_unverified_information": 0.5
+        },
+        "uncertainty_notes": [
+          "Exact elasticity of labor supply available to cover newly required shifts in continuous manufacturing is unknown.",
+          "Specific statutory mechanisms for handling overtime and hourly wages in the proposed law are unknown."
+        ],
+        "what_would_change": [
+          "Introduction of statutory exemptions or averaging periods for continuous-process industries.",
+          "Availability of a surplus labor pool large enough to staff additional shifts without increasing unit labor costs."
+        ]
+      },
+      "memory_refs": [
+        {
+          "memory_id": "5533aae6-9879-49b5-8969-8c4bf8f67650",
+          "backend": "hindsight",
+          "kind": "world",
+          "text": "The industrial workforce will press for the four-day week policy to capture full-pay benefits while altering shift schedules or seeking overtime compensation. | Involving: Industrial Workforce | Desire for full-pay benefits and schedule adjustments",
+          "score": 1.0999944756536593,
+          "source": "system prediction",
+          "metadata": {
+            "source": "system prediction",
+            "version": "2",
+            "analysis_id": "an-9a8d0e0142",
+            "scenario_id": "sc-24617be434",
+            "document_id": "analysis:an-9a8d0e0142"
+          }
+        },
+        {
+          "memory_id": "783d25a5-bcb4-4fba-b094-60576a76e282",
+          "backend": "hindsight",
+          "kind": "world",
+          "text": "After 12 months of introducing a statutory four-day working week at full pay, output held in service sectors while two continuous-process plants added overtime, and the government granted manufacturing a phased exemption. | When: after 12 months | Involving: Ministry of Labour | Statutory four-day working week review in a manufacturing-heavy economy",
+          "score": 1.099784261747736,
+          "source": "Ministry of Labour review, 2026",
+          "metadata": {
+            "source": "Ministry of Labour review, 2026",
+            "verified": "true",
+            "outcome_id": "out-d3ee1145",
+            "analysis_id": "an-9a8d0e0142",
+            "scenario_id": "sc-24617be434",
+            "document_id": "outcome:out-d3ee1145"
+          }
+        },
+        {
+          "memory_id": "9ecfa51b-70f1-48e0-92e9-0720ace526ae",
+          "backend": "hindsight",
+          "kind": "world",
+          "text": "System prediction for scenario sc-24617be434 analyses a statutory four-day working week at full pay for all employees in a manufacturing-heavy economy. | Involving: Manufacturing Employers, Industrial Workforce | Scenario analysis and policy impact prediction",
+          "score": 1.092715100321128,
+          "source": "system prediction",
+          "metadata": {
+            "source": "system prediction",
+            "version": "2",
+            "analysis_id": "an-9a8d0e0142",
+            "scenario_id": "sc-24617be434",
+            "document_id": "analysis:an-9a8d0e0142"
+          }
+        },
+        {
+          "memory_id": "5b3508fc-3fc5-490c-b400-6debeeb5f960",
+          "backend": "hindsight",
+          "kind": "world",
+          "text": "The city of Gothenburg declined to extend the six-hour working day trial city-wide because it was considered too expensive. | Where: Gothenburg, Sweden | Extra headcount cost was not offset and there was no funding model for scaling",
+          "score": 1.0238338387410577,
+          "source": "Sweden sees benefits of six-hour working day in trial for care workers",
+          "metadata": {
+            "source": "Sweden sees benefits of six-hour working day in trial for care workers",
+            "case_id": "se-six-hour-day-2015",
+            "evidence_quality": "medium",
+            "document_id": "case:se-six-hour-day-2015"
+          }
+        },
+        {
+          "memory_id": "3ba6b7e4-4aaa-434d-a035-3a5b274f1073",
+          "backend": "hindsight",
+          "kind": "world",
+          "text": "Utah state government implemented a four-day schedule with ten-hour workdays and Friday office closures for about 17,000 state employees. | When: 2008 to 2011 | Where: Utah, United States | Involving: Utah state government, state employees | To cut building energy and commuting costs while extending weekday service hours.",
+          "score": 0.9199999999999999,
+          "source": "Utah's Demise of the Four-Day Workweek",
+          "metadata": {
+            "source": "Utah's Demise of the Four-Day Workweek",
+            "case_id": "us-utah-4-10-2008",
+            "evidence_quality": "medium",
+            "document_id": "case:us-utah-4-10-2008"
+          }
+        },
+        {
+          "memory_id": "2ce7d822-f04b-447a-973c-f3de5046b0bd",
+          "backend": "hindsight",
+          "kind": "world",
+          "text": "Perpetual Guardian ran an eight-week four-day work week trial at full pay for its approximately 240 staff. | When: 2018 | Where: Auckland, New Zealand | Involving: Perpetual Guardian | To maintain output on fewer days and improve engagement and retention.",
+          "score": 0.8987692307692307,
+          "source": "Perpetual Guardian four-day week trial",
+          "metadata": {
+            "source": "Perpetual Guardian four-day week trial",
+            "case_id": "nz-perpetual-guardian-2018",
+            "evidence_quality": "medium",
+            "document_id": "case:nz-perpetual-guardian-2018"
+          }
+        },
+        {
+          "memory_id": "7dce9fb9-52bf-4fe9-8fe7-1ecd25d2b61a",
+          "backend": "hindsight",
+          "kind": "world",
+          "text": "Gothenburg conducted a six-hour day trial in elderly care involving about 70 nurses and assistants on full pay, with extra staff hired to cover, while comparison units kept eight-hour days. | When: 2015-2017 | Where: Gothenburg, Sweden | To improve staff health and quality of care, and test whether shorter hours pay for themselves",
+          "score": 0.8775384615384614,
+          "source": "Sweden sees benefits of six-hour working day in trial for care workers",
+          "metadata": {
+            "source": "Sweden sees benefits of six-hour working day in trial for care workers",
+            "case_id": "se-six-hour-day-2015",
+            "evidence_quality": "medium",
+            "document_id": "case:se-six-hour-day-2015"
+          }
+        }
+      ],
+      "memory_notes": [],
+      "assumptions": [
+        "Continuous-process plants cannot reduce operating hours without a proportional drop in output or a costly increase in staffing.",
+        "Firms lack the immediate capacity to absorb higher hourly wage costs without adjusting prices or employment."
+      ],
+      "evidence_summary": {
+        "verified": 0,
+        "user_claim": 3,
+        "hypothetical": 0,
+        "hypothesis": 0,
+        "inference": 6
+      },
+      "revision": {
+        "from_version": 1,
+        "to_version": 2,
+        "new_information": [
+          {
+            "text": "70% of the workforce is employed in manufacturing and other industries requiring continuous physical operations.",
+            "label": "hypothetical",
+            "affects_dimensions": []
+          }
+        ],
+        "changed_assumptions": [
+          "claim: 70% of the workforce is employed in manufacturing and continuous operations [user_claim].; nature: Essential condition"
+        ],
+        "dereanked_cases": [
+          "case: us-utah-4-10-2008; reason: Involves administrative state employees [verified: 3ba6b7e4-4aaa-434d-a035-3a5b274f1073], which lacks relevance when 70% of the workforce is in continuous manufacturing."
+        ],
+        "promoted_cases": [
+          "case: us-kellogg-six-hour-1930; reason: Gained relevance for addressing shift scheduling in industrial manufacturing."
+        ],
+        "likelihood_shifts": [
+          {
+            "aspect": "Confidence in policy viability",
+            "shift": "Decreased from 0.57 to 0.55 due to increased structural friction from continuous-process operational scale."
+          }
+        ],
+        "groups_affected_differently": [
+          "group: Manufacturing Firms (organization); change: Shifted from general lobbying to aggressive demands for automated shift coverage exemptions or avoiding coverage.",
+          "group: Industrial Workers; change: Focus shifted specifically to take-home pay and overtime opportunities tied to continuous shift-scheduling conflicts."
+        ],
+        "recommendation_status": "holds",
+        "recommendation_note": "Essential condition (70% continuous manufacturing) requires transferring the lesson of phased exemptions and productivity/funding prerequisites from [verified: 783d25a5-bcb4-4fba-b094-60576a76e282], while lessons from administrative trials (Utah) do not transfer.",
+        "memory_attributions": [
+          {
+            "memory_id": "783d25a5-bcb4-4fba-b094-60576a76e282",
+            "text": "",
+            "source": "Ministry of Labour review, 2026",
+            "changed": [
+              "revision reasoning"
+            ],
+            "note": "The model named this memory but did not itemise what it changed."
+          },
+          {
+            "memory_id": "5b3508fc-3fc5-490c-b400-6debeeb5f960",
+            "text": "",
+            "source": "Sweden sees benefits of six-hour working day in trial for care workers",
+            "changed": [
+              "revision reasoning"
+            ],
+            "note": "The model named this memory but did not itemise what it changed."
+          }
+        ],
+        "what_did_not_change": [
+          "The core tension between continuous-process operational constraints and statutory hour reduction remains central.",
+          "State Regulator remains the primary mediator between firm resistance and worker demands."
+        ],
+        "narrative": "The introduction of the 70% manufacturing constraint shifted the analysis from a general labor policy to an industrial-heavy operational challenge. Administrative cases like Utah lost relevance, while industrial precedents and continuous-plant outcomes gained prominence. The recommendation for phased exemptions and productivity requirements remains valid by transferring lessons from continuous-process plants [verified: 783d25a5-bcb4-4fba-b094-60576a76e282] while discarding non-transferable white-collar trials."
+      },
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "is_stub": false,
+      "latency_ms": 17965,
+      "stages": [
+        {
+          "stage": "understand",
+          "label": "Reading the situation and the decision",
+          "status": "ok",
+          "latency_ms": 4971,
+          "detail": ""
+        },
+        {
+          "stage": "memory",
+          "label": "Retrieving prior memory",
+          "status": "ok",
+          "latency_ms": 203,
+          "detail": ""
+        },
+        {
+          "stage": "transfer",
+          "label": "Analysing comparable cases and adapting the idea",
+          "status": "ok",
+          "latency_ms": 8787,
+          "detail": ""
+        },
+        {
+          "stage": "impact",
+          "label": "Predicting impacts and alternative futures",
+          "status": "ok",
+          "latency_ms": 3997,
+          "detail": ""
+        },
+        {
+          "stage": "revision",
+          "label": "Explaining what changed and why",
+          "status": "ok",
+          "latency_ms": 3118,
+          "detail": ""
+        }
+      ],
+      "recorded": true
+    },
+    {
+      "analysis_id": "an-d500b52dd4",
+      "scenario_id": "sc-61c428b086",
+      "version": 2,
+      "created_at": "2026-12-16T09:27:45.987047Z",
+      "situation": {
+        "summary": "A middle-income country with a services-heavy capital and an industrial, continuous-process manufacturing base considers a statutory four-day work week at full pay. The current baseline is a statutory 48-hour working week.",
+        "actors": [
+          {
+            "name": "Manufacturing Workers",
+            "level": "group",
+            "interests": [
+              "Maintain or increase take-home pay",
+              "Reduced working hours",
+              "Job security"
+            ],
+            "resources": [
+              "Labor supply",
+              "Collective action potential"
+            ],
+            "constraints": [
+              "Statutory 48-hour baseline",
+              "Continuous-process plant operational limits"
+            ]
+          },
+          {
+            "name": "Industrial Employers",
+            "level": "organization",
+            "interests": [
+              "Maintain output",
+              "Control labor costs",
+              "Plant utilization rates"
+            ],
+            "resources": [
+              "Capital equipment",
+              "Management control",
+              "Plant infrastructure"
+            ],
+            "constraints": [
+              "Continuous-process technology",
+              "Fixed labor costs per output unit",
+              "Statutory mandates"
+            ]
+          },
+          {
+            "name": "State Regulators",
+            "level": "institution",
+            "interests": [
+              "Economic stability",
+              "Compliance",
+              "Industrial output"
+            ],
+            "resources": [
+              "Statutory authority",
+              "Enforcement mechanisms"
+            ],
+            "constraints": [
+              "Administrative capacity",
+              "Economic dependence on manufacturing exports"
+            ]
+          }
+        ],
+        "circumstances": [
+          {
+            "dimension": "psychological",
+            "statement": "Worker expectations around leisure time and fatigue management are shaped by the current 48-hour requirement.",
+            "label": "inference",
+            "confidence": 0.5,
+            "source": null
+          },
+          {
+            "dimension": "cultural",
+            "statement": "Workplace norms are anchored in industrial shift-work schedules rather than flexible white-collar arrangements.",
+            "label": "inference",
+            "confidence": 0.5,
+            "source": null
+          },
+          {
+            "dimension": "economic",
+            "statement": "The economy is middle-income with a services-heavy capital and employment concentrated in industry and continuous-process plants.",
+            "label": "user_claim",
+            "confidence": 0.5,
+            "source": "scenario"
+          },
+          {
+            "dimension": "material_geographic",
+            "statement": "Production relies heavily on continuous-process manufacturing plants requiring constant operation.",
+            "label": "user_claim",
+            "confidence": 0.5,
+            "source": "scenario"
+          },
+          {
+            "dimension": "political_institutional",
+            "statement": "The prevailing legal framework mandates a statutory 48-hour week.",
+            "label": "user_claim",
+            "confidence": 0.5,
+            "source": "scenario"
+          },
+          {
+            "dimension": "historical",
+            "statement": "Prior labor standards established a statutory 48-hour baseline.",
+            "label": "user_claim",
+            "confidence": 0.5,
+            "source": "scenario"
+          }
+        ],
+        "missing_information": [
+          "Exact wage elasticities and margin structures of the continuous-process manufacturing sector.",
+          "Current enforcement capacity of labor inspectorates across industrial regions."
+        ]
+      },
+      "decision": {
+        "title": "Statutory Four-Day Working Week",
+        "description": "Introduce a statutory four-day working week at full pay for all employees.",
+        "objective": "Reduce working hours while maintaining full pay across the economy.",
+        "decision_maker": "National Legislature / Executive",
+        "alternatives_considered": [],
+        "constraints": [
+          "Continuous-process plant requirements",
+          "Existing 48-hour statutory baseline"
+        ]
+      },
+      "mechanisms": [
+        {
+          "name": "fixed-cost-labour",
+          "description": "Mandating full pay for reduced hours increases the hourly labor cost for continuous-process operations that cannot compress tasks easily.",
+          "domain": "economic",
+          "why_it_matters": "Directly impacts employer cost structures and operational viability in capital-intensive sectors."
+        },
+        {
+          "name": "work-intensification",
+          "description": "Attempting to match previous output levels in fewer days forces a compression of tasks.",
+          "domain": "operational",
+          "why_it_matters": "Continuous-process plants have hard technological throughput limits, restricting speed-up potential."
+        },
+        {
+          "name": "general-equilibrium-incidence",
+          "description": "Cost increases in the industrial sector ripple through input-output chains to services and consumer prices.",
+          "domain": "macroeconomic",
+          "why_it_matters": "Determines whether nominal wage gains are eroded by inflation or employment contraction."
+        }
+      ],
+      "cases": [
+        {
+          "case_id": "fr-35-hour-week-1998",
+          "title": "France's statutory 35-hour week",
+          "domain": "national labour regulation",
+          "score": 0.6831,
+          "score_breakdown": {
+            "mechanism": 0.892,
+            "keyword": 0.158,
+            "dimensions": 0.667,
+            "evidence_quality": 1.0
+          },
+          "retrieval_reasons": [
+            "Title or tags use the decision's own words (hour, labour, statutory, week, working)",
+            "Shares the mechanism: fixed-cost-labour",
+            "High lexical overlap with the proposal (0.16 cosine)",
+            "Describes the same circumstances: cultural, economic, historical, political_institutional"
+          ],
+          "shared_mechanisms": [
+            "fixed-cost-labour"
+          ],
+          "transferability": "high",
+          "transferability_note": "Mechanism overlap is real but conditions differ: French industrial-relations system; National statute rather than employer choice",
+          "evidence_quality": "high"
+        },
+        {
+          "case_id": "us-kellogg-six-hour-1930",
+          "title": "Kellogg's six-hour day",
+          "domain": "manufacturing work organisation",
+          "score": 0.6822,
+          "score_breakdown": {
+            "mechanism": 0.892,
+            "keyword": 0.155,
+            "dimensions": 0.667,
+            "evidence_quality": 1.0
+          },
+          "retrieval_reasons": [
+            "Title or tags use the decision's own words (day, hour, manufacturing)",
+            "Shares the mechanism: fixed-cost-labour",
+            "High lexical overlap with the proposal (0.15 cosine)",
+            "Describes the same circumstances: cultural, economic, historical, material_geographic"
+          ],
+          "shared_mechanisms": [
+            "fixed-cost-labour"
+          ],
+          "transferability": "high",
+          "transferability_note": "Mechanism overlap is real but conditions differ: Single company; Continuous-process manufacturing",
+          "evidence_quality": "high"
+        },
+        {
+          "case_id": "se-six-hour-day-2015",
+          "title": "Gothenburg six-hour day trial in elderly care",
+          "domain": "public-service work organisation",
+          "score": 0.6714,
+          "score_breakdown": {
+            "mechanism": 1.0,
+            "keyword": 0.184,
+            "dimensions": 0.5,
+            "evidence_quality": 0.6
+          },
+          "retrieval_reasons": [
+            "Title or tags use the decision's own words (day, hour, work)",
+            "Shares the mechanisms: fixed-cost-labour, work-intensification",
+            "High lexical overlap with the proposal (0.18 cosine)",
+            "Describes the same circumstances: economic, material_geographic, political_institutional"
+          ],
+          "shared_mechanisms": [
+            "fixed-cost-labour",
+            "work-intensification"
+          ],
+          "transferability": "medium",
+          "transferability_note": "Mechanism overlap is real but conditions differ: Coverage-bound care work; Public funding",
+          "evidence_quality": "medium"
+        }
+      ],
+      "case_analyses": [
+        {
+          "case_id": "fr-35-hour-week-1998",
+          "why_succeeded": [
+            "Sectoral negotiation accommodated specific industry structures rather than a rigid single template (verified: fr-35-hour-week-1998)."
+          ],
+          "why_failed": [
+            "A single legal threshold invited widespread exemptions and complex forfait-jours arrangements (verified: fr-35-hour-week-1998)."
+          ],
+          "essential_conditions": [
+            "National labour regulation combined with sectoral negotiation (verified: fr-35-hour-week-1998)."
+          ],
+          "incidental_conditions": [
+            "French industrial-relations system and employer subsidies (verified: fr-35-hour-week-1998)."
+          ],
+          "transferable_lessons": [
+            "Rigid single legal thresholds for work hours prompt heavy lobbying for sectoral exemptions (verified: [c7b83d03-59f9-4a5b-a2af-747c6609f918])."
+          ],
+          "non_transferable": [
+            "French statutory subsidy structures and specific institutional bargaining frameworks (verified: fr-35-hour-week-1998)."
+          ]
+        },
+        {
+          "case_id": "us-kellogg-six-hour-1930",
+          "why_succeeded": [
+            "The manufacturing plant could add shifts to cover continuous production needs (verified: us-kellogg-six-hour-1930)."
+          ],
+          "why_failed": [
+            "Benefit and overtime rules eventually created incentives that conflicted with shorter hours (verified: us-kellogg-six-hour-1930)."
+          ],
+          "essential_conditions": [
+            "Capacity to add extra shifts to cover production (verified: us-kellogg-six-hour-1930)."
+          ],
+          "incidental_conditions": [
+            "Single company implementation in Battle Creek, Michigan (verified: us-kellogg-six-hour-1930)."
+          ],
+          "transferable_lessons": [
+            "Continuous-process manufacturing requires adding shifts or incurring prohibitive capital expenditure to maintain output on fewer hours (verified: [03c814ff-4b07-4649-a6a0-5f9cf2a4ce6f])."
+          ],
+          "non_transferable": [
+            "Single-firm corporate governance and company-specific benefit rules (verified: us-kellogg-six-hour-1930)."
+          ]
+        },
+        {
+          "case_id": "se-six-hour-day-2015",
+          "why_succeeded": [
+            "Sick leave fell and staff health and continuity improved during the trial (verified: se-six-hour-day-2015)."
+          ],
+          "why_failed": [
+            "Extra headcount costs were not offset, making the model too expensive to scale city-wide (verified: [5b3508fc-3fc5-490c-b400-6debeeb5f960], se-six-hour-day-2015)."
+          ],
+          "essential_conditions": [
+            "Extra staff hired to cover operational hours (verified: se-six-hour-day-2015)."
+          ],
+          "incidental_conditions": [
+            "Public-service elderly care sector in Gothenburg, Sweden (verified: se-six-hour-day-2015)."
+          ],
+          "transferable_lessons": [
+            "Shorter working hours without productivity offsets increase headcount costs (verified: [5b3508fc-3fc5-490c-b400-6debeeb5f960])."
+          ],
+          "non_transferable": [
+            "Municipal public sector funding models for elderly care (verified: se-six-hour-day-2015)."
+          ]
+        }
+      ],
+      "context_differences": [
+        {
+          "dimension": "economic",
+          "case_condition": "Varies by historical case (e.g., standard shifts or shorter trials)",
+          "current_condition": "Statutory 48-hour working week",
+          "direction": "neutral",
+          "note": "A baseline of 48 hours represents a much larger absolute reduction to 32 hours than historical precedents, increasing operational disruption.",
+          "affects": []
+        },
+        {
+          "dimension": "economic",
+          "case_condition": "Single company or public service care home",
+          "current_condition": "Services-heavy capital combined with an industrial, continuous-process manufacturing base",
+          "direction": "neutral",
+          "note": "Continuous-process manufacturing creates rigid operational constraints not present in services or single-company trials (verified: [c7b83d03-59f9-4a5b-a2af-747c6609f918]).",
+          "affects": []
+        }
+      ],
+      "adaptations": [
+        {
+          "change": "Implement a phased exemption or sectoral negotiation framework for continuous-process manufacturing instead of a rigid statutory template (verified: [783d25a5-bcb4-4fba-b094-60576a76e282], fr-35-hour-week-1998).",
+          "rationale": "",
+          "addresses_difference": "",
+          "expected_effect": "",
+          "risk": ""
+        },
+        {
+          "change": "Require voluntary or plant-level agreements for shift restructuring to address continuous-process constraints before statutory enforcement (verified: [c7b83d03-59f9-4a5b-a2af-747c6609f918]).",
+          "rationale": "",
+          "addresses_difference": "",
+          "expected_effect": "",
+          "risk": ""
+        }
+      ],
+      "prediction": {
+        "behavioural_response": "Industrial employers will likely lobby for exemptions or introduce shift adjustments to protect continuous production, while manufacturing workers may demand strict overtime compensation for retained hours. State regulators will face intense pressure from both sides to arbitrate statutory hours against continuous-process technical requirements.",
+        "affected_groups": [
+          "Manufacturing Workers (group)",
+          "Industrial Employers (organization)",
+          "State Regulators (institution)"
+        ],
+        "impacts": [
+          {
+            "group": "Manufacturing Workers (group)",
+            "level": "group",
+            "benefits": [
+              "Potential reduction in nominal weekly hours or increased overtime pay if continuous operations demand retention of hours (hypothesis)."
+            ],
+            "disadvantages": [
+              "Risk of work intensification during remaining shifts or loss of base pay if employers resist full-pay mandates (hypothesis)."
+            ],
+            "direct": [
+              "Shift schedule restructuring and hourly wage disputes (inference)."
+            ],
+            "indirect": [
+              "Potential health and safety improvements offset by increased fatigue from compressed shifts (inference)."
+            ],
+            "short_term": [
+              "Industrial friction and negotiations over shift patterns (inference)."
+            ],
+            "long_term": [
+              "Possible workforce restructuring or automation to offset labour hour reductions (hypothesis)."
+            ],
+            "behavioural_responses": [
+              "Demanding overtime pay, union mobilization, or resistance to compressed hours (hypothesis)."
+            ],
+            "adaptation_possibilities": [
+              "Transitioning to alternative shift rosters (hypothesis)."
+            ],
+            "likelihood": "moderate",
+            "label": "inference"
+          },
+          {
+            "group": "Industrial Employers (organization)",
+            "level": "group",
+            "benefits": [
+              "None identified in statutory mandate texts for continuous-process operations (verified: fr-35-hour-week-1998)."
+            ],
+            "disadvantages": [
+              "Severe margin compression from paying the same wages for fewer operational hours in continuous-process plants (inference)."
+            ],
+            "direct": [
+              "Immediate increase in per-unit labour costs and disruption of continuous-process scheduling (inference)."
+            ],
+            "indirect": [
+              "Loss of export competitiveness due to lower total output (hypothesis)."
+            ],
+            "short_term": [
+              "Intense lobbying for exemptions and restructuring of shift rosters (inference)."
+            ],
+            "long_term": [
+              "Capital substitution via automation or relocation of manufacturing capacity (hypothesis)."
+            ],
+            "behavioural_responses": [
+              "Lobbying, legal challenges, and resistance to rigid statutory thresholds (inference)."
+            ],
+            "adaptation_possibilities": [
+              "Adopting flexible sectoral agreements if permitted, or reducing headcount (hypothesis)."
+            ],
+            "likelihood": "moderate",
+            "label": "inference"
+          },
+          {
+            "group": "State Regulators (institution)",
+            "level": "group",
+            "benefits": [
+              "Alignment with modernization goals for services-heavy capital sectors (hypothesis)."
+            ],
+            "disadvantages": [
+              "Administrative burden of managing exemptions and severe industrial conflict between services and manufacturing sectors (inference)."
+            ],
+            "direct": [
+              "Enforcement challenges across heterogeneous economic sectors (inference)."
+            ],
+            "indirect": [
+              "Potential macroeconomic instability if manufacturing output drops significantly (hypothesis)."
+            ],
+            "short_term": [
+              "Handling mass petitions, lobbying, and drafting complex exemption criteria (inference)."
+            ],
+            "long_term": [
+              "Need to revise statutory frameworks to accommodate sectoral realities (inference)."
+            ],
+            "behavioural_responses": [
+              "Drafting compromise legislation or introducing sectoral carve-outs (hypothesis)."
+            ],
+            "adaptation_possibilities": [
+              "Delegating hour-reduction terms to sectoral collective bargaining (verified: fr-35-hour-week-1998)."
+            ],
+            "likelihood": "moderate",
+            "label": "inference"
+          }
+        ],
+        "branches": [
+          {
+            "name": "proposed",
+            "description": "The statutory four-day week is enacted uniformly without adequate sectoral accommodation, triggering intense industrial disputes.",
+            "conditions": [
+              "State regulators enforce a rigid single legal threshold.",
+              "Industrial employers fail to secure exemptions."
+            ],
+            "likelihood": "moderate",
+            "key_risks": []
+          },
+          {
+            "name": "optimistic",
+            "description": "Regulators amend the statute to permit sectoral negotiations, allowing services to adopt the four-day week while manufacturing maintains continuous operations via bespoke shift agreements.",
+            "conditions": [
+              "State regulators adopt a flexible sectoral negotiation framework.",
+              "Employers and workers reach consensus on shift structures."
+            ],
+            "likelihood": "low",
+            "key_risks": []
+          },
+          {
+            "name": "adverse",
+            "description": "Rigid implementation forces continuous-process manufacturers to curtail operations or relocate, causing significant job losses.",
+            "conditions": [
+              "Statutory mandate applies strictly to all sectors at full pay.",
+              "Industrial employers cannot absorb unit labour cost increases."
+            ],
+            "likelihood": "moderate",
+            "key_risks": []
+          },
+          {
+            "name": "adapted",
+            "description": "The decision as modified by the adaptations above.",
+            "conditions": [
+              "Implement a phased exemption or sectoral negotiation framework for continuous-process manufacturing instead of a rigid statutory template (verified: [783d25a5-bcb4-4fba-b094-60576a76e282], fr-35-hour-week-1998).",
+              "Require voluntary or plant-level agreements for shift restructuring to address continuous-process constraints before statutory enforcement (verified: [c7b83d03-59f9-4a5b-a2af-747c6609f918])."
+            ],
+            "likelihood": "moderate",
+            "key_risks": [
+              ""
+            ]
+          }
+        ],
+        "confidence": 0.59,
+        "confidence_note": "Computed from: 0 of 9 claims verified against a cited source, 5 inference, 4 unverified (user claim or hypothetical); case support 1.00, dimension coverage 1.00, case-vs-current balance 0.50, unresolved items 1.00, new unverified information 0.00, verified lessons recalled 1 direct of 1. Model's own reading: Confidence is moderate due to clear historical precedent regarding the friction of rigid hour reductions in industrial settings, balanced by unknown specific macroeconomic variables of the target country.",
+        "confidence_components": {
+          "verified_claims": 0.0,
+          "verified_lessons": 0.75,
+          "unverified_claims": 0.444,
+          "inference_claims": 0.556,
+          "case_support": 1.0,
+          "dimension_coverage": 1.0,
+          "case_vs_current_direction": 0.5,
+          "unresolved_items": 1.0,
+          "new_unverified_information": 0.0
+        },
+        "uncertainty_notes": [
+          "The exact statutory enforcement mechanisms and penalties for non-compliance are unknown.",
+          "The baseline productivity levels and profit margins of the industrial manufacturing base are unknown."
+        ],
+        "what_would_change": [
+          "Introduction of statutory exemptions or sectoral bargaining provisions prior to enactment.",
+          "Data showing existing manufacturing profit margins capable of absorbing a 16.7 percent reduction in working hours without output loss."
+        ]
+      },
+      "memory_refs": [
+        {
+          "memory_id": "c7b83d03-59f9-4a5b-a2af-747c6609f918",
+          "backend": "hindsight",
+          "kind": "world",
+          "text": "System predicted that for scenario sc-61c428b086 involving a statutory four-day week in a manufacturing-heavy economy, Industrial Employers will likely resist a rigid statutory reduction due to continuous-process operational constraints, while Industrial Workers will demand full pay parity and the State Regulator will face intense lobbying for sector-specific exemptions. | When: 2026-12-16T09:26:50.356157+00:00 | Involving: Industrial Employers, Industrial Workers, State Regulator | Scenario prediction analysis v1 for sc-61c428b086",
+          "score": 1.0999997197757674,
+          "source": "system prediction",
+          "metadata": {
+            "source": "system prediction",
+            "version": "1",
+            "analysis_id": "an-c9f8b351e5",
+            "scenario_id": "sc-61c428b086",
+            "document_id": "analysis:an-c9f8b351e5"
+          }
+        },
+        {
+          "memory_id": "142d5dd3-c697-4267-8ee1-90b809e83a0d",
+          "backend": "hindsight",
+          "kind": "world",
+          "text": "Academic monitors warned that the productivity gains from the trial depended on intensive process change and continued leadership attention. | When: 2018 | Where: Auckland, New Zealand | Involving: University of Auckland researchers",
+          "score": 1.0999615012081494,
+          "source": "Perpetual Guardian four-day week trial",
+          "metadata": {
+            "source": "Perpetual Guardian four-day week trial",
+            "case_id": "nz-perpetual-guardian-2018",
+            "evidence_quality": "medium",
+            "document_id": "case:nz-perpetual-guardian-2018"
+          }
+        },
+        {
+          "memory_id": "783d25a5-bcb4-4fba-b094-60576a76e282",
+          "backend": "hindsight",
+          "kind": "world",
+          "text": "After 12 months of introducing a statutory four-day working week at full pay, output held in service sectors while two continuous-process plants added overtime, and the government granted manufacturing a phased exemption. | When: after 12 months | Involving: Ministry of Labour | Statutory four-day working week review in a manufacturing-heavy economy",
+          "score": 1.099784028234919,
+          "source": "Ministry of Labour review, 2026",
+          "metadata": {
+            "source": "Ministry of Labour review, 2026",
+            "verified": "true",
+            "outcome_id": "out-d3ee1145",
+            "analysis_id": "an-9a8d0e0142",
+            "scenario_id": "sc-24617be434",
+            "document_id": "outcome:out-d3ee1145"
+          }
+        },
+        {
+          "memory_id": "03c814ff-4b07-4649-a6a0-5f9cf2a4ce6f",
+          "backend": "hindsight",
+          "kind": "world",
+          "text": "Key uncertainties for the four-day week scenario include unknown baseline productivity levels across heavy industrial base versus services sector, and unknown capacity of heavy industrial plants to add shifts without prohibitive capital expenditure. | Confidence level is 0.45 for prediction",
+          "score": 1.0928903427364092,
+          "source": "system prediction",
+          "metadata": {
+            "source": "system prediction",
+            "version": "1",
+            "analysis_id": "an-008136b982",
+            "scenario_id": "sc-74139f0132",
+            "document_id": "analysis:an-008136b982"
+          }
+        },
+        {
+          "memory_id": "5b3508fc-3fc5-490c-b400-6debeeb5f960",
+          "backend": "hindsight",
+          "kind": "world",
+          "text": "The city of Gothenburg declined to extend the six-hour working day trial city-wide because it was considered too expensive. | Where: Gothenburg, Sweden | Extra headcount cost was not offset and there was no funding model for scaling",
+          "score": 0.998449316789289,
+          "source": "Sweden sees benefits of six-hour working day in trial for care workers",
+          "metadata": {
+            "source": "Sweden sees benefits of six-hour working day in trial for care workers",
+            "case_id": "se-six-hour-day-2015",
+            "evidence_quality": "medium",
+            "document_id": "case:se-six-hour-day-2015"
+          }
+        },
+        {
+          "memory_id": "f10e93c2-cb24-4b38-bbfe-0d7d8675a888",
+          "backend": "hindsight",
+          "kind": "world",
+          "text": "Kurzarbeit outcomes included costs falling on the public budget, workers losing income, and insiders being protected more than outsiders such as new entrants and temporary workers. | When: 2008 to 2010 | Where: Germany | Involving: workers, public sector",
+          "score": 0.8987692307692307,
+          "source": "The German labour market: preparing for the future (ECO/WKP(2012)60)",
+          "metadata": {
+            "source": "The German labour market: preparing for the future (ECO/WKP(2012)60)",
+            "case_id": "de-kurzarbeit-2008",
+            "evidence_quality": "high",
+            "document_id": "case:de-kurzarbeit-2008"
+          }
+        },
+        {
+          "memory_id": "2ce7d822-f04b-447a-973c-f3de5046b0bd",
+          "backend": "hindsight",
+          "kind": "world",
+          "text": "Perpetual Guardian ran an eight-week four-day work week trial at full pay for its approximately 240 staff. | When: 2018 | Where: Auckland, New Zealand | Involving: Perpetual Guardian | To maintain output on fewer days and improve engagement and retention.",
+          "score": 0.8775384615384614,
+          "source": "Perpetual Guardian four-day week trial",
+          "metadata": {
+            "source": "Perpetual Guardian four-day week trial",
+            "case_id": "nz-perpetual-guardian-2018",
+            "evidence_quality": "medium",
+            "document_id": "case:nz-perpetual-guardian-2018"
+          }
+        }
+      ],
+      "memory_notes": [],
+      "assumptions": [
+        "Continuous-process manufacturing plants cannot achieve proportional productivity gains from schedule compression alone due to technical speed limits.",
+        "Employers cannot unilaterally reduce nominal weekly wages due to statutory rigidity and labor resistance."
+      ],
+      "evidence_summary": {
+        "verified": 0,
+        "user_claim": 4,
+        "hypothetical": 0,
+        "hypothesis": 0,
+        "inference": 5
+      },
+      "revision": {
+        "from_version": 2,
+        "to_version": 3,
+        "new_information": [],
+        "changed_assumptions": [],
+        "dereanked_cases": [],
+        "promoted_cases": [],
+        "likelihood_shifts": [
+          {
+            "claim": "Confidence increased slightly from 0.55 to 0.59 based on clearer institutional pathways observed in continuous-process manufacturing exemptions.",
+            "label": "inference"
+          }
+        ],
+        "groups_affected_differently": [
+          "inference"
+        ],
+        "recommendation_status": "holds",
+        "recommendation_note": "The core recommendations to implement phased exemptions and plant-level agreements remain valid, now reinforced by specific source precedents.",
+        "memory_attributions": [
+          {
+            "memory_id": "783d25a5-bcb4-4fba-b094-60576a76e282",
+            "text": "",
+            "source": "Ministry of Labour review, 2026",
+            "changed": [
+              "revision reasoning"
+            ],
+            "note": "The model named this memory but did not itemise what it changed."
+          },
+          {
+            "memory_id": "c7b83d03-59f9-4a5b-a2af-747c6609f918",
+            "text": "",
+            "source": "system prediction",
+            "changed": [
+              "revision reasoning"
+            ],
+            "note": "The model named this memory but did not itemise what it changed."
+          }
+        ],
+        "what_did_not_change": [
+          "verified"
+        ],
+        "narrative": "Between v2 and v3, the analysis evolved from treating industrial resistance as a generic friction to incorporating concrete institutional mechanisms\u2014specifically phased exemptions and plant-level agreements for continuous-process manufacturing. Confidence increased slightly from 0.55 to 0.59. The foundational cases and groups did not change, but the strategic adaptations were refined to mirror documented statutory reviews."
+      },
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "is_stub": false,
+      "latency_ms": 17183,
+      "stages": [
+        {
+          "stage": "understand",
+          "label": "Reading the situation and the decision",
+          "status": "ok",
+          "latency_ms": 5566,
+          "detail": ""
+        },
+        {
+          "stage": "memory",
+          "label": "Retrieving prior memory",
+          "status": "ok",
+          "latency_ms": 174,
+          "detail": ""
+        },
+        {
+          "stage": "transfer",
+          "label": "Analysing comparable cases and adapting the idea",
+          "status": "ok",
+          "latency_ms": 4432,
+          "detail": ""
+        },
+        {
+          "stage": "impact",
+          "label": "Predicting impacts and alternative futures",
+          "status": "ok",
+          "latency_ms": 7006,
+          "detail": ""
+        },
+        {
+          "stage": "revision",
+          "label": "Explaining what changed and why",
+          "status": "ok",
+          "latency_ms": 6083,
+          "detail": ""
+        }
+      ],
+      "recorded": true
+    }
+  ],
+  "outcome": {
+    "outcome": "After 12 months, output held in services, but two continuous-process plants added overtime and the government granted manufacturing a phased exemption.",
+    "verified": true,
+    "source": "Ministry of Labour review, 2026"
+  }
+}

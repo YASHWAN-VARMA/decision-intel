@@ -38,6 +38,37 @@ memory plus new evidence, and the evolution view names the exact memory that mov
   was selected, prediction evolution with the memory behind each change, and a panel for recording the real
   outcome so a verified lesson goes back into memory.
 
+## The morning of the demo
+
+One command, before anything else:
+
+```bash
+./scripts/preflight.sh
+```
+
+It stops stale backend and Hindsight processes from earlier runs (a leftover `uvicorn` holding a few
+hundred MB is enough to make Hindsight hang while it loads its embedding model), starts Hindsight and
+waits for `/health`, starts the backend and waits for `/api/health`, then runs one real analysis end to
+end and prints the status and timing of every pipeline stage with its retry count. Exit 0 means the demo
+will work. Exit 1 names the step that failed and tails the log. Exit 2 means the stack is up but a stage
+came back degraded, which in practice means the model is rate-limiting: wait a minute and run it again.
+
+Overrides: `API_PORT`, `HINDSIGHT_PORT`, `HINDSIGHT_TIMEOUT`, `API_TIMEOUT`, and for a non-standard
+layout `HINDSIGHT_BIN`, `HINDSIGHT_ENV`, `APP_ENV`, `LOG_DIR`.
+
+### If the network or the keys fail: the recorded run
+
+```bash
+.venv/bin/python scripts/seed_demo.py
+```
+
+That inserts a real analysis pair (two versions, a revision, retrieved memory, a verified outcome)
+from `backend/app/dataset/recorded_run.json` into the SQLite store, so every panel can be walked
+through with no model calls and no Hindsight. The analyses carry `recorded: true`, so the evidence
+panel shows a "recorded run" badge and a note that it is a replay of an earlier live run. It is a
+separate scenario: anything you analyse on it afterwards is a new live version, labelled as live.
+`--print` shows what the recording contains and when it was made.
+
 ## Run it from a clean checkout
 
 Prerequisites: Python 3.11+ (Hindsight's server needs it), Node 20+, and `uv`.
@@ -111,6 +142,8 @@ produces the revision, so a screenshot or a rehearsal lands on a populated scree
 | --- | --- |
 | `LLM_PROVIDER` | `gemini` (default) or `groq`; both use an OpenAI-compatible endpoint |
 | `LLM_MODEL` | resolved from the provider's model list when possible, else this value |
+| `LLM_FALLBACK_PROVIDER` | optional second provider, tried once when the primary still returns 429 or 5xx after its two retries. `groq` for the demo; empty disables it |
+| `LLM_FALLBACK_MODEL` | model for the fallback provider; `openai/gpt-oss-20b` on Groq |
 | `GEMINI_API_KEY` / `GROQ_API_KEY` | provider credentials; the server keeps its own copy |
 | `MEMORY_BACKEND` | `hindsight` or `dev` (the labelled development adapter) |
 | `HINDSIGHT_BASE_URL` | default `http://127.0.0.1:8888`; set to the cloud URL for a hosted instance |

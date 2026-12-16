@@ -31,6 +31,8 @@ from .store import Store
 
 DIMENSIONS = "psychological, cultural, economic, material_geographic, political_institutional, historical"
 
+STAGE_TIMEOUT_S = 90.0  # the LLM gives up at 75s so a rate-limited stage reports as such
+
 SYSTEM = """You are the reasoning engine of an adaptive decision intelligence system used by analysts.
 Rules you never break:
 - Never assume the same decision produces the same outcome in different circumstances.
@@ -143,11 +145,19 @@ class Pipeline:
         async def run(name: str, label: str, factory, fallback=None):
             t0 = time.perf_counter()
             try:
-                value, _ = await asyncio.wait_for(factory(), timeout=90)
-                stages.append(StageTrace(stage=name, label=label, latency_ms=int((time.perf_counter() - t0) * 1000)))
+                value, meta = await asyncio.wait_for(factory(), timeout=STAGE_TIMEOUT_S)
+                stages.append(StageTrace(stage=name, label=label, latency_ms=int((time.perf_counter() - t0) * 1000),
+                                         retries=int(getattr(meta, "retries", 0) or 0),
+                                         provider=str(getattr(meta, "provider", "") or ""),
+                                         model=str(getattr(meta, "model", "") or "")))
                 return value
             except Exception as exc:
-                detail = str(exc)[:300]
+                # A stage that ran out of time and a stage the provider kept refusing are different
+                # problems; the trace should say which one happened.
+                if isinstance(exc, asyncio.TimeoutError):
+                    detail = f"timed out after {STAGE_TIMEOUT_S:.0f}s"
+                else:
+                    detail = str(exc)[:300] or exc.__class__.__name__
                 status = "error" if fallback is None else "degraded"
                 stages.append(StageTrace(stage=name, label=label, status=status, detail=detail,
                                          latency_ms=int((time.perf_counter() - t0) * 1000)))

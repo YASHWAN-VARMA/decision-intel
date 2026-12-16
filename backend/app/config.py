@@ -25,6 +25,10 @@ class Settings:
     groq_api_key: str = _env("GROQ_API_KEY")
     llm_model: str = _env("LLM_MODEL", "openai/gpt-oss-20b")  # resolved at startup from the provider's model list
     gemini_api_key: str = _env("GEMINI_API_KEY")
+    # Optional second provider: when the primary still returns 429 after its retries, the same stage
+    # is retried once here. Leave LLM_FALLBACK_PROVIDER empty to keep the single-provider behaviour.
+    llm_fallback_provider: str = _env("LLM_FALLBACK_PROVIDER", "groq")
+    llm_fallback_model: str = _env("LLM_FALLBACK_MODEL")
     llm_base_url: str = _env("LLM_BASE_URL", "")
     llm_timeout_s: float = float(_env("LLM_TIMEOUT_S", "90"))
 
@@ -56,6 +60,13 @@ class Settings:
     @property
     def llm_key(self) -> str:
         return self.gemini_api_key if self.llm_provider == "gemini" else self.groq_api_key
+
+    def key_for(self, provider: str) -> str:
+        return self.gemini_api_key if provider == "gemini" else self.groq_api_key
+
+    @property
+    def fallback_key(self) -> str:
+        return self.key_for(self.llm_fallback_provider) if self.llm_fallback_provider else ""
 
     @property
     def llm_configured(self) -> bool:

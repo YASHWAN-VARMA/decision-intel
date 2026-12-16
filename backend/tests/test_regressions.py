@@ -138,5 +138,113 @@ class RetrievalGuarantees(unittest.TestCase):
             self.assertIn(key, got[0].score_breakdown)
 
 
+class RetryPolicy(unittest.TestCase):
+    """Rate limits: two bounded retries, a distinct error, and a wait that cannot eat the stage budget."""
+
+    class _Response:
+        def __init__(self, status_code, payload=None, headers=None):
+            self.status_code = status_code
+            self._payload = payload or {}
+            self.headers = headers or {}
+            self.text = str(payload)[:200]
+
+        def json(self):
+            return self._payload
+
+    class _Client:
+        def __init__(self, responses):
+            self._responses = list(responses)
+            self.calls = 0
+
+        async def post(self, url, **kwargs):
+            self.calls += 1
+            if self._responses:
+                return self._responses.pop(0)
+            return RetryPolicy._Response(200, {"choices": [{"message": {"content": "{\"ok\": true}"}}]})
+
+    def _route(self, client, provider="gemini"):
+        return {"provider": provider, "model": "test-model", "base_url": "", "client": client}
+
+    def _llm_with(self, client):
+        from app.llm import LLM
+        llm = LLM.__new__(LLM)
+        llm.provider = "gemini"
+        llm._model = "test-model"
+        llm._timeout = 30
+        llm.routes = [self._route(client)]
+        return llm
+
+    def test_two_rate_limits_then_success_recovers_quickly(self):
+        import asyncio, time
+        from app.llm import LLM
+        client = RetryPolicy._Client([RetryPolicy._Response(429, headers={"retry-after": "20"}),
+                                      RetryPolicy._Response(429, headers={"retry-after": "20"})])
+        llm = self._llm_with(client)
+        started = time.perf_counter()
+        route = llm.routes[0]
+        content, retries = asyncio.run(
+            LLM._complete(llm, route, "m", "s", "u", 0.0, 10, time.perf_counter() + 60))
+        elapsed = time.perf_counter() - started
+        self.assertEqual(retries, 2)
+        self.assertIn("ok", content)
+        self.assertLess(elapsed, 6.0, f"waited {elapsed:.1f}s for two retries")
+
+    def test_persistent_rate_limit_raises_a_distinct_error(self):
+        import asyncio, time
+        from app.llm import LLM, LLMRateLimited
+        client = RetryPolicy._Client([RetryPolicy._Response(429), RetryPolicy._Response(429), RetryPolicy._Response(429)])
+        llm = self._llm_with(client)
+        started = time.perf_counter()
+        with self.assertRaises(LLMRateLimited) as caught:
+            asyncio.run(LLM._complete(llm, llm.routes[0], "m", "s", "u", 0.0, 10, time.perf_counter() + 60))
+        self.assertIn("rate limited (429) after 2 retries", str(caught.exception))
+        self.assertEqual(client.calls, 3)
+        self.assertLess(time.perf_counter() - started, 6.0)
+
+
+    def test_primary_rate_limit_falls_back_to_the_second_provider(self):
+        """A stage the primary keeps refusing is served by the fallback, same schema, and says so."""
+        import asyncio
+        from app.llm import LLM
+        from app.schemas import Loose
+
+        class Tiny(Loose):
+            ok: str = ""
+
+        class OkClient(RetryPolicy._Client):
+            async def post(self, url, **kwargs):
+                self.calls += 1
+                return RetryPolicy._Response(200, {"choices": [{"message": {"content": "{\"ok\": \"yes\"}"}}]})
+
+        primary = RetryPolicy._Client([RetryPolicy._Response(429) for _ in range(3)])
+        fallback = OkClient([])
+        llm = LLM.__new__(LLM)
+        llm.provider = "gemini"
+        llm._model = "test-model"
+        llm._timeout = 30
+        llm.routes = [self._route(primary, "gemini"), self._route(fallback, "groq")]
+
+        parsed, result = asyncio.run(llm.json(stage="understand", system="s", user="u", schema=Tiny))
+        self.assertEqual(parsed.ok, "yes")
+        self.assertEqual(result.provider, "groq")
+        self.assertTrue(result.fell_back)
+        self.assertEqual(primary.calls, 3)
+        self.assertEqual(fallback.calls, 1)
+
+    def test_retry_wait_is_bounded(self):
+        from app.llm import BACKOFF_CAP_S, JITTER_S, LLM
+        for attempt in (1, 2, 3):
+            wait = LLM._retry_wait(attempt, None)
+            self.assertLessEqual(wait, BACKOFF_CAP_S + JITTER_S)
+        class R:
+            headers = {"retry-after": "20"}
+        self.assertLessEqual(LLM._retry_wait(1, R()), BACKOFF_CAP_S + JITTER_S)
+
+    def test_stage_trace_carries_retries(self):
+        from app.schemas import StageTrace
+        trace = StageTrace(stage="impact", label="Predicting", retries=2)
+        self.assertEqual(trace.retries, 2)
+
+
 if __name__ == "__main__":
     unittest.main()

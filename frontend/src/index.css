@@ -78,6 +78,10 @@ details.case .comps { margin-top:8px; }
 .empty ul { margin:6px 0 8px; padding-left:18px; }
 button.ghost { background:transparent; border:1px solid var(--line); color:var(--text); font-weight:500; }
 button.ghost:hover { border-color:var(--accent); }
+.recordedBadge { color:var(--warn); border:1px dashed var(--warn); border-radius:999px; padding:2px 9px; font-size:10px; letter-spacing:0.06em; text-transform:uppercase; white-space:nowrap; }
+.recordedNote { border-left:3px solid var(--warn); padding-left:8px; margin:8px 0; }
+.fallbackBadge { color:var(--warn); border:1px solid var(--warn); border-radius:999px; padding:0 6px; margin-right:6px; font-size:10px; white-space:nowrap; }
+.retryBadge { color:var(--warn); border:1px solid var(--warn); border-radius:999px; padding:0 6px; margin-right:6px; font-size:10px; white-space:nowrap; }
 .tick { color:var(--accent); font-size:11px; margin-right:5px; }
 .stage.degraded .tick { color:var(--warn); } .stage.error .tick { color:var(--bad); }
 .progress { height:3px; background:#1b2431; border-radius:2px; overflow:hidden; margin:6px 0 8px; }
