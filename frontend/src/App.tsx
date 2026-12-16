@@ -274,7 +274,11 @@ export default function App() {
                     {latest.adaptations.map((a, i) => {
                       const refs = caseRefs(a.change);
                       const mems = Array.from(new Set(a.change.match(MEMORY_ID) ?? []));
-                      const body = a.change.replace(/\s*\((?:verified|inference|user claim|hypothesis)[^)]*\)\.?\s*$/i, "").trim();
+                      const body = a.change
+                        .replace(/\s*\((?:verified|inference|user claim|hypothesis)[^)]*\)\.?\s*$/i, "")
+                        .replace(/\s*\[(?:verified|inference|user claim|hypothesis)[^\]]*\]/gi, "")
+                        .replace(/\s{2,}/g, " ")
+                        .trim();
                       return (
                         <div key={i} className="adapt">
                           <p className="adaptChange">{body}</p>
@@ -355,7 +359,7 @@ export default function App() {
                   );
                 })}
 
-                <h3>Impacts</h3>
+                {latest.prediction.impacts.length > 0 && <h3>Impacts</h3>}
                 {latest.prediction.impacts.map((i) => (
                   <div key={i.group} className="impact">
                     <strong>{i.group}</strong> <span className="meta">{i.level} · {i.likelihood}</span>
