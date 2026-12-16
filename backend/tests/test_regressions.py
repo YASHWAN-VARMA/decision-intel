@@ -374,7 +374,7 @@ class CaseSupportDefinition(unittest.TestCase):
         prediction = Prediction(behavioural_response="x")
         matches = [CaseMatch(case_id="a", title="A", domain="d", score=0.75, transferability="high"),
                    CaseMatch(case_id="b", title="B", domain="d", score=0.71, transferability="high")]
-        components, confidence, breakdown = Pipeline._score_confidence(
+        components, confidence, breakdown, _baseline = Pipeline._score_confidence(
             understand, prediction, matches, TransferOut(), [], [])
         return components, breakdown
 
@@ -431,3 +431,76 @@ class OutcomesAreAppendOnly(unittest.TestCase):
             # the memory link is the one column that may still be set
             store.attach_outcome_memory(first, "outcome:out-test")
             self.assertEqual({r["id"]: r for r in store.list_outcomes(scenario_id)}[first]["memory_id"], "outcome:out-test")
+
+
+class ConfidenceCalibration(unittest.TestCase):
+    """Weights are a share of the evidence that exists, and a fresh decision is not charged for fields
+    that cannot carry signal yet."""
+
+    def test_weights_are_a_share_of_the_evidence_and_sum_to_one(self):
+        from app.pipeline import WEIGHTS
+        self.assertAlmostEqual(sum(WEIGHTS.values()), 1.0, places=6)
+        self.assertGreater(WEIGHTS["case_support"], 0)
+        self.assertGreater(WEIGHTS["verified_lessons"], 0)
+
+    def test_a_fresh_decision_is_not_charged_for_unverified_claims(self):
+        from app.pipeline import Pipeline, UnderstandOut
+        from app.schemas import CaseMatch, Decision, ImpactItem, Level, Prediction
+        understand = UnderstandOut(situation=_situation("A four-day week.", ["economic", "cultural"]),
+                                   decision=Decision(title="t", description="d"))
+        prediction = Prediction(behavioural_response="x",
+                                impacts=[ImpactItem(group="workers", level=Level.GROUP)])
+        matches = [CaseMatch(case_id="a", title="A", domain="d", score=0.7, transferability="high")]
+        components, confidence, breakdown, _baseline = Pipeline._score_confidence(
+            understand, prediction, matches, TransferOut(), [], [])
+        self.assertEqual(components["verified_claims"], 0.0)
+        self.assertGreater(confidence, 0.15, "a fresh decision must not be pinned to the floor")
+        self.assertIn("baseline", breakdown)
+
+
+class InputValidation(unittest.TestCase):
+    """Empty and over-long input must fail fast with a readable message, not a stack trace or a spinner."""
+
+    def test_empty_input_is_refused_with_a_readable_message(self):
+        import asyncio
+        from fastapi import HTTPException
+        from app.main import create_scenario
+        from app.schemas import ScenarioCreate
+        with self.assertRaises(HTTPException) as caught:
+            asyncio.run(create_scenario(ScenarioCreate.model_construct(title="", decision="Introduce a four-day week", context="ctx")))
+        self.assertEqual(caught.exception.status_code, 422)
+        self.assertIn("title", str(caught.exception.detail))
+
+    def test_over_long_input_is_refused_and_names_the_limit(self):
+        import asyncio
+        from fastapi import HTTPException
+        from app.main import MAX_FIELD, create_scenario
+        from app.schemas import ScenarioCreate
+        with self.assertRaises(HTTPException) as caught:
+            asyncio.run(create_scenario(ScenarioCreate.model_construct(title="A title", decision="d" * (MAX_FIELD + 10), context="ctx")))
+        self.assertEqual(caught.exception.status_code, 422)
+        self.assertIn(str(MAX_FIELD), str(caught.exception.detail))
+
+    def test_a_provider_failure_surfaces_as_a_readable_error(self):
+        import asyncio
+        from fastapi import HTTPException
+        import app.main as main
+        from app.llm import LLMError
+        from app.schemas import Scenario
+
+        class FailingPipeline:
+            async def analyse(self, *a, **k):
+                raise LLMError("provider returned 429 for three attempts")
+
+        original = main.pipeline
+        main.pipeline = FailingPipeline()
+        try:
+            scenario = Scenario.model_construct(scenario_id="sc-test", title="t", decision="d", context="c",
+                                                created_at=__import__("datetime").datetime.now())
+            main.store.get_scenario = lambda sid: scenario
+            with self.assertRaises(HTTPException) as caught:
+                asyncio.run(main.analyse("sc-test"))
+            self.assertEqual(caught.exception.status_code, 502)
+            self.assertIn("429", str(caught.exception.detail))
+        finally:
+            main.pipeline = original

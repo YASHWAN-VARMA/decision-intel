@@ -57,8 +57,17 @@ async def cases():
     return [case.model_dump() for case in load_cases()]
 
 
+MAX_FIELD = 8000
+
+
 @app.post("/api/scenarios", response_model=Scenario)
 async def create_scenario(payload: ScenarioCreate):
+    for name in ("title", "decision", "context"):
+        value = (getattr(payload, name) or "").strip()
+        if len(value) < 3:
+            raise HTTPException(422, f"the {name} is empty: say a little more, at least three characters")
+        if len(value) > MAX_FIELD:
+            raise HTTPException(422, f"the {name} is {len(value)} characters; the limit is {MAX_FIELD}, so shorten it and try again")
     return store.create_scenario(payload.title, payload.decision, payload.context)
 
 

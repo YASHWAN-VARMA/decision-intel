@@ -58,9 +58,10 @@ export default function App() {
   const [answer, setAnswer] = useState<any>(null);
   const [askError, setAskError] = useState<string | null>(null);
   const [askBusy, setAskBusy] = useState(false);
-  const [title, setTitle] = useState("");
-  const [decision, setDecision] = useState("");
-  const [context, setContext] = useState("");
+  const [showAllCases, setShowAllCases] = useState(false);
+  const [title, setTitle] = useState(DEMO.title);
+  const [decision, setDecision] = useState(DEMO.decision);
+  const [context, setContext] = useState(DEMO.context);
   const [scenarioId, setScenarioId] = useState<string | null>(null);
   const [versions, setVersions] = useState<Analysis[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
@@ -220,9 +221,20 @@ export default function App() {
   const replayMode = !!(latest?.recorded);
 
   // the ablation: the same scenario and constraint, with the banks switched off
-  const memoryOff = (versions as any[]).find((v) => v.ablation === "memory-off") || null;
+  // the most recent ablation, so the panel never shows a number from an older scorer
+  const memoryOff = (versions as any[]).filter((v) => v.ablation === "memory-off").slice(-1)[0] || null;
   const memoryOn = (versions as any[]).filter((v) => !v.ablation && v.version > 1).slice(-1)[0]
     || (versions as any[]).filter((v) => !v.ablation).slice(-1)[0] || null;
+  // a plain progress strip, not a tour: it names the next step and marks where you are
+  const steps = [
+    { key: "analyse", label: "Analyse the scenario", done: liveVersions.length > 0 },
+    { key: "constraint", label: "Introduce a constraint", done: liveVersions.length > 1 },
+    { key: "revision", label: "Read what changed", done: !!(latest?.revision) },
+    { key: "outcome", label: "Record the outcome", done: outcomes.length > 0 },
+    { key: "chat", label: "Ask the memory panel", done: !!answer },
+  ];
+  const nextStep = steps.find((x) => !x.done) || null;
+
   const firstSentence = (t: string) => {
     const clean = String(t || "").trim();
     const cut = clean.indexOf(". ");
@@ -297,6 +309,15 @@ export default function App() {
       )}
       {error && <div className="banner error">{error}</div>}
 
+      <div className="strip" role="list" aria-label="Demo path">
+        {steps.map((st, i) => (
+          <span key={st.key} role="listitem" className={`step ${st.done ? "done" : ""} ${nextStep?.key === st.key ? "next" : ""}`}>
+            <span className="stepNum">{st.done ? "✓" : i + 1}</span>{st.label}
+          </span>
+        ))}
+        <span className="stripNext">{nextStep ? `Next: ${nextStep.label}` : "All five steps done"}</span>
+      </div>
+
       <div className="grid">
         {memoryOn && memoryOff && (
           <section className="panel ablPanel">
@@ -311,12 +332,18 @@ export default function App() {
               <div className="ablCol">
                 <h3>Memory on</h3>
                 <div className="confHero">{(memoryOn.prediction.confidence * 100).toFixed(0)}<span className="pct">%</span></div>
+                {typeof memoryOn.prediction.confidence_baseline === "number" && (
+                  <p className="baseLine">baseline {(memoryOn.prediction.confidence_baseline * 100).toFixed(0)}%</p>
+                )}
                 <p className="meta">{memoryOn.memory_refs.length} memories cited · {memoryOn.cases.length} cases matched · {(memoryOn.revision?.memory_attributions || []).length} credited with the change</p>
                 <p className="ablQuote">{firstSentence(memoryOn.prediction.behavioural_response)}</p>
               </div>
               <div className="ablCol">
                 <h3>Memory off</h3>
                 <div className="confHero">{(memoryOff.prediction.confidence * 100).toFixed(0)}<span className="pct">%</span></div>
+                {typeof memoryOff.prediction.confidence_baseline === "number" && (
+                  <p className="baseLine">baseline {(memoryOff.prediction.confidence_baseline * 100).toFixed(0)}%</p>
+                )}
                 <p className="meta">{memoryOff.memory_refs.length} memories cited · {memoryOff.cases.length} cases matched · {(memoryOff.revision?.memory_attributions || []).length} credited with the change</p>
                 <p className="ablQuote">{firstSentence(memoryOff.prediction.behavioural_response)}</p>
               </div>
@@ -466,7 +493,12 @@ export default function App() {
 
                 <h3>Comparable cases</h3>
                 <p className="hint">Open a case to see why it was retrieved and what it scored on.</p>
-                {latest.cases.map((c, idx) => {
+                {latest.cases.length > 1 && !showAllCases && (
+                  <button className="ghost moreBtn" onClick={() => setShowAllCases(true)}>
+                    Show {latest.cases.length - 1} more {latest.cases.length === 2 ? "case" : "cases"}
+                  </button>
+                )}
+                {latest.cases.slice(0, showAllCases ? latest.cases.length : 1).map((c, idx) => {
                   const analysis = latest.case_analyses.find((a) => a.case_id === c.case_id);
                   const sources = caseIndex[c.case_id]?.sources ?? [];
                   const breakdown = Object.entries(c.score_breakdown ?? {});
@@ -537,6 +569,13 @@ export default function App() {
                 {latest.prediction.confidence_components && (
                   <>
                     <h3>How this confidence was computed</h3>
+                    {typeof latest.prediction.confidence_baseline === "number" && (
+                      <p className="confWhy">
+                        <strong>{(latest.prediction.confidence * 100).toFixed(0)}%</strong> against a{" "}
+                        <strong>{(latest.prediction.confidence_baseline * 100).toFixed(0)}% baseline</strong> for the same
+                        decision with no comparable case: the difference is what memory and precedent add.
+                      </p>
+                    )}
                     {(() => {
                       const cur = latest.prediction.confidence_components || {};
                       const prev = prior?.prediction.confidence_components || {};
@@ -558,14 +597,17 @@ export default function App() {
                         </p>
                       );
                     })()}
-                    <div className="comps">
+                    <details className="compsFold">
+                      <summary>Show the nine components</summary>
+                      <div className="comps">
                       {Object.entries(latest.prediction.confidence_components).map(([k, v]) => (
                         <span key={k} className="comp">
                           <span className="comp-label">{k.replace(/_/g, " ")}</span>
                           <span className="comp-value">{Number(v).toFixed(2)}</span>
                         </span>
                       ))}
-                    </div>
+                      </div>
+                    </details>
                   </>
                 )}
               </>
@@ -580,13 +622,21 @@ export default function App() {
             <>
               <div className="delta">
                 <div>
-                  <h3>v{prior.version}</h3>
+                  <h3>Before <span className="meta">v{prior.version} · {prior.analysis_id}</span></h3>
                   <div className="confHero">{(prior.prediction.confidence * 100).toFixed(0)}<span className="pct">%</span></div>
+                  {typeof prior.prediction.confidence_baseline === "number" ? (
+                    <p className="baseLine">baseline {(prior.prediction.confidence_baseline * 100).toFixed(0)}% with no comparable case</p>
+                  ) : (
+                    <p className="baseLine">recorded before the baseline existed</p>
+                  )}
                   <p>{prior.prediction.behavioural_response}</p>
                 </div>
                 <div>
-                  <h3>v{latest.version}</h3>
+                  <h3>After <span className="meta">v{latest.version} · {latest.analysis_id}</span></h3>
                   <div className="confHero">{(latest.prediction.confidence * 100).toFixed(0)}<span className="pct">%</span></div>
+                  {typeof latest.prediction.confidence_baseline === "number" && (
+                    <p className="baseLine">baseline {(latest.prediction.confidence_baseline * 100).toFixed(0)}% with no comparable case</p>
+                  )}
                   <p>{latest.prediction.behavioural_response}</p>
                 </div>
               </div>
@@ -604,7 +654,7 @@ export default function App() {
               {latest.revision.memory_attributions.map((m) => (
                 <div key={m.memory_id} className="memory">
                   <p className="memSource">{m.source || "no source recorded"}</p>
-                  <p className="memText">{m.text}</p>
+                  <p className="memText clamp3">{m.text}</p>
                   {provenanceLine(m) && <p className="memProvenance">{provenanceLine(m)}</p>}
                   <div className="memFoot">
                     <span className="meta">changed: {m.changed.join(", ") || "—"}</span>
@@ -616,7 +666,7 @@ export default function App() {
               {latest.memory_refs.map((m) => (
                 <div key={m.memory_id} className="memory small">
                   <p className="memSource">{m.source || "no source recorded"}</p>
-                  <p className="memText">{m.text}</p>
+                  <p className="memText clamp3">{m.text}</p>
                   {provenanceLine(m) && <p className="memProvenance">{provenanceLine(m)}</p>}
                   <div className="memFoot">
                     <span className="meta">{m.backend} · {m.kind} · {m.score.toFixed(2)}</span>
