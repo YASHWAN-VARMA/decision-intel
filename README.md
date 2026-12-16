@@ -1,17 +1,54 @@
-# Praxis — adaptive decision intelligence
+# Praxis — decision intelligence for policy work
 
-Given a decision and the circumstances around it, Praxis predicts what people and institutions will do,
-what the consequences are likely to be for each group, and it changes that prediction when new
-information arrives. Memory is the spine: every analysis is retrieved memory plus new evidence, and the
-evolution view names the exact Hindsight memory that moved the call.
+Praxis is built for the person in a minister's office, a city administration or a campaign team who has to
+recommend a policy on thin evidence, and defend it in a room where someone will ask what it is based on and
+what happened last time it was tried somewhere else. You describe the decision and the client's circumstances; Praxis retrieves the
+documented cases that share its causal mechanism, says which parts of the comparison transfer and which do
+not, and predicts what each affected group is likely to do. Memory is the spine: every analysis is retrieved
+memory plus new evidence, and the evolution view names the exact memory that moved the call.
+
+## See it without a key
+
+```bash
+git clone https://github.com/YASHWAN-VARMA/decision-intel.git
+cd decision-intel && git checkout feat/praxis-app-v2
+./scripts/demo.sh
+```
+
+One command, no key, no signup, no node: it creates a virtual environment, installs `requirements.txt`,
+seeds the recorded two-version analysis, starts the app on the development memory adapter, stores two notes
+so the memory panel has something in it, and prints the URL. The recorded run is real output from an earlier
+live run of this pipeline, and every screen carrying it says so.
+
+![The four panels and the memory panel, side by side](docs/screenshots/00-full-page.png)
+
+| | |
+|---|---|
+| ![Workspace](docs/screenshots/01-workspace.png) | ![Evidence and cases](docs/screenshots/02-evidence.png) |
+| ![Prediction evolution](docs/screenshots/03-evolution.png) | ![Outcome and memory](docs/screenshots/04-outcome-and-memory.png) |
+
+A live run with your own key is the next section.
 
 ## What is actually implemented
 
-- **Curated case base** — 20 documented decisions with sources, documented outcomes, success and failure
+- **Curated case base** — 59 documented decisions with sources, documented outcomes, success and failure
   factors, transferable mechanisms, limits on transfer, and an evidence-quality grade
-  (`backend/app/dataset/cases.jsonl`). Add a case by appending one JSON line.
-- **Mechanism-first retrieval** (`retrieval.py`) — cases are matched on shared causal mechanisms, keyword
-  overlap, dimension overlap and evidence quality. The score breakdown and the reasons are shown in the UI.
+  (`backend/app/dataset/cases.jsonl`). Add a case by appending one JSON line. The base is weighted toward
+  government and political decisions because that is the demo's subject: 11 of 59 cases are Indian,
+  the rest are mostly European, Latin American, African and Australian policy episodes, plus a handful of
+  firm-level cases that show the same mechanisms outside government. Every case carries a source with a
+  publisher and a year; where no stable public URL was verified the link is left null rather than guessed.
+- **Hybrid retrieval** (`retrieval.py`, `embedder.py`) — three deterministic channels fused by reciprocal
+  rank: shared causal mechanisms (weighted by how rare each is in the case base), lexical overlap over the
+  title, tags, decision and outcomes (stemmed, with a synonym map so "wage guarantee" reaches "employment
+  guarantee"), and embedding similarity from multilingual-e5-small over ONNX Runtime. Relevance is gated on
+  absolute signals, so a query with no relevant precedent returns nothing rather than the least-bad case. A
+  title/tag overlap bonus breaks ties. Every channel's score is in the breakdown the UI shows, and if the
+  embedding model is not installed that channel reports itself unavailable instead of scoring zero.
+- **Retrieval benchmark** (`backend/tests/retrieval_bench.json`) — 41 queries with the cases an analyst
+  would expect, plus three nonsense queries that must return nothing. `python -m app.evaluation` reports
+  hit@1, hit@3 and recall@3 for it; `backend/tests/test_regressions.py` fails the build if hit@3 drops
+  below 0.90 or a nonsense query starts returning cases.
 - **Three-call reasoning pipeline** (`pipeline.py`) — read the situation and decision; analyse comparable
   cases and derive adaptations; predict impacts and branches. A fourth call explains a revision. The model
   does language work only: retrieval, scoring, revision arithmetic and memory-id validation are Python.
@@ -23,12 +60,83 @@ evolution view names the exact Hindsight memory that moved the call.
   retained as lessons. Recall is balanced across banks so case evidence is not crowded out.
 - **Degradation that is visible** — a stage that fails is marked `degraded` (or `error`) in the run trace
   with its reason and timing, and the analysis continues with a labelled fallback. Nothing pretends.
-- **Three panels** (React 19 + TypeScript + Vite): workspace with new-information injection, evidence with
-  why each case was selected and what transfers, prediction evolution with the memory behind each change.
+- **Four panels** (React 19 + TypeScript + Vite): workspace with new-information injection and a per-stage
+  run trace, evidence with the confidence and its components, the suggested adaptations, and why each case
+  was selected, prediction evolution with the memory behind each change, and a panel for recording the real
+  outcome so a verified lesson goes back into memory.
+
+## The morning of the demo
+
+Three steps, in this order. Each one is a single command or a single screen.
+
+### 1. Check the machine: `./scripts/preflight.sh`
+
+```bash
+./scripts/preflight.sh
+```
+
+It stops stale backend and Hindsight processes from earlier runs (a leftover `uvicorn` holding a few
+hundred MB is enough to make Hindsight hang while it loads its embedding model), starts Hindsight and
+waits for its `/health`, starts the backend and waits for `/api/health`, refuses to run if another
+program already holds either port, fails if the memory backend is not Hindsight, then runs one real
+analysis end to end and prints every pipeline stage with its status, timing, retry count and provider.
+
+- Exit 0: the demo will work. Open `http://127.0.0.1:8010`.
+- Exit 1: the message names the step that failed and tails the relevant log.
+- Exit 2: the stack is up but a stage came back degraded. That usually means the model is rate-limiting
+  or slow. Wait a minute and run it again before you start.
+
+Overrides: `API_PORT`, `HINDSIGHT_PORT`, `HINDSIGHT_TIMEOUT`, `API_TIMEOUT`, and for a non-standard
+layout `HINDSIGHT_BIN`, `HINDSIGHT_ENV`, `APP_ENV`, `LOG_DIR`.
+
+### 2. Then run the demo live
+
+Open `http://127.0.0.1:8010`, type a scenario in panel 1 (scenario, decision, context), press
+**Analyse**, then add one piece of new information and press **Recompute prediction**. That is the whole
+flow: retrieval, the prediction, the revision, the memory behind the change, and the outcome panel where
+a verified result goes back into memory. `?demo=2` runs the same sequence automatically with a fixed
+scenario if you would rather not type on stage.
+
+### 3. If the network or the keys fail: the recorded run
+
+```bash
+.venv/bin/python scripts/seed_demo.py
+```
+
+That inserts a real analysis pair (two versions, a revision, retrieved memory, a verified outcome) from
+`backend/app/dataset/recorded_run.json` into the SQLite store, so every panel can be walked through with
+no model calls and no Hindsight. The analyses carry `recorded: true`, so the evidence panel shows a
+"recorded run" badge and a note that it is a replay of an earlier live run. It is its own scenario:
+anything analysed on it afterwards is a new live version, labelled as live. `--print` shows what the
+recording contains and when it was made, without touching the database. Run it before you need it, so
+the scenario is already in the list when the wifi dies.
+
+## Putting the case base into memory
+
+```bash
+.venv/bin/python scripts/ingest_memory.py --status     # what the log and Hindsight each say
+.venv/bin/python scripts/ingest_memory.py              # retain whatever is missing, in slices
+```
+
+Hindsight derives memories from each retained case, which normally costs LLM calls. For the demo the
+Hindsight instance runs with `HINDSIGHT_API_RETAIN_EXTRACTION_MODE=chunks`, so a case is stored and
+embedded as verbatim chunks with no LLM call at all: the last 14 cases took well under a minute, and it
+works with every provider key exhausted. Set that variable in `.hindsight.env`. Ingestion is resumable
+and idempotent - each case is recorded in the ingest log only after Hindsight accepted it - so a
+re-run picks up where the last one stopped. `--reset` starts the log over, `--force` re-retains
+everything.
+
+Before trusting the log, both the ingest script and the analysis path ask Hindsight what the bank
+actually holds, and clear the log if the store came back empty. A run whose memory calls fail now says
+so in the evidence panel ("Memory is degraded in this run") instead of quietly returning no memories.
 
 ## Run it from a clean checkout
 
 Prerequisites: Python 3.11+ (Hindsight's server needs it), Node 20+, and `uv`.
+
+One key, two files: the same Gemini API key goes in `.hindsight.env` (Hindsight's own LLM for fact
+extraction) and in `.env` (the app's reasoning). Get it from aistudio.google.com -> Get API key. Put it
+in both before starting anything.
 
 ```bash
 # 1. Hindsight (persistent memory), embedded Postgres, no Docker
@@ -53,9 +161,10 @@ ENV
 set -a && . ./.hindsight.env && set +a
 .hindsight-venv/bin/hindsight-api &          # http://localhost:8888, first start runs migrations (~25s)
 
-# 2. Backend
+# 2. Backend (after the frontend build if the API should serve the UI)
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python fastapi "uvicorn[standard]" pydantic httpx python-dotenv
+cp .env.example .env      # then put your keys in it; the file lists every variable the app reads
 cat > .env <<'ENV'
 LLM_PROVIDER=gemini
 LLM_MODEL=gemini-3.5-flash-lite
@@ -65,12 +174,25 @@ HINDSIGHT_BASE_URL=http://127.0.0.1:8888
 ENV
 .venv/bin/uvicorn app.main:app --port 8010 --app-dir backend
 
-# 3. Frontend (dev)
-cd frontend && npm install && npm run dev     # http://localhost:5173
-# or build it into the API: npm run build, then open http://localhost:8010
+# 3. Frontend. Build it before starting the backend if you want the API to serve it.
+cd frontend && npm install && npm run build   # then open http://localhost:8010
+# or for development with hot reload: npm run dev  -> http://localhost:5173 (it proxies /api to :8010)
 
-# 4. Evaluation suite
+# 4. Optional but recommended: the embedding channel of retrieval
+.venv/bin/pip install onnxruntime tokenizers numpy
+mkdir -p .models/e5-small
+curl -L -o .models/e5-small/model.onnx \
+  https://huggingface.co/Xenova/multilingual-e5-small/resolve/main/onnx/model_quantized.onnx
+curl -L -o .models/e5-small/tokenizer.json \
+  https://huggingface.co/Xenova/multilingual-e5-small/resolve/main/tokenizer.json
+# 118 MB quantized. The fp32 file (470 MB, same URL without model_quantized) scores hit@1 0.951 against
+# the quantized 0.927 on the bundled bench, if bandwidth is not the constraint.
+# Set EMBEDDING_MODEL_DIR to load the files from somewhere else. Without them retrieval runs on the
+# mechanism and lexical channels and the breakdown says the embedding channel is unavailable.
+
+# 5. Evaluation suite and regression tests
 .venv/bin/python -m app.evaluation --quick      # from backend/
+.venv/bin/python -m unittest discover -s tests -v
 ```
 
 `?demo=1` on the app URL runs one analysis automatically; `?demo=2` also adds the new information and
@@ -82,23 +204,104 @@ produces the revision, so a screenshot or a rehearsal lands on a populated scree
 | --- | --- |
 | `LLM_PROVIDER` | `gemini` (default) or `groq`; both use an OpenAI-compatible endpoint |
 | `LLM_MODEL` | resolved from the provider's model list when possible, else this value |
+| `LLM_FALLBACK_PROVIDER` | optional second provider, tried once when the primary still returns 429 or 5xx after its two retries. `groq` for the demo; empty disables it |
+| `LLM_FALLBACK_MODEL` | model for the fallback provider; `openai/gpt-oss-20b` on Groq |
 | `GEMINI_API_KEY` / `GROQ_API_KEY` | provider credentials; the server keeps its own copy |
 | `MEMORY_BACKEND` | `hindsight` or `dev` (the labelled development adapter) |
-| `HINDSIGHT_BASE_URL` | default `http://127.0.0.1:8888` |
+| `HINDSIGHT_BASE_URL` | default `http://127.0.0.1:8888`; set to the cloud URL for a hosted instance |
+| `HINDSIGHT_API_KEY` | optional bearer token, sent as `Authorization: Bearer <key>`; empty for a local server |
 | `DB_PATH` | SQLite file for scenarios, analysis versions, outcomes |
+
+## Splitting the app and the memory service onto two keys
+
+The app paces its own provider calls (`LLM_MIN_INTERVAL_S`, default 10 seconds, process-wide), but
+Hindsight makes its own calls and does not know about that pace. On one free key the two draw on the same
+per-minute budget, and a paced run can still collide with a recall.
+
+Set `HINDSIGHT_API_LLM_API_KEY` to a second free key and generate the memory service's env from it:
+
+```bash
+.venv/bin/python scripts/hindsight_env.py        # writes ./.hindsight.env, mode 600
+set -a && . ./.hindsight.env && set +a
+.hindsight-venv/bin/hindsight-api &
+```
+
+Leave it unset and the script falls back to the app's `GEMINI_API_KEY`, so a single-key setup behaves
+exactly as before. With the two split, a full two-version run at the default pace is seven provider calls
+(three for the first version, four for the revision): about 60 seconds of pacing plus call latency, so
+roughly two minutes end to end, and 2.5 minutes if one call has to wait out a per-minute window.
+
+## Running the memory layer against Hindsight Cloud
+
+Nothing in the app needs a local server if the cloud instance is reachable. The only variables are:
+
+```bash
+MEMORY_BACKEND=hindsight
+HINDSIGHT_BASE_URL=https://<your-cloud-instance>   # no trailing slash, no /v1
+HINDSIGHT_API_KEY=<key>                            # sent as Authorization: Bearer <key>
+```
+
+The server-side variables in step 1 (`HINDSIGHT_API_*`: LLM provider, embeddings, database URL) belong to a
+self-hosted instance only; a cloud instance already has them. `/api/health` reports the memory backend, the
+base URL and whether a key is in use (never the key itself), so a misconfigured cloud URL is visible on the
+first request instead of surfacing as an empty memory panel.
+
+## Who else this is for
+
+The engine is not specific to government. The same four panels answer a founder's version of the question, on
+the same case base with a startup pack added: launch a connected kitchen device on a $30 a month subscription
+with the hardware included, or sell it outright at $299. Retrieval returned the Quibi subscription post-mortem,
+Segway's launch and ClassPass's repricing; confidence came out at 37% from the same nine components, and the
+impact panel named the consumer base, existing device owners and the manufacturing partner as the affected
+groups. No component was changed for this domain. The startup cases are twelve documented failures and pivots
+(Quibi, Juicero, MoviePass, Zume, WeWork, Vine, Google+, Segway, Friendster, Qwikster, ClassPass) with sources
+and years, in the same file as the rest.
+
+## Phrasing stability, measured
+
+The same decision, worded two ways, everything else identical. Two framings is a smoke test, not a calibration
+set; it is here because an unmeasured claim of stability is worth nothing.
+
+| Retrieval | Framing | Confidence | Cases retrieved |
+|---|---|---|---|
+| raw wording (before) | "Introduce a statutory four-day working week at full pay for all employees" | 0.59 | France 35-hour week, Iceland shorter-week trials, South Korea 52-hour week |
+| raw wording (before) | "Cut standard working hours to 32 per week without reducing pay" | 0.51 | the same three cases |
+| canonical structure + rank fusion (after) | framing A above | 0.57 | France 35-hour week, South Korea 52-hour week, Iceland shorter-week trials |
+| canonical structure + rank fusion (after) | framing B above | 0.61 | France 35-hour week, South Korea 52-hour week, Germany Kurzarbeit |
+
+Before: a gap of 8 confidence points with 3 of 3 cases shared. After: a gap of 4 points with 2 of 4 cases
+shared. Both after-runs had every stage ok, and each was run on a different free key so the two did not contend
+for one per-minute budget.
+
+Read that honestly: the confidence gap halved, and case agreement fell, because each framing now contributes its
+own canonical form to the fused query and the fourth slot differs (Iceland against Kurzarbeit). Retrieval on
+structure did not make the two runs identical; it made the score less dependent on which words were typed. Treat
+a difference of under ten points between two runs of the same decision as within phrasing noise.
+
+Two further caveats a reviewer should weigh. A run whose understand stage degrades produces a different case set
+and a lower score regardless of phrasing; one such run was discarded rather than published here. And the case
+base, the weights and the fusion constant were not tuned against this pair, which is why the pair is reported as
+a measurement rather than as a result.
 
 ## Honest status
 
-- Working: case base, retrieval, three-call pipeline, revisions with memory attribution, Hindsight
-  retain/recall, the three panels, `/api/health` reporting the live provider and memory backend.
+- Working: case base, hybrid retrieval, three-call pipeline, revisions with memory attribution, Hindsight
+  retain/recall, the four panels, `/api/health` reporting the live provider and memory backend.
 - `reflect` is implemented against the documented endpoint but is not on the critical path.
 - The evaluation suite covers the seven test types but is a development harness, not a published benchmark.
+- Retrieval numbers on the bundled 41-query bench, measured 2026-12-16: hit@1 0.951 with the fp32 embedding
+  model, 0.927 with the quantized one, 0.854 with no embedding model at all; hit@3 1.000 in all three cases,
+  and the nonsense queries return nothing in all three.
+- Memory needs headroom: Hindsight loads an ONNX embedding model (about 1.2 GB resident) and the
+  backend loads its own for retrieval, so on a 2 GB machine the two together get one of them
+  OOM-killed, and the run then reports degraded memory. On 8 GB there is no problem; on a small box
+  set `EMBEDDING_MODEL_DIR` to an empty directory for the backend so only Hindsight holds a model.
 - Not built: authentication, multi-user isolation, and streaming progress (the UI shows a busy state, then
   the finished analysis).
 - Retrieval still produces the occasional weak analogy: a case can enter on one rare shared mechanism with
   no lexical support (e.g. Wells Fargo for a cordon charge via `measurement-gaming`). The score breakdown and
   the shared mechanisms are shown so the weak link is visible, but there is no manual relevance veto yet.
-- The case base cites 20 documented decisions from 32 sources, 29 of them with a link that was checked to
-  resolve on 2026-12-16. The remaining three are books or regulator documents cited by title.
+- The case base holds 59 documented decisions drawing on 99 source entries, 76 of them with a link
+  that was checked to resolve on 2026-12-16. The other two are books cited by title.
 - The evaluation harness asserts on observable behaviour, and several of its assertions are weak by design
   (a confidence change counts as "the prediction moved"). It is a smoke test, not a benchmark.

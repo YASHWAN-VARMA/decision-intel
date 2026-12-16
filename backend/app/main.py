@@ -4,7 +4,11 @@ from __future__ import annotations
 import asyncio
 from pathlib import Path
 
+from datetime import datetime, timezone
+from uuid import uuid4
+
 from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -12,9 +16,11 @@ from fastapi.staticfiles import StaticFiles
 from .config import settings
 from .dataset.loader import load_cases
 from .llm import LLMError, LLMUnavailable
+from .memory.base import MemoryUnavailable
 from .memory import get_memory
 from .pipeline import Pipeline
-from .schemas import Analysis, NewInformation, OutcomeReport, ReviseRequest, Scenario, ScenarioCreate
+from .schemas import (Analysis, EvidenceLabel, NewInformation, OutcomeReport, ReviseRequest, Scenario,
+                      ScenarioCreate)
 from .store import Store
 
 app = FastAPI(title="Decision Intelligence", version="1.0.0")
@@ -39,6 +45,9 @@ async def health():
             model = await pipeline.llm.resolve_model()
         except LLMUnavailable as exc:
             llm_ok, model = False, str(exc)[:160]
+    state = dict(state)
+    state["authenticated"] = bool(settings.hindsight_api_key)
+    state["base_url"] = settings.hindsight_base_url
     return {"llm": {"configured": llm_ok, "provider": settings.llm_provider, "model": model},
             "memory": state, "cases": len(load_cases()), "memory_events": store.ingested_count()}
 
@@ -73,7 +82,8 @@ async def analyse(scenario_id: str):
         raise HTTPException(404, "scenario not found")
     async with _lock(scenario_id):
         try:
-            return await pipeline.analyse(scenario)
+            # a second plain analysis is a new version, not a duplicate of version 1
+            return await pipeline.analyse(scenario, prior=store.latest_analysis(scenario_id))
         except LLMUnavailable as exc:
             raise HTTPException(503, f"model unavailable: {exc}") from exc
         except LLMError as exc:
@@ -101,6 +111,33 @@ async def revise(scenario_id: str, payload: ReviseRequest):
             raise HTTPException(502, f"reasoning stage failed: {exc}") from exc
 
 
+class AblateRequest(BaseModel):
+    new_information: str
+    label: EvidenceLabel = EvidenceLabel.HYPOTHETICAL
+
+
+@app.post("/api/scenarios/{scenario_id}/ablate")
+async def ablate(scenario_id: str, payload: AblateRequest):
+    """The same scenario and the same constraint, with the case and lesson banks switched off.
+
+    A real ablation, not a mocked answer: no case is retrieved and no bank is queried, so the
+    comparison against the memory-on run is the model's own difference, not ours.
+    """
+    scenario = store.get_scenario(scenario_id)
+    if scenario is None:
+        raise HTTPException(404, "no such scenario")
+    async with _lock(scenario_id):
+        prior = store.latest_analysis(scenario_id)
+        try:
+            analysis = await pipeline.analyse(
+                scenario, new_info=[NewInformation(text=payload.new_information, label=payload.label)],
+                prior=prior, memory_off=True)
+        except (LLMError, LLMUnavailable) as exc:
+            raise HTTPException(503, f"the ablation could not run: {str(exc)[:200]}")
+        store.save_analysis(analysis)
+    return analysis
+
+
 @app.get("/api/scenarios/{scenario_id}/analyses", response_model=list[Analysis])
 async def analyses(scenario_id: str):
     return store.analysis_versions(scenario_id)
@@ -114,11 +151,153 @@ async def report_outcome(scenario_id: str, payload: OutcomeReport):
     latest = store.latest_analysis(scenario_id)
     if not latest:
         raise HTTPException(409, "no analysis to attach an outcome to")
-    outcome_id = store.record_outcome(scenario_id, latest.analysis_id, payload.outcome, payload.verified, payload.source)
+    outcome_id = store.record_outcome(scenario_id, latest.analysis_id, payload.outcome, payload.verified,
+                                      payload.source, payload.observed_at)
+    memory_id = None
+    memory_ids: list[str] = []
+    reason = ""
     if payload.verified:
-        await pipeline.remember_lesson(scenario_id, payload.outcome, payload.source or "user-reported verified outcome")
-    return {"outcome_id": outcome_id, "learned": bool(payload.verified),
-            "note": "Verified outcomes are written to memory as lessons; unverified ones are stored but not learned from."}
+        try:
+            retained = await pipeline.remember_lesson(
+                scenario_id, payload.outcome, payload.source,
+                analysis_id=latest.analysis_id, outcome_id=outcome_id,
+                subject=f"{scenario.title}: {scenario.decision}")
+            memory_id = retained["document_id"]
+            memory_ids = retained["memory_ids"]
+            store.attach_outcome_memory(outcome_id, memory_id)
+        except MemoryUnavailable as exc:
+            reason = str(exc)
+    if not payload.verified:
+        return {"outcome_id": outcome_id, "memory_id": None, "learned": False,
+                "note": "Stored as an unverified outcome. It is not written to memory until a source is added and it is marked verified."}
+    return {"outcome_id": outcome_id, "memory_id": memory_id, "memory_ids": memory_ids,
+            "learned": bool(memory_id),
+            "note": (f"Verified outcome retained in the lessons bank as {memory_id}"
+                     + (f" (Hindsight memories {', '.join(memory_ids)})" if memory_ids else "")) if memory_id
+            else ("Stored, but not learned from: " + reason)}
+
+
+@app.get("/api/scenarios/{scenario_id}/outcomes")
+async def outcomes(scenario_id: str):
+    scenario = store.get_scenario(scenario_id)
+    if not scenario:
+        raise HTTPException(404, "scenario not found")
+    return [{"outcome_id": o["id"], **o} for o in store.list_outcomes(scenario_id)]
+
+
+class MemoryNote(BaseModel):
+    text: str
+    session_id: str | None = None
+
+
+class MemoryAsk(BaseModel):
+    question: str
+
+
+def answer_from_memory(question: str, refs: list, llm_text):
+    """Return a refusal when nothing was recalled, so the model is never asked to fill a gap.
+
+    A wrong fact invented here would be read as memory, which is the one thing this panel must not do.
+    """
+    if refs:
+        return None
+    return {"answer": None, "refs": [], "note": "I have nothing stored about that yet. Add it above and ask again."}
+
+
+def _notes_bank() -> str:
+    return f"{settings.hindsight_bank_prefix or 'decision-intel'}-notes"
+
+
+async def _retain(bank: str, content: str, context: str, document_id: str, metadata: dict[str, str]) -> None:
+    """Chunks mode: the memory service stores the sentence as written, with no model call."""
+    memory, _state = get_memory()
+    retain = getattr(memory, "aretain", None)
+    kwargs = dict(bank_id=bank, content=content, context=context, document_id=document_id,
+                  metadata=metadata, tags=["user-note"], timestamp=metadata.get("recorded_at"))
+    if retain:
+        await retain(**kwargs)
+    else:
+        await asyncio.to_thread(memory.retain, **kwargs)
+
+
+@app.post("/api/memory/note")
+async def memory_note(payload: MemoryNote):
+    """Store a fact the user typed, immediately, and hand back a receipt."""
+    text = payload.text.strip()
+    if len(text) < 3:
+        raise HTTPException(422, "say a little more than that")
+    recorded_at = datetime.now(timezone.utc).isoformat()
+    document_id = f"note:{uuid4()}"
+    session_id = (payload.session_id or "unlabelled")[:64]
+    bank = _notes_bank()
+    try:
+        await _retain(bank, text, "A fact or condition the user typed about their own situation.",
+                      document_id, {"source": "typed by you", "recorded_at": recorded_at,
+                                    "document_id": document_id, "session_id": session_id})
+    except Exception as exc:  # a memory failure must not take the other panels down
+        raise HTTPException(503, f"the memory service did not accept that: {str(exc)[:200]}")
+    return {"stored": True, "bank": bank, "document_id": document_id, "recorded_at": recorded_at,
+            "session_id": session_id, "text": text}
+
+
+@app.get("/api/memory/notes")
+async def memory_notes(limit: int = 100):
+    """Everything typed into the notes bank, oldest first, with its time and session. Read-only."""
+    memory, state = get_memory()
+    bank = _notes_bank()
+    items: list[dict] = []
+    try:
+        lister = getattr(memory, "amemories", None)
+        raw = await (lister(bank_id=bank, limit=limit) if lister else asyncio.to_thread(memory.memories, bank_id=bank, limit=limit))
+        items = list(raw or [])
+    except Exception as exc:
+        raise HTTPException(503, f"the memory service did not return the list: {str(exc)[:200]}")
+    notes = []
+    for item in items:
+        md = item.get("metadata") or {}
+        if not str(md.get("document_id", "")).startswith("note:"):
+            continue
+        notes.append({"memory_id": str(item.get("id") or ""), "text": str(item.get("text") or ""),
+                      "recorded_at": md.get("recorded_at") or "", "session_id": md.get("session_id") or "unlabelled"})
+    notes.sort(key=lambda n: n["recorded_at"])
+    return {"backend": state, "count": len(notes), "notes": notes[:limit]}
+
+
+@app.post("/api/memory/ask")
+async def memory_ask(payload: MemoryAsk):
+    """One model call, answered only from recalled memory, with the ids and the sentences cited."""
+    question = payload.question.strip()
+    if len(question) < 3:
+        raise HTTPException(422, "ask a question")
+    memory, state = get_memory()
+    refs = []
+    for bank in (_notes_bank(), pipeline.bank_lessons, pipeline.bank_cases, pipeline.bank_scenarios):
+        try:
+            recall = getattr(memory, "arecall", None)
+            got = await (recall(bank_id=bank, query=question, max_tokens=1200) if recall
+                         else asyncio.to_thread(memory.recall, bank_id=bank, query=question, max_tokens=1200))
+            refs.extend(got[:4])
+        except Exception:
+            continue
+    refs.sort(key=lambda r: r.score, reverse=True)
+    refs = refs[:8]
+    empty = answer_from_memory(question, refs, None)
+    if empty is not None:
+        return empty
+    brief = "\n".join(f"[{r.memory_id}] ({r.source}) {r.text[:400]}" for r in refs)
+    try:
+        answer, meta = await asyncio.wait_for(
+            pipeline.llm.text(stage="memory-answer",
+                              system=("Answer only from the memory excerpts given. If they do not contain the answer, say so "
+                                      "in one sentence. Two sentences at most, then cite the memory ids you used in brackets."),
+                              user=f"QUESTION: {question}\n\nMEMORY:\n{brief}", max_tokens=320, budget_s=75),
+            timeout=90)
+    except asyncio.TimeoutError:
+        raise HTTPException(504, "the model did not answer within 90 seconds; the memory service is fine, the answer call is not")
+    except (LLMError, LLMUnavailable) as exc:
+        raise HTTPException(503, f"the answer call failed: {str(exc)[:200]}")
+    return {"answer": answer.strip(), "provider": meta.provider, "latency_ms": meta.latency_ms,
+            "refs": [r.model_dump() for r in refs], "backend": state}
 
 
 @app.get("/api/memory/search")
@@ -136,12 +315,16 @@ async def memory_search(q: str, limit: int = 8):
 
 
 DIST = Path(__file__).resolve().parents[2] / "frontend" / "dist"
-if DIST.exists():
-    app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")
 
-    @app.get("/{path:path}")
-    async def spa(path: str):
-        candidate = DIST / path
-        if path and candidate.is_file():
+
+@app.get("/{path:path}")
+async def spa(path: str):
+    """Serve the built frontend if it exists, checked per request so building after start works."""
+    index = DIST / "index.html"
+    if not index.exists():
+        raise HTTPException(404, "frontend not built yet: run `npm run build` in frontend/, then reload")
+    if path:
+        candidate = (DIST / path).resolve()
+        if str(candidate).startswith(str(DIST.resolve())) and candidate.is_file():
             return FileResponse(candidate)
-        return FileResponse(DIST / "index.html")
+    return FileResponse(index)

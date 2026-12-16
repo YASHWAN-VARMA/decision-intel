@@ -143,6 +143,52 @@ async def run_quick(store: Store, skip: set[str] | None = None) -> list[Result]:
 
 CHECKPOINT = Path("/tmp/praxis-eval-results.json")
 
+BENCH_FILE = Path(__file__).resolve().parents[1] / "tests" / "retrieval_bench.json"
+
+
+def run_retrieval_bench(limit: int = 3) -> dict:
+    """Deterministic retrieval check: hit@1, hit@3, recall@3, and that a nonsense query returns nothing."""
+    from .dataset.loader import load_cases
+    from .retrieval import retrieve
+    from .schemas import Circumstance, Dimension, Mechanism, Situation
+
+    cases = load_cases()
+    data = json.loads(BENCH_FILE.read_text())
+
+    def call(row, k=limit):
+        situation = Situation(summary=row["context"],
+                              circumstances=[Circumstance(dimension=Dimension(d), statement="s")
+                                             for d in row["dimensions"]])
+        mechanisms = [Mechanism(name=n, description="", domain="policy", why_it_matters="")
+                      for n in row["mechanisms"]]
+        return [m.case_id for m in retrieve(cases, decision_text=row["query"], situation=situation,
+                                            mechanisms=mechanisms, limit=k)]
+
+    hits1 = hits3 = 0
+    recall = 0.0
+    misses = []
+    for row in data["queries"]:
+        got = call(row)
+        found = [g for g in got if g in row["expected"]]
+        hits1 += 1 if got and got[0] in row["expected"] else 0
+        hits3 += 1 if found else 0
+        recall += len(found) / len(row["expected"])
+        if not found:
+            misses.append({"query": row["query"][:60], "expected": row["expected"], "got": got})
+    nonsense = [{"query": row["query"][:40], "got": call(row)} for row in data["nonsense"]]
+    n = max(1, len(data["queries"]))
+    result = {
+        "queries": len(data["queries"]),
+        "hit_at_1": round(hits1 / n, 3),
+        "hit_at_3": round(hits3 / n, 3),
+        "recall_at_3": round(recall / n, 3),
+        "misses": misses,
+        "nonsense": nonsense,
+    }
+    result["passed"] = result["hit_at_3"] >= 0.90 and all(not row["got"] for row in nonsense)
+    return result
+
+
 
 async def run_tests(nums: list[int], store: Store) -> list[Result]:
     """Run specific tests, each self-contained, so a window limit cannot strand the suite."""
@@ -210,7 +256,8 @@ async def main(quick: bool, tests: str = "") -> None:
         done = json.loads(CHECKPOINT.read_text()) if CHECKPOINT.exists() else {"tests": []}
         results = [Result(**r) for r in done.get("tests", [])]
         print(json.dumps({"ran": nums, "tests": [r.__dict__ for r in results if r.name in {TESTS[n-1] for n in nums}],
-                          "all_passed": sum(r.passed for r in results), "all_total": len(results)}, indent=2))
+                          "all_passed": sum(r.passed for r in results), "all_total": len(results),
+                          "retrieval_bench": run_retrieval_bench()}, indent=2))
         return
     done = json.loads(CHECKPOINT.read_text()) if CHECKPOINT.exists() else {}
     results = [Result(**r) for r in done.get("tests", [])]
@@ -219,6 +266,7 @@ async def main(quick: bool, tests: str = "") -> None:
         results = [r for r in results if r.name not in {f.name for f in fresh}] + fresh
     print(json.dumps({"tests": [r.__dict__ for r in results],
                       "passed": sum(r.passed for r in results), "total": len(results),
+                      "retrieval_bench": run_retrieval_bench(),
                       "seconds": round(time.time() - started, 1)}, indent=2))
 
 

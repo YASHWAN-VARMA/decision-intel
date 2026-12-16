@@ -1,17 +1,23 @@
-"""LLM access with a strict JSON contract.
+"""LLM access with a strict JSON contract, bounded retries, and an optional second provider.
 
-The LLM does language understanding and synthesis only. Every call names the stage it
-serves, validates the reply against a Pydantic model, and retries once with the validation
-error attached. Retrieval, scoring, diffing and revision maths live in Python, not here.
+The LLM does language understanding and synthesis only. Every call names the stage it serves,
+validates the reply against a Pydantic model, and retries once with the validation error attached.
+Retrieval, scoring, diffing and revision maths live in Python, not here.
+
+Transient provider failures (429 rate limits and 5xx) get two retries with exponential backoff and
+jitter, inside a per-stage time budget that is shorter than the pipeline's stage timeout. If the
+primary provider still refuses after those retries, the same stage is retried once on the configured
+fallback provider, with the same schema validation. The result records which provider answered, so
+the run trace shows a fallback instead of leaving it to guesswork.
 """
 from __future__ import annotations
 
+import asyncio
 import json
+import random
 import re
 import time
 from typing import Type, TypeVar
-
-import asyncio
 
 import httpx
 from pydantic import BaseModel, ValidationError
@@ -19,6 +25,21 @@ from pydantic import BaseModel, ValidationError
 from .config import settings
 
 T = TypeVar("T", bound=BaseModel)
+
+MAX_RETRIES = 3          # three retries after the first attempt: a per-minute window needs the third
+BACKOFF_BASE_S = 0.8     # 0.8s, then 1.6s
+BACKOFF_CAP_S = 4.0      # ordinary errors
+JITTER_S = 0.4
+# A 429 on a per-minute cap needs to outlast the window, not 2 seconds. These govern that path.
+RATE_LIMIT_WAIT_S = 22.0   # first wait after a 429 without a usable Retry-After
+RATE_LIMIT_CAP_S = 65.0    # never sleep longer than one full minute window
+STAGE_BUDGET_S = 170.0     # must stay under the pipeline's stage timeout, and fit one 429 wait
+_pace_lock: asyncio.Lock | None = None
+_last_call_at: float = 0.0
+
+DEFAULT_MODELS = {"gemini": "gemini-3.5-flash-lite", "groq": "openai/gpt-oss-20b"}
+BASE_URLS = {"gemini": "https://generativelanguage.googleapis.com/v1beta/openai",
+             "groq": "https://api.groq.com/openai/v1"}
 
 
 class LLMError(RuntimeError):
@@ -29,11 +50,21 @@ class LLMUnavailable(LLMError):
     """No usable model credentials. The API surfaces this as 503, never as fake analysis."""
 
 
+class LLMRateLimited(LLMError):
+    """The provider kept refusing with 429 or 5xx after the allowed retries."""
+
+
+class LLMTimeout(LLMError):
+    """The stage budget ran out before the provider answered."""
+
+
 class LLMResult(BaseModel):
     model: str
     provider: str
     latency_ms: int
     repaired: bool = False
+    retries: int = 0
+    fell_back: bool = False
     raw: str = ""
 
 
@@ -76,52 +107,63 @@ def _coerce(payload, schema: Type[BaseModel]):
 
 
 class LLM:
-    """One provider (Groq, OpenAI-compatible), one call shape."""
+    """One or two providers (Gemini, Groq; both OpenAI-compatible), one call shape."""
 
     def __init__(self) -> None:
         self.provider = settings.llm_provider
         self._model: str | None = settings.llm_model or None
-        self._client = httpx.AsyncClient(
-            base_url=settings.provider_base_url.rstrip("/"),
-            timeout=settings.llm_timeout_s,
-            headers={"Authorization": f"Bearer {settings.llm_key}"},
-        )
+        self._timeout = settings.llm_timeout_s
+        self.routes = [self._route(settings.llm_provider, settings.llm_model or DEFAULT_MODELS.get(settings.llm_provider, ""),
+                                   settings.llm_key)]
+        fallback = (settings.llm_fallback_provider or "").strip().lower()
+        if fallback and fallback != settings.llm_provider and settings.fallback_key:
+            self.routes.append(self._route(fallback, settings.llm_fallback_model or DEFAULT_MODELS.get(fallback, ""),
+                                           settings.fallback_key))
+
+    def _route(self, provider: str, model: str, key: str) -> dict:
+        base_url = (settings.llm_base_url.rstrip("/") if provider == settings.llm_provider and settings.llm_base_url
+                    else BASE_URLS.get(provider, ""))
+        return {
+            "provider": provider,
+            "model": model,
+            "base_url": base_url,
+            "client": httpx.AsyncClient(base_url=base_url, timeout=self._timeout,
+                                        headers={"Authorization": f"Bearer {key}"}),
+        }
 
     @property
     def model(self) -> str:
-        return self._model or "(unresolved)"
+        return self.routes[0]["model"] or "(unresolved)"
 
-    async def resolve_model(self) -> str:
+    @property
+    def fallback(self) -> dict | None:
+        return self.routes[1] if len(self.routes) > 1 else None
+
+    async def resolve_model(self, route: dict | None = None) -> str:
         """Pick a model the account can actually call, rather than trusting a hardcoded name."""
-        if self._model:
-            return self._model
+        route = route or self.routes[0]
+        if route["model"]:
+            return route["model"]
         if not settings.llm_configured:
             raise LLMUnavailable("no LLM API key configured (GROQ_API_KEY)")
         try:
-            resp = await self._client.get("/models")
+            resp = await route["client"].get("/models")
             resp.raise_for_status()
             available = [m.get("id", "") for m in resp.json().get("data", [])]
         except Exception:
-            # some providers (Gemini's OpenAI layer) do not expose /models; use the configured name
-            if settings.llm_model:
-                self._model = settings.llm_model
-                return self._model
-            raise LLMUnavailable(f"could not list models at {settings.provider_base_url} and no LLM_MODEL is set")
-        preferences = (
-            ["gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-2.5-flash"]
-            if self.provider == "gemini"
-            else ["openai/gpt-oss-20b", "openai/gpt-oss-120b", "llama-3.3-70b-versatile", "llama-3.1-8b-instant"]
-        )
-        for candidate in preferences:
-            if candidate in available:
-                self._model = candidate
-                break
-        if not self._model:
-            chat_capable = [m for m in available if "whisper" not in m and "tts" not in m and "guard" not in m]
-            if not chat_capable:
-                raise LLMUnavailable("the key has no chat models available")
-            self._model = chat_capable[0]
-        return self._model
+            raise LLMUnavailable(f"could not list models at {route['base_url']} and no model is set")
+        # Gemini's OpenAI layer lists ids as "models/<name>"; compare on the bare name.
+        bare = {item.split("/")[-1]: item for item in available}
+        for candidate in (DEFAULT_MODELS.get(route["provider"], ""), "gemini-3.5-flash", "gemini-2.5-flash",
+                          "openai/gpt-oss-20b", "llama-3.3-70b-versatile"):
+            if candidate and candidate in bare:
+                route["model"] = bare[candidate]
+                return route["model"]
+        chat_capable = [m for m in available if "whisper" not in m and "tts" not in m and "guard" not in m]
+        if not chat_capable:
+            raise LLMUnavailable("the key has no chat models available")
+        route["model"] = chat_capable[0]
+        return route["model"]
 
     async def json(
         self,
@@ -132,11 +174,63 @@ class LLM:
         schema: Type[T],
         temperature: float = 0.2,
         max_tokens: int = 1500,
+        budget_s: float | None = None,
     ) -> tuple[T, LLMResult]:
-        model = await self.resolve_model()
         started = time.perf_counter()
+        budget = budget_s if budget_s is not None else STAGE_BUDGET_S
+        last_error: LLMError | None = None
+        for index, route in enumerate(self.routes):
+            deadline = time.perf_counter() + budget
+            try:
+                parsed, result = await self._json_on(
+                    route, stage=stage, system=system, user=user, schema=schema, temperature=temperature,
+                    max_tokens=max_tokens, deadline=deadline, fell_back=index > 0)
+            except LLMRateLimited as exc:
+                last_error = exc
+                if index + 1 < len(self.routes):
+                    continue
+                raise
+            except LLMError as exc:
+                # a 5xx that survived its retries is the same class of transient failure
+                if "provider error 5" in str(exc) and index + 1 < len(self.routes):
+                    last_error = exc
+                    continue
+                raise
+            result.latency_ms = int((time.perf_counter() - started) * 1000)
+            return parsed, result
+        raise last_error or LLMError("no provider could serve this stage")
+
+    async def text(self, *, stage: str, system: str, user: str, temperature: float = 0.2,
+                   max_tokens: int = 700, budget_s: float | None = None) -> tuple[str, LLMResult]:
+        """One plain-text answer, on the same pacing and retry path as the JSON calls."""
+        started = time.perf_counter()
+        budget = budget_s if budget_s is not None else STAGE_BUDGET_S
+        last_error: LLMError | None = None
+        for index, route in enumerate(self.routes):
+            deadline = time.perf_counter() + budget
+            try:
+                model = await self.resolve_model(route)
+                content, retries = await self._complete(route, model, system, user, temperature, max_tokens, deadline)
+            except LLMRateLimited as exc:
+                last_error = exc
+                if index + 1 < len(self.routes):
+                    continue
+                raise
+            except LLMError as exc:
+                if "provider error 5" in str(exc) and index + 1 < len(self.routes):
+                    last_error = exc
+                    continue
+                raise
+            return content, LLMResult(model=model, provider=route["provider"],
+                                      latency_ms=int((time.perf_counter() - started) * 1000),
+                                      retries=retries, fell_back=index > 0, raw=content[:2000])
+        raise last_error or LLMError("no provider could serve this stage")
+
+    async def _json_on(self, route: dict, *, stage: str, system: str, user: str, schema: Type[T],
+                       temperature: float, max_tokens: int, deadline: float, fell_back: bool) -> tuple[T, LLMResult]:
+        model = await self.resolve_model(route)
         user = f"{user}\n\nReply with one JSON object only. Top-level keys: {', '.join(schema.model_fields)}."
-        raw = await self._complete(model, system, user, temperature, max_tokens)
+        raw, retries = await self._complete(route, model, system, user, temperature, max_tokens, deadline)
         repaired = False
         try:
             parsed = schema.model_validate(_coerce(_extract_json(raw), schema))
@@ -147,61 +241,111 @@ class LLM:
                 f"Reply again with ONE valid JSON object, same keys, but at most half the detail: shorter strings, "
                 f"fewer list items. No prose."
             )
-            raw = await self._complete(model, system, repair_user, temperature, max_tokens)
+            raw, more = await self._complete(route, model, system, repair_user, temperature, max_tokens, deadline)
+            retries += more
             try:
                 parsed = schema.model_validate(_coerce(_extract_json(raw), schema))
             except (ValidationError, LLMError) as exc:
                 raise LLMError(f"stage '{stage}' failed schema validation twice: {exc}") from exc
-        latency = int((time.perf_counter() - started) * 1000)
-        return parsed, LLMResult(model=model, provider=self.provider, latency_ms=latency, repaired=repaired, raw=raw[:2000])
+        return parsed, LLMResult(model=model, provider=route["provider"], latency_ms=0, repaired=repaired,
+                                 retries=retries, fell_back=fell_back, raw=raw[:2000])
 
-    async def _complete(self, model: str, system: str, user: str, temperature: float, max_tokens: int) -> str:
+    @staticmethod
+    def _retry_after(response: httpx.Response | None) -> float | None:
+        """The wait the provider asked for, when it sent one we can honour."""
+        if response is None:
+            return None
+        for header in ("retry-after", "x-ratelimit-reset-requests", "x-ratelimit-reset-tokens"):
+            raw = (response.headers.get(header) or "").strip().rstrip("s")
+            try:
+                suggested = float(raw)
+            except ValueError:
+                continue
+            if 0 < suggested <= RATE_LIMIT_CAP_S:
+                return suggested
+        return None
+
+    @classmethod
+    def _retry_wait(cls, retries: int, response: httpx.Response | None, rate_limited: bool = False) -> float:
+        """Wait long enough to be useful: a 429 has to clear a per-minute window, so it waits for the
+        provider's Retry-After when there is one, and otherwise backs off from RATE_LIMIT_WAIT_S."""
+        asked = cls._retry_after(response)
+        if asked is not None:
+            return min(RATE_LIMIT_CAP_S, asked + random.uniform(0, JITTER_S))
+        if rate_limited:
+            wait = RATE_LIMIT_WAIT_S * (2 ** (retries - 1))
+            return min(RATE_LIMIT_CAP_S, wait) + random.uniform(0, JITTER_S)
+        return min(BACKOFF_CAP_S, BACKOFF_BASE_S * (2 ** (retries - 1))) + random.uniform(0, JITTER_S)
+
+    @staticmethod
+    async def _pace() -> None:
+        """At most one provider call every settings.llm_min_interval_s, process-wide.
+
+        The pipeline makes several calls in quick succession; without this a live run trips the
+        per-minute cap and every stage after the first degrades. Pacing costs a few seconds per
+        run and removes that failure mode entirely.
+        """
+        global _pace_lock, _last_call_at
+        interval = max(0.0, float(getattr(settings, "llm_min_interval_s", 0.0) or 0.0))
+        if interval <= 0:
+            return
+        if _pace_lock is None:
+            _pace_lock = asyncio.Lock()
+        async with _pace_lock:
+            now = time.perf_counter()
+            wait = (_last_call_at + interval) - now
+            if wait > 0:
+                await asyncio.sleep(wait)
+            _last_call_at = time.perf_counter()
+
+    async def _complete(self, route: dict, model: str, system: str, user: str, temperature: float, max_tokens: int,
+                        deadline: float) -> tuple[str, int]:
         payload = {
             "model": model,
             "temperature": temperature,
             "max_tokens": max_tokens,
-
             "messages": [
                 {"role": "system", "content": system},
                 {"role": "user", "content": user},
             ],
         }
-        last = ""
-        for attempt in range(3):
+        retries = 0
+        while True:
+            remaining = deadline - time.perf_counter()
+            if remaining <= 1.0:
+                raise LLMTimeout(f"stage budget of {STAGE_BUDGET_S:.0f}s ran out before the provider answered")
+            await self._pace()
             try:
-                resp = await self._client.post("/chat/completions", json=payload)
+                resp = await route["client"].post("/chat/completions", json=payload,
+                                                  timeout=min(self._timeout, remaining))
             except httpx.HTTPError as exc:
-                last = f"transport error: {exc}"
-                await asyncio.sleep(1.5 * (attempt + 1))
+                if retries >= MAX_RETRIES:
+                    raise LLMError(f"transport error after {retries} retries: {str(exc)[:160]}") from exc
+                retries += 1
+                await asyncio.sleep(self._retry_wait(retries, None))
                 continue
             if resp.status_code == 401:
-                raise LLMUnavailable("the LLM key was rejected (401)")
-            if resp.status_code == 429:
-                last = "rate limited (429)"
-                wait = 0.0
-                reset = resp.headers.get("x-ratelimit-reset-tokens", "")
-                for token in (reset, resp.headers.get("retry-after", "")):
-                    token = token.strip().rstrip("s")
-                    try:
-                        wait = float(token)
-                        break
-                    except ValueError:
-                        continue
-                await asyncio.sleep(min(max(wait + 1.0, 5.0 * (attempt + 1)), 35.0))
-                continue
-            if resp.status_code >= 500:
-                last = f"provider error {resp.status_code}"
-                await asyncio.sleep(1.5 * (attempt + 1))
+                raise LLMUnavailable(f"the {route['provider']} key was rejected (401)")
+            if resp.status_code == 429 or resp.status_code >= 500:
+                reason = "rate limited (429)" if resp.status_code == 429 else f"provider error {resp.status_code}"
+                if retries >= MAX_RETRIES:
+                    if resp.status_code == 429:
+                        raise LLMRateLimited(f"{route['provider']}: {reason} after {retries} retries")
+                    raise LLMError(f"{route['provider']}: {reason} after {retries} retries")
+                retries += 1
+                wait = self._retry_wait(retries, resp, rate_limited=resp.status_code == 429)
+                if time.perf_counter() + wait >= deadline - 1.0:
+                    raise LLMRateLimited(f"{route['provider']}: {reason}; retry {retries} would not fit the stage budget")
+                await asyncio.sleep(wait)
                 continue
             if resp.status_code >= 400:
                 raise LLMError(f"LLM error {resp.status_code}: {resp.text[:400]}")
             body = resp.json()
             try:
-                return body["choices"][0]["message"]["content"] or ""
+                return body["choices"][0]["message"]["content"] or "", retries
             except (KeyError, IndexError) as exc:
                 raise LLMError(f"unexpected LLM response shape: {str(body)[:300]}") from exc
-        raise LLMError(f"LLM unavailable after retries: {last}")
-
 
     async def aclose(self) -> None:
-        await self._client.aclose()
+        for route in self.routes:
+            await route["client"].aclose()

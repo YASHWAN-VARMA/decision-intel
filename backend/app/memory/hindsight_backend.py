@@ -11,6 +11,7 @@ directly with httpx.
 """
 from __future__ import annotations
 
+import asyncio
 from typing import Any
 
 import httpx
@@ -36,6 +37,10 @@ def _to_ref(item: Any) -> MemoryRef | None:
     metadata = item.get("metadata") or {}
     if not isinstance(metadata, dict):
         metadata = {}
+    else:
+        metadata = dict(metadata)
+    if item.get("document_id"):
+        metadata.setdefault("document_id", str(item["document_id"]))
     return MemoryRef(
         memory_id=str(memory_id), backend="hindsight",
         kind=str(item.get("type") or item.get("fact_type") or "memory"),
@@ -45,16 +50,36 @@ def _to_ref(item: Any) -> MemoryRef | None:
     )
 
 
+def _auth_headers() -> dict[str, str]:
+    key = (settings.hindsight_api_key or "").strip()
+    return {"Authorization": f"Bearer {key}"} if key else {}
+
+
 class HindsightBackend:
     name = "hindsight"
 
     def __init__(self) -> None:
         self._client = httpx.AsyncClient(base_url=settings.hindsight_base_url.rstrip("/"),
-                                         timeout=settings.hindsight_timeout_s)
+                                         timeout=settings.hindsight_timeout_s, headers=_auth_headers())
+        self._loop = None
         self._banks: set[str] = set()
 
+    def _client_for_loop(self) -> httpx.AsyncClient:
+        """An httpx client is bound to the loop that first used it. Under a restarted loop (tests,
+        a reloading server, a second worker) the old client raises 'bound to a different event
+        loop', so rebind per loop instead of holding one client for the process."""
+        try:
+            loop = asyncio.get_running_loop()
+        except RuntimeError:
+            return self._client
+        if self._loop is not loop:
+            self._client = httpx.AsyncClient(base_url=settings.hindsight_base_url.rstrip("/"),
+                                             timeout=settings.hindsight_timeout_s, headers=_auth_headers())
+            self._loop = loop
+        return self._client
+
     async def _post(self, path: str, payload: dict) -> dict:
-        resp = await self._client.post(path, json=payload)
+        resp = await self._client_for_loop().post(path, json=payload)
         if resp.status_code >= 400:
             raise MemoryUnavailable(f"{path} -> {resp.status_code}: {resp.text[:300]}")
         return resp.json()
@@ -62,9 +87,10 @@ class HindsightBackend:
     # --- health ---
     async def ahealth(self) -> dict:
         try:
-            resp = await self._client.get("/health")
+            client = self._client_for_loop()
+            resp = await client.get("/health")
             resp.raise_for_status()
-            version = (await self._client.get("/v1/version")).json()
+            version = (await client.get("/v1/version")).json()
             return {"backend": "hindsight", "reachable": True,
                     "version": str(version.get("api_version", ""))[:40],
                     "base_url": settings.hindsight_base_url}
@@ -74,9 +100,9 @@ class HindsightBackend:
 
     def health(self) -> dict:
         try:
-            resp = httpx.get(f"{settings.hindsight_base_url.rstrip('/')}/health", timeout=5)
+            resp = httpx.get(f"{settings.hindsight_base_url.rstrip('/')}/health", timeout=5, headers=_auth_headers())
             ok = resp.status_code == 200
-            version = httpx.get(f"{settings.hindsight_base_url.rstrip('/')}/v1/version", timeout=5).json()
+            version = httpx.get(f"{settings.hindsight_base_url.rstrip('/')}/v1/version", timeout=5, headers=_auth_headers()).json()
             return {"backend": "hindsight", "reachable": ok, "version": str(version.get("api_version", ""))[:40],
                     "base_url": settings.hindsight_base_url}
         except Exception as exc:
@@ -89,7 +115,7 @@ class HindsightBackend:
         if bank_id in self._banks:
             return
         try:
-            resp = await self._client.put(f"/v1/default/banks/{bank_id}", json={"mission": mission})
+            resp = await self._client_for_loop().put(f"/v1/default/banks/{bank_id}", json={"mission": mission})
             if resp.status_code >= 400:
                 raise MemoryUnavailable(f"bank create {bank_id} -> {resp.status_code}: {resp.text[:200]}")
         except MemoryUnavailable:
@@ -103,7 +129,7 @@ class HindsightBackend:
             return
         try:
             resp = httpx.put(f"{settings.hindsight_base_url.rstrip('/')}/v1/default/banks/{bank_id}",
-                             json={"mission": mission}, timeout=10)
+                             json={"mission": mission}, timeout=10, headers=_auth_headers())
             if resp.status_code < 400:
                 self._banks.add(bank_id)
         except Exception:
@@ -132,6 +158,37 @@ class HindsightBackend:
     def retain(self, **kwargs) -> str:
         raise MemoryUnavailable("use aretain in async code")
 
+    async def amemory_ids_for_document(self, bank_id: str, document_id: str, limit: int = 50) -> list[str]:
+        """Hindsight derives its own memory ids from a retained document; resolve them for display."""
+        try:
+            data = await self._post(f"/v1/default/banks/{bank_id}/memories/list?limit={limit}", {})
+        except Exception:
+            return []
+        items = data.get("items") or data.get("memories") or []
+        return [str(i.get("id")) for i in items if str(i.get("document_id")) == document_id and i.get("id")]
+
+    async def amemories(self, *, bank_id: str, limit: int = 100) -> list[dict]:
+        """The stored memories themselves, newest first as the service returns them. Read-only."""
+        resp = await self._client_for_loop().get(f"/v1/default/banks/{bank_id}/memories/list?limit={limit}")
+        if resp.status_code >= 400:
+            raise MemoryUnavailable(f"list failed: {resp.status_code}")
+        data = resp.json()
+        return list(data.get("items") or data.get("memories") or [])
+
+    async def abank_is_empty(self, bank_id: str) -> bool | None:
+        """True when the bank holds no memories, False when it holds some, None when we could not
+        tell. Callers use this to catch a store that lost its data while a local log still claims
+        the documents are in."""
+        try:
+            resp = await self._client_for_loop().get(f"/v1/default/banks/{bank_id}/memories/list?limit=1")
+            if resp.status_code >= 400:
+                return None
+            data = resp.json()
+        except Exception:
+            return None
+        items = data.get("items") or data.get("memories") or []
+        return len(items) == 0
+
     # --- reads ---
     async def arecall(self, *, bank_id: str, query: str, tags: list[str] | None = None,
                       max_tokens: int = 3000) -> list[MemoryRef]:
@@ -153,7 +210,7 @@ class HindsightBackend:
         if tags:
             payload["tags"] = tags
         resp = httpx.post(f"{settings.hindsight_base_url.rstrip('/')}/v1/default/banks/{bank_id}/memories/recall",
-                          json=payload, timeout=settings.hindsight_timeout_s)
+                          json=payload, timeout=settings.hindsight_timeout_s, headers=_auth_headers())
         resp.raise_for_status()
         return [ref for ref in (_to_ref(i) for i in resp.json().get("results", [])) if ref is not None]
 

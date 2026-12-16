@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# One command, no keys, no signup: boots Praxis on a recorded two-version analysis,
+# with the memory panel already holding notes.
+#
+#   ./scripts/demo.sh            # install if needed, seed, serve on http://127.0.0.1:8010
+#   PORT=9000 ./scripts/demo.sh  # another port
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PORT="${PORT:-8010}"
+PY="$ROOT/.venv-demo/bin/python"
+
+cd "$ROOT"
+
+if [ ! -x "$PY" ]; then
+  echo "== creating a virtual environment in .venv-demo"
+  python3 -m venv .venv-demo
+  "$ROOT/.venv-demo/bin/pip" install --quiet --upgrade pip
+  "$ROOT/.venv-demo/bin/pip" install --quiet -r requirements.txt
+fi
+
+if [ ! -f frontend/dist/index.html ]; then
+  echo "frontend/dist is missing from this checkout. It is committed; re-clone or run:"
+  echo "  cd frontend && npm install && npm run build"
+  exit 1
+fi
+
+# the recorded run is real output from an earlier live run of this pipeline
+echo "== seeding the recorded run"
+MEMORY_BACKEND=dev "$PY" scripts/seed_demo.py | tee /tmp/praxis-seed.txt
+
+SCENARIO="$(grep -oE 'sc-[a-z0-9]+' /tmp/praxis-seed.txt | head -1)"
+
+echo "== starting Praxis on http://127.0.0.1:$PORT"
+MEMORY_BACKEND=dev "$PY" -m uvicorn app.main:app --host 127.0.0.1 --port "$PORT" --app-dir backend &
+SERVER=$!
+trap 'kill $SERVER 2>/dev/null || true' EXIT
+
+for _ in $(seq 1 40); do
+  curl -sf -m 2 "http://127.0.0.1:$PORT/api/health" >/dev/null && break
+  sleep 0.5
+done
+
+# two notes, so "what I remember" is populated without any key
+"$PY" - "$PORT" <<'PYNOTES'
+import json, sys, urllib.request
+port = sys.argv[1]
+notes = [
+    ("The state budget ceiling for this reform is 4,200 crore rupees and the finance department will not move it.", "s-demo1"),
+    ("The minister wants a decision before the monsoon session, so anything needing legislation is out of scope this year.", "s-demo1"),
+]
+for text, session in notes:
+    req = urllib.request.Request(f"http://127.0.0.1:{port}/api/memory/note",
+                                 data=json.dumps({"text": text, "session_id": session}).encode(),
+                                 headers={"Content-Type": "application/json"}, method="POST")
+    try:
+        urllib.request.urlopen(req, timeout=20).read()
+        print(f"   remembered: {text[:60]}...")
+    except Exception as exc:
+        print(f"   note not stored (the panel still works): {exc}")
+PYNOTES
+
+echo
+echo "Praxis is up:  http://127.0.0.1:$PORT/?scenario=$SCENARIO"
+echo "Recorded run: the four analysis panels. Memory panel: type a fact and press Remember this."
+echo "Press Ctrl-C to stop."
+wait $SERVER
