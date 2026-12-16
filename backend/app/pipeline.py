@@ -222,8 +222,7 @@ class Pipeline:
             # the ablation: no case base, no lesson bank. Same model, same prompt shape, no precedent.
             matches = []
         else:
-            matches = retrieve(self.cases, decision_text=scenario.decision + " " + understand.decision.objective,
-                               situation=understand.situation, mechanisms=understand.mechanisms, limit=3)
+            matches = self._retrieve_canonical(understand)
         # A claim may only be called verified if it names a case that was actually retrieved.
         # Otherwise the model can self-certify, and confidence would reward its own assertion.
         retrieved_ids = {m.case_id for m in matches}
@@ -583,6 +582,46 @@ class Pipeline:
                         recommendation_status=out.recommendation_status, recommendation_note=out.recommendation_note,
                         memory_attributions=out.memory_attributions, what_did_not_change=out.what_did_not_change,
                         narrative=out.narrative)
+
+
+    # ---------- retrieval on structure, not on wording ----------
+    @staticmethod
+    def _canonical_forms(understand: UnderstandOut) -> list[str]:
+        """The decision as structure: mechanisms, actor types, objective, constraints.
+
+        Two phrasings of one decision should land on the same structure, so the retrieval query stops
+        depending on the words the analyst happened to type. Several forms are produced and fused.
+        """
+        mechanisms = ", ".join(m.name for m in understand.mechanisms) or "no mechanism extracted"
+        levels = sorted({a.level.value for a in understand.situation.actors}) or ["unspecified"]
+        groups = "; ".join(a.name for a in understand.situation.actors[:5])
+        constraints = "; ".join(understand.decision.constraints[:4]) or "none stated"
+        objective = understand.decision.objective or understand.decision.title
+        return [
+            f"{mechanisms}. {objective}",
+            f"{mechanisms}. affects {groups or 'unspecified groups'}",
+            f"{mechanisms}. constraints: {constraints}. actors: {', '.join(levels)}",
+        ]
+
+    def _retrieve_canonical(self, understand: UnderstandOut, limit: int = 3) -> list[CaseMatch]:
+        """Retrieve on each canonical form and fuse by reciprocal rank, so no single phrasing wins."""
+        fused: dict[str, float] = {}
+        best: dict[str, CaseMatch] = {}
+        for form in self._canonical_forms(understand):
+            for rank, match in enumerate(retrieve(self.cases, decision_text=form, situation=understand.situation,
+                                                  mechanisms=understand.mechanisms, limit=limit + 2), start=1):
+                fused[match.case_id] = fused.get(match.case_id, 0.0) + 1.0 / (60 + rank)
+                current = best.get(match.case_id)
+                if current is None or match.score > current.score:
+                    best[match.case_id] = match
+        ordered = sorted(fused.items(), key=lambda kv: kv[1], reverse=True)[:limit]
+        out = []
+        for case_id, fused_score in ordered:
+            match = best[case_id]
+            breakdown = dict(match.score_breakdown or {})
+            breakdown["fused_rrf"] = round(fused_score, 4)
+            out.append(match.model_copy(update={"score_breakdown": breakdown}))
+        return out
 
     # ---------- helpers ----------
     @staticmethod
