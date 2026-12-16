@@ -84,6 +84,25 @@ anything analysed on it afterwards is a new live version, labelled as live. `--p
 recording contains and when it was made, without touching the database. Run it before you need it, so
 the scenario is already in the list when the wifi dies.
 
+## Putting the case base into memory
+
+```bash
+.venv/bin/python scripts/ingest_memory.py --status     # what the log and Hindsight each say
+.venv/bin/python scripts/ingest_memory.py              # retain whatever is missing, in slices
+```
+
+Hindsight derives memories from each retained case, which normally costs LLM calls. For the demo the
+Hindsight instance runs with `HINDSIGHT_API_RETAIN_EXTRACTION_MODE=chunks`, so a case is stored and
+embedded as verbatim chunks with no LLM call at all: 45 cases took about 15 seconds in total, and it
+works with every provider key exhausted. Set that variable in `.hindsight.env`. Ingestion is resumable
+and idempotent - each case is recorded in the ingest log only after Hindsight accepted it - so a
+re-run picks up where the last one stopped. `--reset` starts the log over, `--force` re-retains
+everything.
+
+Before trusting the log, both the ingest script and the analysis path ask Hindsight what the bank
+actually holds, and clear the log if the store came back empty. A run whose memory calls fail now says
+so in the evidence panel ("Memory is degraded in this run") instead of quietly returning no memories.
+
 ## Run it from a clean checkout
 
 Prerequisites: Python 3.11+ (Hindsight's server needs it), Node 20+, and `uv`.
@@ -190,6 +209,10 @@ first request instead of surfacing as an empty memory panel.
 - Retrieval numbers on the bundled 41-query bench, measured 2026-12-16: hit@1 0.951 with the fp32 embedding
   model, 0.927 with the quantized one, 0.854 with no embedding model at all; hit@3 1.000 in all three cases,
   and the nonsense queries return nothing in all three.
+- Memory needs headroom: Hindsight loads an ONNX embedding model (about 1.2 GB resident) and the
+  backend loads its own for retrieval, so on a 2 GB machine the two together get one of them
+  OOM-killed, and the run then reports degraded memory. On 8 GB there is no problem; on a small box
+  set `EMBEDDING_MODEL_DIR` to an empty directory for the backend so only Hindsight holds a model.
 - Not built: authentication, multi-user isolation, and streaming progress (the UI shows a busy state, then
   the finished analysis).
 - Retrieval still produces the occasional weak analogy: a case can enter on one rare shared mechanism with

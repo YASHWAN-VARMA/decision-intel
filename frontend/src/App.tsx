@@ -272,7 +272,12 @@ export default function App() {
                   <div className="heroMeta">
                     <span className={`pill ${status}`}>{status.replace(/_/g, " ")}</span>
                     <span className="meta">confidence · v{latest.version}</span>
-                    {latest.recorded && (
+                    {latest.memory_notes && latest.memory_notes.length > 0 && (
+                  <div className="banner warn memoryWarn">
+                    <strong>Memory is degraded in this run.</strong> {latest.memory_notes.join(" · ")}
+                  </div>
+                )}
+                {latest.recorded && (
                       <span className="recordedBadge" title="This analysis is a recording of an earlier live run, replayed from a bundled file. Nothing here was produced just now.">
                         recorded run
                       </span>

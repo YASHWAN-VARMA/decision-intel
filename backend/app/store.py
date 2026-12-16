@@ -99,6 +99,13 @@ class Store:
         with self._conn() as conn:
             conn.execute("INSERT OR REPLACE INTO ingested VALUES (?,?,?)", (document_id, bank, time.time()))
 
+    def forget_ingested(self, bank: str) -> int:
+        """Drop the log rows for one bank so the next run re-ingests. Used when the memory
+        backend turns out to hold nothing while this log says the documents are in."""
+        with self._conn() as conn:
+            cur = conn.execute("DELETE FROM ingested WHERE bank = ?", (bank,))
+            return cur.rowcount or 0
+
     def ingested_count(self) -> int:
         with self._conn() as conn:
             return conn.execute("SELECT count(*) FROM ingested").fetchone()[0]

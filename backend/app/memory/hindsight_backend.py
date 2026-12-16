@@ -167,6 +167,20 @@ class HindsightBackend:
         items = data.get("items") or data.get("memories") or []
         return [str(i.get("id")) for i in items if str(i.get("document_id")) == document_id and i.get("id")]
 
+    async def abank_is_empty(self, bank_id: str) -> bool | None:
+        """True when the bank holds no memories, False when it holds some, None when we could not
+        tell. Callers use this to catch a store that lost its data while a local log still claims
+        the documents are in."""
+        try:
+            resp = await self._client_for_loop().get(f"/v1/default/banks/{bank_id}/memories/list?limit=1")
+            if resp.status_code >= 400:
+                return None
+            data = resp.json()
+        except Exception:
+            return None
+        items = data.get("items") or data.get("memories") or []
+        return len(items) == 0
+
     # --- reads ---
     async def arecall(self, *, bank_id: str, query: str, tags: list[str] | None = None,
                       max_tokens: int = 3000) -> list[MemoryRef]:

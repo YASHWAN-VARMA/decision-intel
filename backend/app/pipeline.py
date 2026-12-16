@@ -121,6 +121,20 @@ def _memory_brief(refs: list[MemoryRef]) -> str:
     return "\n".join(lines)
 
 
+def case_document(case) -> str:
+    """The text retained for one case. Kept in one place so the analysis path and the bulk
+    ingest script cannot drift apart."""
+    return (
+        f"Historical case {case.case_id}: {case.title} ({case.location}, {case.period}).\n"
+        f"Context: {case.context}\nDecision: {case.decision}\nObjectives: {'; '.join(case.objectives)}\n"
+        f"Documented outcomes: {'; '.join(case.documented_outcomes)}\n"
+        f"Success factors: {'; '.join(case.success_factors)}\nFailure factors: {'; '.join(case.failure_factors)}\n"
+        f"Transferable mechanisms: {'; '.join(case.transferable_mechanisms)}\n"
+        f"Limits on transfer: {'; '.join(case.contextual_limitations)}\n"
+        f"Evidence quality: {case.evidence_quality}. {case.evidence_note}"
+    )
+
+
 class Pipeline:
     def __init__(self, store: Store) -> None:
         self.store = store
@@ -370,6 +384,7 @@ class Pipeline:
     async def _ensure_cases_ingested(self, matches: list[CaseMatch]) -> None:
         if self.memory_state.get("backend") != "hindsight":
             return
+        await self._reconcile_ingest_log()
         mission = "Case base of documented decisions with their measured outcomes, for transfer reasoning."
         for match in matches:
             doc_id = f"case:{match.case_id}"
@@ -378,15 +393,7 @@ class Pipeline:
             case = case_by_id(match.case_id)
             if not case:
                 continue
-            content = (
-                f"Historical case {case.case_id}: {case.title} ({case.location}, {case.period}).\n"
-                f"Context: {case.context}\nDecision: {case.decision}\nObjectives: {'; '.join(case.objectives)}\n"
-                f"Documented outcomes: {'; '.join(case.documented_outcomes)}\n"
-                f"Success factors: {'; '.join(case.success_factors)}\nFailure factors: {'; '.join(case.failure_factors)}\n"
-                f"Transferable mechanisms: {'; '.join(case.transferable_mechanisms)}\n"
-                f"Limits on transfer: {'; '.join(case.contextual_limitations)}\n"
-                f"Evidence quality: {case.evidence_quality}. {case.evidence_note}"
-            )
+            content = case_document(case)
             try:
                 retain = getattr(self.memory, "aretain", None)
                 ret = (retain(bank_id=self.bank_cases, content=content,
@@ -403,6 +410,29 @@ class Pipeline:
                 self.store.mark_ingested(doc_id, self.bank_cases)
             except Exception:
                 return
+
+    async def _reconcile_ingest_log(self) -> None:
+        """Ask Hindsight what it actually holds before believing the local log.
+
+        A store can be recreated or restored while this SQLite log still says every document is
+        in. When the case bank is empty but the log claims otherwise, the log is dropped so the
+        documents are retained again instead of recall silently returning nothing.
+        """
+        if getattr(self, "_ingest_reconciled", False):
+            return
+        self._ingest_reconciled = True
+        check = getattr(self.memory, "abank_is_empty", None)
+        if check is None:
+            return
+        try:
+            empty = await check(self.bank_cases)
+        except Exception:
+            return
+        if empty is True and self.store.ingested_count():
+            dropped = self.store.forget_ingested(self.bank_cases)
+            if dropped:
+                print(f"[memory] case bank was empty while the ingest log held {dropped} rows; re-ingesting",
+                      flush=True)
 
     async def _remember_analysis(self, analysis: Analysis, scenario) -> None:
         await self._ensure_cases_ingested(analysis.cases)
