@@ -363,6 +363,7 @@ class Prediction(Loose):
     branches: list[ScenarioBranch] = Field(default_factory=list)
     confidence: float = Field(0.5, ge=0, le=1)
     confidence_note: str = ""
+    confidence_components: dict[str, float] = Field(default_factory=dict)
     uncertainty_notes: list[str] = Field(default_factory=list)
     what_would_change: list[str] = Field(default_factory=list)
 

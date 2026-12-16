@@ -20,6 +20,7 @@ from .memory import get_memory
 from .retrieval import retrieve, tokens
 from .schemas import (
     Loose,
+    EvidenceLabel,
     Adaptation, Analysis, CaseAnalysis, CaseMatch, ContextDifference, Decision, Dimension,
     ImpactItem, Mechanism, MemoryAttribution, MemoryRef, NewInformation, Prediction, Revision,
     ScenarioBranch, Situation, StageTrace,
@@ -189,6 +190,21 @@ class Pipeline:
         query = " ".join([scenario.decision, scenario.context, understand.situation.summary] + [n.text for n in new_info])
         matches = retrieve(self.cases, decision_text=scenario.decision + " " + understand.decision.objective,
                            situation=understand.situation, mechanisms=understand.mechanisms, limit=3)
+        # A claim may only be called verified if it names a case that was actually retrieved.
+        # Otherwise the model can self-certify, and confidence would reward its own assertion.
+        retrieved_ids = {m.case_id for m in matches}
+
+        def _audit_labels(items) -> None:
+            for item in items:
+                if item.label.value != "verified":
+                    continue
+                source = (item.source or "").lower()
+                if not any(case_id in source for case_id in retrieved_ids):
+                    item.label = EvidenceLabel.INFERENCE
+                    item.source = (item.source or "no source given") + " [demoted from verified: no retrieved case cited]"
+
+        _audit_labels(understand.situation.circumstances)
+
         async def _mem():
             refs, notes = await self._recall_memory(query)
             return (refs, notes), None
@@ -234,6 +250,7 @@ class Pipeline:
                     continue
             return out
 
+        _audit_labels(impact.impacts)
         impacts = _valid(impact.impacts, ImpactItem)
         branches = _valid(impact.branches, ScenarioBranch)
         if transfer.adaptations:
@@ -253,15 +270,14 @@ class Pipeline:
             what_would_change=impact.what_would_change,
         )
 
-        # The confidence note has to follow the labels actually present, not the model's own claim about them.
+        # Confidence is computed here from countable things, never asked of the model. The model's
+        # own sentence is kept as prose underneath the auditable breakdown.
         counts = self._evidence_summary(understand, prediction)
-        note = prediction.confidence_note.strip()
-        if counts.get("verified", 0) == 0 and "verified" in note.lower():
-            note = note.replace("verified historical", "historical").replace("verified case", "case")
-            note = "No claim in this analysis is verified against a cited source. " + note
-        prediction.confidence_note = (
-            f"{counts['verified']} verified, {counts['user_claim']} user claim, "
-            f"{counts['hypothetical']} hypothetical, {counts['inference']} inference. " + note).strip()
+        components, confidence, breakdown = self._score_confidence(understand, prediction, matches, transfer, new_info)
+        model_note = impact.confidence_note.strip()
+        prediction.confidence = confidence
+        prediction.confidence_components = components
+        prediction.confidence_note = f"{breakdown} Model's own reading: {model_note}" if model_note else breakdown
 
         analysis = Analysis(
             analysis_id=f"an-{uuid.uuid4().hex[:10]}", scenario_id=scenario.scenario_id, version=version,
@@ -478,6 +494,52 @@ class Pipeline:
                         narrative=out.narrative)
 
     # ---------- helpers ----------
+    @staticmethod
+    def _score_confidence(understand: UnderstandOut, prediction: Prediction, matches: list[CaseMatch],
+                          transfer: TransferOut, new_info: list[NewInformation]) -> tuple[dict[str, float], float, str]:
+        """Auditable confidence: every input is a count, and adding a constraining fact can lower it."""
+        labelled = list(understand.situation.circumstances) + list(prediction.impacts)
+        total = max(1, len(labelled))
+        verified = sum(1 for x in labelled if x.label.value == "verified")
+        unverified = sum(1 for x in labelled if x.label.value in ("user_claim", "hypothetical"))
+        inference = sum(1 for x in labelled if x.label.value in ("inference", "hypothesis"))
+        filled = {c.dimension.value for c in understand.situation.circumstances if c.statement.strip()}
+        strength = {"high": 1.0, "medium": 0.6, "low": 0.25}
+        case_support = min(1.0, sum(strength.get(m.transferability.value, 0.5)
+                                    for m in matches if m.shared_mechanisms) / 2.0)
+        favours = sum(1 for d in transfer.differences if d.direction == "favours")
+        undermines = sum(1 for d in transfer.differences if d.direction == "undermines")
+        direction = 0.5 if (favours + undermines) == 0 else favours / (favours + undermines)
+        unresolved = min(1.0, (len(understand.assumptions) + len(understand.situation.missing_information)) / 4.0)
+        unverified_share = unverified / total
+        new_unverified = min(1.0, len([n for n in new_info if n.label.value != "verified"]) / 2.0)
+        components = {
+            "verified_claims": round(verified / total, 3),
+            "unverified_claims": round(unverified_share, 3),
+            "inference_claims": round(inference / total, 3),
+            "case_support": round(case_support, 3),
+            "dimension_coverage": round(len(filled) / 6.0, 3),
+            "case_vs_current_direction": round(direction, 3),
+            "unresolved_items": round(unresolved, 3),
+            "new_unverified_information": round(new_unverified, 3),
+        }
+        score = (0.22 * components["verified_claims"]
+                 + 0.22 * components["case_support"]
+                 + 0.10 * components["dimension_coverage"]
+                 + 0.14 * components["case_vs_current_direction"]
+                 + 0.10 * (1 - components["unresolved_items"])
+                 + 0.10 * (1 - components["unverified_claims"])
+                 + 0.12 * (1 - components["new_unverified_information"]))
+        confidence = round(min(0.90, max(0.15, score)), 2)
+        breakdown = (
+            f"Computed from: {verified} of {total} claims verified against a cited source, "
+            f"{inference} inference, {unverified} unverified (user claim or hypothetical); "
+            f"case support {components['case_support']:.2f}, dimension coverage {components['dimension_coverage']:.2f}, "
+            f"case-vs-current balance {components['case_vs_current_direction']:.2f}, "
+            f"unresolved items {components['unresolved_items']:.2f}, "
+            f"new unverified information {components['new_unverified_information']:.2f}.")
+        return components, confidence, breakdown
+
     @staticmethod
     def _evidence_summary(understand: UnderstandOut, prediction: Prediction) -> dict[str, int]:
         counts = {"verified": 0, "user_claim": 0, "hypothetical": 0, "hypothesis": 0, "inference": 0}

@@ -136,6 +136,13 @@ export default function App() {
             <>
               <p className="summary">{latest.situation.summary}</p>
               <div className="conf">confidence {(latest.prediction.confidence * 100).toFixed(0)}% · {latest.prediction.confidence_note}</div>
+              {latest.prediction.confidence_components && (
+                <div className="meta comps">
+                  {Object.entries(latest.prediction.confidence_components).map(([k, v]) => (
+                    <span key={k} className="comp">{k.replace(/_/g, " ")} {Number(v).toFixed(2)}</span>
+                  ))}
+                </div>
+              )}
               {latest.cases.map((c) => {
                 const analysis = latest.case_analyses.find((a) => a.case_id === c.case_id);
                 return (
