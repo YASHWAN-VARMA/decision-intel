@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import sys
 from pathlib import Path
 
 from datetime import datetime, timezone
@@ -13,7 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from .config import settings
+from .config import PROJECT_DIR, settings
 from .dataset.loader import load_cases
 from .llm import LLMError, LLMUnavailable
 from .memory.base import MemoryUnavailable
@@ -28,6 +29,21 @@ app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_me
 
 store = Store()
 pipeline = Pipeline(store)
+
+# A missing model key used to surface only as a 503 in a Band room, minutes later. Say it at boot
+# instead. The recorded-run demo (MEMORY_BACKEND=dev) needs no key, so it only warns.
+_MODEL_KEY_VAR = "GEMINI_API_KEY" if settings.llm_provider == "gemini" else "GROQ_API_KEY"
+if not settings.llm_configured:
+    _missing = (f"LLM_PROVIDER={settings.llm_provider} needs {_MODEL_KEY_VAR}, and it is empty in "
+                f"{PROJECT_DIR / '.env'}")
+    if settings.memory_backend == "dev":
+        print(f"warning: {_missing}. The recorded run and the memory panel still work; a live "
+              f"analysis will answer 503 until it is set.", file=sys.stderr)
+    else:
+        print(f"\nCANNOT START: {_missing}.\n"
+              f"Add this line to {PROJECT_DIR / '.env'} and start the backend again:\n\n"
+              f"    {_MODEL_KEY_VAR}=\n", file=sys.stderr)
+        raise SystemExit(1)
 _locks: dict[str, asyncio.Lock] = {}
 
 

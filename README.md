@@ -206,6 +206,8 @@ ENV
 set -a && . ./.hindsight.env && set +a
 .hindsight-venv/bin/hindsight-api &          # http://localhost:8888, first start runs migrations (~25s)
 
+# 2. Backend. `bash backend.sh` does the venv step below and then starts it on :8010, and it refuses
+#    to start when the model key is missing, naming the variable, instead of answering 503 later.
 # 2. Backend (after the frontend build if the API should serve the UI)
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python fastapi "uvicorn[standard]" pydantic httpx python-dotenv
@@ -216,6 +218,17 @@ LLM_MODEL=gemini-3.5-flash-lite
 GEMINI_API_KEY=your-key
 MEMORY_BACKEND=hindsight
 HINDSIGHT_BASE_URL=http://127.0.0.1:8888
+ENV
+```
+
+The backend reads `.env` in the repository root (and `backend/.env` if one exists). The model key is
+`GEMINI_API_KEY` when `LLM_PROVIDER=gemini`, `GROQ_API_KEY` when it is `groq`; Hindsight's own key lives
+in `.hindsight.env` and is a separate file. With the key empty the backend now refuses to start and
+prints the line to add, unless `MEMORY_BACKEND=dev`, where the recorded run needs no key and it only
+warns.
+
+```bash
+bash backend.sh              # only the backend, port 8010 (PORT=... moves it)
 ENV
 .venv/bin/uvicorn app.main:app --port 8010 --app-dir backend
 

@@ -50,6 +50,17 @@ class LLMUnavailable(LLMError):
     """No usable model credentials. The API surfaces this as 503, never as fake analysis."""
 
 
+def key_var() -> str:
+    """The env var this provider reads its key from, named the way the user must type it."""
+    return "GEMINI_API_KEY" if settings.llm_provider == "gemini" else "GROQ_API_KEY"
+
+
+def missing_key_message() -> str:
+    from .config import PROJECT_DIR
+    return (f"{key_var()} is empty, so there is no model to call. Add this line to {PROJECT_DIR / '.env'} "
+            f"and restart the backend:  {key_var()}=<your key>")
+
+
 class LLMRateLimited(LLMError):
     """The provider kept refusing with 429 or 5xx after the allowed retries."""
 
@@ -110,6 +121,9 @@ class LLM:
     """One or two providers (Gemini, Groq; both OpenAI-compatible), one call shape."""
 
     def __init__(self) -> None:
+        # built from settings, so a missing key is this instance's problem; instances assembled
+        # by hand (tests, a caller with its own routes) are left alone
+        self._from_settings = True
         self.provider = settings.llm_provider
         self._model: str | None = settings.llm_model or None
         self._timeout = settings.llm_timeout_s
@@ -127,8 +141,10 @@ class LLM:
             "provider": provider,
             "model": model,
             "base_url": base_url,
+            # an empty key makes "Bearer " an illegal header value, which surfaces as an opaque
+            # transport error; leave the header off and let the key check name the variable
             "client": httpx.AsyncClient(base_url=base_url, timeout=self._timeout,
-                                        headers={"Authorization": f"Bearer {key}"}),
+                                        headers={"Authorization": f"Bearer {key}"} if key else {}),
         }
 
     @property
@@ -144,8 +160,8 @@ class LLM:
         route = route or self.routes[0]
         if route["model"]:
             return route["model"]
-        if not settings.llm_configured:
-            raise LLMUnavailable("no LLM API key configured (GROQ_API_KEY)")
+        if getattr(self, "_from_settings", False) and not settings.llm_configured:
+            raise LLMUnavailable(missing_key_message())
         try:
             resp = await route["client"].get("/models")
             resp.raise_for_status()
@@ -176,6 +192,8 @@ class LLM:
         max_tokens: int = 1500,
         budget_s: float | None = None,
     ) -> tuple[T, LLMResult]:
+        if getattr(self, "_from_settings", False) and not settings.llm_configured:
+            raise LLMUnavailable(missing_key_message())
         started = time.perf_counter()
         budget = budget_s if budget_s is not None else STAGE_BUDGET_S
         last_error: LLMError | None = None
@@ -203,6 +221,8 @@ class LLM:
     async def text(self, *, stage: str, system: str, user: str, temperature: float = 0.2,
                    max_tokens: int = 700, budget_s: float | None = None) -> tuple[str, LLMResult]:
         """One plain-text answer, on the same pacing and retry path as the JSON calls."""
+        if getattr(self, "_from_settings", False) and not settings.llm_configured:
+            raise LLMUnavailable(missing_key_message())
         started = time.perf_counter()
         budget = budget_s if budget_s is not None else STAGE_BUDGET_S
         last_error: LLMError | None = None
