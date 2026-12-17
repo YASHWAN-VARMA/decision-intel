@@ -46,7 +46,7 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
-  health: () => call<{ llm: { configured: boolean; provider: string; model: string }; memory: { backend: string; note: string }; cases: number }>("/api/health"),
+  health: () => call<{ llm: { configured: boolean; provider: string; model: string }; memory: { backend: string; note?: string; reachable?: boolean; error?: string; version?: string; probe?: string }; cases: number }>("/api/health"),
   createScenario: (body: { title: string; decision: string; context: string }) =>
     call<{ scenario_id: string; title: string }>("/api/scenarios", { method: "POST", body: JSON.stringify(body) }),
   analyse: (id: string) => call<Analysis>(`/api/scenarios/${id}/analyse`, { method: "POST" }),

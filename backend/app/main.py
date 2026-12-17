@@ -99,7 +99,7 @@ def running_commit() -> str:
 
 @app.get("/api/health")
 async def health():
-    _, state = get_memory()
+    backend, state = get_memory()
     model = ""
     llm_ok = settings.llm_configured
     if llm_ok:
@@ -108,6 +108,16 @@ async def health():
         except LLMUnavailable as exc:
             llm_ok, model = False, str(exc)[:160]
     state = dict(state)
+    # the state captured at startup is a memory, not a fact: probe the backend on every call so a
+    # Hindsight that has died since boot is reported as down instead of showing stale "reachable".
+    if state.get("backend") == "hindsight" and hasattr(backend, "ahealth"):
+        try:
+            state.update(await backend.ahealth())
+            state["probe"] = "live"
+        except Exception as exc:  # noqa: BLE001 - the probe's own failure is the report
+            state["reachable"] = False
+            state["error"] = str(exc)[:200]
+            state["probe"] = "live"
     state["authenticated"] = bool(settings.hindsight_api_key)
     state["base_url"] = settings.hindsight_base_url
     return {"llm": {"configured": llm_ok, "provider": settings.llm_provider, "model": model},

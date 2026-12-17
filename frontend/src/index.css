@@ -63,7 +63,7 @@ h1::before {
 .sub { color: var(--faint); font-size: 14px; margin: 6px 0 0; max-width: 70ch; line-height: 1.55; }
 .status { font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 7px; max-width: 100%; overflow-wrap: anywhere; }
 .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
-.dot.ok { background: var(--good); } .dot.warn { background: var(--warn); }
+.dot.ok { background: var(--good); } .dot.warn { background: var(--warn); } .dot.bad { background: var(--bad); }
 
 /* ── layout ─────────────────────────────────────────────────────────────── */
 /* columns flow independently, so a tall panel never leaves an empty gutter beside it */

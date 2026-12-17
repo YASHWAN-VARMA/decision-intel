@@ -58,7 +58,7 @@ function Guidance({ text, id }: { text: string; id?: string }) {
 }
 
 export default function App() {
-  const [health, setHealth] = useState<{ llm: { configured: boolean; provider: string; model: string }; memory: { backend: string; note: string }; cases: number } | null>(null);
+  const [health, setHealth] = useState<{ llm: { configured: boolean; provider: string; model: string }; memory: { backend: string; note?: string; reachable?: boolean; error?: string; version?: string; probe?: string }; cases: number } | null>(null);
   const [caseIndex, setCaseIndex] = useState<Record<string, any>>({});
   const [outcomeText, setOutcomeText] = useState("");
   const [outcomeSource, setOutcomeSource] = useState("");
@@ -670,14 +670,19 @@ export default function App() {
         <div className="status">
           {health ? (
             <>
-              <span className={health.memory.backend === "hindsight" ? "dot ok" : "dot warn"} />
+              <span className={health.memory.reachable === false ? "dot bad" : health.memory.backend === "hindsight" ? "dot ok" : "dot warn"} />
               memory: {health.memory.backend} · model: {health.llm.model || "unresolved"} · cases: {health.cases}
             </>
           ) : "connecting…"}
         </div>
       </header>
 
-      {health && health.memory.backend !== "hindsight" && (
+      {health && health.memory.reachable === false && (
+        <div className="banner error">
+          Memory is unreachable, so nothing on this page is being retrieved from it. {health.memory.error || health.memory.note}
+        </div>
+      )}
+      {health && health.memory.reachable !== false && health.memory.backend !== "hindsight" && (
         <div className="banner warn">Memory is running on the labelled development adapter. {health.memory.note}</div>
       )}
       {error && <div className="banner error">{error}</div>}

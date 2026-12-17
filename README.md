@@ -26,27 +26,27 @@ comparison below is the same scenario and the same constraint run twice, with on
 |---|---|---|
 | Banks queried | case, lesson and scenario banks | none at all |
 | Cases retrieved | 3 | 0 |
-| Memories cited | 8 | 0 |
-| Confidence | 69% | 15% |
-| Credited with the change | 2 memories | none |
+| Memories cited | 6 | 0 |
+| Confidence | 65% | 36% |
+| The baseline it is scored against | 35% | 36% |
 
-Re-measured on 17 December 2026 after a defect was fixed: the memory-off run used to be written into the same
-scenario bank that memory-on retrieval reads, so a prediction made without memory could be recalled by a later
-run with it. An ablation run is no longer written to the scenario bank at all (the analysis is still stored for
-display, and it carries `ablation: "memory-off"`). The table above is the run in the screenshot, taken after
-that fix: memory on 0.69 against its 0.34 baseline, memory off 0.15, three cases and eight memories against none.
-The earlier 65% figure was measured before the fix and is not carried forward.
+Measured on 17 December 2026 against a cold bank: the 71 curated cases retained, and the lesson, scenario and
+notes banks emptied, so the first prediction had no lessons of its own to draw on. The first analysis came back at
+0.51 against a 0.34 baseline, with four memories cited and no guidance. Recording the verified outcome (traffic
+into the zone down 21 percent, bus journey times down 12 percent, retail sales unchanged, from the Transport for
+London congestion charging monitoring report, 2004) wrote its memories and a 756-character reflection. The same
+scenario analysed again came back at 0.65 against a 0.35 baseline, six memories cited, that reflection carried in.
+The memory-off run, on the same scenario and the same constraint with every bank switched off, scored 0.36, which
+is exactly its own baseline of 0.36. That equality is the point worth quoting: a run with no comparable case and no
+lesson to consult falls back to the prior, so the gap between the two numbers is the memory layer's own
+contribution rather than a difference in how the model was asked.
 
-That memory-off figure moves between runs. Repeating the same ablation on the same scenario since the fix has
-produced 0.32 and 0.36 as well as the 0.15 above, because the number is the model's own claim about a situation
-it has no precedent for, and that claim is not stable. One of those runs scored exactly its own 0.32 baseline,
-which is what a run with no comparable case should do; the others landed below it. What held in every run is the
-direction and the counts: memory on cites eight memories and three cases, memory off cites none of either, and
-memory on always scores above memory off. Quote the pair as a direction, not as two fixed figures, and take the
-numbers off the screen you are showing. Same model, same prompt shape, same
-constraint. The answer changes too: with memory it names the precedents and the case that disagrees on
-direction, without it produces generic actor-level reasoning with nothing to check it against. That is the whole
-argument for the memory layer, and it takes one query to reproduce: `POST /api/scenarios/{id}/ablate`.
+An ablation run is never written to the scenario bank, so a prediction made without memory can never be recalled by
+a later run that has it (the analysis is still stored for display and carries `ablation: "memory-off"`). The
+memory-off figure does move between runs, because it is the model's own claim about a situation it has no precedent
+for; runs on an earlier, warm bank produced 0.15, 0.32 and 0.36 as well as this one. The direction and the counts
+have held every time: memory on cites memories and cases, memory off cites none of either, and memory on scores
+above it. Quote the pair as a direction, and take the numbers off the screen you are showing.
 
 ## See it without a key
 
