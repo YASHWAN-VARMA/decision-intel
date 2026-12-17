@@ -19,6 +19,7 @@ from .dataset.loader import load_cases
 from .llm import LLMError, LLMUnavailable, probe_key
 from .memory.base import MemoryUnavailable
 from .memory import get_memory
+from .memory.answer_context import pick_refs
 from .pipeline import Pipeline
 from .schemas import (Analysis, EvidenceLabel, NewInformation, OutcomeReport, ReviseRequest, Scenario,
                       ScenarioCreate)
@@ -331,20 +332,23 @@ async def memory_ask(payload: MemoryAsk):
         raise HTTPException(422, "ask a question")
     memory, state = get_memory()
     refs = []
-    for bank in (_notes_bank(), pipeline.bank_lessons, pipeline.bank_cases, pipeline.bank_scenarios):
+    by_bank: dict[str, list] = {}
+    banks = (("notes", _notes_bank()), ("lessons", pipeline.bank_lessons),
+             ("cases", pipeline.bank_cases), ("scenarios", pipeline.bank_scenarios))
+    for name, bank in banks:
         try:
             recall = getattr(memory, "arecall", None)
             got = await (recall(bank_id=bank, query=question, max_tokens=1200) if recall
                          else asyncio.to_thread(memory.recall, bank_id=bank, query=question, max_tokens=1200))
-            refs.extend(got[:4])
+            by_bank[name] = got
         except Exception:
             continue
-    refs.sort(key=lambda r: r.score, reverse=True)
-    refs = refs[:8]
+    # each bank's own ranking, never one merged list: the banks are not on one score scale
+    refs = pick_refs(by_bank)
     empty = answer_from_memory(question, refs, None)
     if empty is not None:
         return empty
-    brief = "\n".join(f"[{r.memory_id}] ({r.source}) {r.text[:400]}" for r in refs)
+    brief = "\n".join(f"[{r.memory_id}] ({r.source}) {r.text[:600]}" for r in refs)
     try:
         answer, meta = await asyncio.wait_for(
             pipeline.llm.text(stage="memory-answer",
@@ -363,15 +367,15 @@ async def memory_ask(payload: MemoryAsk):
 @app.get("/api/memory/search")
 async def memory_search(q: str, limit: int = 8):
     memory, state = get_memory()
-    banks = [pipeline.bank_lessons, pipeline.bank_cases, pipeline.bank_scenarios]
-    refs = []
-    for bank in banks:
+    by_bank: dict[str, list] = {}
+    for name, bank in (("lessons", pipeline.bank_lessons), ("cases", pipeline.bank_cases),
+                       ("scenarios", pipeline.bank_scenarios)):
         try:
-            refs.extend(await asyncio.to_thread(memory.recall, bank_id=bank, query=q, max_tokens=1500))
+            by_bank[name] = await asyncio.to_thread(memory.recall, bank_id=bank, query=q, max_tokens=1500)
         except Exception:
             continue
-    refs.sort(key=lambda r: r.score, reverse=True)
-    return {"backend": state, "results": [r.model_dump() for r in refs[:limit]]}
+    refs = pick_refs(by_bank, slots=(('lessons', 3), ('cases', 3), ('scenarios', 3)), limit=limit)
+    return {"backend": state, "results": [r.model_dump() for r in refs]}
 
 
 DIST = Path(__file__).resolve().parents[2] / "frontend" / "dist"
