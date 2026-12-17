@@ -7,7 +7,8 @@ provider key is needed inside the agent. The node forwards the question, with it
 stripped, to the local Praxis backend's memory-chat endpoint and sends back whatever that returns,
 memory ids intact.
 
-    # against Band, with agent_config.yaml in the working directory and a key from app.band.ai
+    # from the repository root, with agent_config.yaml there and a key from app.band.ai.
+    # Python 3.11+ is required: band-sdk will not install on 3.10, so use uv, which fetches one.
     uv run --with-requirements requirements-band.txt scripts/band_agent.py
 
     # without Band, to check the backend call and the parsing this script does

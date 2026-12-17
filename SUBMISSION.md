@@ -15,7 +15,11 @@
 
 ## Needs Yash
 
-1. Install the Band AI desktop app and sign in (his account, his machine).
+1. Install the Band AI desktop app and sign in (his account, his machine). Then, in the repository root:
+   register the agent at app.band.ai (Agents -> Connect remote agent), put its id and key in
+   `agent_config.yaml` (gitignored), and run
+   `uv run --with-requirements requirements-band.txt scripts/band_agent.py`.
+   Python 3.11+ is needed for that path; the app itself does not need it.
 2. Merge PR #3 into main: https://github.com/YASHWAN-VARMA/decision-intel/pull/3
 3. Set the demo key in `.env` and `.hindsight.env` on the demo machine (vault entry
    "Gemini API key (decision-intel, demo)"), then run `./scripts/preflight.sh`.
