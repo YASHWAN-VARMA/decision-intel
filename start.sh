@@ -85,7 +85,7 @@ step "2/7 clearing anything stale off ports $APP_PORT and $HS_PORT"
 # A previous run that was killed leaves a uvicorn holding the app port and a Hindsight holding the
 # memory port. Both make the next start look successful while serving old code or no memory at all.
 if curl -fs -m 2 -o /dev/null "$APP_URL/api/health" 2>/dev/null; then
-  health_now="$(curl -fsS -m 5 "$APP_URL/api/health" 2>/dev/null || true)"
+  health_now="$(curl -fsS -m 40 "$APP_URL/api/health" 2>/dev/null || true)"
   reachable="$(printf '%s' "$health_now" | python3 -c 'import sys,json;print(json.load(sys.stdin).get("memory",{}).get("reachable"))' 2>/dev/null || echo unknown)"
   if [ "$reachable" = "True" ]; then
     ok "the app is already running on $APP_URL with memory reachable, leaving it alone"
@@ -187,6 +187,29 @@ done
 [ "$hs_ok" = "1" ] || { tail -20 "$HS_LOG" | tee -a "$LOG" >&2; die "the memory service did not answer $HS_URL/health within ${HS_WAIT}s. The first boot on a machine downloads its embedding model, which takes minutes; run ./start.sh again, it resumes"; }
 ok "memory service healthy after ${i}s (pid $HS_PID)"
 
+# ------------------------------------------------- a fresh store gets the recorded run
+# A clone has no SQLite file (it is gitignored), so the panels would open empty. The recorded run is
+# real output from an earlier live analysis, labelled as recorded in the UI, and a live run becomes a
+# new version on top of it.
+DB_FILE="${DB_PATH:-$ROOT/backend/data/decision_intel.db}"
+scenarios="$("$APP_PY" - "$DB_FILE" <<'PYDB' 2>/dev/null || echo 0
+import sqlite3, sys, pathlib
+db = pathlib.Path(sys.argv[1])
+if not db.exists():
+    print(0)
+else:
+    print(sqlite3.connect("file:%s?mode=ro" % db, uri=True).execute("select count(*) from scenarios").fetchone()[0])
+PYDB
+)"
+if [ "${scenarios:-0}" = "0" ]; then
+  step "5b/7 no scenarios in the store yet: seeding the recorded demo run"
+  if "$APP_PY" "$ROOT/scripts/seed_demo.py" --db "$DB_FILE" >>"$LOG" 2>&1; then
+    ok "recorded demo run seeded"
+  else
+    say "   could not seed the recorded run (not fatal; the app still starts)"
+  fi
+fi
+
 # ---------------------------------------------------------------- 6. the app
 step "6/7 starting the app on $APP_URL"
 : > "$BE_LOG"
@@ -207,7 +230,7 @@ for i in $(seq 1 "$BE_WAIT"); do
     tail -20 "$BE_LOG" | tee -a "$LOG" >&2
     die "the app exited. If it says the address is in use, run ./stop.sh and try again"
   fi
-  if curl -fs -m 3 -o /dev/null "$APP_URL/api/health" 2>/dev/null; then be_ok=1; break; fi
+  if curl -fs -m 40 -o /dev/null "$APP_URL/api/health" 2>/dev/null; then be_ok=1; break; fi
   sleep 1
 done
 [ "$be_ok" = "1" ] || { tail -20 "$BE_LOG" | tee -a "$LOG" >&2; die "the app did not answer $APP_URL/api/health within ${BE_WAIT}s"; }

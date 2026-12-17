@@ -15,6 +15,73 @@ documented cases that share its causal mechanism, says which parts of the compar
 not, and predicts what each affected group is likely to do. Memory is the spine: every analysis is retrieved
 memory plus new evidence, and the evolution view names the exact memory that moved the call.
 
+## Check this yourself
+
+A fresh clone needs one thing this repository does not have: a Gemini key. Put it in `.env` as
+`GEMINI_API_KEY=...` and in `.hindsight.env` as `HINDSIGHT_API_LLM_API_KEY=...` (one key can serve both).
+Everything below then runs as written; the ids are the ones this section was run against, and `./start.sh`
+prints the scenario URL it opened.
+
+```bash
+./start.sh
+```
+
+```
+== 5/7 starting the memory service on http://127.0.0.1:8888
+   ok   memory service healthy after 118s (pid 1882)
+
+== 6/7 starting the app on http://127.0.0.1:8010
+   ok   the app answers after 12s (pid 2113)
+
+== 7/7 ready
+
+Delphic is running.
+URL:     http://127.0.0.1:8010/?scenario=sc-0a4e921656
+health:  memory hindsight | reachable True | probe live | model gemini-3.5-flash-lite | cases 71 | commit 6bcaea3
+```
+
+```bash
+curl -s localhost:8010/api/health | jq -c '{commit, mem: .memory.backend, reachable: .memory.reachable, probe: .memory.probe, cases}'
+```
+
+```
+{"commit":"6bcaea3","mem":"hindsight","reachable":true,"probe":"live","cases":71}
+```
+
+```bash
+curl -s localhost:8010/api/scenarios/sc-0a4e921656/analyses | jq -c '.[] | {version, confidence: .prediction.confidence, baseline: .prediction.confidence_baseline, lessons: .prediction.confidence_components.verified_lessons, memories: (.memory_refs|length), ablation}'
+```
+
+```
+{"version":1,"confidence":0.51,"baseline":0.34,"lessons":0,"memories":4,"ablation":""}
+{"version":2,"confidence":0.65,"baseline":0.35,"lessons":0.75,"memories":6,"ablation":""}
+{"version":3,"confidence":0.36,"baseline":0.36,"lessons":0,"memories":0,"ablation":"memory-off"}
+```
+
+Version 1 is the same scenario before any outcome was recorded and version 2 is it after: `lessons` goes
+0 to 0.75 on the same decision. Version 3 is the memory-off run, and `ablation: "memory-off"` is the field
+that keeps it out of the scenario bank, so it can never be recalled by a later run.
+
+```bash
+curl -s localhost:8010/api/scenarios/sc-d50f4775d6/analyses | jq -c '.[0] | {version, confidence: .prediction.confidence, lessons: .prediction.confidence_components.verified_lessons, memories: (.memory_refs|length), cited: [.memory_refs[] | select((.source // "") | test("London"; "i")) | .source]}'
+```
+
+```
+{"version":1,"confidence":0.31,"lessons":0.75,"memories":7,"cited":["Transport for London congestion charging monitoring report, 2004"]}
+```
+
+A different decision on the same bank: a low-emission zone in a different city, not a cordon, and the
+London lesson is the one it cites.
+
+```bash
+./stop.sh
+```
+
+```
+ports 8010 and 8888 are free
+stopped.
+```
+
 ## The claim, measured
 
 Memory is not a feature bolted on beside the prediction; it is where the prediction comes from. The
