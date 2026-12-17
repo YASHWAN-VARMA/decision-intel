@@ -156,6 +156,21 @@ elif [ "$env_key" != "$key_value" ]; then
   note "note: .env holds a different HINDSIGHT_API_LLM_API_KEY; the memory service reads .env, so that one wins"
 fi
 
+# A rejected key does not fail loudly on its own: the service starts, logs "Failed to verify
+# GEMINI connection: 401 Unauthorized", and every model call after that fails. Check it here.
+if command -v python3 >/dev/null 2>&1; then
+  if python3 "$ROOT/scripts/hindsight_env.py" --check --env "$ROOT/.env" --out "$HS_ENV" > /tmp/delphic-keycheck.log 2>&1; then
+    ok "the memory key is accepted by Google"
+  else
+    cat /tmp/delphic-keycheck.log >&2
+    printf '\nCANNOT START: the memory service would start with a key Google rejects, and every call it\n' >&2
+    printf 'makes would fail. Fix the line named above, then run this again.\n' >&2
+    exit 1
+  fi
+else
+  note "no python3 here to verify the key with, so the check is skipped"
+fi
+
 # ------------------------------------------------- 3. the memory service install
 step "3/7 the memory service (Hindsight 1.3.2, embedded Postgres)"
 if [ -x "$HS_BIN" ] && "$HS_BIN" --help >/dev/null 2>&1; then
@@ -182,7 +197,10 @@ else
   HS_PID=$!
   note "started pid $HS_PID, log /tmp/delphic-hindsight.log (first start runs migrations, ~25s)"
   waited=0
-  until curl -sf -m 2 -o /dev/null "$HINDSIGHT_URL/health"; do
+  code="000"
+  while : ; do
+    code="$(curl -s -o /tmp/delphic-hindsight-health.json -w '%{http_code}' -m 2 "$HINDSIGHT_URL/health" 2>/dev/null || echo 000)"
+    [ "$code" != "000" ] && break
     sleep 2
     waited=$((waited + 2))
     if ! kill -0 "$HS_PID" 2>/dev/null; then
@@ -191,12 +209,26 @@ else
       exit 1
     fi
     if [ "$waited" -ge 180 ]; then
-      printf 'the memory service did not answer /health within 180s. Last lines of its log:\n' >&2
+      if grep -qi "Failed to verify\|401 Unauthorized" /tmp/delphic-hindsight.log 2>/dev/null; then
+        printf '\nThe memory service is running but never answered /health, and its log says its model key\n' >&2
+        printf 'was rejected (401). Chunks-mode ingestion and lexical retrieval do not need the model, but\n' >&2
+        printf 'ingestion goes through this service, so fix the key and run this again.\n' >&2
+      else
+        printf 'the memory service did not answer /health within 180s. Last lines of its log:\n' >&2
+      fi
       tail -n 15 /tmp/delphic-hindsight.log >&2 || true
       exit 1
     fi
   done
-  ok "healthy after ${waited}s (pid $HS_PID)"
+  if [ "$code" = "200" ]; then
+    ok "healthy after ${waited}s (pid $HS_PID)"
+  else
+    ok "answering after ${waited}s (pid $HS_PID), /health returned $code"
+    if grep -qi "Failed to verify\|401 Unauthorized" /tmp/delphic-hindsight.log 2>/dev/null; then
+      note "its model key was rejected (401). Chunks-mode ingestion and lexical retrieval do not need"
+      note "the model, so ingestion and recall work; answers that need the model will not."
+    fi
+  fi
 fi
 
 # ------------------------------------------------------------- 5. the app's own venv
