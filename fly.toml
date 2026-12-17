@@ -1,0 +1,45 @@
+# Fly.io, one Machine, one volume.
+#
+# Chosen because it is the only host I could find where a long-lived Python service with a persistent
+# disk costs nothing out of pocket: the Free plan covers the first $5 of usage each month and this
+# configuration comes in under it (see deploy/DEPLOY.md for the arithmetic and the 1GB variant).
+#
+# The key is NOT here. It goes in with `fly secrets set GEMINI_API_KEY=...`, which is stored encrypted
+# and injected as an environment variable at run time.
+
+app = "delphic"
+primary_region = "bom"          # Mumbai: nearest region to Yash, and the lowest latency for a demo
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8010"
+  DELPHIC_MODE = "live"         # set to "recorded" for a key-free instance that serves the stored run
+  HINDSIGHT_BASE_URL = "http://127.0.0.1:8888"
+  HINDSIGHT_BANK_PREFIX = "decision-intel"
+  DATA_DIR = "/data"
+
+[[mounts]]
+  source = "delphic_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8010
+  force_https = true
+  auto_stop_machines = false    # keep it warm: a demo link that cold-starts is a demo that stalls
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[vm]]
+  memory = "1gb"
+  cpu_kind = "shared"
+  cpus = 1
+
+[checks.health]
+  type = "http"
+  port = 8010
+  path = "/api/health"
+  interval = "30s"
+  timeout = "10s"
+  grace_period = "300s"         # first boot starts Hindsight and downloads its embedding model

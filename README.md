@@ -48,6 +48,14 @@ for; runs on an earlier, warm bank produced 0.15, 0.32 and 0.36 as well as this 
 have held every time: memory on cites memories and cases, memory off cites none of either, and memory on scores
 above it. Quote the pair as a direction, and take the numbers off the screen you are showing.
 
+## Deploying it
+
+`deploy/DEPLOY.md` has the container build, the two boot modes (`live` with Hindsight inside the image,
+`recorded` with no key at all), the host I would pick and exactly what it costs on the tier, including
+whether a card is required. Short version: one image, one volume at `/data`, the Gemini key only ever as
+an environment variable, and a recorded mode that needs no key so a judge can click the whole flow even
+if nothing else works.
+
 ## See it without a key
 
 ```bash
