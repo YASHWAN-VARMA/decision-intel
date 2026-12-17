@@ -28,5 +28,10 @@ if [ ! -x "$APP_PY" ] || ! "$APP_PY" -c "import fastapi, pydantic, uvicorn" >/de
   "$UV" pip install --python "$APP_PY" -r requirements.txt
 fi
 
+# a port already answering means a second start would look successful while the old process kept
+# serving old code, so this refuses instead
+. "$(dirname "${BASH_SOURCE[0]}")/scripts/port_guard.sh"
+GUARD_HINT="REPLACE=1 bash backend.sh" port_guard "$PORT" "the backend" || exit 1
+
 echo "== starting the backend on http://127.0.0.1:$PORT"
 exec "$APP_PY" -m uvicorn app.main:app --host 127.0.0.1 --port "$PORT" --app-dir backend

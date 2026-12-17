@@ -298,6 +298,8 @@ ok "${status_line:-ingest finished}"
 
 # ------------------------------------------------------- 7. the app, against Hindsight
 step "7/7 starting the app on $APP_URL"
+. "$ROOT/scripts/port_guard.sh"
+GUARD_HINT="REPLACE=1 ./scripts/demo_real.sh" port_guard "$PORT" "the app" || exit 1
 MEMORY_BACKEND=hindsight HINDSIGHT_BASE_URL="$HINDSIGHT_URL" \
   "$APP_PY" -m uvicorn app.main:app --host 127.0.0.1 --port "$PORT" --app-dir backend \
   > /tmp/delphic-app.log 2>&1 &
@@ -305,6 +307,13 @@ APP_PID=$!
 note "pid $APP_PID, log /tmp/delphic-app.log"
 waited=0
 until curl -sf -m 2 -o /dev/null "$APP_URL/api/health"; do
+  # the app answering is not proof that THIS app is answering: if the process we started is gone, the
+  # port was held by something older and the loop would have been satisfied by it
+  if ! kill -0 "$APP_PID" 2>/dev/null; then
+    printf 'the app exited immediately. Last lines of its log:\n' >&2
+    tail -n 15 /tmp/delphic-app.log >&2 || true
+    exit 1
+  fi
   sleep 0.5
   waited=$((waited + 1))
   if [ "$waited" -ge 120 ]; then
