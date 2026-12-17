@@ -243,11 +243,21 @@ def retrieve(
             emb_score = float((case_vectors[index] @ query_vector[0]))
         title_terms = set(tokens(case.title + " " + " ".join(case.tags)))
         title_hit = min(1.0, len(query_terms & title_terms) / 3.0)
+        dim_overlap = len(query_dimensions & set(case.circumstances.keys())) / max(1, len(query_dimensions))
 
         # --- relevance gate: absolute signals, not ranks ---
+        # A mechanism shared once is a hypothesis, not a precedent: it has to be backed by real
+        # wording overlap or most of the case's own title, or an off-domain case rides in on one
+        # rare mechanism (a bank's measurement-gaming mechanism on a road-charging question).
+        # Dimensions alone are not enough: every case shares the demo's dimensions, so a shared
+        # dimension admits everything, and one title word in three is a coincidence.
         mech_ok = (len(shared) >= 2 and mech_score >= 0.45) or (
-            len(shared) == 1 and mech_score >= 0.60 and lex_score >= 0.08)
-        lex_ok = lex_score >= 0.12
+            len(shared) == 1 and mech_score >= 0.60
+            and (lex_score >= 0.18 or (title_hit >= 0.33 and lex_score >= 0.10)))
+        # Wording alone is the weakest signal there is, and the synonym map deliberately makes
+        # "charge", "tax", "levy" and "fee" one group, which is how a sugar tax reached a
+        # cordon-charge query. Require a stronger overlap and at least one shared dimension.
+        lex_ok = lex_score >= 0.18 and dim_overlap > 0
         emb_ok = emb_score >= 0.80
         if not (mech_ok or lex_ok or emb_ok):
             continue
@@ -255,10 +265,7 @@ def retrieve(
         mech_scores[case.case_id] = mech_score
         lex_scores[case.case_id] = lex_score
         emb_scores[case.case_id] = emb_score
-        rows[case.case_id] = {
-            "case": case, "shared": shared, "title_hit": title_hit, "dim_overlap":
-                len(query_dimensions & set(case.circumstances.keys())) / max(1, len(query_dimensions)),
-        }
+        rows[case.case_id] = {"case": case, "shared": shared, "title_hit": title_hit, "dim_overlap": dim_overlap}
 
     if not rows:
         return []

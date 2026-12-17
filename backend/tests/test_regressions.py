@@ -504,3 +504,36 @@ class InputValidation(unittest.TestCase):
             self.assertIn("429", str(caught.exception.detail))
         finally:
             main.pipeline = original
+
+
+class OffDomainGuard(unittest.TestCase):
+    """A single rare mechanism is not a precedent on its own.
+
+    A cordon-charge question that names the measurement-gaming mechanism used to admit the Wells
+    Fargo accounts case: one shared mechanism, almost no wording overlap, an unrelated domain.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.cases = load_cases()
+        cls.bench = json.loads(BENCH_FILE.read_text())
+
+    def test_one_rare_mechanism_does_not_admit_an_off_domain_case(self):
+        row = next(r for r in self.bench["queries"] if "charge" in r["query"].lower())
+        got = [m.case_id for m in retrieve(
+            self.cases,
+            decision_text="Charge drivers a daily fee to enter the city centre and spend the money on buses",
+            situation=_situation(row["context"], row["dimensions"]),
+            mechanisms=_mechs(["measurement-gaming", "congestion-pricing"]),
+            limit=5,
+        )]
+        self.assertNotIn("us-wells-fargo-2016", got, f"off-domain case returned: {got}")
+        self.assertTrue(any(case_id.startswith(("gbr-", "uk-", "sg-", "mx-")) for case_id in got),
+                        f"no congestion case in the results: {got}")
+
+    def test_a_single_mechanism_without_wording_overlap_is_not_enough(self):
+        dims = self.bench["queries"][0]["dimensions"]
+        got = retrieve(self.cases, decision_text="standardise the colour of postboxes across Belgium",
+                       situation=_situation("A national postal service", dims),
+                       mechanisms=_mechs(["norm-enforcement"]), limit=3)
+        self.assertEqual([m.case_id for m in got], [], "a single shared mechanism admitted an unrelated case")
