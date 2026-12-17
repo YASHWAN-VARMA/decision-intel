@@ -76,10 +76,10 @@ A live run with your own key is the next section.
 
 ## What is actually implemented
 
-- **Curated case base** — 59 documented decisions with sources, documented outcomes, success and failure
+- **Curated case base** — 71 documented decisions with sources, documented outcomes, success and failure
   factors, transferable mechanisms, limits on transfer, and an evidence-quality grade
   (`backend/app/dataset/cases.jsonl`). Add a case by appending one JSON line. The base is weighted toward
-  government and political decisions because that is the demo's subject: 11 of 59 cases are Indian,
+  government and political decisions because that is the demo's subject: 9 of 71 cases are Indian,
   the rest are mostly European, Latin American, African and Australian policy episodes, plus a handful of
   firm-level cases that show the same mechanisms outside government. Every case carries a source with a
   publisher and a year; where no stable public URL was verified the link is left null rather than guessed.
@@ -413,7 +413,7 @@ a measurement rather than as a result.
 - Retrieval still produces the occasional weak analogy: a case can enter on one rare shared mechanism with
   no lexical support (e.g. Wells Fargo for a cordon charge via `measurement-gaming`). The score breakdown and
   the shared mechanisms are shown so the weak link is visible, but there is no manual relevance veto yet.
-- The case base holds 59 documented decisions drawing on 99 source entries, 76 of them with a link
+- The case base holds 71 documented decisions drawing on 112 source entries from 95 distinct publishers, 76 of them with a link
   that was checked to resolve on 2026-12-16. The other two are books cited by title.
 - The evaluation harness asserts on observable behaviour, and several of its assertions are weak by design
   (a confidence change counts as "the prediction moved"). It is a smoke test, not a benchmark.
