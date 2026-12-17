@@ -31,6 +31,11 @@ HS_WAIT="${HS_WAIT:-300}"
 BE_WAIT="${BE_WAIT:-180}"
 INGEST_MINUTES="${INGEST_MINUTES:-6}"
 
+# ./start.sh --fresh-demo hands over to the reset, which starts the app itself if it has to.
+if [ "${1:-}" = "--fresh-demo" ]; then
+  exec "$ROOT/fresh-demo.sh" "${@:2}"
+fi
+
 mkdir -p "$RUN"
 : > "$LOG"
 STEP=""
