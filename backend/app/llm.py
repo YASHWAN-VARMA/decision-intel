@@ -353,6 +353,9 @@ class LLM:
             if remaining <= 1.0:
                 raise LLMTimeout(f"stage budget of {STAGE_BUDGET_S:.0f}s ran out before the provider answered")
             await self._pace()
+            if route.get("native_only"):
+                # this key was already refused by the compatible surface; do not ask again
+                return await self._gemini_native(route, model, system, user, temperature, max_tokens, deadline)
             try:
                 resp = await route["client"].post("/chat/completions", json=payload,
                                                   timeout=min(self._timeout, remaining))
@@ -365,6 +368,7 @@ class LLM:
             if resp.status_code == 401:
                 if route.get("native_url") and route.get("key") and not native_tried:
                     native_tried = True
+                    route["native_only"] = True
                     return await self._gemini_native(route, model, system, user, temperature, max_tokens, deadline)
                 raise LLMUnavailable(f"the {route['provider']} key was rejected (401)")
             if resp.status_code == 429 or resp.status_code >= 500:
@@ -384,6 +388,7 @@ class LLM:
                 # though the same key works on Gemini's own endpoint. Try that once, then report.
                 if route.get("native_url") and route.get("key") and not native_tried:
                     native_tried = True
+                    route["native_only"] = True
                     return await self._gemini_native(route, model, system, user, temperature, max_tokens, deadline)
                 raise LLMError(f"LLM error {resp.status_code}: {resp.text[:400]}")
             body = resp.json()
