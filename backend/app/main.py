@@ -241,7 +241,10 @@ async def report_outcome(scenario_id: str, payload: OutcomeReport):
             guidance = retained.get("guidance", "")
             guidance_id = retained.get("guidance_id", "")
             if guidance and guidance_id:
-                store.record_guidance(guidance_id, scenario_id, guidance)
+                # the domain this reflection was learned from, so it is only carried into a decision of the
+                # same kind rather than into whatever analysis runs next
+                learned_domain = latest.cases[0].domain if latest.cases else ""
+                store.record_guidance(guidance_id, scenario_id, guidance, learned_domain)
             store.attach_outcome_memory(outcome_id, memory_id)
         except MemoryUnavailable as exc:
             reason = str(exc)

@@ -137,20 +137,46 @@ class Store:
             conn.execute("CREATE TRIGGER IF NOT EXISTS outcomes_no_delete BEFORE DELETE ON outcomes "
                          "BEGIN SELECT RAISE(ABORT, 'recorded outcomes are append-only'); END")
 
-    def record_guidance(self, guidance_id: str, scenario_id: str, text: str) -> None:
-        """Keep Hindsight's reflection where the next analysis can read it without a recall."""
+    def record_guidance(self, guidance_id: str, scenario_id: str, text: str, domain: str = "") -> None:
+        """Keep Hindsight's reflection where the next analysis can read it without a recall.
+
+        `domain` is what the reflection was learned from, so a later analysis can tell whether it bears
+        on its own decision instead of inheriting whatever reflection happened to be written last.
+        """
+        self._ensure_guidance_domain()
         with self._conn() as conn:
             conn.execute(
-                "INSERT OR REPLACE INTO guidance(id, scenario_id, text, created_at) VALUES (?,?,?,?)",
-                (guidance_id, scenario_id, text, _now()))
+                "INSERT OR REPLACE INTO guidance(id, scenario_id, text, created_at, domain) VALUES (?,?,?,?,?)",
+                (guidance_id, scenario_id, text, _now(), domain or ""))
 
-    def latest_guidance(self, limit: int = 2) -> list[dict]:
-        """The most recent reflections, newest first."""
+    def _ensure_guidance_domain(self) -> None:
+        """Add the domain column to a database created before it existed."""
+        with self._conn() as conn:
+            columns = {row[1] for row in conn.execute("PRAGMA table_info(guidance)")}
+            if "domain" not in columns:
+                conn.execute("ALTER TABLE guidance ADD COLUMN domain TEXT")
+
+    def latest_guidance(self, limit: int = 2, *, scenario_id: str | None = None,
+                        domain: str | None = None) -> list[dict]:
+        """Reflections that bear on this decision: this scenario's own first, then the same domain.
+
+        Never the newest rows globally. A reflection learned from a road-pricing outcome is not an
+        instruction for a labour-market decision, and carrying it there is how guidance leaks between
+        unrelated scenarios.
+        """
+        self._ensure_guidance_domain()
         with self._conn() as conn:
             rows = conn.execute(
-                "SELECT id, scenario_id, text, created_at FROM guidance ORDER BY created_at DESC LIMIT ?",
-                (limit,)).fetchall()
-        return [dict(row) for row in rows]
+                "SELECT id, scenario_id, text, created_at, COALESCE(domain, '') AS domain "
+                "FROM guidance ORDER BY created_at DESC").fetchall()
+        rows = [dict(row) for row in rows]
+        if scenario_id:
+            same_scenario = [row for row in rows if row["scenario_id"] == scenario_id]
+            if same_scenario:
+                return same_scenario[:limit]
+        if domain:
+            return [row for row in rows if row["domain"] == domain][:limit]
+        return []
 
     def record_outcome(self, scenario_id: str, analysis_id: str, outcome: str, verified: bool, source: str | None,
                        observed_at: str | None = None) -> str:

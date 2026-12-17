@@ -62,20 +62,30 @@ class HindsightBackend:
         self._client = httpx.AsyncClient(base_url=settings.hindsight_base_url.rstrip("/"),
                                          timeout=settings.hindsight_timeout_s, headers=_auth_headers())
         self._loop = None
+        self._retired: list[httpx.AsyncClient] = []
         self._banks: set[str] = set()
 
     def _client_for_loop(self) -> httpx.AsyncClient:
         """An httpx client is bound to the loop that first used it. Under a restarted loop (tests,
         a reloading server, a second worker) the old client raises 'bound to a different event
-        loop', so rebind per loop instead of holding one client for the process."""
+        loop', so rebind per loop instead of holding one client for the process.
+
+        Rebinding retires the old client rather than dropping it: a dropped AsyncClient keeps its
+        connection pool open until it is garbage collected. This method is synchronous and may run in a
+        loop that is not the one the old client belongs to, so it cannot await aclose() here; the retired
+        clients are kept and closed in aclose().
+        """
         try:
             loop = asyncio.get_running_loop()
         except RuntimeError:
             return self._client
         if self._loop is not loop:
+            previous = self._client
             self._client = httpx.AsyncClient(base_url=settings.hindsight_base_url.rstrip("/"),
                                              timeout=settings.hindsight_timeout_s, headers=_auth_headers())
             self._loop = loop
+            if previous is not None:
+                self._retired.append(previous)
         return self._client
 
     async def _post(self, path: str, payload: dict) -> dict:
@@ -222,4 +232,14 @@ class HindsightBackend:
         raise MemoryUnavailable("use areflect in async code")
 
     async def aclose(self) -> None:
-        await self._client.aclose()
+        """Close the live client and every client retired by a loop change."""
+        clients = [self._client] + self._retired
+        self._retired = []
+        for client in clients:
+            if client is None:
+                continue
+            try:
+                await client.aclose()
+            except Exception:
+                # a client whose loop is already gone cannot be closed; nothing is left to leak
+                continue

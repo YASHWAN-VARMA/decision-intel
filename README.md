@@ -5,7 +5,12 @@ recommend a policy on thin evidence, and defend it in a room where someone will 
 what happened last time it was tried somewhere else.
 
 The name is the argument. The Delphic oracle answered in ambiguities, so this reports a confidence rather than
-a verdict: a number, the components behind it, and the baseline it has to beat. You describe the decision and the client's circumstances; Delphic retrieves the
+a verdict: a number, the components behind it, and the baseline it has to beat. **That number is the system's own
+assessment of its evidence** - how much of the case is verified against a cited source, how well the precedents
+support the call, how much of the situation is characterised - **not a calibrated probability that the policy
+will succeed.** Nothing in this repository has been calibrated against outcomes of decisions it made, so it
+should not be read as one, and the UI labels it "confidence" for that reason, never "probability". You describe
+the decision and the client's circumstances; Delphic retrieves the
 documented cases that share its causal mechanism, says which parts of the comparison transfer and which do
 not, and predicts what each affected group is likely to do. Memory is the spine: every analysis is retrieved
 memory plus new evidence, and the evolution view names the exact memory that moved the call.
@@ -22,16 +27,19 @@ comparison below is the same scenario and the same constraint run twice, with on
 | Banks queried | case, lesson and scenario banks | none at all |
 | Cases retrieved | 3 | 0 |
 | Memories cited | 8 | 0 |
-| Confidence | 65% | 32% |
+| Confidence | 69% | 32% |
 | Credited with the change | 2 memories | none |
 
-Confidence figures here were recomputed under the final scorer (see the calibration section), and both sides were
-re-run with it rather than rescaled by hand; the memory-off side scores exactly its own baseline, which is what a
-run with no comparable case should do. Same model, same prompt shape, same constraint; the memory-off run is stored with `ablation: "memory-off"`
-so it can never be counted as a normal version. The answer changes too: with memory it names the precedents
-and the case that disagrees on direction, without it produces generic actor-level reasoning with nothing to
-check it against. That is the whole argument for the memory layer, and it takes one query to reproduce:
-`POST /api/scenarios/{id}/ablate`.
+Re-measured on 17 December 2026 after a defect was fixed: the memory-off run used to be written into the same
+scenario bank that memory-on retrieval reads, so a prediction made without memory could be recalled by a later
+run with it. An ablation run is no longer written to the scenario bank at all (the analysis is still stored for
+display, and it carries `ablation: "memory-off"`). The table above is the pair after that fix: memory on 0.69
+against its 0.34 baseline, memory off 0.32 against its own 0.32, three cases and eight memories against none.
+The earlier 65% figure was measured before the fix and is not carried forward. The memory-off side scores exactly
+its own baseline, which is what a run with no comparable case should do. Same model, same prompt shape, same
+constraint. The answer changes too: with memory it names the precedents and the case that disagrees on
+direction, without it produces generic actor-level reasoning with nothing to check it against. That is the whole
+argument for the memory layer, and it takes one query to reproduce: `POST /api/scenarios/{id}/ablate`.
 
 ## See it without a key
 

@@ -380,6 +380,110 @@ class MemoryDegradation(unittest.TestCase):
         self.assertTrue(any("decision-intel-cases" in n for n in notes))
 
 
+class GuidanceStaysWithItsDecision(unittest.TestCase):
+    """A reflection learned from one decision must not become the instruction for an unrelated one."""
+
+    def _store(self):
+        import tempfile
+        from pathlib import Path
+        from app.store import Store
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        return Store(Path(tmp.name) / "test.db")
+
+    def test_guidance_for_another_scenario_and_domain_is_not_returned(self):
+        store = self._store()
+        store.record_guidance("reflection:out-a", "sc-road", "charge the cordon at peak times",
+                             domain="urban transport pricing")
+        self.assertEqual([row["id"] for row in store.latest_guidance(2, scenario_id="sc-road")],
+                         ["reflection:out-a"])
+        # the same domain in a different scenario still gets it: a second decision of the same kind
+        self.assertEqual([row["id"] for row in store.latest_guidance(
+            2, scenario_id="sc-road-2", domain="urban transport pricing")], ["reflection:out-a"])
+        # an unrelated domain gets nothing, which is the leak this closes
+        self.assertEqual(store.latest_guidance(2, scenario_id="sc-labour", domain="labour market policy"), [])
+
+    def test_guidance_survives_a_database_created_before_the_domain_column(self):
+        import sqlite3
+        import tempfile
+        from pathlib import Path
+        from app.store import Store
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        path = Path(tmp.name) / "old.db"
+        conn = sqlite3.connect(path)
+        conn.execute("CREATE TABLE guidance(id TEXT PRIMARY KEY, scenario_id TEXT NOT NULL, text TEXT NOT NULL,"
+                     " created_at TEXT NOT NULL)")
+        conn.execute("INSERT INTO guidance VALUES('reflection:old','sc-old','old text','2026-12-16T00:00:00')")
+        conn.commit()
+        conn.close()
+        store = Store(path)
+        self.assertEqual([row["id"] for row in store.latest_guidance(2, scenario_id="sc-old")],
+                         ["reflection:old"])
+
+
+class CaseIngestContinues(unittest.TestCase):
+    """One case failing to retain must not abandon the rest of this run's matches."""
+
+    def test_a_failed_retain_does_not_abandon_the_remaining_cases(self):
+        import asyncio
+        from app.pipeline import Pipeline
+        from app.schemas import CaseMatch
+
+        retained = []
+
+        class FlakyMemory:
+            async def aretain(self, *, bank_id, content, context, document_id=None, metadata=None, tags=None):
+                if document_id == "case:sg-erp-congestion-1975":
+                    raise RuntimeError("retain exploded")
+                retained.append(document_id)
+
+        class Log:
+            def already_ingested(self, doc_id):
+                return False
+
+            def mark_ingested(self, doc_id, bank):
+                return None
+
+        pipeline = Pipeline.__new__(Pipeline)
+        pipeline.memory = FlakyMemory()
+        pipeline.store = Log()
+        pipeline.memory_state = {"backend": "hindsight", "note": ""}
+        pipeline.bank_cases = "decision-intel-cases"
+        pipeline._ingest_reconciled = True
+        matches = [CaseMatch(case_id="sg-erp-congestion-1975", title="A", domain="d", score=0.9,
+                             transferability="high"),
+                   CaseMatch(case_id="uk-london-congestion-charge-2003", title="B", domain="d", score=0.8,
+                             transferability="high")]
+        asyncio.run(pipeline._ensure_cases_ingested(matches))
+        self.assertIn("case:uk-london-congestion-charge-2003", retained)
+
+
+class RetiredMemoryClients(unittest.TestCase):
+    """A client retired by a loop change is closed, not dropped with its pool open."""
+
+    def test_a_client_retired_by_a_loop_change_is_closed_by_aclose(self):
+        import asyncio
+        from app.memory.hindsight_backend import HindsightBackend
+
+        backend = HindsightBackend()
+        first = asyncio.run(self._use(backend))
+        second = asyncio.run(self._use(backend))
+        self.assertIsNot(first, second, "a new loop must get its own client")
+        # the client built in __init__ belongs to no loop, so each new loop retires one
+        self.assertEqual(len(backend._retired), 2)
+        retired = list(backend._retired)
+        asyncio.run(backend.aclose())
+        for client in retired:
+            self.assertTrue(client.is_closed)
+        self.assertTrue(second.is_closed)
+        self.assertEqual(backend._retired, [])
+
+    @staticmethod
+    async def _use(backend):
+        return backend._client_for_loop()
+
+
 class CaseSupportDefinition(unittest.TestCase):
     """Zero case support has to mean 'no supporting case', not 'no mechanism was extracted'."""
 

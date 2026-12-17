@@ -377,8 +377,9 @@ export default function App() {
             <p className="ablConfig">
               Memory on: the case, lesson and scenario banks were queried, {memoryOn.cases.length} cases retrieved,
               confidence computed from the same nine components. Memory off: no bank was queried at all and no case
-              was retrieved; the run is stored with ablation "memory-off" so it is never counted as a normal version.
-              Both runs used the same model, the same prompt shape and the same constraint.
+              was retrieved; the run carries ablation "memory-off", is never counted as a version of the
+              prediction, and is not written to the scenario bank the memory-on side reads. Both runs used the
+              same model, the same prompt shape and the same constraint.
             </p>
           </section>
         )}

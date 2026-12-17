@@ -289,7 +289,10 @@ class Pipeline:
             memory_refs = [r for r in memory_refs if r not in guidance_refs]
         # The guidance document is short and does not always surface in a recall, so read the
         # reflections recorded by this store as well; either source is the same reflection text.
-        stored = self.store.latest_guidance(2)
+        # Only reflections that bear on this decision: this scenario's own, or one learned from the same
+        # domain. The newest rows globally are not an instruction for an unrelated decision.
+        stored = self.store.latest_guidance(
+            2, scenario_id=scenario.scenario_id, domain=(matches[0].domain if matches else ""))
         pieces = [((r.text or "").split(GUIDANCE_PREFIX, 1)[-1]).strip() for r in guidance_refs]
         pieces += [row["text"].strip() for row in stored]
         seen: list[str] = []
@@ -451,9 +454,11 @@ class Pipeline:
             unique.append(ref)
         return unique[:8], [n for n in notes if n]
 
-    async def _ensure_cases_ingested(self, matches: list[CaseMatch]) -> None:
+    async def _ensure_cases_ingested(self, matches: list[CaseMatch]) -> list[str]:
+        """Retain any case the memory does not hold yet. Returns the ids that failed, so the run can say so."""
+        failed: list[str] = []
         if self.memory_state.get("backend") != "hindsight":
-            return
+            return failed
         await self._reconcile_ingest_log()
         mission = "Case base of documented decisions with their measured outcomes, for transfer reasoning."
         for match in matches:
@@ -478,8 +483,13 @@ class Pipeline:
                                         tags=["case", case.domain]))
                 await ret
                 self.store.mark_ingested(doc_id, self.bank_cases)
-            except Exception:
-                return
+            except Exception as exc:
+                # one case failing to retain must not abandon the rest of this run's matches: the loop
+                # carries on, the failure is returned, and the next analysis retries that case
+                logger.warning("retaining %s failed: %s", doc_id, str(exc)[:200])
+                failed.append(match.case_id)
+                continue
+        return failed
 
     async def _reconcile_ingest_log(self) -> None:
         """Ask Hindsight what it actually holds before believing the local log.
@@ -505,8 +515,17 @@ class Pipeline:
                       flush=True)
 
     async def _remember_analysis(self, analysis: Analysis, scenario) -> None:
-        await self._ensure_cases_ingested(analysis.cases)
+        failed_cases = await self._ensure_cases_ingested(analysis.cases)
+        if failed_cases:
+            self._record_memory_write_failure(
+                analysis, "cases not retained: " + ", ".join(failed_cases[:3]))
         if self.memory_state.get("backend") != "hindsight":
+            return
+        if analysis.ablation:
+            # An ablation run is a measurement, not a prediction about the decision. Writing it to the
+            # scenario bank would put a prediction made *without* memory where memory-on retrieval reads,
+            # which is exactly the contamination the comparison is supposed to rule out.
+            logger.info("not storing the %s run %s in the scenario bank", analysis.ablation, analysis.analysis_id)
             return
         content = (
             f"Scenario '{scenario.title}' (analysis v{analysis.version}). Proposed decision: {scenario.decision}\n"
@@ -527,8 +546,23 @@ class Pipeline:
             else:
                 await asyncio.to_thread(self.memory.retain, **kwargs)
             self.store.mark_ingested(f"analysis:{analysis.analysis_id}", self.bank_scenarios)
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.warning("storing analysis %s in memory failed: %s", analysis.analysis_id, str(exc)[:200])
+            self._record_memory_write_failure(analysis, f"prediction not stored: {str(exc)[:160]}")
+
+    @staticmethod
+    def _record_memory_write_failure(analysis: Analysis, detail: str) -> None:
+        """A memory write that failed has to be visible on the run, not swallowed.
+
+        It goes into the stage trace, which the UI shows and the run log keeps, and into the memory notes
+        the evidence panel renders as a warning, so an analysis cannot look clean when its memory write
+        did not land.
+        """
+        analysis.stages = list(analysis.stages) + [StageTrace(
+            stage="memory-write", label="Storing this run in memory", status="error",
+            latency_ms=0, detail=detail)]
+        if detail not in analysis.memory_notes:
+            analysis.memory_notes.append(detail)
 
     async def remember_lesson(self, scenario_id: str, lesson: str, source: str, *,
                               analysis_id: str = "", outcome_id: str = "", subject: str = "") -> dict:
@@ -731,7 +765,8 @@ class Pipeline:
     @staticmethod
     def _score_confidence(understand: UnderstandOut, prediction: Prediction, matches: list[CaseMatch],
                           transfer: TransferOut, new_info: list[NewInformation],
-                          memory_refs: list[MemoryRef] | None = None) -> tuple[dict[str, float], float, str]:
+                          memory_refs: list[MemoryRef] | None = None
+                          ) -> tuple[dict[str, float], float, str, float]:
         """Auditable confidence: every input is a count, and adding a constraining fact can lower it."""
         labelled = list(understand.situation.circumstances) + list(prediction.impacts)
         total = max(1, len(labelled))
