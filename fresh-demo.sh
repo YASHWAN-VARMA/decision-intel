@@ -73,6 +73,10 @@ done
 cases_left="$(curl -fs -m 30 "$HS_URL/v1/default/banks/$BANK-cases/memories/list?limit=1000" 2>/dev/null \
   | "$ROOT/.venv/bin/python" -c 'import sys,json;d=json.load(sys.stdin);print(len(d.get("items") or d.get("memories") or d.get("results") or []))' 2>/dev/null || echo "?")"
 say "   cases kept: $cases_left"
+case "$cases_left" in
+  ''|*[!0-9]*) die "could not read the cases bank, so retrieval cannot be trusted. Check the memory service, then run ./start.sh again" ;;
+  0) die "the cases bank holds nothing, so a cold run would have no precedents. Re-ingest the 71 cases first: .venv/bin/python scripts/ingest_memory.py --minutes 5" ;;
+esac
 
 # ---------------------------------------------------------------- 4. old scenarios in the app's store
 "$ROOT/.venv/bin/python" - "$ROOT" <<'PY' || die "could not clear the app's stored scenarios"
@@ -118,9 +122,19 @@ print("")
 print("   version %s | confidence %d%% | baseline %d%% | %d memories cited | %d cases | guidance %d characters"
       % (d["version"], round(p["confidence"] * 100), round(p["confidence_baseline"] * 100),
          len(d.get("memory_refs") or []), len(d.get("cases") or []), len(d.get("guidance") or "")))
+if not (d.get("cases") or []):
+    raise SystemExit("NO_CASES")
+if not (d.get("memory_refs") or []):
+    print("   note: this cold run cited 0 memories. That is the true cold state on this bank: the curated\n"
+          "         retriever supplies the cases, and Hindsight's contribution starts with the outcome lesson.")
+
 open("/tmp/delphic-fresh-demo.env", "w").write("SCENARIO_ID=%s\n" % sys.argv[1])
 PY
+parse_status=$?
 rm -f "$RESP"
+if [ "$parse_status" != "0" ]; then
+  die "the cold run came back with no curated cases, so the case bank is not answering. Check that the memory service is up and the 71 cases are retained (.venv/bin/python scripts/ingest_memory.py --status), then run this again"
+fi
 
 # The crossover scenario is created here but never analysed: the lesson it demonstrates only exists
 # after the London outcome is recorded on camera, so it has to be analysed after that, not before.

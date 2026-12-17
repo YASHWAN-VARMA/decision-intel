@@ -53,14 +53,15 @@ curl -s localhost:8010/api/scenarios/sc-0a4e921656/analyses | jq -c '.[] | {vers
 ```
 
 ```
-{"version":1,"confidence":0.51,"baseline":0.34,"lessons":0,"memories":4,"ablation":""}
-{"version":2,"confidence":0.65,"baseline":0.35,"lessons":0.75,"memories":6,"ablation":""}
-{"version":3,"confidence":0.36,"baseline":0.36,"lessons":0,"memories":0,"ablation":"memory-off"}
+{"version":1,"confidence":0.53,"baseline":0.37,"lessons":0,"memories":4,"ablation":""}
+{"version":2,"confidence":0.64,"baseline":0.34,"lessons":0.75,"memories":6,"ablation":""}
 ```
 
-Version 1 is the same scenario before any outcome was recorded and version 2 is it after: `lessons` goes
-0 to 0.75 on the same decision. Version 3 is the memory-off run, and `ablation: "memory-off"` is the field
-that keeps it out of the scenario bank, so it can never be recalled by a later run.
+Version 1 is the scenario on a cold bank, before any outcome was recorded; version 2 is the same
+scenario after the verified outcome: `lessons` goes 0 to 0.75 on the same decision, and the guidance card
+goes from empty to 872 characters. Run the memory-off comparison and a third row appears carrying
+`ablation: "memory-off"`, which is the field that keeps it out of the scenario bank so it can never be
+recalled by a later run.
 
 ```bash
 curl -s localhost:8010/api/scenarios/sc-d50f4775d6/analyses | jq -c '.[0] | {version, confidence: .prediction.confidence, lessons: .prediction.confidence_components.verified_lessons, memories: (.memory_refs|length), cited: [.memory_refs[] | select((.source // "") | test("London"; "i")) | .source]}'
@@ -668,6 +669,12 @@ a measurement rather than as a result.
   backend loads its own for retrieval, so on a 2 GB machine the two together get one of them
   OOM-killed, and the run then reports degraded memory. On 8 GB there is no problem; on a small box
   set `EMBEDDING_MODEL_DIR` to an empty directory for the backend so only Hindsight holds a model.
+- Hindsight's recall over the case bank is not semantic enough to be the retriever. Asked for the cordon
+  charge it returns Quibi, a rent freeze, Prohibition and an anti-corruption commission, and never the
+  London congestion charge that is sitting in the bank. So case retrieval is the curated retriever plus a
+  keyword pass over the same bank, and Hindsight's contribution to the learning is the outcome lesson it
+  writes and the guidance it returns afterwards. That is why the second analysis moves on the
+  `verified_lessons` component and the guidance card rather than on a longer list of cited cases.
 - Not built: authentication, multi-user isolation, and streaming progress (the UI shows a busy state, then
   the finished analysis).
 - A case can still enter on one rare shared mechanism, which the domain gate does not police: the mechanism
