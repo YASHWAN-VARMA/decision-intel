@@ -141,6 +141,11 @@ class LLM:
             "provider": provider,
             "model": model,
             "base_url": base_url,
+            "key": key,
+            # Gemini's own surface takes the key in a header and accepts both key shapes; the
+            # OpenAI-compatible one only takes it as a Bearer token, which the newer AI Studio
+            # auth keys are refused with (400 "Invalid Auth key"). Kept for the fallback below.
+            "native_url": "https://generativelanguage.googleapis.com/v1beta" if provider == "gemini" else "",
             # an empty key makes "Bearer " an illegal header value, which surfaces as an opaque
             # transport error; leave the header off and let the key check name the variable
             "client": httpx.AsyncClient(base_url=base_url, timeout=self._timeout,
@@ -167,6 +172,18 @@ class LLM:
             resp.raise_for_status()
             available = [m.get("id", "") for m in resp.json().get("data", [])]
         except Exception:
+            available = []
+        if not available and route.get("native_url") and route.get("key"):
+            # the compatible surface can refuse the key; the native one lists the same models
+            try:
+                async with httpx.AsyncClient(timeout=self._timeout) as client:
+                    resp = await client.get(f"{route['native_url']}/models",
+                                            headers={"x-goog-api-key": route["key"]})
+                    resp.raise_for_status()
+                    available = [m.get("name", "") for m in resp.json().get("models", [])]
+            except Exception:
+                available = []
+        if not available:
             raise LLMUnavailable(f"could not list models at {route['base_url']} and no model is set")
         # Gemini's OpenAI layer lists ids as "models/<name>"; compare on the bare name.
         bare = {item.split("/")[-1]: item for item in available}
@@ -330,6 +347,7 @@ class LLM:
             ],
         }
         retries = 0
+        native_tried = False
         while True:
             remaining = deadline - time.perf_counter()
             if remaining <= 1.0:
@@ -345,6 +363,9 @@ class LLM:
                 await asyncio.sleep(self._retry_wait(retries, None))
                 continue
             if resp.status_code == 401:
+                if route.get("native_url") and route.get("key") and not native_tried:
+                    native_tried = True
+                    return await self._gemini_native(route, model, system, user, temperature, max_tokens, deadline)
                 raise LLMUnavailable(f"the {route['provider']} key was rejected (401)")
             if resp.status_code == 429 or resp.status_code >= 500:
                 reason = "rate limited (429)" if resp.status_code == 429 else f"provider error {resp.status_code}"
@@ -359,12 +380,51 @@ class LLM:
                 await asyncio.sleep(wait)
                 continue
             if resp.status_code >= 400:
+                # An AI Studio auth key (AQ....) is refused here with 400 "Invalid Auth key" even
+                # though the same key works on Gemini's own endpoint. Try that once, then report.
+                if route.get("native_url") and route.get("key") and not native_tried:
+                    native_tried = True
+                    return await self._gemini_native(route, model, system, user, temperature, max_tokens, deadline)
                 raise LLMError(f"LLM error {resp.status_code}: {resp.text[:400]}")
             body = resp.json()
             try:
                 return body["choices"][0]["message"]["content"] or "", retries
             except (KeyError, IndexError) as exc:
                 raise LLMError(f"unexpected LLM response shape: {str(body)[:300]}") from exc
+
+    async def _gemini_native(self, route: dict, model: str, system: str, user: str, temperature: float,
+                             max_tokens: int, deadline: float) -> tuple[str, int]:
+        """One call on Gemini's own endpoint, key in x-goog-api-key.
+
+        Used when the OpenAI-compatible surface rejects the key. Both key shapes work here, which
+        is why this is a fallback rather than a second provider.
+        """
+        url = f"{route['native_url']}/models/{model}:generateContent"
+        payload = {
+            "systemInstruction": {"parts": [{"text": system}]},
+            "contents": [{"role": "user", "parts": [{"text": user}]}],
+            "generationConfig": {"temperature": temperature, "maxOutputTokens": max_tokens},
+        }
+        remaining = max(5.0, deadline - time.perf_counter())
+        try:
+            async with httpx.AsyncClient(timeout=min(self._timeout, remaining)) as client:
+                resp = await client.post(url, json=payload,
+                                         headers={"x-goog-api-key": route["key"], "Content-Type": "application/json"})
+        except httpx.HTTPError as exc:
+            raise LLMError(f"transport error on the native Gemini endpoint: {str(exc)[:160]}") from exc
+        if resp.status_code in (401, 403):
+            raise LLMUnavailable(f"the gemini key was rejected ({resp.status_code}) by Gemini's own endpoint too")
+        if resp.status_code == 429 or resp.status_code >= 500:
+            raise LLMRateLimited(f"gemini native: provider error {resp.status_code}")
+        if resp.status_code >= 400:
+            raise LLMError(f"gemini native error {resp.status_code}: {resp.text[:400]}")
+        body = resp.json()
+        try:
+            parts = body["candidates"][0]["content"]["parts"]
+            text = "".join(part.get("text", "") for part in parts if isinstance(part, dict))
+        except (KeyError, IndexError, TypeError) as exc:
+            raise LLMError(f"unexpected gemini native response shape: {str(body)[:300]}") from exc
+        return text, 0
 
     async def aclose(self) -> None:
         for route in self.routes:
