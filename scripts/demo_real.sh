@@ -239,6 +239,13 @@ else
   done
   if [ "$code" = "200" ]; then
     ok "healthy after ${waited}s (pid $HS_PID)"
+    # recall quality depends on this: without the embedding model Hindsight matches on words only
+    if grep -q "ONNX provider initialized" /tmp/delphic-hindsight.log 2>/dev/null; then
+      ok "Hindsight embeddings are on (semantic recall)"
+    else
+      note "Hindsight has not reported its embedding model yet: recall will be lexical until it does."
+      note "Look for 'ONNX provider initialized' in /tmp/delphic-hindsight.log."
+    fi
   else
     ok "answering after ${waited}s (pid $HS_PID), /health returned $code"
     if grep -qi "Failed to verify\|401 Unauthorized" /tmp/delphic-hindsight.log 2>/dev/null; then

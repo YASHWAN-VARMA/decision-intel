@@ -64,6 +64,8 @@ async def ask_praxis(question: str) -> str:
     """Ask the local Delphic backend, and always return something a room can read."""
     import httpx
 
+    # the room's exact question and what came back: the two things needed to explain a bad answer
+    logger.info("asking %s: %r", PRAXIS_BACKEND_URL, question[:300])
     try:
         async with httpx.AsyncClient(timeout=ASK_TIMEOUT_S) as client:
             response = await client.post(f"{PRAXIS_BACKEND_URL}/api/memory/ask", json={"question": question})
@@ -85,6 +87,10 @@ async def ask_praxis(question: str) -> str:
 
     answer = (data.get("answer") or "").strip()
     refs = data.get("refs") or []
+    logger.info("answer refs (%d): %s", len(refs),
+                [(r.get("memory_id"), (r.get("source") or "")[:60]) for r in refs[:6]])
+    if not refs:
+        logger.warning("the backend returned no memory refs: recall found nothing for that question")
     if not answer:
         return (data.get("note") or "I have nothing stored about that yet.").strip()
     if refs:
