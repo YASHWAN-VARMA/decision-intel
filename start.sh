@@ -27,7 +27,7 @@ RUN="$ROOT/.run"
 LOG="$RUN/start.log"
 HS_LOG="$RUN/hindsight.log"
 BE_LOG="$RUN/backend.log"
-HS_WAIT="${HS_WAIT:-180}"
+HS_WAIT="${HS_WAIT:-300}"
 BE_WAIT="${BE_WAIT:-180}"
 INGEST_MINUTES="${INGEST_MINUTES:-6}"
 
@@ -184,7 +184,7 @@ for i in $(seq 1 "$HS_WAIT"); do
   if curl -fs -m 2 -o /dev/null "$HS_URL/health" 2>/dev/null; then hs_ok=1; break; fi
   sleep 1
 done
-[ "$hs_ok" = "1" ] || { tail -20 "$HS_LOG" | tee -a "$LOG" >&2; die "the memory service did not answer $HS_URL/health within ${HS_WAIT}s"; }
+[ "$hs_ok" = "1" ] || { tail -20 "$HS_LOG" | tee -a "$LOG" >&2; die "the memory service did not answer $HS_URL/health within ${HS_WAIT}s. The first boot on a machine downloads its embedding model, which takes minutes; run ./start.sh again, it resumes"; }
 ok "memory service healthy after ${i}s (pid $HS_PID)"
 
 # ---------------------------------------------------------------- 6. the app
@@ -242,7 +242,9 @@ db = pathlib.Path(sys.argv[1]) / "backend" / "data" / "decision_intel.db"
 if db.exists():
     try:
         row = sqlite3.connect(f"file:{db}?mode=ro", uri=True).execute(
-            "select scenario_id from scenarios order by rowid desc limit 1").fetchone()
+            "select s.scenario_id, count(a.analysis_id) n from scenarios s "
+            "left join analyses a on a.scenario_id = s.scenario_id "
+            "group by s.scenario_id order by n desc, s.rowid desc limit 1").fetchone()
         if row:
             print(row[0])
     except Exception:
