@@ -19,17 +19,35 @@ PY="$VENV_BIN/python"
 
 cd "$ROOT"
 
-if [ ! -x "$PY" ]; then
-  echo "== creating a virtual environment in .venv-demo"
-  echo "   python3 -m venv .venv-demo"
-  python3 -m venv .venv-demo
+# Readiness is a dependency probe, not the presence of a directory: a failed earlier run leaves a
+# half-built .venv-demo that imports nothing, and skipping the install then fails inside the app.
+NEEDS_INSTALL=1
+if [ -x "$PY" ] && "$PY" -c "import fastapi, pydantic, uvicorn" >/dev/null 2>&1; then
+  NEEDS_INSTALL=0
+fi
+
+if [ "$NEEDS_INSTALL" = "1" ]; then
+  if [ -x "$PY" ]; then
+    echo "== the environment at $VENV_BIN is incomplete; installing into it"
+  else
+    echo "== creating a virtual environment in .venv-demo"
+    echo "   python3 -m venv .venv-demo"
+    python3 -m venv .venv-demo
+    "$PY" -m ensurepip --upgrade >/dev/null 2>&1 || true
+  fi
   # python -m pip, not the pip shim: a shim can be missing even when the interpreter works
   echo "   $PY -m pip install --upgrade pip"
   "$PY" -m pip install --quiet --upgrade pip
   echo "   $PY -m pip install -r requirements.txt"
   "$PY" -m pip install --quiet -r requirements.txt
+  if ! "$PY" -c "import fastapi, pydantic, uvicorn" >/dev/null 2>&1; then
+    echo "the install did not produce a working environment. Delete .venv-demo and run this again," >&2
+    echo "or install the three packages by hand into $VENV_BIN." >&2
+    exit 1
+  fi
+  echo "== dependencies installed"
 else
-  echo "== using the existing environment at $VENV_BIN"
+  echo "== dependencies already present in $VENV_BIN"
 fi
 
 if [ ! -f frontend/dist/index.html ]; then
