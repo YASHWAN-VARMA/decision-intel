@@ -291,7 +291,7 @@ export default function App() {
     <div className="shell">
       <header>
         <div>
-          <h1>Praxis</h1>
+          <h1>Delphic</h1>
           <p className="sub">Which historical comparison transfers to this client's situation, and which does not. Every prediction is retrieved memory plus new evidence.</p>
         </div>
         <div className="status">
@@ -369,7 +369,7 @@ export default function App() {
 
           {!latest && (
             <div className="empty">
-              <p><strong>What to type.</strong> Praxis compares this decision against documented precedents, so it needs three things:</p>
+              <p><strong>What to type.</strong> Delphic compares this decision against documented precedents, so it needs three things:</p>
               <ul>
                 <li><strong>Scenario</strong>: one line naming the situation.</li>
                 <li><strong>Decision</strong>: what is being decided, for whom, at what scale.</li>
@@ -721,7 +721,7 @@ export default function App() {
 
         <section className="panel">
           <h2>5 · Memory, on demand</h2>
-          <p className="hint">Anything you tell Praxis here is stored as a memory the moment you send it, and later answers are recalled from it. Storage costs no model call; only the answer does.</p>
+          <p className="hint">Anything you tell Delphic here is stored as a memory the moment you send it, and later answers are recalled from it. Storage costs no model call; only the answer does.</p>
           <label>Tell it something about your situation
             <textarea rows={2} value={noteText} onChange={(e) => setNoteText(e.target.value)}
               placeholder="A fact or a condition: a budget ceiling, a deadline, a political constraint" />

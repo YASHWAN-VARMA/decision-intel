@@ -20,13 +20,18 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 API_PORT="${API_PORT:-8010}"
 HINDSIGHT_PORT="${HINDSIGHT_PORT:-8888}"
-HINDSIGHT_BIN="${HINDSIGHT_BIN:-$ROOT/.hindsight-venv/bin/hindsight-api}"
+# A virtualenv uses bin/ on macOS and Linux and Scripts/ on Windows (Git Bash, Msys, Cygwin).
+case "$(uname -s 2>/dev/null || echo unknown)" in
+  MINGW*|MSYS*|CYGWIN*|Windows_NT) VENV_BIN="Scripts"; PY_NAME="python.exe" ;;
+  *)                               VENV_BIN="bin";     PY_NAME="python" ;;
+esac
+HINDSIGHT_BIN="${HINDSIGHT_BIN:-$ROOT/.hindsight-venv/$VENV_BIN/hindsight-api}"
 HINDSIGHT_ENV="${HINDSIGHT_ENV:-$ROOT/.hindsight.env}"
 APP_ENV="${APP_ENV:-$ROOT/.env}"
 HINDSIGHT_TIMEOUT="${HINDSIGHT_TIMEOUT:-150}"
 API_TIMEOUT="${API_TIMEOUT:-60}"
 LOG_DIR="${LOG_DIR:-/tmp}"
-PY="$ROOT/.venv/bin/python"
+PY="$ROOT/.venv/$VENV_BIN/$PY_NAME"
 
 HINDSIGHT_URL="http://127.0.0.1:$HINDSIGHT_PORT"
 API_URL="http://127.0.0.1:$API_PORT"

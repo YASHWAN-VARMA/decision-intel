@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""A Band agent that answers from Praxis memory.
+"""A Band agent that answers from Delphic memory.
 
 The hackathon requires the agent to live in Band; this connects one. It runs the SDK's no-model
 LangGraph pattern: a single node replies through the `band_send_message` room tool, so no model
 provider key is needed inside the agent. The node forwards the question, with its leading @mentions
-stripped, to the local Praxis backend's memory-chat endpoint and sends back whatever that returns,
+stripped, to the local Delphic backend's memory-chat endpoint and sends back whatever that returns,
 memory ids intact.
 
     # from the repository root, with agent_config.yaml there and a key from app.band.ai.
@@ -35,7 +35,7 @@ SENDER = re.compile(r"^\[(?P<sender>[^\]]+)\]:\s*(?P<text>.*)$", re.DOTALL)
 
 
 async def ask_praxis(question: str) -> str:
-    """Ask the local Praxis backend, and always return something a room can read.
+    """Ask the local Delphic backend, and always return something a room can read.
 
     Every failure mode ends in a sentence: a refused connection, a non-200, a timeout, or an answer
     with nothing behind it. None of them leave the room waiting.
@@ -46,20 +46,20 @@ async def ask_praxis(question: str) -> str:
         async with httpx.AsyncClient(timeout=ASK_TIMEOUT_S) as client:
             response = await client.post(f"{PRAXIS_BACKEND_URL}/api/memory/ask", json={"question": question})
     except httpx.ConnectError:
-        return (f"Praxis is not running at {PRAXIS_BACKEND_URL}. Start it with ./scripts/demo.sh "
+        return (f"Delphic is not running at {PRAXIS_BACKEND_URL}. Start it with ./scripts/demo.sh "
                 f"or the backend command in the README, then ask me again.")
     except httpx.TimeoutException:
-        return f"Praxis did not answer within {ASK_TIMEOUT_S:.0f} seconds, so I have nothing to report."
+        return f"Delphic did not answer within {ASK_TIMEOUT_S:.0f} seconds, so I have nothing to report."
     except Exception as exc:  # transport errors that are not the two above
-        return f"Praxis could not be reached: {str(exc)[:160]}"
+        return f"Delphic could not be reached: {str(exc)[:160]}"
 
     if response.status_code != 200:
-        return f"Praxis answered {response.status_code}: {response.text[:200]}"
+        return f"Delphic answered {response.status_code}: {response.text[:200]}"
 
     try:
         data = response.json()
     except json.JSONDecodeError:
-        return f"Praxis returned something that is not JSON: {response.text[:200]}"
+        return f"Delphic returned something that is not JSON: {response.text[:200]}"
 
     answer = (data.get("answer") or "").strip()
     refs = data.get("refs") or []
@@ -88,7 +88,7 @@ def graph_factory(band_tools):
         sender = match.group("sender") if match else "there"
         question = strip_leading_mentions(match.group("text") if match else content).strip()
         if not question:
-            answer = "Ask me about a decision, or what Praxis remembers: mention me with a question."
+            answer = "Ask me about a decision, or what Delphic remembers: mention me with a question."
         else:
             answer = await ask_praxis(question)
         await send_message.ainvoke({"content": answer, "mentions": [sender]})
@@ -113,8 +113,8 @@ async def run_band(agent_key: str) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--ask", metavar="QUESTION", help="ask the local Praxis backend and print the answer, no Band needed")
-    parser.add_argument("--agent-key", default="praxis_memory", help="the key in agent_config.yaml (default: praxis_memory)")
+    parser.add_argument("--ask", metavar="QUESTION", help="ask the local Delphic backend and print the answer, no Band needed")
+    parser.add_argument("--agent-key", default="delphic_memory", help="the key in agent_config.yaml (default: delphic_memory)")
     args = parser.parse_args()
 
     if args.ask:

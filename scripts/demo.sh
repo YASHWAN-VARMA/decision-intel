@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One command, no keys, no signup: boots Praxis on a recorded two-version analysis,
+# One command, no keys, no signup: boots Delphic on a recorded two-version analysis,
 # with the memory panel already holding notes.
 #
 #   ./scripts/demo.sh            # install if needed, seed, serve on http://127.0.0.1:8010
@@ -8,15 +8,28 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PORT="${PORT:-8010}"
-PY="$ROOT/.venv-demo/Scripts/python"
+
+# A virtualenv puts its executables in bin/ on macOS and Linux, and in Scripts/ on Windows (including
+# Git Bash, Msys and Cygwin). Resolve it once, so the script runs on the machine the reviewer has.
+case "$(uname -s 2>/dev/null || echo unknown)" in
+  MINGW*|MSYS*|CYGWIN*|Windows_NT) VENV_BIN="$ROOT/.venv-demo/Scripts" ;;
+  *)                               VENV_BIN="$ROOT/.venv-demo/bin" ;;
+esac
+PY="$VENV_BIN/python"
 
 cd "$ROOT"
 
 if [ ! -x "$PY" ]; then
   echo "== creating a virtual environment in .venv-demo"
+  echo "   python3 -m venv .venv-demo"
   python3 -m venv .venv-demo
-  "$ROOT/.venv-demo/Scripts/pip" install --quiet --upgrade pip
-  "$ROOT/.venv-demo/Scripts/pip" install --quiet -r requirements.txt
+  # python -m pip, not the pip shim: a shim can be missing even when the interpreter works
+  echo "   $PY -m pip install --upgrade pip"
+  "$PY" -m pip install --quiet --upgrade pip
+  echo "   $PY -m pip install -r requirements.txt"
+  "$PY" -m pip install --quiet -r requirements.txt
+else
+  echo "== using the existing environment at $VENV_BIN"
 fi
 
 if [ ! -f frontend/dist/index.html ]; then
@@ -27,11 +40,12 @@ fi
 
 # the recorded run is real output from an earlier live run of this pipeline
 echo "== seeding the recorded run"
-MEMORY_BACKEND=dev "$PY" scripts/seed_demo.py | tee /tmp/praxis-seed.txt
+# seed_demo prints a hint with its own default port; the script prints the real URL below
+MEMORY_BACKEND=dev "$PY" scripts/seed_demo.py | grep -v "^open http" | tee /tmp/praxis-seed.txt
 
 SCENARIO="$(grep -oE 'sc-[a-z0-9]+' /tmp/praxis-seed.txt | head -1)"
 
-echo "== starting Praxis on http://127.0.0.1:$PORT"
+echo "== starting Delphic on http://127.0.0.1:$PORT"
 MEMORY_BACKEND=dev "$PY" -m uvicorn app.main:app --host 127.0.0.1 --port "$PORT" --app-dir backend &
 SERVER=$!
 trap 'kill $SERVER 2>/dev/null || true' EXIT
@@ -61,7 +75,7 @@ for text, session in notes:
 PYNOTES
 
 echo
-echo "Praxis is up:  http://127.0.0.1:$PORT/?scenario=$SCENARIO"
+echo "Delphic is up:  http://127.0.0.1:$PORT/?scenario=$SCENARIO"
 echo "Recorded run: the four analysis panels. Memory panel: type a fact and press Remember this."
 echo "Press Ctrl-C to stop."
 wait $SERVER
