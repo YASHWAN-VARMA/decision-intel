@@ -101,7 +101,7 @@ A live run with your own key is the next section.
 - **Curated case base** — 71 documented decisions with sources, documented outcomes, success and failure
   factors, transferable mechanisms, limits on transfer, and an evidence-quality grade
   (`backend/app/dataset/cases.jsonl`). Add a case by appending one JSON line. The base is weighted toward
-  government and political decisions because that is the demo's subject: 9 of 71 cases are Indian,
+  government and political decisions because that is the demo's subject: 14 of 71 cases are Indian,
   the rest are mostly European, Latin American, African and Australian policy episodes, plus a handful of
   firm-level cases that show the same mechanisms outside government. Every case carries a source with a
   publisher and a year; where no stable public URL was verified the link is left null rather than guessed.
@@ -319,8 +319,10 @@ curl -L -o .models/e5-small/model.onnx \
   https://huggingface.co/Xenova/multilingual-e5-small/resolve/main/onnx/model_quantized.onnx
 curl -L -o .models/e5-small/tokenizer.json \
   https://huggingface.co/Xenova/multilingual-e5-small/resolve/main/tokenizer.json
-# 118 MB quantized. The fp32 file (470 MB, same URL without model_quantized) scores hit@1 0.951 against
-# the quantized 0.927 on the bundled bench, if bandwidth is not the constraint.
+# 118 MB quantized. Measured 2026-12-17 on the bundled bench with the quantized file: hit@1 0.902,
+# hit@3 1.000, nonsense empty 3/3. The fp32 file is 470 MB (same URL without model_quantized); a
+# directory holding only model.onnx and no tokenizer.json does not load at all, which is what the
+# .models/e5-small-fp32 directory in this checkout is, so the fp32 comparison cannot be reproduced here.
 # Set EMBEDDING_MODEL_DIR to load the files from somewhere else. Without them retrieval runs on the
 # mechanism and lexical channels and the breakdown says the embedding channel is unavailable.
 
@@ -475,7 +477,7 @@ from.
 
 ## Who else this is for
 
-The engine is not specific to government. The same four panels answer a founder's version of the question, on
+The engine is not specific to government. The same five panels answer a founder's version of the question, on
 the same case base with a startup pack added: launch a connected kitchen device on a $30 a month subscription
 with the hardware included, or sell it outright at $299. Retrieval returned the Quibi subscription post-mortem,
 Segway's launch and ClassPass's repricing; confidence came out at 37% from the same nine components, and the
@@ -513,19 +515,23 @@ a measurement rather than as a result.
 ## Honest status
 
 - Working: case base, hybrid retrieval, three-call pipeline, revisions with memory attribution, Hindsight
-  retain/recall, the four panels, `/api/health` reporting the live provider and memory backend.
+  retain/recall, the five panels and the memory-on/memory-off ablation, `/api/health` reporting the live
+  provider and memory backend.
 - `reflect` runs on every verified outcome, bounded at 45 seconds (`REFLECT_TIMEOUT_S`). If it fails or
   times out, the lesson is still kept and the run reports that the guidance can be produced later.
 - The evaluation suite covers the seven test types but is a development harness, not a published benchmark.
-- Retrieval numbers on the bundled 41-query bench, measured 2026-12-16: hit@1 0.951 with the fp32 embedding
-  model, 0.927 with the quantized one, 0.854 with no embedding model at all; hit@3 1.000 in all three cases,
-  and the nonsense queries return nothing in all three.
-- The domain gate (`retrieval._query_domains`, added 2026-12-17) was measured against itself on the same box:
-  hit@1 0.902 and hit@3 1.000 with the gate on and with it off, nonsense empty 3/3 both ways, so no measured
-  loss on the bench. What it does change is composition: across the 41 queries it fills 204 case slots instead
-  of 214, 20 queries get a different top six, and the off-domain cases that used to ride in on wording
-  (a sugar tax and a flat tax on a cordon charge) no longer appear. The replacements are not always better
-  cases, only more in-domain ones.
+- Retrieval numbers on the bundled 41-query bench, measured 2026-12-17 on this checkout with the quantized
+  model the setup instructions download: hit@1 0.902, hit@3 1.000, nonsense queries empty 3/3. With no
+  embedding model at all: hit@1 0.878, hit@3 0.951, nonsense empty 3/3. The fp32 numbers this file quoted
+  before (hit@1 0.951) cannot be reproduced here: `.models/e5-small-fp32` holds `model.onnx` and no
+  tokenizer, so the embedder refuses to load it and retrieval silently runs without that channel.
+- The domain gate (`retrieval._query_domains`, added 2026-12-17) was measured against itself in the same
+  process. With the quantized model: hit@1 0.902 and hit@3 1.000 both with the gate on and with it off,
+  so no measured loss. Without any embedding model: hit@1 0.878 with the gate and 0.829 without it, hit@3
+  0.951 both ways, so the gate helps there and costs nothing measurable. What it does change is
+  composition: across the 41 queries it fills 204 case slots instead of 214, 20 queries get a different top
+  six, and the off-domain cases that used to ride in on wording (a sugar tax and a flat tax on a cordon
+  charge) no longer appear. The replacements are not always better cases, only more in-domain ones.
 - Memory needs headroom: Hindsight loads an ONNX embedding model (about 1.2 GB resident) and the
   backend loads its own for retrieval, so on a 2 GB machine the two together get one of them
   OOM-killed, and the run then reports degraded memory. On 8 GB there is no problem; on a small box

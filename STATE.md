@@ -1,39 +1,38 @@
-# Build state (16 Dec 2026, 12:02 IST)
+# Build state (17 Dec 2026, 17:35 IST)
 
-## Working
-- Python 3.12 venv at .venv (Hindsight's server needs 3.11+). Backend deps installed.
-- Groq key in .env (600, gitignored). Live API verified: gpt-oss-20b and gpt-oss-120b both answer.
-- 20 curated cases in backend/app/dataset/cases.jsonl, sourced, evidence-graded.
-- Modules written and importing: schemas, config, llm, retrieval, store, memory/{base,hindsight_backend,dev_backend}, pipeline, main.
-- Deterministic retrieval works (mechanism-first scoring).
-- LLM stages 1-2 verified producing valid objects on a live call.
+Current state of the repository, not a diary. Anything here was checked against this checkout today.
 
-## Open, in order
-1. Per-stage token budgets: understand/impact prompts produce large objects; max_tokens 3000 needed for those two,
-   1200 for the rest. Groq's json_object mode fails on gpt-oss, so JSON is instructed in the prompt (works) and
-   parsed defensively; keep the repair retry but make it cheap.
-2. Rate limits: this key throttles at a few thousand tokens/minute. Trim prompts (case briefs are the bulk),
-   and serialise stages with a small delay.
-3. Hindsight server: `uv pip install hindsight-api-slim` (with [local-onnx,embedded-db] + flashrank) never finished
-   inside a 115s window across 4 attempts; deps are cached so each attempt gets further. Then:
-   HINDSIGHT_API_LLM_PROVIDER=groq, HINDSIGHT_API_LLM_API_KEY=<.env key>, HINDSIGHT_API_LLM_MODEL=openai/gpt-oss-20b,
-   HINDSIGHT_API_EMBEDDINGS_PROVIDER=onnx, HINDSIGHT_API_RERANKER_PROVIDER=onnx, then `hindsight-api`.
-   memory/__init__ falls back to a clearly labelled dev adapter until then.
-4. Frontend (React+TS+Vite, three panels) not started: workspace, evidence, prediction evolution.
-5. Evaluation suite (7 test types) not written.
-6. Push to YASHWAN-VARMA/decision-intel (private, empty), confirm default branch.
+## Working, and measured
 
-## Next run, first actions
-1. Test the impact stage with max_tokens=4000 (already applied). If still truncated, set LLM_MODEL to a non-reasoning model on the key (qwen/qwen3.8-27b is listed; verify it emits JSON) or split impact into two calls (impacts, then branches).
-2. Then run one full analysis and capture the real output.
+- Case base: 71 cases, 51 domains, 112 source entries from 95 publishers (76 with links), evidence grades
+  44 high / 26 medium / 1 low, 14 Indian cases.
+- Retrieval: mechanisms + wording + embeddings, with a domain gate. Bench 41 queries, quantized model:
+  hit@1 0.902, hit@3 1.000, nonsense empty 3/3. No embedding model: hit@1 0.878, hit@3 0.951, nonsense 3/3.
+- Pipeline: understand, transfer, impact, plus a revision call on recompute. Confidence from nine weighted
+  components computed in Python (`WEIGHTS` in `backend/app/pipeline.py`).
+- Memory: Hindsight 1.3.2 on embedded Postgres. Banks: `decision-intel-{cases,lessons,scenarios,notes}`.
+  Case documents retained by `scripts/ingest_memory.py`; lessons and guidance written on a recorded outcome.
+- Learning loop: verified outcome → lesson retained → `areflect` over the lessons bank (45 s bound) →
+  guidance stored → carried into the next analysis as a labelled block → rendered as a GUIDANCE card.
+- The ask path (`POST /api/memory/ask`): the curated retriever picks the cases, Hindsight supplies lessons,
+  scenarios and notes, each bank is recalled separately, candidates are re-ranked against the question,
+  zero-overlap memories are dropped, and the case bank gets a second recall on the question's keywords.
+- Offline suite: 54 tests, `cd backend && python -m unittest discover -s tests`. CI green on main.
+- Band: `band_agent.py` answers in the room through `/api/memory/ask`; verified in the room.
 
-## Update 12:41 IST
-- Hindsight is LIVE: http://127.0.0.1:8888, api 1.3.2, /health healthy. Started by the bring-up script (uv + hindsight-api-slim==1.3.2,
-  embedded pg0, onnx embeddings, rrf reranker). It survives across bash calls.
-- Memory adapter verified against it: ensure_bank -> retain (document_id=case:<id>, tags) -> recall returned real memory ids,
-  scores (scores.final), source metadata. Bank names: decision-intel-cases, decision-intel-lessons, decision-intel-scenarios.
-- Provider layer now supports Gemini: LLM_PROVIDER=gemini + GEMINI_API_KEY, base https://generativelanguage.googleapis.com/v1beta/openai,
-  model resolved from /models (prefers gemini-2.5-flash). Groq stays as fallback (LLM_PROVIDER=groq).
-- Why Groq cannot host the full analysis: 8k tokens/minute on this key. One Hindsight retain costs ~3.3k tokens for extraction,
-  and three reasoning stages add ~5k. Gemini is needed for the pipeline to run with memory on.
-- reflect does not work on Groq (two ~4.2k calls inside one minute). Use retain + recall on the critical path.
+## Deliberately not built
+
+- Authentication, multi-user isolation, streaming progress.
+- No manual relevance veto on retrieved cases; the score breakdown and shared mechanisms are shown instead.
+
+## Traps worth remembering
+
+- A backend started before a pull keeps answering on 8010 while a second one fails to bind. Both start
+  scripts now refuse a held port (`scripts/port_guard.sh`), and `/api/health` reports the commit the process
+  was started from. Check `{"commit": ..., "mem": "hindsight"}` before believing an answer.
+- Start Hindsight first and wait for `/health`, then the backend: the backend probes once at startup and runs
+  the labelled development adapter for its whole life if the memory service is not up yet.
+- On a 2 GB machine run the backend with `EMBEDDING_MODEL_DIR=/tmp/no-model-dir`, or one of the two ONNX
+  models gets OOM-killed.
+- Hindsight's recall is not a semantic index over the case bank: it returns the Kurzarbeit case only for the
+  literal word "Kurzarbeit". That is why the ask path uses the curated retriever for cases.

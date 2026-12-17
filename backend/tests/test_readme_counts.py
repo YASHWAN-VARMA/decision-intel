@@ -21,7 +21,9 @@ def dataset_facts() -> dict[str, int]:
     publishers = {source.get("publisher") for source in entries if source.get("publisher")}
     return {
         "cases": len(rows),
-        "indian": sum(1 for row in rows if str(row.get("case_id", "")).startswith("in-")),
+        # by location, not by id prefix: the Indian cases use both in- and ind- prefixes, and a prefix
+        # count said 9 while the dataset holds 14 decisions located in India
+        "indian": sum(1 for row in rows if "india" in str(row.get("location", "")).lower()),
         "source_entries": len(entries),
         "publishers": len(publishers),
         "with_link": sum(1 for source in entries if source.get("url")),
