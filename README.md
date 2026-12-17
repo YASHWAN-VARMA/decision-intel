@@ -110,10 +110,11 @@ curl -s http://127.0.0.1:8010/api/health | jq -c '{reachable: .memory.reachable,
 # {"reachable":true,"probe":"live","err":null}
 ```
 
-To bring it back, from the checkout that holds the memory service:
+To bring it back:
 
 ```bash
-cd .hindsight && (setsid nohup bash -c 'set -a; . .hindsight.env; set +a; exec .hindsight-venv/bin/hindsight-api' \
+cd <the checkout that holds the memory service>
+(setsid nohup bash -c 'set -a; . .hindsight.env; set +a; exec .hindsight-venv/bin/hindsight-api' \
   > /tmp/hindsight.log 2>&1 < /dev/null &)
 for i in $(seq 1 20); do sleep 2; [ "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8888/health)" = 200 ] && break; done
 ```
