@@ -6,6 +6,8 @@ and synthesis only, and every stage's output is schema-checked.
 """
 from __future__ import annotations
 
+import logging
+
 import asyncio
 import time
 import uuid
@@ -35,6 +37,8 @@ STAGE_TIMEOUT_S = 200.0
 
 # One sentence per weight, and the reason each is the size it is. The score is normalised over the
 # components that apply to the run, so these are shares of the evidence that exists, not of a fixed set.
+logger = logging.getLogger(__name__)
+
 WEIGHTS = {
     "verified_claims": 0.20,          # a claim checked against a cited case is the strongest evidence there is
     "case_support": 0.20,             # the retrieved precedents are what the call actually rests on
@@ -524,7 +528,47 @@ class Pipeline:
             self.store.mark_ingested(document_id, self.bank_lessons)
             resolve = getattr(self.memory, "amemory_ids_for_document", None)
             memory_ids = await resolve(self.bank_lessons, document_id) if resolve else []
-            return {"document_id": document_id, "memory_ids": memory_ids}
+
+            # Hindsight's own reflection over the lessons bank: it reads the lessons already there
+            # and answers with guidance for the next decision, which is a different thing from
+            # recalling passages. Stored as its own document, tagged reflection, so the next run
+            # surfaces it as guidance and a reader can tell the two apart.
+            guidance = ""
+            guidance_id = ""
+            reflect = getattr(self.memory, "areflect", None)
+            if reflect:
+                try:
+                    reflection = await reflect(
+                        bank_id=self.bank_lessons,
+                        query=(f"A decision is being made about: {subject or scenario_id}. "
+                               f"A verified outcome was just recorded: {lesson[:400]}. "
+                               f"What should the next decision about this kind of choice take from the "
+                               f"lessons in this bank?"),
+                    )
+                    guidance = str((reflection or {}).get("answer") or "").strip()[:2000]
+                except Exception as exc:  # reflection is additive; a failure must not lose the lesson
+                    guidance = ""
+                    logger.warning("Hindsight reflect failed after recording an outcome: %s", str(exc)[:200])
+            if guidance:
+                guidance_id = f"reflection:{outcome_id or analysis_id or scenario_id}"
+                reflect_kwargs = dict(
+                    bank_id=self.bank_lessons,
+                    content=f"Guidance drawn from recorded outcomes: {guidance}",
+                    context=f"reflection after the outcome recorded for scenario {scenario_id}",
+                    document_id=guidance_id,
+                    metadata={"scenario_id": scenario_id, "outcome_id": outcome_id,
+                              "source": "Hindsight reflect", "kind": "guidance"},
+                    tags=["reflection", "guidance", f"scenario:{scenario_id}"])
+                try:
+                    if retain:
+                        await retain(**reflect_kwargs)
+                    else:
+                        await asyncio.to_thread(self.memory.retain, **reflect_kwargs)
+                except Exception as exc:
+                    logger.warning("storing the reflection failed: %s", str(exc)[:200])
+                    guidance_id = ""
+            return {"document_id": document_id, "memory_ids": memory_ids,
+                    "guidance": guidance, "guidance_id": guidance_id}
         except MemoryUnavailable:
             raise
         except Exception as exc:

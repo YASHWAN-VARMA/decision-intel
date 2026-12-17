@@ -208,6 +208,8 @@ async def report_outcome(scenario_id: str, payload: OutcomeReport):
                                       payload.source, payload.observed_at)
     memory_id = None
     memory_ids: list[str] = []
+    guidance = ""
+    guidance_id = ""
     reason = ""
     if payload.verified:
         try:
@@ -217,14 +219,17 @@ async def report_outcome(scenario_id: str, payload: OutcomeReport):
                 subject=f"{scenario.title}: {scenario.decision}")
             memory_id = retained["document_id"]
             memory_ids = retained["memory_ids"]
+            guidance = retained.get("guidance", "")
+            guidance_id = retained.get("guidance_id", "")
             store.attach_outcome_memory(outcome_id, memory_id)
         except MemoryUnavailable as exc:
             reason = str(exc)
     if not payload.verified:
         return {"outcome_id": outcome_id, "memory_id": None, "learned": False,
+                "guidance": "", "guidance_id": "",
                 "note": "Stored as an unverified outcome. It is not written to memory until a source is added and it is marked verified."}
     return {"outcome_id": outcome_id, "memory_id": memory_id, "memory_ids": memory_ids,
-            "learned": bool(memory_id),
+            "learned": bool(memory_id), "guidance": guidance, "guidance_id": guidance_id,
             "note": (f"Verified outcome retained in the lessons bank as {memory_id}"
                      + (f" (Hindsight memories {', '.join(memory_ids)})" if memory_ids else "")) if memory_id
             else ("Stored, but not learned from: " + reason)}
