@@ -374,3 +374,6 @@ p, li, td, .meta, .summary, .status { overflow-wrap: anywhere; }
 
 /* a reflection shows two lines until asked to show more */
 .clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* a disabled action says what it is waiting for, so nobody sits clicking an inert button */
+.needHint { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 8px 0 0; max-width: 46ch; }

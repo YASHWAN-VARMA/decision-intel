@@ -342,6 +342,9 @@ export default function App() {
           <label>Decision<textarea rows={3} value={decision} onChange={(e) => setDecision(e.target.value)} /></label>
           <label>Context<textarea rows={4} value={context} onChange={(e) => setContext(e.target.value)} /></label>
           <button onClick={run} disabled={!!busy || !canRun || replayMode}>{busy === "analysing" ? "Analysing…" : "Analyse"}</button>
+          {!canRun && !busy && !replayMode && (
+            <p className="needHint">Needs a scenario name, the decision and the context: three characters each.</p>
+          )}
         </>
       )}
       {replayMode && (
@@ -369,6 +372,9 @@ export default function App() {
         {LABELS.map((l) => <option key={l.key} value={l.key}>{l.text}</option>)}
       </select>
       <button onClick={revise} disabled={!!busy || !scenarioId}>{busy === "revising" ? "Recomputing…" : "Recompute prediction"}</button>
+      {!scenarioId && !busy && (
+        <p className="needHint">Press Analyse once first: there is nothing to recompute against yet.</p>
+      )}
 
       {running && (
         <div className="stages">
@@ -794,6 +800,12 @@ export default function App() {
           <button onClick={recordOutcome} disabled={!!busy || !scenarioId || outcomeText.trim().length < 10 || outcomeSource.trim().length < 3}>
             {busy === "outcome" ? "Recording…" : "Record outcome"}
           </button>
+          {!busy && (!scenarioId || outcomeText.trim().length < 10 || outcomeSource.trim().length < 3) && (
+            <p className="needHint">
+              Type what actually happened, and the source it is recorded in, then this becomes available.
+              {!scenarioId ? " It also needs an analysis to attach the outcome to." : ""}
+            </p>
+          )}
           {outcomes.length > 0 && (
             <div className="outcomes">
               <h3>Recorded outcomes</h3>
@@ -820,6 +832,9 @@ export default function App() {
           <button onClick={remember} disabled={noteBusy || noteText.trim().length < 3}>
             {noteBusy ? "Storing…" : "Remember this"}
           </button>
+          {!noteBusy && noteText.trim().length < 3 && (
+            <p className="needHint">Type the fact you want kept: three characters or more.</p>
+          )}
           {noteReceipt && <p className="receipt">{noteReceipt}</p>}
           {storedNotes.length > 0 && (
             <div className="memList">
@@ -841,6 +856,9 @@ export default function App() {
           <button onClick={ask} disabled={askBusy || question.trim().length < 3}>
             {askBusy ? "Recalling…" : "Answer from memory"}
           </button>
+          {!askBusy && question.trim().length < 3 && (
+            <p className="needHint">Type a question first: three characters or more.</p>
+          )}
           {askError && <p className="receipt bad">{askError}</p>}
           {answer && (
             <div className="answer">

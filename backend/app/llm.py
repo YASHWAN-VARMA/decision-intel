@@ -36,6 +36,7 @@ RATE_LIMIT_CAP_S = 65.0    # never sleep longer than one full minute window
 STAGE_BUDGET_S = 170.0     # must stay under the pipeline's stage timeout, and fit one 429 wait
 _pace_lock: asyncio.Lock | None = None
 _last_call_at: float = 0.0
+_last_rate_limit_at: float = 0.0   # when a 429 was last seen, so the next call can wait the window out
 
 DEFAULT_MODELS = {"gemini": "gemini-3.5-flash-lite", "groq": "openai/gpt-oss-20b"}
 BASE_URLS = {"gemini": "https://generativelanguage.googleapis.com/v1beta/openai",
@@ -298,23 +299,30 @@ class LLM:
         user = f"{user}\n\nReply with one JSON object only. Top-level keys: {', '.join(schema.model_fields)}."
         raw, retries = await self._complete(route, model, system, user, temperature, max_tokens, deadline)
         repaired = False
-        try:
-            parsed = schema.model_validate(_coerce(_extract_json(raw), schema))
-        except (ValidationError, LLMError) as first_error:
-            repaired = True
-            repair_user = (
-                f"{user}\n\nYour previous reply was unusable ({str(first_error)[:200]}). "
-                f"Reply again with ONE valid JSON object, same keys, but at most half the detail: shorter strings, "
-                f"fewer list items. No prose."
-            )
-            raw, more = await self._complete(route, model, system, repair_user, temperature, max_tokens, deadline)
-            retries += more
+        last_error: Exception | None = None
+        # Three attempts in total: the first as asked, then two repairs at temperature 0 with a shorter
+        # answer and no prose. A malformed or truncated reply is the commonest way a stage degrades, and
+        # one more deterministic attempt costs a few seconds where a degraded run costs the whole panel.
+        for attempt in range(3):
             try:
                 parsed = schema.model_validate(_coerce(_extract_json(raw), schema))
+                return parsed, LLMResult(model=model, provider=route["provider"], latency_ms=0, repaired=repaired,
+                                         retries=retries, fell_back=fell_back, raw=raw[:2000])
             except (ValidationError, LLMError) as exc:
-                raise LLMError(f"stage '{stage}' failed schema validation twice: {exc}") from exc
-        return parsed, LLMResult(model=model, provider=route["provider"], latency_ms=0, repaired=repaired,
-                                 retries=retries, fell_back=fell_back, raw=raw[:2000])
+                last_error = exc
+                if attempt == 2:
+                    break
+                repaired = True
+                repair_user = (
+                    f"{user}\n\nYour previous reply was unusable ({str(exc)[:200]}). "
+                    f"Reply again with ONE valid JSON object and nothing else: no prose, no code fences, "
+                    f"no commentary before or after it. Same keys, but at most half the detail: shorter "
+                    f"strings, fewer list items."
+                )
+                raw, more = await self._complete(route, model, system, repair_user, 0.0, max_tokens, deadline)
+                retries += more
+        raise LLMError(f"stage '{stage}' failed schema validation three times: {last_error}") from last_error
+
 
     @staticmethod
     def _retry_after(response: httpx.Response | None) -> float | None:
@@ -351,9 +359,9 @@ class LLM:
         per-minute cap and every stage after the first degrades. Pacing costs a few seconds per
         run and removes that failure mode entirely.
         """
-        global _pace_lock, _last_call_at
+        global _pace_lock, _last_call_at, _last_rate_limit_at
         interval = max(0.0, float(getattr(settings, "llm_min_interval_s", 0.0) or 0.0))
-        if interval <= 0:
+        if interval <= 0 and not _last_rate_limit_at:
             return
         if _pace_lock is None:
             _pace_lock = asyncio.Lock()
@@ -362,6 +370,13 @@ class LLM:
             wait = (_last_call_at + interval) - now
             if wait > 0:
                 await asyncio.sleep(wait)
+            if _last_rate_limit_at:
+                # A 429 a moment ago means the per-minute window is still open. Waiting it out here is
+                # cheaper than walking the next stage into the same cap and degrading it too.
+                left = RATE_LIMIT_WAIT_S - (time.perf_counter() - _last_rate_limit_at)
+                if left > 0:
+                    await asyncio.sleep(min(left, RATE_LIMIT_CAP_S))
+                _last_rate_limit_at = 0.0
             _last_call_at = time.perf_counter()
 
     async def _complete(self, route: dict, model: str, system: str, user: str, temperature: float, max_tokens: int,
@@ -402,6 +417,11 @@ class LLM:
                 raise LLMUnavailable(f"the {route['provider']} key was rejected (401)")
             if resp.status_code == 429 or resp.status_code >= 500:
                 reason = "rate limited (429)" if resp.status_code == 429 else f"provider error {resp.status_code}"
+                if resp.status_code == 429 and self._retry_after(resp) is None:
+                    # only when the provider gave no Retry-After: if it told us when to come back, the
+                    # retry below already honours that and a second wait would only slow the run down
+                    global _last_rate_limit_at
+                    _last_rate_limit_at = time.perf_counter()
                 if retries >= MAX_RETRIES:
                     if resp.status_code == 429:
                         raise LLMRateLimited(f"{route['provider']}: {reason} after {retries} retries")
