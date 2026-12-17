@@ -171,6 +171,21 @@ else
   note "no python3 here to verify the key with, so the check is skipped"
 fi
 
+# The app's own key gets the same treatment: one real generateContent call, so a key the Gemini API
+# refuses is named here instead of arriving as a 503 in a room later.
+if command -v python3 >/dev/null 2>&1; then
+  if python3 "$ROOT/scripts/hindsight_env.py" --probe-native --env "$ROOT/.env" > /tmp/delphic-appkey.log 2>&1; then
+    ok "$(grep -E 'generateContent as' /tmp/delphic-appkey.log | sed 's/^ *//')"
+  else
+    cat /tmp/delphic-appkey.log >&2
+    printf '\nCANNOT START: the app would start with a key the Gemini API rejects, so every answer\n' >&2
+    printf 'would come back as a 503. Fix the line named above, then run this again.\n' >&2
+    exit 1
+  fi
+else
+  note "no python3 here to probe the app's key with, so the probe is skipped"
+fi
+
 # ------------------------------------------------- 3. the memory service install
 step "3/7 the memory service (Hindsight 1.3.2, embedded Postgres)"
 if [ -x "$HS_BIN" ] && "$HS_BIN" --help >/dev/null 2>&1; then

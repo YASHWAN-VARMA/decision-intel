@@ -50,6 +50,35 @@ class LLMUnavailable(LLMError):
     """No usable model credentials. The API surfaces this as 503, never as fake analysis."""
 
 
+def probe_key(provider: str, key: str, model: str, timeout: float = 15.0) -> tuple[str, str]:
+    """Ask the provider whether this key works, once, before the app serves anything.
+
+    Returns ("ok" | "rejected" | "unknown", detail). A rejected key is otherwise invisible until a
+    question arrives in a room, where it surfaces as a 503 instead of a startup message.
+    """
+    if not key:
+        return "rejected", "no key"
+    try:
+        if provider == "gemini":
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+            response = httpx.post(url, timeout=timeout,
+                                  headers={"x-goog-api-key": key, "Content-Type": "application/json"},
+                                  json={"contents": [{"role": "user", "parts": [{"text": "ping"}]}],
+                                        "generationConfig": {"maxOutputTokens": 8}})
+        else:
+            response = httpx.get(f"{BASE_URLS.get(provider, '')}/models", timeout=timeout,
+                                 headers={"Authorization": f"Bearer {key}"})
+    except Exception as exc:
+        return "unknown", f"could not check ({str(exc)[:120]})"
+    if response.status_code in (401, 403):
+        return "rejected", f"HTTP {response.status_code}"
+    if response.status_code == 400 and "API key" in response.text:
+        return "rejected", f"HTTP 400: {response.text[:120]}"
+    if response.status_code >= 400:
+        return "unknown", f"HTTP {response.status_code}: {response.text[:120]}"
+    return "ok", f"HTTP {response.status_code}"
+
+
 def key_var() -> str:
     """The env var this provider reads its key from, named the way the user must type it."""
     return "GEMINI_API_KEY" if settings.llm_provider == "gemini" else "GROQ_API_KEY"

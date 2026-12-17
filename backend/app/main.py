@@ -14,9 +14,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from .config import PROJECT_DIR, settings
+from .config import PROJECT_DIR, masked, read_env_file, settings
 from .dataset.loader import load_cases
-from .llm import LLMError, LLMUnavailable
+from .llm import LLMError, LLMUnavailable, probe_key
 from .memory.base import MemoryUnavailable
 from .memory import get_memory
 from .pipeline import Pipeline
@@ -44,6 +44,29 @@ if not settings.llm_configured:
               f"Add this line to {PROJECT_DIR / '.env'} and start the backend again:\n\n"
               f"    {_MODEL_KEY_VAR}=\n", file=sys.stderr)
         raise SystemExit(1)
+
+# A key that is present but rejected is otherwise invisible until a question arrives in a room,
+# where it surfaces as a 503. Ask the provider once here, and say which key is in use.
+if settings.llm_configured:
+    _file_values = read_env_file(PROJECT_DIR / ".env")
+    _file_key = (_file_values.get(_MODEL_KEY_VAR) or "").strip()
+    if _file_key and _file_key != settings.llm_key:
+        print(f"warning: the {_MODEL_KEY_VAR} in use ({masked(settings.llm_key)}) is not the one in "
+              f".env ({masked(_file_key)}): an exported {_MODEL_KEY_VAR} in this shell wins over the "
+              f"file. Unset it, or fix it, so there is only one key.", file=sys.stderr)
+    _verdict, _detail = probe_key(settings.llm_provider, settings.llm_key,
+                                  settings.llm_model or "gemini-3.5-flash-lite")
+    if _verdict == "rejected":
+        print(f"\nCANNOT START: the {settings.llm_provider} key in use ({masked(settings.llm_key)}) is "
+              f"rejected by the provider ({_detail}).\n"
+              f"Create a key at https://aistudio.google.com/apikey and put it in "
+              f"{PROJECT_DIR / '.env'} as {_MODEL_KEY_VAR}=<key>, then start the backend again.\n",
+              file=sys.stderr)
+        raise SystemExit(1)
+    if _verdict == "ok":
+        print(f"model key {masked(settings.llm_key)} accepted by {settings.llm_provider}", file=sys.stderr)
+    else:
+        print(f"warning: could not verify the model key ({_detail}); carrying on", file=sys.stderr)
 _locks: dict[str, asyncio.Lock] = {}
 
 

@@ -23,6 +23,7 @@ import urllib.error
 import urllib.request
 
 VERIFY_URL = "https://generativelanguage.googleapis.com/v1beta/models?key={key}"
+GENERATE_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
 
 def read_env(path: pathlib.Path) -> dict[str, str]:
@@ -64,6 +65,32 @@ def verify(key: str, timeout: float = 15.0) -> tuple[bool | None, str]:
         return None, f"could not check ({str(exc)[:120]})"
 
 
+def probe_native(key: str, model: str, timeout: float = 20.0) -> tuple[bool | None, str]:
+    """One real generateContent call with x-goog-api-key, the way the app's fallback calls it.
+
+    This is the check that matters for the app: a key can pass the ?key= models list and still be
+    refused here, and here is where a room question would fail.
+    """
+    if not key:
+        return False, "no value"
+    payload = json.dumps({"contents": [{"role": "user", "parts": [{"text": "ping"}]}],
+                          "generationConfig": {"maxOutputTokens": 8}}).encode()
+    request = urllib.request.Request(GENERATE_URL.format(model=model), data=payload, method="POST",
+                                     headers={"x-goog-api-key": key, "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return True, f"HTTP {response.status}, answered"
+    except urllib.error.HTTPError as exc:
+        detail = ""
+        try:
+            detail = ((json.loads(exc.read().decode()).get("error") or {}).get("message") or "").strip()
+        except Exception:
+            detail = ""
+        return False, f"HTTP {exc.code}, rejected{': ' + detail if detail else ''}"
+    except Exception as exc:
+        return None, f"could not check ({str(exc)[:120]})"
+
+
 def candidates(app: dict[str, str]) -> list[tuple[str, str]]:
     """The key lines in the app env, most specific first, with their values."""
     found = []
@@ -79,6 +106,8 @@ def main() -> int:
     parser.add_argument("--env", default=".env", help="the app's env file to read")
     parser.add_argument("--out", default=".hindsight.env", help="where to write the memory service env")
     parser.add_argument("--check", action="store_true", help="verify the keys and print a verdict; write nothing")
+    parser.add_argument("--probe-native", action="store_true",
+                        help="make one real generateContent call with the app's key and print the verdict")
     args = parser.parse_args()
 
     app = read_env(pathlib.Path(args.env))
@@ -86,6 +115,29 @@ def main() -> int:
     existing = read_env(out_path)
 
     found = candidates(app)
+
+    if args.probe_native:
+        # the app's own key is what its model calls use, so check that one here
+        app_key = (app.get("GEMINI_API_KEY") or "").strip() or (app.get("HINDSIGHT_API_LLM_API_KEY") or "").strip()
+        if not app_key:
+            print("no GEMINI_API_KEY in the app env: the app cannot call a model", flush=True)
+            return 2
+        source = "GEMINI_API_KEY" if (app.get("GEMINI_API_KEY") or "").strip() else "HINDSIGHT_API_LLM_API_KEY"
+        model = app.get("LLM_MODEL", "gemini-3.5-flash-lite")
+        ok, detail = probe_native(app_key, model)
+        print(f"  {args.env}:{source}={mask(app_key)} -> generateContent as {model}: {detail}")
+        if ok is False:
+            print(f"\nREJECTED: the Gemini API refuses this key ({detail}).\n"
+                  f"Create a key at https://aistudio.google.com/apikey and put it in {args.env} as "
+                  f"GEMINI_API_KEY=<key>. A key from another Google product (Vertex, an Agent "
+                  f"Platform key) is not accepted by generativelanguage.googleapis.com.")
+            return 1
+        if ok is None:
+            print("\nCould not verify (no network). Nothing is known to be wrong; carrying on.")
+            return 0
+        print("\nOK: the app's key is accepted by the Gemini API.")
+        return 0
+
     if not found:
         print("no key: set HINDSIGHT_API_LLM_API_KEY or GEMINI_API_KEY in the app env", flush=True)
         return 2

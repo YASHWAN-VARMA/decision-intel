@@ -19,6 +19,30 @@ def _env(name: str, default: str = "") -> str:
     return os.getenv(name, default).strip()
 
 
+def read_env_file(path: Path) -> dict[str, str]:
+    """The values a .env file holds, without touching os.environ."""
+    values: dict[str, str] = {}
+    if not path.exists():
+        return values
+    for line in path.read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        name, value = line.split("=", 1)
+        values[name.strip()] = value.strip().strip('"').strip("'")
+    return values
+
+
+def masked(value: str) -> str:
+    """Enough to identify a key in a log, not enough to use it."""
+    value = (value or "").strip()
+    if not value:
+        return "(empty)"
+    if len(value) <= 12:
+        return f"{value[:2]}...{value[-2:]} (length {len(value)})"
+    return f"{value[:6]}...{value[-4:]} (length {len(value)})"
+
+
 class Settings:
     # --- LLM (app reasoning) ---
     llm_provider: str = _env("LLM_PROVIDER", "groq")
