@@ -62,6 +62,28 @@ It needs a Gemini key in `.hindsight.env` first, and it will not ask for one at 
 checkout the first run writes the file and stops, telling you which line to fill in; run it again.
 `PORT=9000 ./scripts/demo_real.sh` moves the app, `HINDSIGHT_PORT=8899` moves the memory service.
 
+**If the port is already held, the start is refused, not half-done.** A backend left running from before
+a `git pull` keeps answering on 8010 while a second one fails to bind, so the start looks successful and
+every answer comes from the old code. Both start scripts call `scripts/port_guard.sh`, which names the
+process holding the port and when it started, and stops there:
+
+```
+CANNOT START: port 8010 is already in use by pid 1116 (started Thu Dec 17 17:24:08 2026), so the backend cannot start.
+Stop it and start again:   kill 1116
+Or let this script do it:  REPLACE=1 bash backend.sh
+```
+
+`REPLACE=1` stops the holder, says so, and then starts. To confirm what is actually running, `/api/health`
+reports the commit the process was started from:
+
+```bash
+curl -s http://127.0.0.1:8010/api/health | jq -c '{commit, mem: .memory.backend}'
+# {"commit":"af1c982","mem":"hindsight"}
+```
+
+If `commit` is older than `git log --oneline -1`, or missing, the process predates your last pull; if `mem`
+says `dev`, it started before Hindsight was up and is answering from the labelled development adapter.
+
 ![First load: a filled sample scenario and the memory panel](docs/screenshots/10-first-load.png)
 
 ![The memory-on against memory-off comparison and the five-step path](docs/screenshots/11-ablation-and-path.png)
@@ -358,6 +380,31 @@ self-hosted instance only; a cloud instance already has them. `/api/health` repo
 base URL and whether a key is in use (never the key itself), so a misconfigured cloud URL is visible on the
 first request instead of surfacing as an empty memory panel.
 
+## How an answer is assembled
+
+A question put to the memory goes through four steps. Each one is there because of a failure that was
+measured on a running stack, not because it sounded sensible.
+
+1. **The case base's own retriever chooses which cases an answer may use.** Hindsight holds the same 71
+   case documents, but its recall is not a semantic index: asked what happened when cities introduced
+   congestion charges, it returned China's household responsibility system and Sweden's six-hour working
+   day, and put the London congestion charge tenth. The curated retriever picks the cases; their documents
+   are then fetched from the bank by id.
+2. **Hindsight supplies the lessons, scenarios and notes** - recorded outcomes, earlier analyses, and
+   anything the user typed. Each bank is recalled separately, because the banks are not on one score scale
+   and one merged list lets a single typed note outrank the lesson that answers the question.
+3. **Candidates are re-ranked against the question** with the app's own lexical scoring, and a memory that
+   shares no word with the question is dropped rather than offered to the model as an answer.
+4. **The case bank is recalled a second time on the question's own content words**, because a sentence and
+   a keyword list are different searches, and the question's phrasing should not decide whether the right
+   case is found.
+
+What this memory can answer: from the case base, from recorded outcomes, from earlier analyses stored as
+scenario memories, and from notes typed into the app. What it cannot: it does not replay the conversation,
+so "what did I ask you before" is not a question it can serve; and when the recalled memories do not
+contain the answer it says so instead of answering from an unrelated one. A thin answer is the design, not
+a fault.
+
 ## Answering in Band
 
 The hackathon requires the agent to live in Band, so `band_agent.py` connects one there. It uses
@@ -411,6 +458,20 @@ python band_agent.py --ask "what do we know about the four-day week?"
 
 The backend URL comes from `PRAXIS_BACKEND_URL` (default `http://127.0.0.1:8010`). Band's SDK is imported only
 on the Band path, so `--ask` runs in the app's own environment with nothing extra installed.
+
+What a room answer looks like, asked plainly in the room:
+
+> What happened when cities introduced congestion charges on vehicles entering the city centre?
+
+comes back as: *"When cities introduced congestion charges, traffic volumes and entering vehicles fell,
+speeds and travel times improved, and revenue was used to fund transport investments"*, citing the Central
+London Congestion Charging monitoring report and the Singapore road-pricing case, with their memory ids.
+
+The first question after a start answers in about two seconds. Asked back to back, questions take ten to
+eighteen seconds, because the pipeline paces its own model calls ten seconds apart and the ask path now
+recalls each bank twice; that is pacing, not a hang. If the room answers with "I have nothing stored about
+that yet", check `/api/health` first: it names the memory backend and the commit the process was started
+from.
 
 ## Who else this is for
 
