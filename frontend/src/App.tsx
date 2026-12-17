@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { api, type Analysis, type EvidenceLabel } from "./api";
+import { adaptationCard } from "./adaptation.mjs";
 import "./index.css";
 
 const LABELS: { key: EvidenceLabel; text: string }[] = [
@@ -457,6 +458,11 @@ export default function App() {
             const status = latest.revision?.recommendation_status ?? "first_pass";
             const note = latest.prediction.confidence_note ?? "";
             const reading = note.includes("Model's own reading:") ? note.split("Model's own reading:")[1].trim() : note;
+            // an adaptation with no text at all is dropped, not rendered as an empty card
+            const adaptCards = latest.adaptations.flatMap((a) => {
+              const card = adaptationCard(a);
+              return card ? [{ a, card }] : [];
+            });
             return (
               <>
                 <div className="hero">
@@ -486,24 +492,19 @@ export default function App() {
                 {reading && <p className="meta reading">Model's own reading: {reading}</p>}
                 {latest.guidance && <Guidance key={latest.analysis_id} text={latest.guidance} id={latest.guidance_id} />}
 
-                {latest.adaptations.length > 0 && (
+                {adaptCards.length > 0 && (
                   <>
                     <h3>Suggested adaptations</h3>
                     <p className="hint">The precedent is not rejected. These are the changes that would let it work in this situation.</p>
-                    {latest.adaptations.map((a, i) => {
-                      const refs = caseRefs(a.change);
-                      const mems = Array.from(new Set(a.change.match(MEMORY_ID) ?? []));
-                      const body = a.change
-                        .replace(/\s*\((?:verified|inference|user claim|hypothesis)[^)]*\)\.?\s*$/i, "")
-                        .replace(/\s*\[(?:verified|inference|user claim|hypothesis)[^\]]*\]/gi, "")
-                        .replace(/\s{2,}/g, " ")
-                        .trim();
+                    {adaptCards.map(({ a, card }, i) => {
+                      const refs = caseRefs(a.change || "");
+                      const mems = Array.from(new Set((a.change || "").match(MEMORY_ID) ?? []));
                       return (
                         <div key={i} className="adapt">
-                          <p className="adaptChange">{body}</p>
-                          {a.rationale && <p><em>Why:</em> {a.rationale}</p>}
-                          {a.expected_effect && <p><em>Expected effect:</em> {a.expected_effect}</p>}
-                          {a.risk && <p className="meta">Risk: {a.risk}</p>}
+                          {card.lead && <p className="adaptChange">{card.lead}</p>}
+                          {card.why && <p><em>Why:</em> {card.why}</p>}
+                          {card.effect && <p><em>Expected effect:</em> {card.effect}</p>}
+                          {card.risk && <p className="meta">Risk: {card.risk}</p>}
                           {(refs.length > 0 || mems.length > 0) && (
                             <div className="meta refs">
                               {refs.length > 0 && <span>from case: {refs.map((r) => r.title).join(", ")}</span>}
