@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import subprocess
 import sys
 from pathlib import Path
 
@@ -80,6 +81,20 @@ def _lock(scenario_id: str) -> asyncio.Lock:
     return _locks.setdefault(scenario_id, asyncio.Lock())
 
 
+def running_commit() -> str:
+    """The commit the running process was started from, so a stale backend is visible, not guessed.
+
+    A process started before a pull answers with the old code and there is no way to tell from outside:
+    this endpoint is that way.
+    """
+    try:
+        out = subprocess.run(["git", "-C", str(PROJECT_DIR), "rev-parse", "--short", "HEAD"],
+                             capture_output=True, text=True, timeout=5)
+        return out.stdout.strip() if out.returncode == 0 else ""
+    except Exception:
+        return ""
+
+
 @app.get("/api/health")
 async def health():
     _, state = get_memory()
@@ -94,7 +109,8 @@ async def health():
     state["authenticated"] = bool(settings.hindsight_api_key)
     state["base_url"] = settings.hindsight_base_url
     return {"llm": {"configured": llm_ok, "provider": settings.llm_provider, "model": model},
-            "memory": state, "cases": len(load_cases()), "memory_events": store.ingested_count()}
+            "memory": state, "cases": len(load_cases()), "memory_events": store.ingested_count(),
+            "commit": running_commit()}
 
 
 @app.get("/api/cases")
