@@ -7,3 +7,6 @@ node_modules/
 .hindsight.env
 .models/
 agent_config.yaml
+
+# local runner logs and pids
+.run/
