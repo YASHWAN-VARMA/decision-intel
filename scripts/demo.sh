@@ -40,7 +40,8 @@ fi
 
 # the recorded run is real output from an earlier live run of this pipeline
 echo "== seeding the recorded run"
-MEMORY_BACKEND=dev "$PY" scripts/seed_demo.py | tee /tmp/praxis-seed.txt
+# seed_demo prints a hint with its own default port; the script prints the real URL below
+MEMORY_BACKEND=dev "$PY" scripts/seed_demo.py | grep -v "^open http" | tee /tmp/praxis-seed.txt
 
 SCENARIO="$(grep -oE 'sc-[a-z0-9]+' /tmp/praxis-seed.txt | head -1)"
 
