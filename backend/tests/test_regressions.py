@@ -11,7 +11,7 @@ from pathlib import Path
 
 from app.dataset.loader import load_cases
 from app.pipeline import ImpactOut, TransferOut
-from app.retrieval import retrieve
+from app.retrieval import _query_domains, lexical_tokens, retrieve
 from app.schemas import ContextDifference, ImpactItem, ScenarioBranch, Situation, Circumstance, Dimension, Mechanism
 
 BENCH_FILE = Path(__file__).with_name("retrieval_bench.json")
@@ -116,6 +116,24 @@ class RetrievalGuarantees(unittest.TestCase):
                 hits += 1
         ratio = hits / len(self.bench["queries"])
         self.assertGreaterEqual(ratio, 0.90, f"hit@3 fell to {ratio:.3f}")
+
+    def test_the_query_domain_comes_from_the_wording_not_the_dimension(self):
+        # every case in the bank shares the demo's dimensions, so a dimension says nothing about what
+        # the decision is about; the domain has to be derived from the proposal's own wording
+        domains = _query_domains(self.cases, lexical_tokens(
+            "charge drivers to enter the city centre at peak times congestion cordon"))
+        self.assertIn("urban transport pricing", domains)
+        self.assertNotIn("sugar and sin taxes", domains)
+
+    def test_wording_alone_cannot_admit_an_off_domain_case(self):
+        # "charge", "levy" and "tax" are one synonym group, which is how a sugar tax reached a
+        # road-charging question: wording overlap now needs a shared domain, not a shared dimension
+        row = self.bench["queries"][0]
+        got = [m.case_id for m in retrieve(self.cases, decision_text=row["query"],
+                                           situation=_situation(row["context"], row["dimensions"]),
+                                           mechanisms=[], limit=6)]
+        self.assertTrue(got)
+        self.assertNotIn("mex-sugar-tax-2014", got)
 
     def test_mechanism_slug_naming_does_not_change_the_ranking(self):
         row = self.bench["queries"][0]

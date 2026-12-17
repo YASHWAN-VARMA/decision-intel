@@ -182,6 +182,34 @@ guidance, so no figure is quoted for it. The honest statement is that the guidan
 stored, and carried into the next run, and that its contribution to confidence is not separable from
 the rest of the run with what is built today.
 
+## The demo, in four beats
+
+1. **Cold analysis.** The cordon-charge scenario is analysed against the 71-case bank with no outcomes
+   recorded. The confidence is computed in Python from the nine components, each of which is shown.
+2. **New information, then Recompute.** The revision panel names what changed, which cases moved, and
+   which memory the model credits for the change, by id and with the outcome it was learned from.
+3. **Outcome recorded.** The real outcome is recorded with its source as verified. Hindsight writes the
+   lesson, reflects over the lessons bank and returns guidance; the evidence panel shows that guidance
+   tagged GUIDANCE, apart from any cited case.
+4. **A second decision of the same kind.** Its analysis opens with that guidance already carried in,
+   still kept apart from the recalled evidence.
+
+Then the Band room, where the agent answers the same questions through the same backend.
+
+## Check the implementation rather than the prose
+
+Four places carry the learning loop. Each is a few dozen lines and says what it does in its own comment.
+
+| File | Function | What it does | Called from |
+| --- | --- | --- | --- |
+| `backend/app/memory/hindsight_backend.py` | `areflect` | POSTs to Hindsight's `reflect` endpoint and returns its `text` as the guidance | `pipeline.remember_lesson`, under `REFLECT_TIMEOUT_S` |
+| `backend/app/pipeline.py` | `remember_lesson` | retains the lesson as a document, then reflects over the lessons bank; keeps the lesson when the reflection fails or times out | `POST /api/scenarios/{id}/outcome` |
+| `backend/app/pipeline.py` | `_guidance_block` | renders the guidance as its own labelled prompt block, never as another recalled passage | the transfer and prediction stages of every analysis |
+| `backend/app/retrieval.py` | the relevance gate in `retrieve` | decides whether a case may enter at all: a shared mechanism needs wording or title support, and wording alone needs a shared dimension | every analysis and the offline bench |
+
+The guidance is stored twice on purpose: as a tagged Hindsight document (`reflection:<outcome_id>`) and
+in the app's own `guidance` table, because a short reflection does not reliably surface in a recall.
+
 ## Putting the case base into memory
 
 ```bash
@@ -425,20 +453,29 @@ a measurement rather than as a result.
 
 - Working: case base, hybrid retrieval, three-call pipeline, revisions with memory attribution, Hindsight
   retain/recall, the four panels, `/api/health` reporting the live provider and memory backend.
-- `reflect` is implemented against the documented endpoint but is not on the critical path.
+- `reflect` runs on every verified outcome, bounded at 45 seconds (`REFLECT_TIMEOUT_S`). If it fails or
+  times out, the lesson is still kept and the run reports that the guidance can be produced later.
 - The evaluation suite covers the seven test types but is a development harness, not a published benchmark.
 - Retrieval numbers on the bundled 41-query bench, measured 2026-12-16: hit@1 0.951 with the fp32 embedding
   model, 0.927 with the quantized one, 0.854 with no embedding model at all; hit@3 1.000 in all three cases,
   and the nonsense queries return nothing in all three.
+- The domain gate (`retrieval._query_domains`, added 2026-12-17) was measured against itself on the same box:
+  hit@1 0.902 and hit@3 1.000 with the gate on and with it off, nonsense empty 3/3 both ways, so no measured
+  loss on the bench. What it does change is composition: across the 41 queries it fills 204 case slots instead
+  of 214, 20 queries get a different top six, and the off-domain cases that used to ride in on wording
+  (a sugar tax and a flat tax on a cordon charge) no longer appear. The replacements are not always better
+  cases, only more in-domain ones.
 - Memory needs headroom: Hindsight loads an ONNX embedding model (about 1.2 GB resident) and the
   backend loads its own for retrieval, so on a 2 GB machine the two together get one of them
   OOM-killed, and the run then reports degraded memory. On 8 GB there is no problem; on a small box
   set `EMBEDDING_MODEL_DIR` to an empty directory for the backend so only Hindsight holds a model.
 - Not built: authentication, multi-user isolation, and streaming progress (the UI shows a busy state, then
   the finished analysis).
-- Retrieval still produces the occasional weak analogy: a case can enter on one rare shared mechanism with
-  no lexical support (e.g. Wells Fargo for a cordon charge via `measurement-gaming`). The score breakdown and
-  the shared mechanisms are shown so the weak link is visible, but there is no manual relevance veto yet.
+- A case can still enter on one rare shared mechanism, which the domain gate does not police: the mechanism
+  channel is a hypothesis about how the world works and is deliberately allowed across domains. The score
+  breakdown and the shared mechanisms are shown so the weak link is visible, but there is no manual veto yet.
+  The case this used to happen with, Wells Fargo on a cordon charge via `measurement-gaming`, no longer enters:
+  the cordon query's top six are now all road-pricing cases.
 - The case base holds 71 documented decisions drawing on 112 source entries from 95 distinct publishers, 76 of them with a link
   that was checked to resolve on 2026-12-16. The other two are books cited by title.
 - The evaluation harness asserts on observable behaviour, and several of its assertions are weak by design

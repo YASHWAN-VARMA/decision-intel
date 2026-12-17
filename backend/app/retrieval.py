@@ -65,6 +65,9 @@ SYNONYM_GROUPS = [
     {"drive", "driving", "car", "vehicle", "motorist"},
 ]
 
+# the share of the best domain score a runner-up domain needs to stay in the query's domain set
+DOMAIN_GATE_SHARE = 0.55
+
 SYNONYMS: dict[str, set[str]] = {}
 for group in SYNONYM_GROUPS:
     for word in group:
@@ -186,6 +189,35 @@ def _rrf(rank_lists: list[dict[str, int]], k: int = 60) -> dict[str, float]:
     return dict(fused)
 
 
+def _query_domains(cases: list[Case], query_lex: list[str]) -> set[str]:
+    """Which domains the proposal's own wording points at.
+
+    The dimension a circumstance belongs to says nothing about the domain of the decision: every case
+    in the bank shares the demo's dimensions, so a shared dimension admits a sugar tax to a
+    road-charging question. The domain is taken from the corpus instead. Each domain's vocabulary is
+    the recognisable wording of the cases filed under it, and the proposal is matched against that
+    vocabulary with the same idf weighting the lexical channel uses.
+    """
+    wanted = set(query_lex)
+    if not wanted:
+        return set()
+    by_domain: dict[str, set[str]] = {}
+    for case in cases:
+        by_domain.setdefault(case.domain, set()).update(lexical_tokens(_case_lexical_text(case)))
+    df: Counter[str] = Counter()
+    for vocab in by_domain.values():
+        for token in vocab:
+            df[token] += 1
+    total = max(1, len(by_domain))
+    scores = {domain: sum(math.log(1.0 + total / max(1, df[token])) for token in wanted & vocab)
+              for domain, vocab in by_domain.items()}
+    best = max(scores.values()) if scores else 0.0
+    if best <= 0:
+        return set()
+    # the runner-up domains that come close are kept: a decision can sit between two of them
+    return {domain for domain, score in scores.items() if score >= DOMAIN_GATE_SHARE * best}
+
+
 def retrieve(
     cases: list[Case],
     *,
@@ -224,6 +256,7 @@ def retrieve(
     query_vector = embedder.encode([query_text[:2000]], query=True) if embedder.available else None
 
     query_dimensions = {c.dimension.value for c in situation.circumstances}
+    query_domains = _query_domains(cases, query_lex)
     query_terms = set(query_tokens)
 
     rows: dict[str, dict] = {}
@@ -256,8 +289,10 @@ def retrieve(
             and (lex_score >= 0.18 or (title_hit >= 0.33 and lex_score >= 0.10)))
         # Wording alone is the weakest signal there is, and the synonym map deliberately makes
         # "charge", "tax", "levy" and "fee" one group, which is how a sugar tax reached a
-        # cordon-charge query. Require a stronger overlap and at least one shared dimension.
-        lex_ok = lex_score >= 0.18 and dim_overlap > 0
+        # cordon-charge query. Require a stronger overlap and a shared domain, not merely a shared
+        # dimension: the dimension says what kind of circumstance the case has, the domain says what
+        # the decision is about.
+        lex_ok = lex_score >= 0.18 and (case.domain in query_domains if query_domains else dim_overlap > 0)
         emb_ok = emb_score >= 0.80
         if not (mech_ok or lex_ok or emb_ok):
             continue
