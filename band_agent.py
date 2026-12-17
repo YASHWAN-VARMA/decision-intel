@@ -3,19 +3,14 @@
 
 The hackathon requires the agent to live in Band; this connects one. It runs the SDK's no-model
 LangGraph pattern: a single node replies through the `band_send_message` room tool, so no model
-provider key is needed inside the agent. The node forwards the question, with its leading @mentions
-stripped, to the local Delphic backend's memory-chat endpoint and sends back whatever that returns,
-memory ids intact.
+provider key is needed inside the agent. The node forwards the question to the local Delphic
+backend's memory-chat endpoint and sends back whatever that returns, memory ids intact.
 
-    # from the repository root, with agent_config.yaml there and a key from app.band.ai.
-    # Python 3.11+ is required: band-sdk will not install on 3.10, so use uv, which fetches one.
-    uv run --with-requirements requirements-band.txt band_agent.py
-
-    # without Band, to check the backend call and the parsing this script does
+    bash band.sh                 # from the repository root, with agent_config.yaml there
     python band_agent.py --ask "what do we know about the four-day week?"
 
-Band's SDK is imported only inside the Band path, so the --ask path runs in the app's own
-environment with nothing extra installed.
+Every turn ends with a reply, a fallback reply, or band_no_reply. A turn must never end silent:
+Band reports that to the room as "the agent ended its turn without replying".
 """
 from __future__ import annotations
 
@@ -26,20 +21,47 @@ import logging
 import os
 import re
 import sys
+from collections.abc import Mapping
 
 PRAXIS_BACKEND_URL = os.environ.get("PRAXIS_BACKEND_URL", "http://127.0.0.1:8010").rstrip("/")
 ASK_TIMEOUT_S = float(os.environ.get("PRAXIS_ASK_TIMEOUT_S", "90"))
 
-# the adapter hands each message over as "[Sender Name]: content"
+logger = logging.getLogger("band_agent")
+
+# the adapter renders each delivered message as one JSON record per line; older adapters used
+# "[Sender Name]: text". Both are handled.
 SENDER = re.compile(r"^\[(?P<sender>[^\]]+)\]:\s*(?P<text>.*)$", re.DOTALL)
 
 
-async def ask_praxis(question: str) -> str:
-    """Ask the local Delphic backend, and always return something a room can read.
+def parse_input(content: str) -> tuple[str, str | None, str | None]:
+    """Pull the text and sender out of whatever the adapter handed the graph.
 
-    Every failure mode ends in a sentence: a refused connection, a non-200, a timeout, or an answer
-    with nothing behind it. None of them leave the room waiting.
+    Returns (text, sender_id, sender_name). The sender id is what a reply mentions: the platform
+    resolves a mention by handle, then display name, then id, and the id is the only one of the
+    three that cannot collide with another participant.
     """
+    records: list[dict] = []
+    for line in content.splitlines():
+        line = line.strip()
+        if not (line.startswith("{") and line.endswith("}")):
+            continue
+        try:
+            record = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(record, dict) and "content" in record:
+            records.append(record)
+    if records:
+        last = records[-1]
+        return (str(last.get("content") or ""), last.get("sender_id"), last.get("sender_name"))
+    match = SENDER.match(content)
+    if match:
+        return match.group("text"), None, match.group("sender")
+    return content, None, None
+
+
+async def ask_praxis(question: str) -> str:
+    """Ask the local Delphic backend, and always return something a room can read."""
     import httpx
 
     try:
@@ -47,7 +69,7 @@ async def ask_praxis(question: str) -> str:
             response = await client.post(f"{PRAXIS_BACKEND_URL}/api/memory/ask", json={"question": question})
     except httpx.ConnectError:
         return (f"Delphic is not running at {PRAXIS_BACKEND_URL}. Start it with ./scripts/demo.sh "
-                f"or the backend command in the README, then ask me again.")
+                f"or the command in the README, then ask me again.")
     except httpx.TimeoutException:
         return f"Delphic did not answer within {ASK_TIMEOUT_S:.0f} seconds, so I have nothing to report."
     except Exception as exc:  # transport errors that are not the two above
@@ -71,42 +93,124 @@ async def ask_praxis(question: str) -> str:
     return answer
 
 
+def sent_ok(result: object) -> bool:
+    """Whether band_send_message actually posted.
+
+    A successful send serializes to a mapping with success/id. A plain string means the LangChain
+    tool caught an exception (a bad mention, a refused blank body) and handed the error text back
+    instead of raising, which is the shape that used to end a turn in silence.
+    """
+    if isinstance(result, Mapping):
+        return result.get("ok") is not False and bool(result.get("success", True))
+    return False
+
+
 def graph_factory(band_tools):
     """The SDK's no-model pattern: one node, replying through band_send_message."""
     from langgraph.checkpoint.memory import InMemorySaver
     from langgraph.graph import END, START, MessagesState, StateGraph
     from band.runtime.formatters import strip_leading_mentions
 
-    send_message = next(t for t in band_tools if getattr(t, "name", "") == "band_send_message")
-    checkpointer = InMemorySaver()
+    by_name = {getattr(t, "name", ""): t for t in band_tools}
+    send_message = by_name.get("band_send_message")
+    no_reply = by_name.get("band_no_reply")
+    get_participants = by_name.get("band_get_participants")
+    if send_message is None or no_reply is None:
+        raise RuntimeError(f"Band tools are missing band_send_message/band_no_reply: {sorted(by_name)}")
+
+    async def deliver(content: str, mentions: list[str]) -> bool:
+        """Call the reply tool and say plainly whether the room got the message."""
+        try:
+            result = await send_message.ainvoke({"content": content, "mentions": mentions})
+        except Exception as exc:  # the tool may raise instead of returning text
+            logger.warning("band_send_message raised with mentions %s: %s", mentions, exc)
+            return False
+        logger.info("band_send_message with mentions %s returned: %s", mentions, str(result)[:400])
+        if sent_ok(result):
+            logger.info("reply accepted by the platform")
+            return True
+        logger.warning("band_send_message did NOT post; result was: %s", str(result)[:400])
+        return False
+
+    async def room_participants() -> list[str]:
+        """Identifiers for everyone in the room, for a last-resort mention."""
+        if get_participants is None:
+            return []
+        try:
+            result = await get_participants.ainvoke({})
+        except Exception as exc:
+            logger.warning("band_get_participants failed: %s", exc)
+            return []
+        people = result if isinstance(result, list) else (result or {}).get("data", [])
+        identifiers = []
+        for person in people or []:
+            if isinstance(person, Mapping):
+                for key in ("id", "handle", "name"):
+                    if person.get(key):
+                        identifiers.append(str(person[key]))
+                        break
+        return identifiers
 
     async def reply(state: MessagesState) -> dict:
-        if not state["messages"]:
-            return {"messages": []}
-        content = str(state["messages"][-1].content)
-        match = SENDER.match(content)
-        sender = match.group("sender") if match else "there"
-        question = strip_leading_mentions(match.group("text") if match else content).strip()
-        if not question:
-            answer = "Ask me about a decision, or what Delphic remembers: mention me with a question."
+        messages = state.get("messages") or []
+        text, sender_id, sender_name = ("", None, None)
+        if messages:
+            text, sender_id, sender_name = parse_input(str(messages[-1].content))
+        question = strip_leading_mentions(text or "").strip()
+        if question:
+            try:
+                answer = await ask_praxis(question)
+            except Exception as exc:  # nothing may end the turn without a message
+                logger.exception("ask_praxis failed")
+                answer = f"I could not answer that: {str(exc)[:160]}"
         else:
-            answer = await ask_praxis(question)
-        await send_message.ainvoke({"content": answer, "mentions": [sender]})
+            answer = "Ask me about a decision, or what Delphic remembers: mention me with a question."
+
+        # the sender's id, then their name, then anyone in the room
+        candidates: list[list[str]] = []
+        if sender_id:
+            candidates.append([str(sender_id)])
+        if sender_name:
+            candidates.append([str(sender_name)])
+        for attempt, mentions in enumerate(candidates, start=1):
+            if await deliver(answer, mentions):
+                return {"messages": []}
+            logger.warning("reply attempt %d with mentions %s failed", attempt, mentions)
+
+        for identifier in await room_participants():
+            if await deliver(answer, [identifier]):
+                return {"messages": []}
+
+        # last resort: settle the turn so Band never reports a silent one
+        logger.error("could not post a reply to the room; declining the turn so it is not silent")
+        try:
+            await no_reply.ainvoke({"reason": "could not deliver the answer to the room"})
+        except Exception:
+            logger.exception("band_no_reply failed too")
         return {"messages": []}
 
     builder = StateGraph(MessagesState)
     builder.add_node("reply", reply)
     builder.add_edge(START, "reply")
     builder.add_edge("reply", END)
-    return builder.compile(checkpointer=checkpointer)
+    return builder.compile(checkpointer=InMemorySaver())
 
 
 async def run_band(agent_key: str) -> None:
     from band import Agent, configure_logging
-    from band.adapters import LangGraphAdapter
+    from band.adapters import LangGraphAdapter, LangGraphAdapterConfig
 
     configure_logging(logging.INFO)
-    adapter = LangGraphAdapter(graph_factory=graph_factory)
+    adapter = LangGraphAdapter(
+        LangGraphAdapterConfig(
+            custom_section=(
+                "Every turn must end with a reply or with band_no_reply. Answer from Delphic memory "
+                "and cite the memory ids the answer carries."
+            ),
+            inject_system_prompt=True,
+        ),
+        graph_factory=graph_factory,
+    )
     agent = Agent.from_config(agent_key, adapter=adapter)
     await agent.run()
 
@@ -125,7 +229,7 @@ def main() -> int:
         asyncio.run(run_band(args.agent_key))
     except ModuleNotFoundError as exc:
         print(f"band-sdk is not installed in this environment ({exc.name}). Run:\n"
-              f"  uv run --with-requirements requirements-band.txt band_agent.py", file=sys.stderr)
+              f"  bash band.sh", file=sys.stderr)
         return 2
     except FileNotFoundError:
         print("agent_config.yaml is missing. Create it next to this script with:\n"

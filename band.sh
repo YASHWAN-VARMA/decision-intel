@@ -44,4 +44,11 @@ if ! grep -qE '^[[:space:]]*agent_id:[[:space:]]*[^[:space:]]' agent_config.yaml
   exit 1
 fi
 
+# one clear line, because every answer will say this otherwise
+BACKEND="${PRAXIS_BACKEND_URL:-http://127.0.0.1:8010}"
+if command -v curl >/dev/null 2>&1 && ! curl -sf -m 2 -o /dev/null "$BACKEND/api/health"; then
+  echo "note: Delphic is not answering at $BACKEND, so I will reply in the room saying so." >&2
+  echo "      Start it with ./scripts/demo.sh (recorded run) or ./scripts/demo_real.sh (real memory)." >&2
+fi
+
 exec "$UV" run --with-requirements requirements-band.txt python band_agent.py "$@"
