@@ -8,15 +8,28 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PORT="${PORT:-8010}"
-PY="$ROOT/.venv-demo/bin/python"
+
+# A virtualenv puts its executables in bin/ on macOS and Linux, and in Scripts/ on Windows (including
+# Git Bash, Msys and Cygwin). Resolve it once, so the script runs on the machine the reviewer has.
+case "$(uname -s 2>/dev/null || echo unknown)" in
+  MINGW*|MSYS*|CYGWIN*|Windows_NT) VENV_BIN="$ROOT/.venv-demo/Scripts" ;;
+  *)                               VENV_BIN="$ROOT/.venv-demo/bin" ;;
+esac
+PY="$VENV_BIN/python"
 
 cd "$ROOT"
 
 if [ ! -x "$PY" ]; then
   echo "== creating a virtual environment in .venv-demo"
+  echo "   python3 -m venv .venv-demo"
   python3 -m venv .venv-demo
-  "$ROOT/.venv-demo/bin/pip" install --quiet --upgrade pip
-  "$ROOT/.venv-demo/bin/pip" install --quiet -r requirements.txt
+  # python -m pip, not the pip shim: a shim can be missing even when the interpreter works
+  echo "   $PY -m pip install --upgrade pip"
+  "$PY" -m pip install --quiet --upgrade pip
+  echo "   $PY -m pip install -r requirements.txt"
+  "$PY" -m pip install --quiet -r requirements.txt
+else
+  echo "== using the existing environment at $VENV_BIN"
 fi
 
 if [ ! -f frontend/dist/index.html ]; then
