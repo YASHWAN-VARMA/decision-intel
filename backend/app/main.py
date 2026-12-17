@@ -30,43 +30,48 @@ app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_me
 store = Store()
 pipeline = Pipeline(store)
 
-# A missing model key used to surface only as a 503 in a Band room, minutes later. Say it at boot
-# instead. The recorded-run demo (MEMORY_BACKEND=dev) needs no key, so it only warns.
+# A missing or rejected model key used to surface only as a 503 in a Band room, minutes later. Say it
+# at boot instead. This runs in the startup hook rather than at import: the offline suite imports this
+# module on a runner with no key and no .env, and a hard exit there would fail every test.
 _MODEL_KEY_VAR = "GEMINI_API_KEY" if settings.llm_provider == "gemini" else "GROQ_API_KEY"
-if not settings.llm_configured:
-    _missing = (f"LLM_PROVIDER={settings.llm_provider} needs {_MODEL_KEY_VAR}, and it is empty in "
-                f"{PROJECT_DIR / '.env'}")
-    if settings.memory_backend == "dev":
-        print(f"warning: {_missing}. The recorded run and the memory panel still work; a live "
-              f"analysis will answer 503 until it is set.", file=sys.stderr)
-    else:
+
+
+@app.on_event("startup")
+def _check_model_key() -> None:
+    """Refuse to serve a stack whose model key is missing or rejected, and say which key it is."""
+    if not settings.llm_configured:
+        _missing = (f"LLM_PROVIDER={settings.llm_provider} needs {_MODEL_KEY_VAR}, and it is empty in "
+                    f"{PROJECT_DIR / '.env'}")
+        if settings.memory_backend == "dev":
+            print(f"warning: {_missing}. The recorded run and the memory panel still work; a live "
+                  f"analysis will answer 503 until it is set.", file=sys.stderr)
+            return
         print(f"\nCANNOT START: {_missing}.\n"
               f"Add this line to {PROJECT_DIR / '.env'} and start the backend again:\n\n"
               f"    {_MODEL_KEY_VAR}=\n", file=sys.stderr)
         raise SystemExit(1)
 
-# A key that is present but rejected is otherwise invisible until a question arrives in a room,
-# where it surfaces as a 503. Ask the provider once here, and say which key is in use.
-if settings.llm_configured:
     _file_values = read_env_file(PROJECT_DIR / ".env")
     _file_key = (_file_values.get(_MODEL_KEY_VAR) or "").strip()
     if _file_key and _file_key != settings.llm_key:
         print(f"warning: the {_MODEL_KEY_VAR} in use ({masked(settings.llm_key)}) is not the one in "
               f".env ({masked(_file_key)}): an exported {_MODEL_KEY_VAR} in this shell wins over the "
               f"file. Unset it, or fix it, so there is only one key.", file=sys.stderr)
-    _verdict, _detail = probe_key(settings.llm_provider, settings.llm_key,
-                                  settings.llm_model or "gemini-3.5-flash-lite")
-    if _verdict == "rejected":
+    verdict, detail = probe_key(settings.llm_provider, settings.llm_key,
+                                settings.llm_model or "gemini-3.5-flash-lite")
+    if verdict == "rejected":
         print(f"\nCANNOT START: the {settings.llm_provider} key in use ({masked(settings.llm_key)}) is "
-              f"rejected by the provider ({_detail}).\n"
+              f"rejected by the provider ({detail}).\n"
               f"Create a key at https://aistudio.google.com/apikey and put it in "
               f"{PROJECT_DIR / '.env'} as {_MODEL_KEY_VAR}=<key>, then start the backend again.\n",
               file=sys.stderr)
         raise SystemExit(1)
-    if _verdict == "ok":
+    if verdict == "ok":
         print(f"model key {masked(settings.llm_key)} accepted by {settings.llm_provider}", file=sys.stderr)
     else:
-        print(f"warning: could not verify the model key ({_detail}); carrying on", file=sys.stderr)
+        print(f"warning: could not verify the model key ({detail}); carrying on", file=sys.stderr)
+
+
 _locks: dict[str, asyncio.Lock] = {}
 
 
