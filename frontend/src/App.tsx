@@ -31,6 +31,31 @@ const DEMO = {
   newInfo: "70% of the workforce is in manufacturing and other industries requiring continuous physical operations.",
 };
 
+// A reflection distils recorded outcomes into an instruction for the next decision. That is not a
+// cited case and not a recalled passage, so it gets its own labelled block with its own container.
+function Guidance({ text, id }: { text: string; id?: string }) {
+  const [open, setOpen] = useState(false);
+  const long = text.length > 360;
+  return (
+    <div className="guidance">
+      <div className="guidHead">
+        <span className="guidTag">Guidance</span>
+        <span className="meta">distilled from recorded outcomes · not a cited case</span>
+      </div>
+      <p className={`guidText${long && !open ? " clamp6" : ""}`}>{text.replace(/\*\*/g, "")}</p>
+      <div className="memFoot">
+        <span className="meta">carried into this analysis · kept in the lessons bank</span>
+        {id && <code className="memId">{id}</code>}
+      </div>
+      {long && (
+        <button className="ghost moreBtn" onClick={() => setOpen(!open)}>
+          {open ? "Show less" : `Show all ${text.length} characters`}
+        </button>
+      )}
+    </div>
+  );
+}
+
 export default function App() {
   const [health, setHealth] = useState<{ llm: { configured: boolean; provider: string; model: string }; memory: { backend: string; note: string }; cases: number } | null>(null);
   const [caseIndex, setCaseIndex] = useState<Record<string, any>>({});
@@ -459,6 +484,7 @@ export default function App() {
                 )}
                 <p className="summary">{latest.situation.summary}</p>
                 {reading && <p className="meta reading">Model's own reading: {reading}</p>}
+                {latest.guidance && <Guidance key={latest.analysis_id} text={latest.guidance} id={latest.guidance_id} />}
 
                 {latest.adaptations.length > 0 && (
                   <>

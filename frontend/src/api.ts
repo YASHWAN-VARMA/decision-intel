@@ -29,6 +29,7 @@ export interface Analysis {
   adaptations: { change: string; rationale: string; addresses_difference: string; expected_effect: string; risk: string }[];
   prediction: { behavioural_response: string; affected_groups: string[]; impacts: ImpactItem[]; branches: Branch[]; confidence: number; confidence_note: string; confidence_components?: Record<string, number>; confidence_baseline?: number | null; uncertainty_notes: string[]; what_would_change: string[] };
   memory_refs: MemoryRef[]; memory_notes: string[];
+  guidance?: string; guidance_id?: string;
   revision: null | { from_version: number; to_version: number; changed_assumptions: string[]; dereanked_cases: string[]; promoted_cases: string[]; likelihood_shifts: Record<string,string>[]; groups_affected_differently: string[]; recommendation_status: string; recommendation_note: string; memory_attributions: MemoryAttribution[]; what_did_not_change: string[]; narrative: string };
   stages: Stage[]; provider: string; model: string; latency_ms: number;
 }

@@ -343,3 +343,19 @@ p, li, td, .meta, .summary, .status { overflow-wrap: anywhere; }
 .grid { column-gap: 22px; }
 .grid > .panel { margin-bottom: 22px; }
 .memory { padding: 14px 16px; margin-bottom: 12px; }
+
+/* ── guidance ───────────────────────────────────────────────────────────── */
+/* A reflection's guidance is an instruction drawn from recorded outcomes, not a cited case.
+   It sits in its own block with its own label so a reader never mistakes it for recalled evidence. */
+.guidance {
+  border: 1px solid var(--line); border-left: 2px solid rgba(110, 231, 183, 0.55);
+  border-radius: var(--radius-inner); padding: 14px 16px; margin: 16px 0 6px; background: var(--bg-2);
+}
+.guidHead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 8px; }
+.guidTag {
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted); flex: 0 0 auto;
+}
+.guidText { font-size: 14px; line-height: 1.6; color: var(--text); margin: 0 0 8px; white-space: pre-wrap; }
+/* a long reflection is clamped with its label and id still visible, and opens on demand */
+.clamp6 { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
