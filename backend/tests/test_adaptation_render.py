@@ -24,6 +24,8 @@ class AdaptationRenderTest(unittest.TestCase):
             self.skipTest("node is not installed in this environment")
         proc = subprocess.run([node, "--test", str(SUITE)], cwd=str(FRONTEND),
                               capture_output=True, text=True, timeout=120)
-        detail = (proc.stdout or "")[-3000:] + (proc.stderr or "")[-2000:]
+        version = subprocess.run([node, "--version"], capture_output=True, text=True).stdout.strip()
+        detail = (f"node {version}\n" + (proc.stdout or "")[-3000:] + (proc.stderr or "")[-2000:])
+        # node exits non-zero when a test fails. Its reporter output is not asserted on: the default
+        # reporter differs between node versions, and a CI runner is not the machine this was written on.
         self.assertEqual(proc.returncode, 0, detail)
-        self.assertIn("# fail 0", proc.stdout or "")

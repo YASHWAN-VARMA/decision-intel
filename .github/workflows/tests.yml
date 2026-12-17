@@ -2,7 +2,7 @@ name: tests
 
 on:
   push:
-    branches: ["**"]
+    branches: ["main"]
   pull_request:
 
 jobs:
@@ -19,4 +19,22 @@ jobs:
           pip install -r requirements.txt
       - name: Offline regression suite (no network, no keys, no memory service)
         working-directory: backend
-        run: python -m unittest discover -s tests -v
+        # The failure is echoed as an annotation, not only in the log: the log needs admin rights to
+        # read from outside, the annotation does not, and a red cross with no reason is useless to
+        # whoever has to fix it.
+        run: |
+          set +e
+          python -m unittest discover -s tests -v > /tmp/suite.log 2>&1
+          rc=$?
+          if [ "$rc" -eq 0 ]; then
+            tail -n 3 /tmp/suite.log
+            exit 0
+          fi
+          tail -n 40 /tmp/suite.log
+          grep -E "^(FAIL|ERROR):" /tmp/suite.log | head -5 | while IFS= read -r line; do
+            echo "::error title=offline suite::$line"
+          done
+          grep -E "Error|error:" /tmp/suite.log | head -5 | while IFS= read -r line; do
+            echo "::error title=offline suite::$line"
+          done
+          exit "$rc"
