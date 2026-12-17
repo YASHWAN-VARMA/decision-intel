@@ -135,10 +135,11 @@ A live run with your own key is the next section.
   retained as lessons. Recall is balanced across banks so case evidence is not crowded out.
 - **Degradation that is visible** — a stage that fails is marked `degraded` (or `error`) in the run trace
   with its reason and timing, and the analysis continues with a labelled fallback. Nothing pretends.
-- **Four panels** (React 19 + TypeScript + Vite): workspace with new-information injection and a per-stage
+- **Five panels** (React 19 + TypeScript + Vite): workspace with new-information injection and a per-stage
   run trace, evidence with the confidence and its components, the suggested adaptations, and why each case
-  was selected, prediction evolution with the memory behind each change, and a panel for recording the real
-  outcome so a verified lesson goes back into memory.
+  was selected, prediction evolution with the memory behind each change, a panel for recording the real
+  outcome so a verified lesson goes back into memory, and a memory panel for asking the store a question
+  directly. The memory-on/memory-off ablation sits above them.
 
 ## The morning of the demo
 
@@ -211,6 +212,14 @@ effect of the reflection on the next answer's quality: there is no counterfactua
 guidance, so no figure is quoted for it. The honest statement is that the guidance is produced,
 stored, and carried into the next run, and that its contribution to confidence is not separable from
 the rest of the run with what is built today.
+
+One measurement of the loop, on empty memory and a fresh database (17 December 2026): the same scenario
+scored **0.38** against a 0.34 baseline with no outcomes recorded, and **0.64** against the same 0.34
+after one verified outcome was recorded and reflected on. Two components moved, not one: the lesson
+component went 0.00 to 0.75, and case support went 0.50 to 1.00 because the model labelled more of the
+retrieved cases as directly transferable in the second run. So the +0.26 is **not** all memory: the
+lesson accounts for 0.14 x 0.75 of the numerator, case support for 0.20 x 0.50, and the second of those
+is run-to-run model variance. The claim split did not move at all in this run.
 
 ## The demo, in four beats
 
