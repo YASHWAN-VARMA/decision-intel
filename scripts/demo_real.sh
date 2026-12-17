@@ -91,20 +91,6 @@ else
   fi
 fi
 
-if grep -qE '^HINDSIGHT_API_LLM_API_KEY=(|your-key)$' "$HS_ENV"; then
-  cat >&2 <<MSG
-
-The memory service needs a Gemini key before it can run, and this script will not ask for one at a
-prompt. Get one at aistudio.google.com -> Get API key, then put it in ${HS_ENV#$ROOT/}:
-
-    HINDSIGHT_API_LLM_API_KEY=<your key>
-
-The app's own key goes in .env the same way. Then run this script again. Nothing else is missing.
-MSG
-  exit 1
-fi
-ok "a key is set in ${HS_ENV#$ROOT/}"
-
 # the app's own env, so a clean checkout has one
 if [ ! -f "$ROOT/.env" ]; then
   cp "$ROOT/.env.example" "$ROOT/.env"
@@ -112,6 +98,62 @@ if [ ! -f "$ROOT/.env" ]; then
 fi
 if grep -qE '^GEMINI_API_KEY=$' "$ROOT/.env" 2>/dev/null; then
   note "note: GEMINI_API_KEY in .env is empty, so the app's analyses will report no model. Memory still works."
+fi
+
+# Test the value the way step 4 will see it: source the file, then read the variable. A grep for
+# "^HINDSIGHT_API_LLM_API_KEY=" says nothing when the line is missing altogether, which is how a
+# file without that line passed this check and then killed the service with
+# "ValueError: LLM API key is required".
+key_value="$( set +u; set -a; . "$HS_ENV" >/dev/null 2>&1; set +a; printf '%s' "${HINDSIGHT_API_LLM_API_KEY:-}" )"
+key_value="$(printf '%s' "$key_value" | tr -d '[:space:]')"
+key_state=""
+if [ -z "$key_value" ]; then
+  if grep -q '^[[:space:]]*HINDSIGHT_API_LLM_API_KEY=' "$HS_ENV"; then
+    key_state="empty"
+  else
+    key_state="missing"
+  fi
+elif [ "$key_value" = "your-key" ]; then
+  key_state="placeholder"
+fi
+if [ -n "$key_state" ]; then
+  case "$key_state" in
+    missing)     why="${HS_ENV#$ROOT/} has no HINDSIGHT_API_LLM_API_KEY line at all." ;;
+    empty)       why="HINDSIGHT_API_LLM_API_KEY in ${HS_ENV#$ROOT/} is empty." ;;
+    placeholder) why="HINDSIGHT_API_LLM_API_KEY in ${HS_ENV#$ROOT/} is still the placeholder your-key." ;;
+  esac
+  cat >&2 <<MSG
+
+The memory service needs a Gemini key before it can run, and this script will not ask for one at a
+prompt. $why
+Get one at aistudio.google.com -> Get API key, then add this line to ${HS_ENV#$ROOT/}:
+
+    HINDSIGHT_API_LLM_API_KEY=<your key>
+
+If the file already has that line, replace what is after the equals sign. The app's own key goes in
+.env the same way. Then run this script again. Nothing else is missing.
+MSG
+  exit 1
+fi
+ok "a key is set in ${HS_ENV#$ROOT/}"
+
+# .env.example ships an empty HINDSIGHT_API_LLM_API_KEY line, and the memory service reads .env from
+# the repository root as well, where that empty value wins over the exported one: it then dies with
+# "ValueError: LLM API key is required" even though .hindsight.env holds a good key.
+env_key="$(grep '^[[:space:]]*HINDSIGHT_API_LLM_API_KEY=' "$ROOT/.env" 2>/dev/null | tail -1 | cut -d= -f2- | tr -d '[:space:]"'"'"'')"
+if [ -z "$env_key" ] || [ "$env_key" = "your-key" ]; then
+  tmp_env="$(mktemp)"
+  if awk -v key="$key_value" '
+      /^[[:space:]]*HINDSIGHT_API_LLM_API_KEY=/ { print "HINDSIGHT_API_LLM_API_KEY=" key; found = 1; next }
+      { print }
+      END { exit found ? 0 : 3 }
+    ' "$ROOT/.env" > "$tmp_env" && [ -s "$tmp_env" ]; then
+    cat "$tmp_env" > "$ROOT/.env"
+    ok "filled the empty HINDSIGHT_API_LLM_API_KEY in .env as well, so it cannot shadow .hindsight.env"
+  fi
+  rm -f "$tmp_env"
+elif [ "$env_key" != "$key_value" ]; then
+  note "note: .env holds a different HINDSIGHT_API_LLM_API_KEY; the memory service reads .env, so that one wins"
 fi
 
 # ------------------------------------------------- 3. the memory service install
