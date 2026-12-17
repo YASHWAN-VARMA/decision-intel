@@ -199,7 +199,9 @@ else
   waited=0
   code="000"
   while : ; do
-    code="$(curl -s -o /tmp/delphic-hindsight-health.json -w '%{http_code}' -m 2 "$HINDSIGHT_URL/health" 2>/dev/null || echo 000)"
+    # curl prints 000 itself when it cannot connect; the || true keeps set -e quiet
+    code="$(curl -s -o /tmp/delphic-hindsight-health.json -w '%{http_code}' -m 2 "$HINDSIGHT_URL/health" 2>/dev/null || true)"
+    [ -n "$code" ] || code="000"
     [ "$code" != "000" ] && break
     sleep 2
     waited=$((waited + 2))
