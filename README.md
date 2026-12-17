@@ -213,13 +213,23 @@ guidance, so no figure is quoted for it. The honest statement is that the guidan
 stored, and carried into the next run, and that its contribution to confidence is not separable from
 the rest of the run with what is built today.
 
-One measurement of the loop, on empty memory and a fresh database (17 December 2026): the same scenario
-scored **0.38** against a 0.34 baseline with no outcomes recorded, and **0.64** against the same 0.34
-after one verified outcome was recorded and reflected on. Two components moved, not one: the lesson
-component went 0.00 to 0.75, and case support went 0.50 to 1.00 because the model labelled more of the
-retrieved cases as directly transferable in the second run. So the +0.26 is **not** all memory: the
-lesson accounts for 0.14 x 0.75 of the numerator, case support for 0.20 x 0.50, and the second of those
-is run-to-run model variance. The claim split did not move at all in this run.
+Four measurements of the loop, each from empty memory and a fresh database (17 December 2026): the same
+scenario analysed with no outcomes recorded, one verified outcome recorded, then analysed again.
+
+| Run | Before | After | Lesson component | Case support | Memories cited |
+|---|---|---|---|---|---|
+| 1 | 0.38 | 0.64 | 0.00 to 0.75 | 0.50 to 1.00 | 4 to 6 |
+| 2 | 0.51 | 0.64 | 0.00 to 0.75 | 1.00 to 1.00 | 4 to 6 |
+| 3 | 0.51 | 0.66 | 0.00 to 0.75 | 1.00 to 1.00 | 4 to 6 |
+| 4 | 0.53 | 0.66 | 0.00 to 0.75 | 1.00 to 1.00 | 4 to 6 |
+
+The lesson component landed at exactly 0.75 in all four runs, and the confidence after the outcome landed
+between 0.64 and 0.66. What bounces is the starting point: 0.38 to 0.53, driven by the model's own claim
+labelling and, once, by it rating a retrieved case less directly transferable (case support 0.50 instead
+of 1.00). So the gain is +0.13 to +0.15 when nothing else moves, and the lesson is 0.14 x 0.75 = 0.105 of
+the numerator in every run; the realised confidence change is that share divided by the sum of the weights
+that apply. The old figure of 0.51 to 0.66 reproduces exactly (run 3). What is not stable is the number you
+start from, so the pair is best read as a direction with a measured range rather than two fixed figures.
 
 ## The demo, in four beats
 
