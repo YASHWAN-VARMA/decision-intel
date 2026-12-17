@@ -37,7 +37,7 @@ check it against. That is the whole argument for the memory layer, and it takes 
 
 ```bash
 git clone https://github.com/YASHWAN-VARMA/decision-intel.git
-cd decision-intel && git checkout feat/praxis-app-v2
+cd decision-intel
 ./scripts/demo.sh
 ```
 
@@ -45,6 +45,22 @@ One command, no key, no signup, no node: it creates a virtual environment, insta
 seeds the recorded two-version analysis, starts the app on the development memory adapter, stores two notes
 so the memory panel has something in it, and prints the URL. The recorded run is real output from an earlier
 live run of this pipeline, and every screen carrying it says so.
+
+## See it with the real memory service
+
+```bash
+./scripts/demo_real.sh
+```
+
+The same one command, but on Hindsight itself instead of the development adapter: it checks for `uv`,
+installs the memory service into `.hindsight-venv` with Python 3.13, writes `.hindsight.env`, starts it on
+embedded Postgres, retains the 71 curated cases into its case bank, starts the app against it, and prints
+one line read from `/api/health` saying whether memory is really Hindsight. Safe to re-run: every step
+checks before it acts, so an interrupted run continues instead of starting over.
+
+It needs a Gemini key in `.hindsight.env` first, and it will not ask for one at a prompt. On a clean
+checkout the first run writes the file and stops, telling you which line to fill in; run it again.
+`PORT=9000 ./scripts/demo_real.sh` moves the app, `HINDSIGHT_PORT=8899` moves the memory service.
 
 ![First load: a filled sample scenario and the memory panel](docs/screenshots/10-first-load.png)
 
