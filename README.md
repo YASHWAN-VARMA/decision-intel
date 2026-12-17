@@ -194,7 +194,7 @@ the rest of the run with what is built today.
 4. **A second decision of the same kind.** Its analysis opens with that guidance already carried in,
    still kept apart from the recalled evidence.
 
-Then the Band room, where the agent answers the same questions through the same backend.
+Then the Band room, where the agent answers from the same backend and cites the memory ids in its reply.
 
 ## Check the implementation rather than the prose
 
