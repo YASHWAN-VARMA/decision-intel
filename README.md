@@ -99,6 +99,28 @@ curl -s http://127.0.0.1:8010/api/health | jq -c '{commit, mem: .memory.backend}
 If `commit` is older than `git log --oneline -1`, or missing, the process predates your last pull; if `mem`
 says `dev`, it started before Hindsight was up and is answering from the labelled development adapter.
 
+**Hindsight can die mid-demo, and the app now says so.** A Hindsight process can exit while its port stays in a
+zombie's hands, so the app keeps answering with no memory behind it. `/api/health` probes it on every call rather
+than repeating what it found at startup: `"probe":"live"` means the answer came from a check made just now, and
+`"reachable":false` with an `error` means it is down. On screen the header dot turns red and a banner reads "Memory
+is unreachable, so nothing on this page is being retrieved from it", instead of a green dot over stale data.
+
+```bash
+curl -s http://127.0.0.1:8010/api/health | jq -c '{reachable: .memory.reachable, probe: .memory.probe, err: .memory.error}'
+# {"reachable":true,"probe":"live","err":null}
+```
+
+To bring it back, from the checkout that holds the memory service:
+
+```bash
+cd .hindsight && (setsid nohup bash -c 'set -a; . .hindsight.env; set +a; exec .hindsight-venv/bin/hindsight-api' \
+  > /tmp/hindsight.log 2>&1 < /dev/null &)
+for i in $(seq 1 20); do sleep 2; [ "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8888/health)" = 200 ] && break; done
+```
+
+It takes about fifteen seconds to answer `/health` again, and the banks survive a restart: nothing has to be
+re-ingested. The header returns to green on the next health poll without reloading the page.
+
 ![First load: a filled sample scenario and the memory panel](docs/screenshots/10-first-load.png)
 
 ![The memory-on against memory-off comparison and the five-step path](docs/screenshots/11-ablation-and-path.png)

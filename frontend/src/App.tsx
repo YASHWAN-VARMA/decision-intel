@@ -275,7 +275,9 @@ export default function App() {
       const sc = scenarioId ? { scenario_id: scenarioId } : await api.createScenario({ title, decision, context });
       setScenarioId(sc.scenario_id);
       const first = await api.analyse(sc.scenario_id);
-      setVersions([first]);
+      // a second Analyse on an existing scenario is a new version, not a fresh start: append it so the
+      // evolution panel keeps the earlier versions the demo is built on
+      setVersions((v) => [...v.filter((x) => x.analysis_id !== first.analysis_id), first]);
     } catch (e) { setError(String(e)); } finally { setBusy(null); setRunStart(null); }
   }
 
