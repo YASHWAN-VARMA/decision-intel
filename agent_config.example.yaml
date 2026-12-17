@@ -1,0 +1,10 @@
+# Band credentials for band_agent.py. Copy to agent_config.yaml (gitignored) and fill in the two
+# values from app.band.ai -> Agents -> your agent -> Connect remote agent.
+#
+# The agent name is the top-level key, and its two fields sit indented by two spaces under it.
+# band_agent.py looks up the key given by --agent-key, default "delphic_memory", so the name below
+# has to match that. Band's loader also accepts a flat file (agent_id and api_key at the top level,
+# no name), but the named form is the one to use here.
+delphic_memory:
+  agent_id: "<ID>"
+  api_key: "<API Key>"

@@ -304,12 +304,26 @@ The Band path needs Python 3.11 or later, because `band-sdk` requires it; `uv` f
 Python is older, which is why the first command goes through `uv`.
 
 Register the agent at app.band.ai as **Delphic Memory** (Agents -> Connect remote agent), then create
-`agent_config.yaml` in the repository root. It is gitignored, so the key never enters the repo:
+`agent_config.yaml` in the repository root. It is gitignored, so the key never enters the repo. Copy the
+committed example and fill in the two values:
+
+```bash
+cp agent_config.example.yaml agent_config.yaml
+```
 
 ```yaml
 delphic_memory:
   agent_id: "<ID>"
   api_key: "<API Key>"
+```
+
+The name is the top-level key and the two fields are indented under it. Band's loader looks the name up
+with `--agent-key` (default `delphic_memory`), and falls back to a flat file only when `agent_id` sits at
+the top level, so a name with nothing indented under it fails with "Agent 'delphic_memory' not found".
+This prints exactly what the loader sees if it still complains:
+
+```bash
+python -c "import yaml;print(yaml.safe_load(open('agent_config.yaml')))"
 ```
 
 ```bash
