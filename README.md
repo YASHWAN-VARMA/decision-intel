@@ -1,8 +1,11 @@
-# Praxis — decision intelligence for policy work
+# Delphic — decision intelligence for policy work
 
-Praxis is built for the person in a minister's office, a city administration or a campaign team who has to
+Delphic is built for the person in a minister's office, a city administration or a campaign team who has to
 recommend a policy on thin evidence, and defend it in a room where someone will ask what it is based on and
-what happened last time it was tried somewhere else. You describe the decision and the client's circumstances; Praxis retrieves the
+what happened last time it was tried somewhere else.
+
+The name is the argument. The Delphic oracle answered in ambiguities, so this reports a confidence rather than
+a verdict: a number, the components behind it, and the baseline it has to beat. You describe the decision and the client's circumstances; Delphic retrieves the
 documented cases that share its causal mechanism, says which parts of the comparison transfer and which do
 not, and predicts what each affected group is likely to do. Memory is the spine: every analysis is retrieved
 memory plus new evidence, and the evolution view names the exact memory that moved the call.
@@ -12,7 +15,7 @@ memory plus new evidence, and the evolution view names the exact memory that mov
 Memory is not a feature bolted on beside the prediction; it is where the prediction comes from. The
 comparison below is the same scenario and the same constraint run twice, with one difference.
 
-![Memory on against memory off, and the five-step path](docs/screenshots/05-ablation-and-path.png)
+![Memory on against memory off, and the five-step path](docs/screenshots/11-ablation-and-path.png)
 
 | | Memory on | Memory off |
 |---|---|---|
@@ -284,9 +287,16 @@ Both commands run from the repository root, where `band_agent.py` and `requireme
 The Band path needs Python 3.11 or later, because `band-sdk` requires it; `uv` fetches one if your system
 Python is older, which is why the first command goes through `uv`.
 
+Register the agent at app.band.ai as **Delphic Memory** (Agents -> Connect remote agent), then create
+`agent_config.yaml` in the repository root. It is gitignored, so the key never enters the repo:
+
+```yaml
+delphic_memory:
+  agent_id: "<ID>"
+  api_key: "<API Key>"
+```
+
 ```bash
-# register a remote agent at app.band.ai (Agents -> Connect remote agent), then put its ID and key in
-# agent_config.yaml in the repository root; that file is gitignored and the key never enters the repo
 uv run --with-requirements requirements-band.txt band_agent.py
 
 # the same backend call without Band, to check the path this script uses

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One command, no keys, no signup: boots Praxis on a recorded two-version analysis,
+# One command, no keys, no signup: boots Delphic on a recorded two-version analysis,
 # with the memory panel already holding notes.
 #
 #   ./scripts/demo.sh            # install if needed, seed, serve on http://127.0.0.1:8010
@@ -31,7 +31,7 @@ MEMORY_BACKEND=dev "$PY" scripts/seed_demo.py | tee /tmp/praxis-seed.txt
 
 SCENARIO="$(grep -oE 'sc-[a-z0-9]+' /tmp/praxis-seed.txt | head -1)"
 
-echo "== starting Praxis on http://127.0.0.1:$PORT"
+echo "== starting Delphic on http://127.0.0.1:$PORT"
 MEMORY_BACKEND=dev "$PY" -m uvicorn app.main:app --host 127.0.0.1 --port "$PORT" --app-dir backend &
 SERVER=$!
 trap 'kill $SERVER 2>/dev/null || true' EXIT
@@ -61,7 +61,7 @@ for text, session in notes:
 PYNOTES
 
 echo
-echo "Praxis is up:  http://127.0.0.1:$PORT/?scenario=$SCENARIO"
+echo "Delphic is up:  http://127.0.0.1:$PORT/?scenario=$SCENARIO"
 echo "Recorded run: the four analysis panels. Memory panel: type a fact and press Remember this."
 echo "Press Ctrl-C to stop."
 wait $SERVER
