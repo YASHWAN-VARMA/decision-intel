@@ -359,3 +359,18 @@ p, li, td, .meta, .summary, .status { overflow-wrap: anywhere; }
 .guidText { font-size: 14px; line-height: 1.6; color: var(--text); margin: 0 0 8px; white-space: pre-wrap; }
 /* a long reflection is clamped with its label and id still visible, and opens on demand */
 .clamp6 { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* the comparison as one line under the confidence, so the number and what it costs are read together */
+.ablLine {
+  font-size: 14px; color: var(--muted); margin: 10px 0 2px; line-height: 1.55;
+  border-left: 2px solid var(--line-2); padding-left: 10px;
+}
+.ablLine strong { color: var(--text); font-weight: 500; }
+
+/* once a version exists the scenario is a line, not an 800px form */
+.scenarioLine { margin: 4px 0 0; }
+.scenarioLine p { margin: 0 0 4px; font-size: 14px; line-height: 1.5; }
+.scenarioLine button { width: auto; margin-top: 6px; padding: 6px 12px; font-size: 14px; }
+
+/* a reflection shows two lines until asked to show more */
+.clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }

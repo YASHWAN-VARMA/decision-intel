@@ -36,14 +36,14 @@ const DEMO = {
 // cited case and not a recalled passage, so it gets its own labelled block with its own container.
 function Guidance({ text, id }: { text: string; id?: string }) {
   const [open, setOpen] = useState(false);
-  const long = text.length > 360;
+  const long = text.length > 200;
   return (
     <div className="guidance">
       <div className="guidHead">
         <span className="guidTag">Guidance</span>
         <span className="meta">distilled from recorded outcomes · not a cited case</span>
       </div>
-      <p className={`guidText${long && !open ? " clamp6" : ""}`}>{text.replace(/\*\*/g, "")}</p>
+      <p className={`guidText${long && !open ? " clamp2" : ""}`}>{text.replace(/\*\*/g, "")}</p>
       <div className="memFoot">
         <span className="meta">carried into this analysis · kept in the lessons bank</span>
         {id && <code className="memId">{id}</code>}
@@ -85,6 +85,7 @@ export default function App() {
   const [askError, setAskError] = useState<string | null>(null);
   const [askBusy, setAskBusy] = useState(false);
   const [showAllCases, setShowAllCases] = useState(false);
+  const [editingScenario, setEditingScenario] = useState(false);
   const [title, setTitle] = useState(DEMO.title);
   const [decision, setDecision] = useState(DEMO.decision);
   const [context, setContext] = useState(DEMO.context);
@@ -297,6 +298,16 @@ export default function App() {
     } catch (e) { setError(String(e)); } finally { setBusy(null); setRunStart(null); }
   }
 
+  // the comparison used to need a curl; the demo needs it on the page, one click, same endpoint
+  async function runAblation() {
+    if (!scenarioId) return;
+    setBusy("ablating"); setError(null); setRunStart(Date.now());
+    try {
+      const off = await api.ablate(scenarioId, newInfo, label);
+      setVersions((v) => [...v.filter((x) => (x as any).ablation !== "memory-off"), off]);
+    } catch (e) { setError(String(e)); } finally { setBusy(null); setRunStart(null); }
+  }
+
   function useExample() {
     setTitle("Four-day week at a mid-sized logistics firm");
     setDecision("Move 240 warehouse and dispatch staff to a four-day week at full pay, keeping the same weekly output targets.");
@@ -312,6 +323,342 @@ export default function App() {
   }
 
   const degraded = useMemo(() => latest?.stages.filter((s) => s.status !== "ok") ?? [], [latest]);
+
+  // The evidence panel leads once there is something to look at; the form leads before that.
+  const workspacePanel = (
+    <section className="panel">
+      <h2>{latest ? "2" : "1"} · Workspace</h2>
+      {latest && !editingScenario ? (
+        <div className="scenarioLine">
+          <p><strong>{title}</strong></p>
+          <p className="meta">{decision.length > 150 ? decision.slice(0, 150) + "…" : decision}</p>
+          <button className="ghost" onClick={() => setEditingScenario(true)}>Edit the scenario</button>
+        </div>
+      ) : (
+        <>
+          <label>Scenario<input value={title} onChange={(e) => setTitle(e.target.value)} /></label>
+          <label>Decision<textarea rows={3} value={decision} onChange={(e) => setDecision(e.target.value)} /></label>
+          <label>Context<textarea rows={4} value={context} onChange={(e) => setContext(e.target.value)} /></label>
+          <button onClick={run} disabled={!!busy || !canRun || replayMode}>{busy === "analysing" ? "Analysing…" : "Analyse"}</button>
+        </>
+      )}
+      {replayMode && (
+        <p className="hint replayNote">This is a recorded run, so Analyse is inert. Restart without replay to analyse a new scenario.</p>
+      )}
+
+      {!latest && (
+        <div className="empty">
+          <p><strong>What to type.</strong> Delphic compares this decision against documented precedents, so it needs three things:</p>
+          <ul>
+            <li><strong>Scenario</strong>: one line naming the situation.</li>
+            <li><strong>Decision</strong>: what is being decided, for whom, at what scale.</li>
+            <li><strong>Context</strong>: the circumstances that could change the outcome - economy, workforce, constraints, timing.</li>
+          </ul>
+          <p className="hint">Every claim in the result is labelled verified, user claim or inference.</p>
+          <button className="ghost" onClick={useExample}>Use an example scenario</button>
+        </div>
+      )}
+
+      <h3>Introduce new information</h3>
+      <p className="hint">The prediction is recomputed, and the change is explained against the previous version.</p>
+      <textarea rows={3} value={newInfo} onChange={(e) => setNewInfo(e.target.value)}
+        placeholder="A fact that changes the picture: a constraint, a number, a political reality" />
+      <select value={label} onChange={(e) => setLabel(e.target.value as EvidenceLabel)}>
+        {LABELS.map((l) => <option key={l.key} value={l.key}>{l.text}</option>)}
+      </select>
+      <button onClick={revise} disabled={!!busy || !scenarioId}>{busy === "revising" ? "Recomputing…" : "Recompute prediction"}</button>
+
+      {running && (
+        <div className="stages">
+          <h3>Run trace <span className="meta">· working {elapsed.toFixed(1)}s</span></h3>
+          <div className="progress"><span /></div>
+          <p className="hint">The pipeline returns its stage timings when the run finishes; the rows fill in with the real status and latency.</p>
+        </div>
+      )}
+      {latest && (
+        <div className="stages">
+          <h3>Run trace <span className="meta">· {latest.latency_ms} ms</span></h3>
+          {latest.stages.slice(0, revealed).map((s) => (
+            <div key={s.stage} className={`stage ${s.status}`}>
+              <span><span className="tick">{s.status === "ok" ? "✓" : s.status === "degraded" ? "!" : "×"}</span>{s.label}</span>
+              <span className="meta">
+                {s.provider && s.provider !== health?.llm.provider && (
+                  <span className="fallbackBadge" title="a fallback provider answered this stage">
+                    {s.provider}{s.model ? ` · ${s.model}` : ""}
+                  </span>
+                )}
+                {(s.retries ?? 0) > 0 && (
+                  <span className="retryBadge">{(s.retries ?? 0) === 1 ? "1 retry" : `${s.retries} retries`}</span>
+                )}
+                {s.status} · {s.latency_ms}ms
+              </span>
+            </div>
+          ))}
+          {degraded.length > 0 && <p className="hint warnText">Degraded: {degraded.map((d) => d.stage).join(", ")}</p>}
+        </div>
+      )}
+    </section>
+  );
+
+  const evidencePanel = (
+    <>
+    <section className="panel">
+      <h2>{latest ? "1" : "2"} · Evidence</h2>
+      {!latest && (
+        <div className="empty">
+          <p><strong>Nothing to compare yet.</strong> Describe the decision in panel 1 and press Analyse.</p>
+          <p className="hint">You will get the precedents that transfer and the ones that do not, the confidence and its nine components, the groups affected, and the adaptations that would make the idea work here.</p>
+        </div>
+      )}
+      {latest && (() => {
+        const status = latest.revision?.recommendation_status ?? "first_pass";
+        const note = latest.prediction.confidence_note ?? "";
+        const reading = note.includes("Model's own reading:") ? note.split("Model's own reading:")[1].trim() : note;
+        // an adaptation with no text at all is dropped, not rendered as an empty card
+        const adaptCards = latest.adaptations.flatMap((a) => {
+          const card = adaptationCard(a);
+          return card ? [{ a, card }] : [];
+        });
+        return (
+          <>
+            <div className="hero">
+              <div className="confBig">{(latest.prediction.confidence * 100).toFixed(0)}<span className="pct">%</span></div>
+              <div className="heroMeta">
+                <span className={`pill ${status}`}>{status.replace(/_/g, " ")}</span>
+                <span className="meta">confidence · v{latest.version}</span>
+                {latest.memory_notes && latest.memory_notes.length > 0 && (
+              <div className="banner warn memoryWarn">
+                <strong>Memory is degraded in this run.</strong> {latest.memory_notes.join(" · ")}
+              </div>
+            )}
+            {latest.recorded && (
+                  <span className="recordedBadge" title="This analysis is a recording of an earlier live run, replayed from a bundled file. Nothing here was produced just now.">
+                    recorded run
+                  </span>
+                )}
+              </div>
+            </div>
+            {memoryOn && memoryOff && (
+              <p className="ablLine">
+                With memory <strong>{(memoryOn.prediction.confidence * 100).toFixed(0)}%</strong>
+                {" · "}without <strong>{(memoryOff.prediction.confidence * 100).toFixed(0)}%</strong>
+                {" · "}{memoryOn.memory_refs.length} memories cited vs {memoryOff.memory_refs.length}
+                {" · "}the same scenario with the banks switched off
+              </p>
+            )}
+            {memoryOn && !memoryOff && (
+              <p className="ablLine">
+                <button className="ghost" onClick={runAblation} disabled={!!busy || !scenarioId}>
+                  {busy === "ablating" ? "Running the comparison…" : "Run the memory-off comparison"}
+                </button>
+                <span className="meta"> the same scenario and constraint, with every memory bank switched off</span>
+              </p>
+            )}
+            {latest.recorded && (
+              <p className="hint recordedNote">
+                Recorded run: this is a replay of a real analysis captured earlier, stored so the demo works with
+                no network. The panels, the memory ids and the outcome are that run's own output.
+              </p>
+            )}
+            <p className="summary">{latest.situation.summary}</p>
+            {reading && <p className="meta reading">Model's own reading: {reading}</p>}
+            {latest.guidance && <Guidance key={latest.analysis_id} text={latest.guidance} id={latest.guidance_id} />}
+
+            {adaptCards.length > 0 && (
+              <>
+                <h3>Suggested adaptations</h3>
+                <p className="hint">The precedent is not rejected. These are the changes that would let it work in this situation.</p>
+                {adaptCards.map(({ a, card }, i) => {
+                  const refs = caseRefs(a.change || "");
+                  const mems = Array.from(new Set((a.change || "").match(MEMORY_ID) ?? []));
+                  return (
+                    <div key={i} className="adapt">
+                      {card.lead && <p className="adaptChange">{card.lead}</p>}
+                      {card.why && <p><em>Why:</em> {card.why}</p>}
+                      {card.effect && <p><em>Expected effect:</em> {card.effect}</p>}
+                      {card.risk && <p className="meta">Risk: {card.risk}</p>}
+                      {(refs.length > 0 || mems.length > 0) && (
+                        <div className="meta refs">
+                          {refs.length > 0 && <span>from case: {refs.map((r) => r.title).join(", ")}</span>}
+                          {refs.length > 0 && mems.length > 0 && <span> · </span>}
+                          {mems.length > 0 && <span>memory {mems.map((m) => <code key={m}>{m.slice(0, 8)}</code>)}</span>}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </>
+            )}
+
+            <h3>Comparable cases</h3>
+            <p className="hint">Open a case to see why it was retrieved and what it scored on.</p>
+            {latest.cases.length > 1 && !showAllCases && (
+              <button className="ghost moreBtn" onClick={() => setShowAllCases(true)}>
+                Show {latest.cases.length - 1} more {latest.cases.length === 2 ? "case" : "cases"}
+              </button>
+            )}
+            {latest.cases.slice(0, showAllCases ? latest.cases.length : 1).map((c, idx) => {
+              const analysis = latest.case_analyses.find((a) => a.case_id === c.case_id);
+              const sources = caseIndex[c.case_id]?.sources ?? [];
+              const breakdown = Object.entries(c.score_breakdown ?? {});
+              return (
+                <details key={c.case_id} className="case" open={idx === 0}>
+                  <summary className="caseHead">
+                    <strong>{c.title}</strong>
+                    <span className="score">{c.score.toFixed(2)}</span>
+                  </summary>
+                  <div className="meta">{c.domain} · transfer {c.transferability} · evidence {c.evidence_quality}</div>
+                  {breakdown.length > 0 && (
+                    <div className="comps">
+                      {breakdown.map(([k, v]) => (
+                        <span key={k} className="comp">
+                          <span className="comp-label">{COMPONENT_LABELS[k] ?? k.replace(/_/g, " ")}</span>
+                          <span className="comp-value">
+                            {typeof v === "number" ? (
+                              <>
+                                <span className="barMini"><span style={{ width: `${Math.max(0, Math.min(1, v)) * 100}%` }} /></span>
+                                {v.toFixed(2)}
+                              </>
+                            ) : (
+                              <span className="channel-off">{String(v)}</span>
+                            )}
+                          </span>
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  {c.retrieval_reasons.length > 0 && (
+                    <p className="meta">Why this case: {c.retrieval_reasons.join("; ")}</p>
+                  )}
+                  {c.shared_mechanisms.length > 0 && (
+                    <p className="meta">Shared mechanisms: {c.shared_mechanisms.join(", ")}</p>
+                  )}
+                  {analysis && (
+                    <div className="caseBody">
+                      {analysis.transferable_lessons.length > 0 && <p><em>Transfers:</em> {analysis.transferable_lessons.join("; ")}</p>}
+                      {analysis.non_transferable.length > 0 && <p><em>Does not transfer:</em> {analysis.non_transferable.join("; ")}</p>}
+                    </div>
+                  )}
+                  {c.transferability_note && <p className="meta">{c.transferability_note}</p>}
+                  {sources.length > 0 && (
+                    <div className="meta sources">
+                      Source{sources.length > 1 ? "s" : ""}:{" "}
+                      {sources.map((s: any, i: number) => (
+                        <span key={i}>
+                          {i > 0 && "; "}
+                          {s.url ? <a href={s.url} target="_blank" rel="noreferrer">{s.title}</a> : s.title}
+                          {s.publisher ? `, ${s.publisher}` : ""}{s.year ? ` (${s.year})` : ""}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </details>
+              );
+            })}
+
+            {latest.prediction.impacts.length > 0 && <h3>Impacts</h3>}
+            {latest.prediction.impacts.map((i) => (
+              <div key={i.group} className="impact">
+                <strong>{i.group}</strong> <span className="meta">{i.level} · {i.likelihood}</span>
+                <p><em>Benefits:</em> {i.benefits.join("; ") || "—"}</p>
+                <p><em>Disadvantages:</em> {i.disadvantages.join("; ") || "—"}</p>
+              </div>
+            ))}
+
+            {latest.prediction.confidence_components && (
+              <>
+                <h3>How this confidence was computed</h3>
+                {typeof latest.prediction.confidence_baseline === "number" && (
+                  <p className="confWhy">
+                    <strong>{(latest.prediction.confidence * 100).toFixed(0)}%</strong> against a{" "}
+                    <strong>{(latest.prediction.confidence_baseline * 100).toFixed(0)}% baseline</strong> for the same
+                    decision with no comparable case: the difference is what memory and precedent add.
+                  </p>
+                )}
+                {(() => {
+                  const cur = latest.prediction.confidence_components || {};
+                  const prev = prior?.prediction.confidence_components || {};
+                  if (!prior) return null;
+                  const drops = Object.keys(cur)
+                    .filter((k) => typeof prev[k] === "number" && (prev[k] as number) - cur[k] > 0.001)
+                    .sort((a, b) => ((prev[b] as number) - cur[b]) - ((prev[a] as number) - cur[a]))
+                    .slice(0, 3);
+                  if (!drops.length) return null;
+                  const pts = Math.round((prior.prediction.confidence - latest.prediction.confidence) * 100);
+                  const unverified = Number(cur.new_unverified_information ?? 0) > Number(prev.new_unverified_information ?? 0);
+                  return (
+                    <p className="confWhy">
+                      <strong>{pts > 0 ? `Down ${pts} points` : `Up ${Math.abs(pts)} points`} from v{prior.version}:</strong>{" "}
+                      {drops.map((k) => `${k.replace(/_/g, " ")} ${(prev[k] as number).toFixed(2)} to ${cur[k].toFixed(2)}`).join(", ")}.{" "}
+                      {unverified
+                        ? "The new constraint is the reason: it arrives unverified, so it cannot count as support."
+                        : "The new information is the reason: it changed which cases support the call."}
+                    </p>
+                  );
+                })()}
+                <details className="compsFold">
+                  <summary>Show the nine components</summary>
+                  <div className="comps">
+                  {Object.entries(latest.prediction.confidence_components).map(([k, v]) => (
+                    <span key={k} className="comp">
+                      <span className="comp-label">{k.replace(/_/g, " ")}</span>
+                      <span className="comp-value">{Number(v).toFixed(2)}</span>
+                    </span>
+                  ))}
+                  </div>
+                </details>
+              </>
+            )}
+          </>
+        );
+      })()}
+    </section>
+
+    {memoryOn && memoryOff && (
+      <section className="panel ablPanel">
+        <h2>Memory on, memory off</h2>
+        <p>
+          <button className="ghost" onClick={runAblation} disabled={!!busy || !scenarioId}>
+            {busy === "ablating" ? "Running the comparison…" : "Re-run the comparison"}
+          </button>
+        </p>
+        <p className="ablSentence">
+          Same scenario, same constraint, same model. With memory the answer cites{" "}
+          {memoryOn.memory_refs.length} memories and holds at {(memoryOn.prediction.confidence * 100).toFixed(0)}%;
+          with every bank switched off it cites nothing and falls to{" "}
+          {(memoryOff.prediction.confidence * 100).toFixed(0)}%.
+        </p>
+        <div className="ablGrid">
+          <div className="ablCol">
+            <h3>Memory on</h3>
+            <div className="confHero">{(memoryOn.prediction.confidence * 100).toFixed(0)}<span className="pct">%</span></div>
+            {typeof memoryOn.prediction.confidence_baseline === "number" && (
+              <p className="baseLine">baseline {(memoryOn.prediction.confidence_baseline * 100).toFixed(0)}%</p>
+            )}
+            <p className="meta">{memoryOn.memory_refs.length} memories cited · {memoryOn.cases.length} cases matched · {(memoryOn.revision?.memory_attributions || []).length} credited with the change</p>
+            <p className="ablQuote">{firstSentence(memoryOn.prediction.behavioural_response)}</p>
+          </div>
+          <div className="ablCol">
+            <h3>Memory off</h3>
+            <div className="confHero">{(memoryOff.prediction.confidence * 100).toFixed(0)}<span className="pct">%</span></div>
+            {typeof memoryOff.prediction.confidence_baseline === "number" && (
+              <p className="baseLine">baseline {(memoryOff.prediction.confidence_baseline * 100).toFixed(0)}%</p>
+            )}
+            <p className="meta">{memoryOff.memory_refs.length} memories cited · {memoryOff.cases.length} cases matched · {(memoryOff.revision?.memory_attributions || []).length} credited with the change</p>
+            <p className="ablQuote">{firstSentence(memoryOff.prediction.behavioural_response)}</p>
+          </div>
+        </div>
+        <p className="ablConfig">
+          Memory on: the case, lesson and scenario banks were queried, {memoryOn.cases.length} cases retrieved,
+          confidence computed from the same nine components. Memory off: no bank was queried at all and no case
+          was retrieved; the run carries ablation "memory-off", is never counted as a version of the
+          prediction, and is not written to the scenario bank the memory-on side reads. Both runs used the
+          same model, the same prompt shape and the same constraint.
+        </p>
+      </section>
+    )}
+    </>
+  );
 
   return (
     <div className="shell">
@@ -345,303 +692,12 @@ export default function App() {
       </div>
 
       <div className="grid">
-        {memoryOn && memoryOff && (
-          <section className="panel ablPanel">
-            <h2>Memory on, memory off</h2>
-            <p className="ablSentence">
-              Same scenario, same constraint, same model. With memory the answer cites{" "}
-              {memoryOn.memory_refs.length} memories and holds at {(memoryOn.prediction.confidence * 100).toFixed(0)}%;
-              with every bank switched off it cites nothing and falls to{" "}
-              {(memoryOff.prediction.confidence * 100).toFixed(0)}%.
-            </p>
-            <div className="ablGrid">
-              <div className="ablCol">
-                <h3>Memory on</h3>
-                <div className="confHero">{(memoryOn.prediction.confidence * 100).toFixed(0)}<span className="pct">%</span></div>
-                {typeof memoryOn.prediction.confidence_baseline === "number" && (
-                  <p className="baseLine">baseline {(memoryOn.prediction.confidence_baseline * 100).toFixed(0)}%</p>
-                )}
-                <p className="meta">{memoryOn.memory_refs.length} memories cited · {memoryOn.cases.length} cases matched · {(memoryOn.revision?.memory_attributions || []).length} credited with the change</p>
-                <p className="ablQuote">{firstSentence(memoryOn.prediction.behavioural_response)}</p>
-              </div>
-              <div className="ablCol">
-                <h3>Memory off</h3>
-                <div className="confHero">{(memoryOff.prediction.confidence * 100).toFixed(0)}<span className="pct">%</span></div>
-                {typeof memoryOff.prediction.confidence_baseline === "number" && (
-                  <p className="baseLine">baseline {(memoryOff.prediction.confidence_baseline * 100).toFixed(0)}%</p>
-                )}
-                <p className="meta">{memoryOff.memory_refs.length} memories cited · {memoryOff.cases.length} cases matched · {(memoryOff.revision?.memory_attributions || []).length} credited with the change</p>
-                <p className="ablQuote">{firstSentence(memoryOff.prediction.behavioural_response)}</p>
-              </div>
-            </div>
-            <p className="ablConfig">
-              Memory on: the case, lesson and scenario banks were queried, {memoryOn.cases.length} cases retrieved,
-              confidence computed from the same nine components. Memory off: no bank was queried at all and no case
-              was retrieved; the run carries ablation "memory-off", is never counted as a version of the
-              prediction, and is not written to the scenario bank the memory-on side reads. Both runs used the
-              same model, the same prompt shape and the same constraint.
-            </p>
-          </section>
+
+        {latest ? (
+          <>{evidencePanel}{workspacePanel}</>
+        ) : (
+          <>{workspacePanel}{evidencePanel}</>
         )}
-
-        <section className="panel">
-          <h2>1 · Workspace</h2>
-          <label>Scenario<input value={title} onChange={(e) => setTitle(e.target.value)} /></label>
-          <label>Decision<textarea rows={3} value={decision} onChange={(e) => setDecision(e.target.value)} /></label>
-          <label>Context<textarea rows={4} value={context} onChange={(e) => setContext(e.target.value)} /></label>
-          <button onClick={run} disabled={!!busy || !canRun || replayMode}>{busy === "analysing" ? "Analysing…" : "Analyse"}</button>
-          {replayMode && (
-            <p className="hint replayNote">This is a recorded run, so Analyse is inert. Restart without replay to analyse a new scenario.</p>
-          )}
-
-          {!latest && (
-            <div className="empty">
-              <p><strong>What to type.</strong> Delphic compares this decision against documented precedents, so it needs three things:</p>
-              <ul>
-                <li><strong>Scenario</strong>: one line naming the situation.</li>
-                <li><strong>Decision</strong>: what is being decided, for whom, at what scale.</li>
-                <li><strong>Context</strong>: the circumstances that could change the outcome - economy, workforce, constraints, timing.</li>
-              </ul>
-              <p className="hint">Every claim in the result is labelled verified, user claim or inference.</p>
-              <button className="ghost" onClick={useExample}>Use an example scenario</button>
-            </div>
-          )}
-
-          <h3>Introduce new information</h3>
-          <p className="hint">The prediction is recomputed, and the change is explained against the previous version.</p>
-          <textarea rows={3} value={newInfo} onChange={(e) => setNewInfo(e.target.value)}
-            placeholder="A fact that changes the picture: a constraint, a number, a political reality" />
-          <select value={label} onChange={(e) => setLabel(e.target.value as EvidenceLabel)}>
-            {LABELS.map((l) => <option key={l.key} value={l.key}>{l.text}</option>)}
-          </select>
-          <button onClick={revise} disabled={!!busy || !scenarioId}>{busy === "revising" ? "Recomputing…" : "Recompute prediction"}</button>
-
-          {running && (
-            <div className="stages">
-              <h3>Run trace <span className="meta">· working {elapsed.toFixed(1)}s</span></h3>
-              <div className="progress"><span /></div>
-              <p className="hint">The pipeline returns its stage timings when the run finishes; the rows fill in with the real status and latency.</p>
-            </div>
-          )}
-          {latest && (
-            <div className="stages">
-              <h3>Run trace <span className="meta">· {latest.latency_ms} ms</span></h3>
-              {latest.stages.slice(0, revealed).map((s) => (
-                <div key={s.stage} className={`stage ${s.status}`}>
-                  <span><span className="tick">{s.status === "ok" ? "✓" : s.status === "degraded" ? "!" : "×"}</span>{s.label}</span>
-                  <span className="meta">
-                    {s.provider && s.provider !== health?.llm.provider && (
-                      <span className="fallbackBadge" title="a fallback provider answered this stage">
-                        {s.provider}{s.model ? ` · ${s.model}` : ""}
-                      </span>
-                    )}
-                    {(s.retries ?? 0) > 0 && (
-                      <span className="retryBadge">{(s.retries ?? 0) === 1 ? "1 retry" : `${s.retries} retries`}</span>
-                    )}
-                    {s.status} · {s.latency_ms}ms
-                  </span>
-                </div>
-              ))}
-              {degraded.length > 0 && <p className="hint warnText">Degraded: {degraded.map((d) => d.stage).join(", ")}</p>}
-            </div>
-          )}
-        </section>
-
-        <section className="panel">
-          <h2>2 · Evidence</h2>
-          {!latest && (
-            <div className="empty">
-              <p><strong>Nothing to compare yet.</strong> Describe the decision in panel 1 and press Analyse.</p>
-              <p className="hint">You will get the precedents that transfer and the ones that do not, the confidence and its nine components, the groups affected, and the adaptations that would make the idea work here.</p>
-            </div>
-          )}
-          {latest && (() => {
-            const status = latest.revision?.recommendation_status ?? "first_pass";
-            const note = latest.prediction.confidence_note ?? "";
-            const reading = note.includes("Model's own reading:") ? note.split("Model's own reading:")[1].trim() : note;
-            // an adaptation with no text at all is dropped, not rendered as an empty card
-            const adaptCards = latest.adaptations.flatMap((a) => {
-              const card = adaptationCard(a);
-              return card ? [{ a, card }] : [];
-            });
-            return (
-              <>
-                <div className="hero">
-                  <div className="confBig">{(latest.prediction.confidence * 100).toFixed(0)}<span className="pct">%</span></div>
-                  <div className="heroMeta">
-                    <span className={`pill ${status}`}>{status.replace(/_/g, " ")}</span>
-                    <span className="meta">confidence · v{latest.version}</span>
-                    {latest.memory_notes && latest.memory_notes.length > 0 && (
-                  <div className="banner warn memoryWarn">
-                    <strong>Memory is degraded in this run.</strong> {latest.memory_notes.join(" · ")}
-                  </div>
-                )}
-                {latest.recorded && (
-                      <span className="recordedBadge" title="This analysis is a recording of an earlier live run, replayed from a bundled file. Nothing here was produced just now.">
-                        recorded run
-                      </span>
-                    )}
-                  </div>
-                </div>
-                {latest.recorded && (
-                  <p className="hint recordedNote">
-                    Recorded run: this is a replay of a real analysis captured earlier, stored so the demo works with
-                    no network. The panels, the memory ids and the outcome are that run's own output.
-                  </p>
-                )}
-                <p className="summary">{latest.situation.summary}</p>
-                {reading && <p className="meta reading">Model's own reading: {reading}</p>}
-                {latest.guidance && <Guidance key={latest.analysis_id} text={latest.guidance} id={latest.guidance_id} />}
-
-                {adaptCards.length > 0 && (
-                  <>
-                    <h3>Suggested adaptations</h3>
-                    <p className="hint">The precedent is not rejected. These are the changes that would let it work in this situation.</p>
-                    {adaptCards.map(({ a, card }, i) => {
-                      const refs = caseRefs(a.change || "");
-                      const mems = Array.from(new Set((a.change || "").match(MEMORY_ID) ?? []));
-                      return (
-                        <div key={i} className="adapt">
-                          {card.lead && <p className="adaptChange">{card.lead}</p>}
-                          {card.why && <p><em>Why:</em> {card.why}</p>}
-                          {card.effect && <p><em>Expected effect:</em> {card.effect}</p>}
-                          {card.risk && <p className="meta">Risk: {card.risk}</p>}
-                          {(refs.length > 0 || mems.length > 0) && (
-                            <div className="meta refs">
-                              {refs.length > 0 && <span>from case: {refs.map((r) => r.title).join(", ")}</span>}
-                              {refs.length > 0 && mems.length > 0 && <span> · </span>}
-                              {mems.length > 0 && <span>memory {mems.map((m) => <code key={m}>{m.slice(0, 8)}</code>)}</span>}
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </>
-                )}
-
-                <h3>Comparable cases</h3>
-                <p className="hint">Open a case to see why it was retrieved and what it scored on.</p>
-                {latest.cases.length > 1 && !showAllCases && (
-                  <button className="ghost moreBtn" onClick={() => setShowAllCases(true)}>
-                    Show {latest.cases.length - 1} more {latest.cases.length === 2 ? "case" : "cases"}
-                  </button>
-                )}
-                {latest.cases.slice(0, showAllCases ? latest.cases.length : 1).map((c, idx) => {
-                  const analysis = latest.case_analyses.find((a) => a.case_id === c.case_id);
-                  const sources = caseIndex[c.case_id]?.sources ?? [];
-                  const breakdown = Object.entries(c.score_breakdown ?? {});
-                  return (
-                    <details key={c.case_id} className="case" open={idx === 0}>
-                      <summary className="caseHead">
-                        <strong>{c.title}</strong>
-                        <span className="score">{c.score.toFixed(2)}</span>
-                      </summary>
-                      <div className="meta">{c.domain} · transfer {c.transferability} · evidence {c.evidence_quality}</div>
-                      {breakdown.length > 0 && (
-                        <div className="comps">
-                          {breakdown.map(([k, v]) => (
-                            <span key={k} className="comp">
-                              <span className="comp-label">{COMPONENT_LABELS[k] ?? k.replace(/_/g, " ")}</span>
-                              <span className="comp-value">
-                                {typeof v === "number" ? (
-                                  <>
-                                    <span className="barMini"><span style={{ width: `${Math.max(0, Math.min(1, v)) * 100}%` }} /></span>
-                                    {v.toFixed(2)}
-                                  </>
-                                ) : (
-                                  <span className="channel-off">{String(v)}</span>
-                                )}
-                              </span>
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                      {c.retrieval_reasons.length > 0 && (
-                        <p className="meta">Why this case: {c.retrieval_reasons.join("; ")}</p>
-                      )}
-                      {c.shared_mechanisms.length > 0 && (
-                        <p className="meta">Shared mechanisms: {c.shared_mechanisms.join(", ")}</p>
-                      )}
-                      {analysis && (
-                        <div className="caseBody">
-                          {analysis.transferable_lessons.length > 0 && <p><em>Transfers:</em> {analysis.transferable_lessons.join("; ")}</p>}
-                          {analysis.non_transferable.length > 0 && <p><em>Does not transfer:</em> {analysis.non_transferable.join("; ")}</p>}
-                        </div>
-                      )}
-                      {c.transferability_note && <p className="meta">{c.transferability_note}</p>}
-                      {sources.length > 0 && (
-                        <div className="meta sources">
-                          Source{sources.length > 1 ? "s" : ""}:{" "}
-                          {sources.map((s: any, i: number) => (
-                            <span key={i}>
-                              {i > 0 && "; "}
-                              {s.url ? <a href={s.url} target="_blank" rel="noreferrer">{s.title}</a> : s.title}
-                              {s.publisher ? `, ${s.publisher}` : ""}{s.year ? ` (${s.year})` : ""}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </details>
-                  );
-                })}
-
-                {latest.prediction.impacts.length > 0 && <h3>Impacts</h3>}
-                {latest.prediction.impacts.map((i) => (
-                  <div key={i.group} className="impact">
-                    <strong>{i.group}</strong> <span className="meta">{i.level} · {i.likelihood}</span>
-                    <p><em>Benefits:</em> {i.benefits.join("; ") || "—"}</p>
-                    <p><em>Disadvantages:</em> {i.disadvantages.join("; ") || "—"}</p>
-                  </div>
-                ))}
-
-                {latest.prediction.confidence_components && (
-                  <>
-                    <h3>How this confidence was computed</h3>
-                    {typeof latest.prediction.confidence_baseline === "number" && (
-                      <p className="confWhy">
-                        <strong>{(latest.prediction.confidence * 100).toFixed(0)}%</strong> against a{" "}
-                        <strong>{(latest.prediction.confidence_baseline * 100).toFixed(0)}% baseline</strong> for the same
-                        decision with no comparable case: the difference is what memory and precedent add.
-                      </p>
-                    )}
-                    {(() => {
-                      const cur = latest.prediction.confidence_components || {};
-                      const prev = prior?.prediction.confidence_components || {};
-                      if (!prior) return null;
-                      const drops = Object.keys(cur)
-                        .filter((k) => typeof prev[k] === "number" && (prev[k] as number) - cur[k] > 0.001)
-                        .sort((a, b) => ((prev[b] as number) - cur[b]) - ((prev[a] as number) - cur[a]))
-                        .slice(0, 3);
-                      if (!drops.length) return null;
-                      const pts = Math.round((prior.prediction.confidence - latest.prediction.confidence) * 100);
-                      const unverified = Number(cur.new_unverified_information ?? 0) > Number(prev.new_unverified_information ?? 0);
-                      return (
-                        <p className="confWhy">
-                          <strong>{pts > 0 ? `Down ${pts} points` : `Up ${Math.abs(pts)} points`} from v{prior.version}:</strong>{" "}
-                          {drops.map((k) => `${k.replace(/_/g, " ")} ${(prev[k] as number).toFixed(2)} to ${cur[k].toFixed(2)}`).join(", ")}.{" "}
-                          {unverified
-                            ? "The new constraint is the reason: it arrives unverified, so it cannot count as support."
-                            : "The new information is the reason: it changed which cases support the call."}
-                        </p>
-                      );
-                    })()}
-                    <details className="compsFold">
-                      <summary>Show the nine components</summary>
-                      <div className="comps">
-                      {Object.entries(latest.prediction.confidence_components).map(([k, v]) => (
-                        <span key={k} className="comp">
-                          <span className="comp-label">{k.replace(/_/g, " ")}</span>
-                          <span className="comp-value">{Number(v).toFixed(2)}</span>
-                        </span>
-                      ))}
-                      </div>
-                    </details>
-                  </>
-                )}
-              </>
-            );
-          })()}
-        </section>
 
         <section className="panel">
           <h2>3 · Prediction evolution</h2>

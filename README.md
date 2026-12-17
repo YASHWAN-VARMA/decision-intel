@@ -27,16 +27,23 @@ comparison below is the same scenario and the same constraint run twice, with on
 | Banks queried | case, lesson and scenario banks | none at all |
 | Cases retrieved | 3 | 0 |
 | Memories cited | 8 | 0 |
-| Confidence | 69% | 32% |
+| Confidence | 69% | 15% |
 | Credited with the change | 2 memories | none |
 
 Re-measured on 17 December 2026 after a defect was fixed: the memory-off run used to be written into the same
 scenario bank that memory-on retrieval reads, so a prediction made without memory could be recalled by a later
 run with it. An ablation run is no longer written to the scenario bank at all (the analysis is still stored for
-display, and it carries `ablation: "memory-off"`). The table above is the pair after that fix: memory on 0.69
-against its 0.34 baseline, memory off 0.32 against its own 0.32, three cases and eight memories against none.
-The earlier 65% figure was measured before the fix and is not carried forward. The memory-off side scores exactly
-its own baseline, which is what a run with no comparable case should do. Same model, same prompt shape, same
+display, and it carries `ablation: "memory-off"`). The table above is the run in the screenshot, taken after
+that fix: memory on 0.69 against its 0.34 baseline, memory off 0.15, three cases and eight memories against none.
+The earlier 65% figure was measured before the fix and is not carried forward.
+
+That memory-off figure moves between runs. Repeating the same ablation on the same scenario since the fix has
+produced 0.32 and 0.36 as well as the 0.15 above, because the number is the model's own claim about a situation
+it has no precedent for, and that claim is not stable. One of those runs scored exactly its own 0.32 baseline,
+which is what a run with no comparable case should do; the others landed below it. What held in every run is the
+direction and the counts: memory on cites eight memories and three cases, memory off cites none of either, and
+memory on always scores above memory off. Quote the pair as a direction, not as two fixed figures, and take the
+numbers off the screen you are showing. Same model, same prompt shape, same
 constraint. The answer changes too: with memory it names the precedents and the case that disagrees on
 direction, without it produces generic actor-level reasoning with nothing to check it against. That is the whole
 argument for the memory layer, and it takes one query to reproduce: `POST /api/scenarios/{id}/ablate`.
