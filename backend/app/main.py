@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -20,10 +21,11 @@ from .dataset.loader import load_cases
 from .llm import LLMError, LLMUnavailable, probe_key
 from .memory.base import MemoryUnavailable
 from .memory import get_memory
-from .memory.answer_context import pick_refs
+from .memory.answer_context import excerpt_for_answer, pick_refs
 from .pipeline import Pipeline
+from .retrieval import STOPWORDS, retrieve
 from .schemas import (Analysis, EvidenceLabel, NewInformation, OutcomeReport, ReviseRequest, Scenario,
-                      ScenarioCreate)
+                      ScenarioCreate, Situation)
 from .store import Store
 
 app = FastAPI(title="Decision Intelligence", version="1.0.0")
@@ -271,6 +273,35 @@ class MemoryAsk(BaseModel):
     question: str
 
 
+# how much of each bank to pull before the local re-rank picks from it
+RECALL_TOKENS = 4000
+
+
+def locally_matched_cases(question: str, limit: int = 2) -> list[str]:
+    """The case ids the app's own retriever picks for this question.
+
+    The curated case base is the product's retrieval; Hindsight holds the same documents but answers a
+    recall with whatever shares its entities, which for a plainly worded question can be nothing relevant.
+    """
+    try:
+        matches = retrieve(load_cases(), decision_text=question,
+                           situation=Situation(summary=question), mechanisms=[], limit=limit)
+    except Exception:
+        return []
+    return [m.case_id for m in matches]
+
+
+def keyword_search_query(question: str) -> str:
+    """The question's own content words, for a second recall pass.
+
+    "Should we subsidise short-time work so firms keep skilled staff through a downturn?" is a sentence;
+    Hindsight answers sentences well but missed the Kurzarbeit case for it, while the bare word found it.
+    Asking both ways and merging the candidates is what makes the answer independent of phrasing.
+    """
+    words = [w for w in re.findall(r"[a-z0-9][a-z0-9-]+", (question or "").lower()) if w not in STOPWORDS]
+    return " ".join(words[:12])
+
+
 def answer_from_memory(question: str, refs: list, llm_text):
     """Return a refusal when nothing was recalled, so the model is never asked to fill a gap.
 
@@ -351,20 +382,56 @@ async def memory_ask(payload: MemoryAsk):
     by_bank: dict[str, list] = {}
     banks = (("notes", _notes_bank()), ("lessons", pipeline.bank_lessons),
              ("cases", pipeline.bank_cases), ("scenarios", pipeline.bank_scenarios))
+    keyword_query = keyword_search_query(question)
     for name, bank in banks:
         try:
             recall = getattr(memory, "arecall", None)
-            got = await (recall(bank_id=bank, query=question, max_tokens=1200) if recall
-                         else asyncio.to_thread(memory.recall, bank_id=bank, query=question, max_tokens=1200))
-            by_bank[name] = got
+
+            async def ask(query: str) -> list:
+                # wider than the slots need: Hindsight's own order inside a bank is compressed enough to
+                # put the right case tenth, so the local re-rank needs the whole candidate set to choose
+                if recall:
+                    return await recall(bank_id=bank, query=query, max_tokens=RECALL_TOKENS)
+                return await asyncio.to_thread(memory.recall, bank_id=bank, query=query,
+                                               max_tokens=RECALL_TOKENS)
+
+            got = list(await ask(question))
+            if name == "cases":
+                # Hindsight's recall over the case bank is not a semantic index: it returns the Kurzarbeit
+                # case only for the literal word "Kurzarbeit", and returns unrelated cases for "short-time
+                # work". The curated case index in this app is a real retriever over the same 71 documents,
+                # so the cases it picks are fetched from the bank by their own id and added to the candidates.
+                for case_id in locally_matched_cases(question):
+                    try:
+                        got.extend(await ask(case_id))
+                    except Exception:
+                        continue
+            # a question is not a search query: Hindsight answers the sentence well and can miss the
+            # document a keyword search finds, so the salient words are asked separately and the two
+            # candidate sets are merged before the local re-rank picks from them
+            if keyword_query and keyword_query != question.lower():
+                try:
+                    got.extend(await ask(keyword_query))
+                except Exception:
+                    pass
+            seen_ids = set()
+            unique = []
+            for ref in got:
+                key = str(getattr(ref, "memory_id", "") or "")
+                if key in seen_ids:
+                    continue
+                seen_ids.add(key)
+                unique.append(ref)
+            by_bank[name] = unique
         except Exception:
             continue
-    # each bank's own ranking, never one merged list: the banks are not on one score scale
-    refs = pick_refs(by_bank)
+    # each bank's own ranking against the question, never one merged list: the banks are not on one
+    # score scale, and Hindsight's order inside a bank is compressed enough to put the right case tenth
+    refs = pick_refs(by_bank, query=question)
     empty = answer_from_memory(question, refs, None)
     if empty is not None:
         return empty
-    brief = "\n".join(f"[{r.memory_id}] ({r.source}) {r.text[:600]}" for r in refs)
+    brief = "\n".join(f"[{r.memory_id}] ({r.source}) {excerpt_for_answer(r.text)}" for r in refs)
     try:
         answer, meta = await asyncio.wait_for(
             pipeline.llm.text(stage="memory-answer",
@@ -390,7 +457,7 @@ async def memory_search(q: str, limit: int = 8):
             by_bank[name] = await asyncio.to_thread(memory.recall, bank_id=bank, query=q, max_tokens=1500)
         except Exception:
             continue
-    refs = pick_refs(by_bank, slots=(('lessons', 3), ('cases', 3), ('scenarios', 3)), limit=limit)
+    refs = pick_refs(by_bank, slots=(('lessons', 3), ('cases', 3), ('scenarios', 3)), limit=limit, query=q)
     return {"backend": state, "results": [r.model_dump() for r in refs]}
 
 
