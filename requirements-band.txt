@@ -1,0 +1,6 @@
+# Only the Band agent needs these; the app itself never imports them.
+# Requires Python 3.11 or newer: band-sdk declares >=3.11, and on 3.10 pip reports "no matching
+# distribution" rather than a version error. uv run --with-requirements fetches a suitable Python.
+# Pinned to the version in Band's own quickstart. Verified here with Python 3.13: it installs, imports,
+# and Agent.from_config / LangGraphAdapter(graph_factory=...) match the signatures this script uses.
+band-sdk[langgraph]==9.3.0
