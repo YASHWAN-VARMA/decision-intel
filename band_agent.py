@@ -9,10 +9,10 @@ memory ids intact.
 
     # from the repository root, with agent_config.yaml there and a key from app.band.ai.
     # Python 3.11+ is required: band-sdk will not install on 3.10, so use uv, which fetches one.
-    uv run --with-requirements requirements-band.txt scripts/band_agent.py
+    uv run --with-requirements requirements-band.txt band_agent.py
 
     # without Band, to check the backend call and the parsing this script does
-    python scripts/band_agent.py --ask "what do we know about the four-day week?"
+    python band_agent.py --ask "what do we know about the four-day week?"
 
 Band's SDK is imported only inside the Band path, so the --ask path runs in the app's own
 environment with nothing extra installed.
@@ -125,7 +125,7 @@ def main() -> int:
         asyncio.run(run_band(args.agent_key))
     except ModuleNotFoundError as exc:
         print(f"band-sdk is not installed in this environment ({exc.name}). Run:\n"
-              f"  uv run --with-requirements requirements-band.txt scripts/band_agent.py", file=sys.stderr)
+              f"  uv run --with-requirements requirements-band.txt band_agent.py", file=sys.stderr)
         return 2
     except FileNotFoundError:
         print("agent_config.yaml is missing. Create it next to this script with:\n"

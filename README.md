@@ -274,23 +274,23 @@ first request instead of surfacing as an empty memory panel.
 
 ## Answering in Band
 
-The hackathon requires the agent to live in Band, so `scripts/band_agent.py` connects one there. It uses
+The hackathon requires the agent to live in Band, so `band_agent.py` connects one there. It uses
 Band's no-model LangGraph pattern: a single node replies through the `band_send_message` room tool, so no
 model provider key is needed inside the agent. That node strips the leading @mention, forwards the question to
 this app's memory-chat endpoint, and posts back the answer with the memory ids it cited, or a readable sentence
 when the backend is not running.
 
-Both commands run from the repository root, the directory holding `requirements-band.txt` and `scripts/`.
+Both commands run from the repository root, where `band_agent.py` and `requirements-band.txt` live.
 The Band path needs Python 3.11 or later, because `band-sdk` requires it; `uv` fetches one if your system
 Python is older, which is why the first command goes through `uv`.
 
 ```bash
 # register a remote agent at app.band.ai (Agents -> Connect remote agent), then put its ID and key in
 # agent_config.yaml in the repository root; that file is gitignored and the key never enters the repo
-uv run --with-requirements requirements-band.txt scripts/band_agent.py
+uv run --with-requirements requirements-band.txt band_agent.py
 
 # the same backend call without Band, to check the path this script uses
-python scripts/band_agent.py --ask "what do we know about the four-day week?"
+python band_agent.py --ask "what do we know about the four-day week?"
 ```
 
 The backend URL comes from `PRAXIS_BACKEND_URL` (default `http://127.0.0.1:8010`). Band's SDK is imported only
