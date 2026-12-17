@@ -334,14 +334,18 @@ export default function App() {
         <div className="scenarioLine">
           <p><strong>{title}</strong></p>
           <p className="meta">{decision.length > 150 ? decision.slice(0, 150) + "…" : decision}</p>
+          <button onClick={run} disabled={!!busy || replayMode} title="The same action as Analyse in the expanded form: it re-runs this scenario">
+            {busy === "analysing" ? "Analysing…" : "Analyse again"}
+          </button>
           <button className="ghost" onClick={() => setEditingScenario(true)}>Edit the scenario</button>
+          <p className="meta">Analyse again re-runs this scenario exactly as Analyse does, and adds a new version.</p>
         </div>
       ) : (
         <>
           <label>Scenario<input value={title} onChange={(e) => setTitle(e.target.value)} /></label>
           <label>Decision<textarea rows={3} value={decision} onChange={(e) => setDecision(e.target.value)} /></label>
           <label>Context<textarea rows={4} value={context} onChange={(e) => setContext(e.target.value)} /></label>
-          <button onClick={run} disabled={!!busy || !canRun || replayMode}>{busy === "analysing" ? "Analysing…" : "Analyse"}</button>
+          <button onClick={run} disabled={!!busy || !canRun || replayMode} title="The same action as Analyse again in the collapsed view">{busy === "analysing" ? "Analysing…" : "Analyse"}</button>
           {!canRun && !busy && !replayMode && (
             <p className="needHint">Needs a scenario name, the decision and the context: three characters each.</p>
           )}

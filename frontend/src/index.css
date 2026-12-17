@@ -377,3 +377,7 @@ p, li, td, .meta, .summary, .status { overflow-wrap: anywhere; }
 
 /* a disabled action says what it is waiting for, so nobody sits clicking an inert button */
 .needHint { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 8px 0 0; max-width: 46ch; }
+
+/* the collapsed scenario line keeps the primary action, so re-running never needs the form reopened */
+.scenarioLine button { margin-right: 8px; }
+.scenarioLine p.meta { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
