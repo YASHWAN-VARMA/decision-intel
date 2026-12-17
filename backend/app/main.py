@@ -221,6 +221,8 @@ async def report_outcome(scenario_id: str, payload: OutcomeReport):
             memory_ids = retained["memory_ids"]
             guidance = retained.get("guidance", "")
             guidance_id = retained.get("guidance_id", "")
+            if guidance and guidance_id:
+                store.record_guidance(guidance_id, scenario_id, guidance)
             store.attach_outcome_memory(outcome_id, memory_id)
         except MemoryUnavailable as exc:
             reason = str(exc)

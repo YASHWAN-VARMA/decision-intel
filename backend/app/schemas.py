@@ -464,6 +464,8 @@ class Analysis(Loose):
     prediction: Prediction
     memory_refs: list[MemoryRef] = Field(default_factory=list)
     memory_notes: list[str] = Field(default_factory=list)
+    # Hindsight's reflection over recorded outcomes: an instruction, not a retrieved passage
+    guidance: str = ""
     assumptions: list[str] = Field(default_factory=list)
     evidence_summary: dict[str, int] = Field(default_factory=dict)
     revision: Revision | None = None

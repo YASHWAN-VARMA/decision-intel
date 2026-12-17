@@ -7,6 +7,7 @@ and synthesis only, and every stage's output is schema-checked.
 from __future__ import annotations
 
 import logging
+import os
 
 import asyncio
 import time
@@ -38,6 +39,21 @@ STAGE_TIMEOUT_S = 200.0
 # One sentence per weight, and the reason each is the size it is. The score is normalised over the
 # components that apply to the run, so these are shares of the evidence that exists, not of a fixed set.
 logger = logging.getLogger(__name__)
+
+# reflection is useful but slow; a recorded outcome must return without waiting on it
+REFLECT_TIMEOUT_S = float(os.getenv("REFLECT_TIMEOUT_S", "45"))
+
+GUIDANCE_PREFIX = "Guidance drawn from recorded outcomes:"
+
+
+def _guidance_block(text: str) -> str:
+    """The reflection's guidance as its own instruction block, or nothing when there is none."""
+    if not text.strip():
+        return ""
+    return (f"GUIDANCE FROM EARLIER RECORDED OUTCOMES (an instruction distilled from outcomes already "
+            f"recorded, not a case and not evidence; follow it where it applies, do not cite it as a "
+            f"source):\n{text.strip()}\n\n")
+
 
 WEIGHTS = {
     "verified_claims": 0.20,          # a claim checked against a cited case is the strongest evidence there is
@@ -265,12 +281,30 @@ class Pipeline:
         memory_refs, memory_notes = await run("memory", "Retrieving prior memory", _mem,
                                               fallback=([], ["Memory recall failed for this run."]))
 
+        # Hindsight reflection writes its answer as a guidance document. That is an instruction drawn
+        # from recorded outcomes, not evidence, so it is kept out of the evidence list and handed to
+        # the model as its own labelled block instead of arriving as another recalled passage.
+        guidance_refs = [r for r in memory_refs if GUIDANCE_PREFIX in (r.text or "")]
+        if guidance_refs:
+            memory_refs = [r for r in memory_refs if r not in guidance_refs]
+        # The guidance document is short and does not always surface in a recall, so read the
+        # reflections recorded by this store as well; either source is the same reflection text.
+        stored = self.store.latest_guidance(2)
+        pieces = [((r.text or "").split(GUIDANCE_PREFIX, 1)[-1]).strip() for r in guidance_refs]
+        pieces += [row["text"].strip() for row in stored]
+        seen: list[str] = []
+        for piece in pieces:
+            if piece and piece not in seen:
+                seen.append(piece)
+        guidance_text = "\n".join(seen)[:2000]
+
         cases_text = "\n\n".join(_case_brief(case_by_id(m.case_id)) for m in matches if case_by_id(m.case_id))
         transfer = await run("transfer", "Analysing comparable cases and adapting the idea",
             lambda: self.llm.json(stage="transfer", system=SYSTEM, schema=TransferOut, max_tokens=1500, user=(
                 f"PROPOSED DECISION: {scenario.decision}\nCIRCUMSTANCES: {understand.situation.summary[:500]}\n{extra}\n\n"
                 f"RECALLED MEMORY (verified outcomes and earlier predictions for related decisions; treat a verified "
                 f"outcome as evidence and name its source when you rely on it):\n{_memory_brief(memory_refs)}\n\n"
+                f"{_guidance_block(guidance_text)}"
                 f"COMPARABLE CASES:\n{cases_text}\n\n"
                 "Return case_analyses (one per case, case_id exactly as given: why_succeeded, why_failed, "
                 "essential_conditions, incidental_conditions, transferable_lessons, non_transferable; at most 2 bullets each), "
@@ -352,6 +386,7 @@ class Pipeline:
             mechanisms=understand.mechanisms, cases=matches, case_analyses=transfer.case_analyses,
             context_differences=transfer.differences, adaptations=transfer.adaptations,
             prediction=prediction, memory_refs=memory_refs, memory_notes=memory_notes,
+            guidance=guidance_text,
             assumptions=understand.assumptions, evidence_summary=counts,
             provider=self.llm.provider, model=self.llm.model, is_stub=False,
             latency_ms=int((time.perf_counter() - started) * 1000), stages=stages,
@@ -538,14 +573,24 @@ class Pipeline:
             reflect = getattr(self.memory, "areflect", None)
             if reflect:
                 try:
-                    reflection = await reflect(
-                        bank_id=self.bank_lessons,
-                        query=(f"A decision is being made about: {subject or scenario_id}. "
-                               f"A verified outcome was just recorded: {lesson[:400]}. "
-                               f"What should the next decision about this kind of choice take from the "
-                               f"lessons in this bank?"),
+                    # Bounded on purpose: reflection is an agentic loop on a free-tier model and it
+                    # can take minutes. Recording an outcome must not wait for it.
+                    reflection = await asyncio.wait_for(
+                        reflect(
+                            bank_id=self.bank_lessons,
+                            query=(f"A decision is being made about: {subject or scenario_id}. "
+                                   f"A verified outcome was just recorded: {lesson[:400]}. "
+                                   f"What should the next decision about this kind of choice take from the "
+                                   f"lessons in this bank?"),
+                        ),
+                        timeout=REFLECT_TIMEOUT_S,
                     )
-                    guidance = str((reflection or {}).get("answer") or "").strip()[:2000]
+                    reflection = reflection or {}
+                    guidance = str(reflection.get("text") or reflection.get("answer") or "").strip()[:2000]
+                except asyncio.TimeoutError:
+                    guidance = ""
+                    logger.warning("Hindsight reflect did not finish within %ss; the lesson is recorded "
+                                   "and the guidance can be produced later", REFLECT_TIMEOUT_S)
                 except Exception as exc:  # reflection is additive; a failure must not lose the lesson
                     guidance = ""
                     logger.warning("Hindsight reflect failed after recording an outcome: %s", str(exc)[:200])

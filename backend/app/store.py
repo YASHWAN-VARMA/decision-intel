@@ -37,6 +37,12 @@ class Store:
                     created_at TEXT, payload TEXT);
                 CREATE TABLE IF NOT EXISTS ingested(
                     document_id TEXT PRIMARY KEY, bank TEXT, ingested_at REAL);
+                CREATE TABLE IF NOT EXISTS guidance(
+                    id TEXT PRIMARY KEY,
+                    scenario_id TEXT NOT NULL,
+                    text TEXT NOT NULL,
+                    created_at TEXT NOT NULL
+                );
                 CREATE TABLE IF NOT EXISTS outcomes(
                     id TEXT PRIMARY KEY, scenario_id TEXT, analysis_id TEXT, outcome TEXT,
                     verified INTEGER, source TEXT, created_at TEXT);
@@ -130,6 +136,21 @@ class Store:
                          "BEGIN SELECT RAISE(ABORT, 'recorded outcomes are append-only'); END")
             conn.execute("CREATE TRIGGER IF NOT EXISTS outcomes_no_delete BEFORE DELETE ON outcomes "
                          "BEGIN SELECT RAISE(ABORT, 'recorded outcomes are append-only'); END")
+
+    def record_guidance(self, guidance_id: str, scenario_id: str, text: str) -> None:
+        """Keep Hindsight's reflection where the next analysis can read it without a recall."""
+        with self._conn() as conn:
+            conn.execute(
+                "INSERT OR REPLACE INTO guidance(id, scenario_id, text, created_at) VALUES (?,?,?,?)",
+                (guidance_id, scenario_id, text, _now()))
+
+    def latest_guidance(self, limit: int = 2) -> list[dict]:
+        """The most recent reflections, newest first."""
+        with self._conn() as conn:
+            rows = conn.execute(
+                "SELECT id, scenario_id, text, created_at FROM guidance ORDER BY created_at DESC LIMIT ?",
+                (limit,)).fetchall()
+        return [dict(row) for row in rows]
 
     def record_outcome(self, scenario_id: str, analysis_id: str, outcome: str, verified: bool, source: str | None,
                        observed_at: str | None = None) -> str:

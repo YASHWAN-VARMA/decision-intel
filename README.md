@@ -156,6 +156,32 @@ anything analysed on it afterwards is a new live version, labelled as live. `--p
 recording contains and when it was made, without touching the database. Run it before you need it, so
 the scenario is already in the list when the wifi dies.
 
+## The three-step learning curve
+
+The point of the memory is that a recorded outcome changes the next decision, not just the next
+recall. The demo walks it in this order, and each step is visible on screen:
+
+1. **Initial analysis.** The scenario is analysed with the 71 curated cases and whatever the memory
+   banks hold. Measured: the confidence and its component breakdown (`confidence_components`,
+   `confidence_baseline`), the cases retrieved, and the memory ids cited. Nothing is claimed about
+   whether the answer is right; the number is the system's own stated confidence.
+2. **New evidence and the revision.** New information is added and the decision is revised. Measured:
+   the new confidence, the delta, which cases were promoted or de-ranked, and which memories the
+   model credits for the change (`revision.memory_attributions`).
+3. **Outcome recorded, and Hindsight reflects.** A verified outcome with a source is recorded; the
+   lesson is retained, then Hindsight reflects over the lessons bank and returns guidance for the next
+   decision of that kind. Measured: that the lesson was retained (its document id), and that the
+   reflection was stored as its own tagged memory (`reflection:<outcome_id>`).
+4. **The next decision is informed by that guidance.** The next analysis carries the reflection as a
+   labelled guidance block in the prompt and in `guidance` on the analysis, separate from recalled
+   evidence, so a reader can tell an instruction distilled from outcomes apart from a cited case.
+
+What is measured at each step is the system's own numbers and ids. What is **not** measured is the
+effect of the reflection on the next answer's quality: there is no counterfactual run without
+guidance, so no figure is quoted for it. The honest statement is that the guidance is produced,
+stored, and carried into the next run, and that its contribution to confidence is not separable from
+the rest of the run with what is built today.
+
 ## Putting the case base into memory
 
 ```bash
