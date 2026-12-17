@@ -26,10 +26,10 @@ status=0
 for case in empty half; do
   PY="$WORK/$case/.venv-demo/bin/python"
   if [ -x "$PY" ] && probe "$PY"; then
-    echo "FAIL: a $case .venv-demo was treated as ready, so the install would be skipped" >&2
+    echo "FAIL: the $case .venv-demo was treated as ready, so the install would be skipped" >&2
     status=1
   else
-    echo "ok: a $case .venv-demo is not ready, so demo.sh installs into it"
+    echo "ok: the $case .venv-demo is not ready, so demo.sh installs into it"
   fi
 done
 
