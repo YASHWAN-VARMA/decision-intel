@@ -326,8 +326,17 @@ This prints exactly what the loader sees if it still complains:
 python -c "import yaml;print(yaml.safe_load(open('agent_config.yaml')))"
 ```
 
+Run it with one short command from the repository root, which resolves `uv`, clears any stale
+virtualenv and starts the agent:
+
 ```bash
-uv run --with-requirements requirements-band.txt band_agent.py
+bash band.sh
+```
+
+The long form it wraps, if you want to see it:
+
+```bash
+uv run --with-requirements requirements-band.txt python band_agent.py
 
 # the same backend call without Band, to check the path this script uses
 python band_agent.py --ask "what do we know about the four-day week?"
