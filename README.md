@@ -653,18 +653,23 @@ case, from the situation as it looked before the decision, and a blind rater sco
 what the case record says happened. The rule, the scenarios, the corpus and the rater prompt are frozen in
 `eval/PREREGISTRATION.md` and are not changed after a result is seen.
 
-| run | pipeline | direction hits | loser coverage | entries hedged |
-|---|---|---|---|---|
-| 1 | as first scored | 5 of 8 | 5 of 8 | 21 of 24 |
-| 2 | after the group-fill and net-direction fixes | 5 of 8 | 6 of 7 | 19 of 24 |
-| 3 | after actors are enumerated by role | 5 of 8 | 7 of 7 | 15 of 24 (64%) |
-| 4 | same rule, widened to 24 cases | pending | pending | pending |
+| run | commit | pipeline | direction hits | loser coverage | entries hedged |
+|---|---|---|---|---|---|
+| 1 | c568686 | as first scored | 5 of 8 | 5 of 7 | 21 of 24 |
+| 2 | 37bf099 | after the group-fill and net-direction fixes | 5 of 8 | 6 of 7 | 19 of 24 |
+| 3 | b22469e | after actors are enumerated by role | 5 of 8 | 7 of 7 | 25 of 39 (64%) |
+| 4 | — | same rule, widened to 24 cases | pending | pending | pending |
 
-Runs 2 and 3 were scored with the same rule as run 1; their run outputs and ratings are committed with the next
-`eval/` patch, and only run 1's files are in the tree at this commit. Run 2's movement is not fully attributable: that commit
+All three runs were scored with the same rule, and every run's analyses, ratings and score table are committed
+under `eval/` (`score_table.json`, `-run2.json`, `-run3.json`), so each number above can be re-derived from the
+files rather than taken on trust. Run 2's movement is not fully attributable: that commit
 also changed retrieval, and Juicero retrieved nothing in run 1 and three cases in run 2, so part of the gain is
 the retrieval fix rather than the group fix. Run 3 changed only which actors are named and whether the impact
 stage may add one, which is the change it can be credited with.
+
+From run 3 the app also states its own `net_direction` per group, which matched the recorded direction in 7 of
+8 cases; the blind rater was written before that field existed and does not read it, so the headline stays on the
+rater rather than on the app's own claim about itself.
 
 What the numbers say plainly: direction accuracy has not moved at all in three runs. The two things that did
 move are the ones the fixes aimed at — the group that carries the outcome is now always covered, and the panel
