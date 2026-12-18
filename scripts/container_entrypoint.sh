@@ -51,7 +51,7 @@ fi
 
 # ---------------------------------------------------------------- live mode
 # Hindsight's embedded Postgres and its ONNX model cache live on the volume: a restart must not
-# re-ingest 70 cases or re-download a model.
+# re-ingest 68 cases or re-download a model.
 export HOME="$DATA_DIR/hindsight"
 export HINDSIGHT_API_DATABASE_URL="${HINDSIGHT_API_DATABASE_URL:-pg0}"
 export HINDSIGHT_API_EMBEDDINGS_PROVIDER="${HINDSIGHT_API_EMBEDDINGS_PROVIDER:-onnx}"
@@ -88,9 +88,9 @@ if [ "$up" != "1" ]; then
 fi
 say "memory service healthy"
 
-# The 70 curated cases are retained into the case bank on first boot and skipped after that, because
+# The 68 curated cases are retained into the case bank on first boot and skipped after that, because
 # the ingest log is on the volume. It runs beside the app rather than in front of it: the analysis
-# path also ingests what it needs, so blocking boot on 70 cases would only make the health check lie.
+# path also ingests what it needs, so blocking boot on 68 cases would only make the health check lie.
 say "retaining the curated cases in the background (resumable; a first boot does a slice)"
 "$APP_PY" "$APP_DIR/scripts/ingest_memory.py" --minutes "${INGEST_MINUTES:-6}" \
   >> "$DATA_DIR/hindsight/ingest.log" 2>&1 &

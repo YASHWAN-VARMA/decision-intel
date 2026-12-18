@@ -85,7 +85,7 @@ He has no Fly account, and I did not create one. He does this himself:
    `"reachable": true` and `"probe": "live"`.
 
 First boot takes a few minutes: Hindsight starts, its embedding model downloads once into the volume,
-and the 70 cases are retained in the background. The health check has a 300-second grace period for
+and the 68 cases are retained in the background. The health check has a 300-second grace period for
 exactly this. Later boots reuse the volume and skip both.
 
 For the key-free instance instead: `fly secrets unset GEMINI_API_KEY` and

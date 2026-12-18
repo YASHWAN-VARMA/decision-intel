@@ -224,7 +224,7 @@ APP_PID=$!
 printf '%s\n' "$APP_PID" > "$RUN/backend.pid"
 
 # The cases are retained beside the app, not in front of it: the analysis path ingests what it needs,
-# so a first boot is usable while the 70 cases fill in.
+# so a first boot is usable while the 68 cases fill in.
 ( cd "$ROOT" && EMBEDDING_MODEL_DIR="${EMBEDDING_MODEL_DIR:-/nonexistent}" \
     exec "$APP_PY" "$ROOT/scripts/ingest_memory.py" --minutes "$INGEST_MINUTES" ) >>"$RUN/ingest.log" 2>&1 &
 

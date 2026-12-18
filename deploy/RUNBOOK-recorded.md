@@ -55,10 +55,10 @@ curl -s https://delphic.fly.dev/api/health | jq -c '{commit, mem: .memory.backen
 ```
 You should see:
 ```
-{"commit":"<sha>","mem":"dev","cases":70,"llm":false}
+{"commit":"<sha>","mem":"dev","cases":68,"llm":false}
 {"id":"sc-...","title":"A statutory four-day week in a manufacturing-heavy economy"}
 ```
-`mem: "dev"` and `llm.configured: false` are the recorded-mode signature; `cases: 70` is the case base.
+`mem: "dev"` and `llm.configured: false` are the recorded-mode signature; `cases: 68` is the case base.
 Then open `https://delphic.fly.dev/?scenario=<that id>`: the evidence panel shows the "recorded run"
 badge, two versions, and the recorded outcome.
 

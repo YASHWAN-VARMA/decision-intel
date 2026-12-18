@@ -4,11 +4,12 @@ Current state of the repository, not a diary. Anything here was checked against 
 
 ## Working, and measured
 
-- Case base: 70 cases, 51 domains, 112 source entries from 95 publishers (76 with links), evidence grades
-  43 high / 26 medium / 1 low, 13 Indian cases. One duplicate MGNREGA record was merged into `in-mgnrega-2005`.
+- Case base: 68 cases, 51 domains, 111 source entries from 95 publishers (76 with links), evidence grades
+  41 high / 26 medium / 1 low, 13 Indian cases. Three duplicate records were merged on 18 December 2026:
+  MGNREGA, the London congestion charge and the Stockholm charge.
 - Retrieval: mechanisms + wording + embeddings, with a domain gate. Bench 41 queries, quantized model:
-  hit@1 0.927, hit@3 1.000, recall@3 0.988, nonsense empty 3/3. No embedding model: hit@1 0.902, hit@3 0.951,
-  nonsense 3/3. Re-measured 2026-12-18 after the MGNREGA merge.
+  hit@1 0.951, hit@3 1.000, recall@3 0.988, nonsense empty 3/3. No embedding model: hit@1 0.927, hit@3 0.951,
+  nonsense 3/3. Re-measured 2026-12-18 after the three merges.
 - Pipeline: understand, transfer, impact, plus a revision call on recompute. Confidence from nine weighted
   components computed in Python (`WEIGHTS` in `backend/app/pipeline.py`).
 - Memory: Hindsight 1.3.2 on embedded Postgres. Banks: `decision-intel-{cases,lessons,scenarios,notes}`.

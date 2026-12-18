@@ -5,19 +5,19 @@ command that produces it is named.
 
 ## Done and in the repo
 
-- **Curated case base** of 70 documented decisions with sources, documented outcomes, success and failure
-  factors and transfer limits (`backend/app/dataset/cases.jsonl`): 51 domains, 112 source entries from 95
-  distinct publishers, 76 with a link. Evidence grades: 43 high, 26 medium, 1 low. 13 of the 70 are Indian.
+- **Curated case base** of 68 documented decisions with sources, documented outcomes, success and failure
+  factors and transfer limits (`backend/app/dataset/cases.jsonl`): 51 domains, 111 source entries from 95
+  distinct publishers, 76 with a link. Evidence grades: 41 high, 26 medium, 1 low. 13 of the 68 are Indian.
 - **Hybrid retrieval** over mechanisms, wording and embeddings, with a domain gate that requires a shared
   domain rather than a shared circumstance dimension. Bundled 41-query bench, measured 2026-12-17 with the
-  quantized embedding model: hit@1 0.927, hit@3 1.000, recall@3 0.988, nonsense queries return nothing (3/3).
-  Without an embedding model: hit@1 0.902, hit@3 0.951, nonsense 3/3. Measured 2026-12-18, after the duplicate
-  MGNREGA record was merged. Reproduce with
+  quantized embedding model: hit@1 0.951, hit@3 1.000, recall@3 0.988, nonsense queries return nothing (3/3).
+  Without an embedding model: hit@1 0.927, hit@3 0.951, nonsense 3/3. Measured 2026-12-18, after the three
+  duplicate records were merged. Reproduce with
   `.venv/bin/python -m unittest tests.test_regressions` from `backend/`, or the bench script in the README.
 - **Three paced model calls** (understand, transfer, impact) plus a revision call, with confidence computed
   in Python from nine weighted components (`WEIGHTS` in `backend/app/pipeline.py`) and every claim labelled
   verified, inference, user claim or hypothetical.
-- **Hindsight persistent memory**: the 70 case documents retained into its case bank, plus lessons from
+- **Hindsight persistent memory**: the 68 case documents retained into its case bank, plus lessons from
   recorded outcomes, prior analyses and typed notes. Every analysis recalls from those banks and shows the
   memory ids and sources in the evolution view.
 - **The learning loop, wired and measured**: recording a verified outcome retains the lesson, then Hindsight

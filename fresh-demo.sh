@@ -8,7 +8,7 @@
 # What it does:
 #   1. makes sure the app is up (runs ./start.sh if it is not)
 #   2. refuses to touch anything if an analysis is running or just finished
-#   3. empties the lesson, scenario and note banks in Hindsight, leaving the 70 curated cases
+#   3. empties the lesson, scenario and note banks in Hindsight, leaving the 68 curated cases
 #   4. empties the app's own store of old scenarios, so the page is not full of earlier experiments
 #   5. creates the cordon-charge scenario and runs the first analysis live, so version 1 is a cold run
 #   6. prints the confidence it actually got, and opens the scenario
@@ -64,7 +64,7 @@ fi
 
 # ---------------------------------------------------------------- 3. memory banks
 say ""
-say "clearing the lesson, scenario and note banks (the 70 cases stay)"
+say "clearing the lesson, scenario and note banks (the 68 cases stay)"
 for bank in lessons scenarios notes; do
   out="$(curl -fs -m 60 -X DELETE "$HS_URL/v1/default/banks/$BANK-$bank/memories" 2>&1)" \
     || die "could not clear the $bank bank: $out"
@@ -75,7 +75,7 @@ cases_left="$(curl -fs -m 30 "$HS_URL/v1/default/banks/$BANK-cases/memories/list
 say "   cases kept: $cases_left"
 case "$cases_left" in
   ''|*[!0-9]*) die "could not read the cases bank, so retrieval cannot be trusted. Check the memory service, then run ./start.sh again" ;;
-  0) die "the cases bank holds nothing, so a cold run would have no precedents. Re-ingest the 70 cases first: .venv/bin/python scripts/ingest_memory.py --minutes 5" ;;
+  0) die "the cases bank holds nothing, so a cold run would have no precedents. Re-ingest the 68 cases first: .venv/bin/python scripts/ingest_memory.py --minutes 5" ;;
 esac
 
 # ---------------------------------------------------------------- 4. old scenarios in the app's store
@@ -133,7 +133,7 @@ PY
 parse_status=$?
 rm -f "$RESP"
 if [ "$parse_status" != "0" ]; then
-  die "the cold run came back with no curated cases, so the case bank is not answering. Check that the memory service is up and the 70 cases are retained (.venv/bin/python scripts/ingest_memory.py --status), then run this again"
+  die "the cold run came back with no curated cases, so the case bank is not answering. Check that the memory service is up and the 68 cases are retained (.venv/bin/python scripts/ingest_memory.py --status), then run this again"
 fi
 
 # The crossover scenario is created here but never analysed: the lesson it demonstrates only exists
