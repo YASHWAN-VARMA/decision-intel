@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The real thing, in one command: Hindsight persistent memory on embedded Postgres, the 71 curated
+# The real thing, in one command: Hindsight persistent memory on embedded Postgres, the 70 curated
 # cases retained into its case bank, and the app running against it. Safe to re-run: every step
 # checks before it acts, so an interrupted run picks up where it stopped.
 #
@@ -347,7 +347,7 @@ memory_rc=$?
 
 echo
 echo "Delphic is up:  $APP_URL"
-echo "Persistent memory: $HINDSIGHT_URL   (Hindsight, embedded Postgres, the 71 curated cases)"
+echo "Persistent memory: $HINDSIGHT_URL   (Hindsight, embedded Postgres, the 70 curated cases)"
 echo "Press Ctrl-C to stop."
 if [ -n "$HS_PID" ]; then
   echo "This script started the memory service (pid $HS_PID); Ctrl-C stops it too. Data stays in its"

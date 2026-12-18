@@ -412,7 +412,7 @@ async def memory_ask(payload: MemoryAsk):
             if name == "cases":
                 # Hindsight's recall over the case bank is not a semantic index: it returns the Kurzarbeit
                 # case only for the literal word "Kurzarbeit", and returns unrelated cases for "short-time
-                # work". The curated case index in this app is a real retriever over the same 71 documents,
+                # work". The curated case index in this app is a real retriever over the same 70 documents,
                 # so the cases it picks are fetched from the bank by their own id and added to the candidates.
                 for case_id in locally_matched_cases(question):
                     try:

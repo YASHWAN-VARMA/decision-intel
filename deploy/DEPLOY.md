@@ -68,6 +68,9 @@ trust it with embedded Postgres plus the ONNX embedding model; 1 GB is the hones
 
 ### What Yash has to click
 
+For a key-free deploy, `deploy/RUNBOOK-recorded.md` is the same steps written as six commands to run
+and the output each should print. The steps below are the full live deploy.
+
 He has no Fly account, and I did not create one. He does this himself:
 
 1. `curl -L https://fly.io/install.sh | sh` then `fly auth signup` (or `fly auth login`). Signing up asks
@@ -82,7 +85,7 @@ He has no Fly account, and I did not create one. He does this himself:
    `"reachable": true` and `"probe": "live"`.
 
 First boot takes a few minutes: Hindsight starts, its embedding model downloads once into the volume,
-and the 71 cases are retained in the background. The health check has a 300-second grace period for
+and the 70 cases are retained in the background. The health check has a 300-second grace period for
 exactly this. Later boots reuse the volume and skip both.
 
 For the key-free instance instead: `fly secrets unset GEMINI_API_KEY` and

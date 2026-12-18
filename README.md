@@ -48,6 +48,9 @@ curl -s localhost:8010/api/health | jq -c '{commit, mem: .memory.backend, reacha
 {"commit":"6bcaea3","mem":"hindsight","reachable":true,"probe":"live","cases":71}
 ```
 
+Both captures are from commit `6bcaea3`, when the base held 71 cases. The duplicate MGNREGA record has since
+been merged, so a fresh run at the current commit prints `cases 70`.
+
 ```bash
 curl -s localhost:8010/api/scenarios/sc-0a4e921656/analyses | jq -c '.[] | {version, confidence: .prediction.confidence, baseline: .prediction.confidence_baseline, lessons: .prediction.confidence_components.verified_lessons, memories: (.memory_refs|length), ablation}'
 ```
@@ -98,7 +101,7 @@ comparison below is the same scenario and the same constraint run twice, with on
 | Confidence | 65% | 36% |
 | The baseline it is scored against | 35% | 36% |
 
-Measured on 17 December 2026 against a cold bank: the 71 curated cases retained, and the lesson, scenario and
+Measured on 17 December 2026 against a cold bank: the curated cases retained, and the lesson, scenario and
 notes banks emptied, so the first prediction had no lessons of its own to draw on. The first analysis came back at
 0.51 against a 0.34 baseline, with four memories cited and no guidance. Recording the verified outcome (traffic
 into the zone down 21 percent, bus journey times down 12 percent, retail sales unchanged, from the Transport for
@@ -145,7 +148,7 @@ live run of this pipeline, and every screen carrying it says so.
 
 The same one command, but on Hindsight itself instead of the development adapter: it checks for `uv`,
 installs the memory service into `.hindsight-venv` with Python 3.13, writes `.hindsight.env`, starts it on
-embedded Postgres, retains the 71 curated cases into its case bank, starts the app against it, and prints
+embedded Postgres, retains the 70 curated cases into its case bank, starts the app against it, and prints
 one line read from `/api/health` saying whether memory is really Hindsight. Safe to re-run: every step
 checks before it acts, so an interrupted run continues instead of starting over.
 
@@ -212,10 +215,10 @@ A live run with your own key is the next section.
 
 ## What is actually implemented
 
-- **Curated case base** — 71 documented decisions with sources, documented outcomes, success and failure
+- **Curated case base** — 70 documented decisions with sources, documented outcomes, success and failure
   factors, transferable mechanisms, limits on transfer, and an evidence-quality grade
   (`backend/app/dataset/cases.jsonl`). Add a case by appending one JSON line. The base is weighted toward
-  government and political decisions because that is the demo's subject: 14 of 71 cases are Indian,
+  government and political decisions because that is the demo's subject: 13 of 70 cases are Indian,
   the rest are mostly European, Latin American, African and Australian policy episodes, plus a handful of
   firm-level cases that show the same mechanisms outside government. Every case carries a source with a
   publisher and a year; where no stable public URL was verified the link is left null rather than guessed.
@@ -298,7 +301,7 @@ the scenario is already in the list when the wifi dies.
 The point of the memory is that a recorded outcome changes the next decision, not just the next
 recall. The demo walks it in this order, and each step is visible on screen:
 
-1. **Initial analysis.** The scenario is analysed with the 71 curated cases and whatever the memory
+1. **Initial analysis.** The scenario is analysed with the 70 curated cases and whatever the memory
    banks hold. Measured: the confidence and its component breakdown (`confidence_components`,
    `confidence_baseline`), the cases retrieved, and the memory ids cited. Nothing is claimed about
    whether the answer is right; the number is the system's own stated confidence.
@@ -339,7 +342,7 @@ start from, so the pair is best read as a direction with a measured range rather
 
 ## The demo, in four beats
 
-1. **Cold analysis.** The cordon-charge scenario is analysed against the 71-case bank with no outcomes
+1. **Cold analysis.** The cordon-charge scenario is analysed against the case bank with no outcomes
    recorded. The confidence is computed in Python from the nine components, each of which is shown.
 2. **New information, then Recompute.** The revision panel names what changed, which cases moved, and
    which memory the model credits for the change, by id and with the outcome it was learned from.
@@ -452,8 +455,8 @@ curl -L -o .models/e5-small/model.onnx \
   https://huggingface.co/Xenova/multilingual-e5-small/resolve/main/onnx/model_quantized.onnx
 curl -L -o .models/e5-small/tokenizer.json \
   https://huggingface.co/Xenova/multilingual-e5-small/resolve/main/tokenizer.json
-# 118 MB quantized. Measured 2026-12-17 on the bundled bench with the quantized file: hit@1 0.902,
-# hit@3 1.000, nonsense empty 3/3. The fp32 file is 470 MB (same URL without model_quantized); a
+# 118 MB quantized. Measured 2026-12-18 on the bundled bench with the quantized file: hit@1 0.927,
+# hit@3 1.000, recall@3 0.988, nonsense empty 3/3. The fp32 file is 470 MB (same URL without model_quantized); a
 # directory holding only model.onnx and no tokenizer.json does not load at all, which is what the
 # .models/e5-small-fp32 directory in this checkout is, so the fp32 comparison cannot be reproduced here.
 # Set EMBEDDING_MODEL_DIR to load the files from somewhere else. Without them retrieval runs on the
@@ -520,7 +523,7 @@ first request instead of surfacing as an empty memory panel.
 A question put to the memory goes through four steps. Each one is there because of a failure that was
 measured on a running stack, not because it sounded sensible.
 
-1. **The case base's own retriever chooses which cases an answer may use.** Hindsight holds the same 71
+1. **The case base's own retriever chooses which cases an answer may use.** Hindsight holds the same 70
    case documents, but its recall is not a semantic index: asked what happened when cities introduced
    congestion charges, it returned China's household responsibility system and Sweden's six-hour working
    day, and put the London congestion charge tenth. The curated retriever picks the cases; their documents
@@ -648,7 +651,9 @@ a measurement rather than as a result.
 ## Held-out evaluation
 
 The eight cases were drawn once from the curated set by a rule written before any run, and every run uses a
-corpus of 63 cases — the full 71 minus those eight — so no run can retrieve its own answer. One analysis per
+corpus of 63 cases — the full set at freeze time, 71, minus those eight — so no run can retrieve its own answer.
+The live case base has since merged a duplicate record (70 cases); the frozen corpus is untouched, so every run
+stays comparable to the ones before it. One analysis per
 case, from the situation as it looked before the decision, and a blind rater scores the prediction against
 what the case record says happened. The rule, the scenarios, the corpus and the rater prompt are frozen in
 `eval/PREREGISTRATION.md` and are not changed after a result is seen.
@@ -687,16 +692,18 @@ run outputs. Nothing in it is tuned against the results.
 - `reflect` runs on every verified outcome, bounded at 45 seconds (`REFLECT_TIMEOUT_S`). If it fails or
   times out, the lesson is still kept and the run reports that the guidance can be produced later.
 - The evaluation suite covers the seven test types but is a development harness, not a published benchmark.
-- Retrieval numbers on the bundled 41-query bench, measured 2026-12-17 on this checkout with the quantized
-  model the setup instructions download: hit@1 0.902, hit@3 1.000, nonsense queries empty 3/3. With no
-  embedding model at all: hit@1 0.878, hit@3 0.951, nonsense empty 3/3. The fp32 numbers this file quoted
+- Retrieval numbers on the bundled 41-query bench, measured 2026-12-18 on this checkout with the quantized
+  model the setup instructions download: hit@1 0.927, hit@3 1.000, recall@3 0.988, nonsense queries empty 3/3.
+  With no embedding model at all: hit@1 0.902, hit@3 0.951, recall@3 0.927, nonsense empty 3/3. The figures
+  this file quoted before the duplicate MGNREGA record was merged (0.902 with the model, 0.878 without) were
+  measured on the 71-case base. The fp32 numbers this file quoted
   before (hit@1 0.951) cannot be reproduced here: `.models/e5-small-fp32` holds `model.onnx` and no
   tokenizer, so the embedder refuses to load it and retrieval silently runs without that channel.
 - The domain gate (`retrieval._query_domains`, added 2026-12-17) was measured against itself in the same
-  process. With the quantized model: hit@1 0.902 and hit@3 1.000 both with the gate on and with it off,
-  so no measured loss. Without any embedding model: hit@1 0.878 with the gate and 0.829 without it, hit@3
+  process. With the quantized model: hit@1 0.927 and hit@3 1.000 both with the gate on and with it off,
+  so no measured loss. Without any embedding model: hit@1 0.902 with the gate and 0.854 without it, hit@3
   0.951 both ways, so the gate helps there and costs nothing measurable. What it does change is
-  composition: across the 41 queries it fills 204 case slots instead of 214, 20 queries get a different top
+  composition: across the 41 queries it fills 203 case slots instead of 213, 21 queries get a different top
   six, and the off-domain cases that used to ride in on wording (a sugar tax and a flat tax on a cordon
   charge) no longer appear. The replacements are not always better cases, only more in-domain ones.
 - Memory needs headroom: Hindsight loads an ONNX embedding model (about 1.2 GB resident) and the
@@ -716,7 +723,7 @@ run outputs. Nothing in it is tuned against the results.
   breakdown and the shared mechanisms are shown so the weak link is visible, but there is no manual veto yet.
   The case this used to happen with, Wells Fargo on a cordon charge via `measurement-gaming`, no longer enters:
   the cordon query's top six are now all road-pricing cases.
-- The case base holds 71 documented decisions drawing on 112 source entries from 95 distinct publishers, 76 of them with a link
-  that was checked to resolve on 2026-12-16. The other two are books cited by title.
+- The case base holds 70 documented decisions drawing on 112 source entries from 95 distinct publishers, 76 of them with a link
+  that was checked to resolve on 2026-12-16; the rest are cited by title and publisher.
 - The evaluation harness asserts on observable behaviour, and several of its assertions are weak by design
   (a confidence change counts as "the prediction moved"). It is a smoke test, not a benchmark.
