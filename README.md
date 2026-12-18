@@ -57,13 +57,14 @@ curl -s localhost:8010/api/scenarios/sc-11cafa0f81/analyses | jq -c '.[] | {vers
 
 ```
 {"version":1,"confidence":0.53,"baseline":0.37,"lessons":0,"memories":4,"ablation":""}
-{"version":2,"confidence":0.64,"baseline":0.33,"lessons":0.75,"memories":7,"ablation":""}
-{"version":3,"confidence":0.28,"baseline":0.28,"lessons":0,"memories":0,"ablation":"memory-off"}
+{"version":2,"confidence":0.66,"baseline":0.36,"lessons":0.75,"memories":7,"ablation":""}
+{"version":3,"confidence":0.27,"baseline":0.27,"lessons":0,"memories":0,"ablation":"memory-off"}
 ```
 
-Measured on 18 December 2026 on scenario `sc-11cafa0f81`, commit `168848a`. Version 1 is the scenario on a
+Measured on 18 December 2026 on scenario `sc-11cafa0f81`, commit `c6f9075`. Version 1 is the scenario on a
 cold bank, before any outcome was recorded; version 2 is the same scenario after the verified outcome:
-`lessons` goes 0 to 0.75 on the same decision, and the guidance card goes from empty to 872 characters.
+`lessons` goes 0 to 0.75 on the same decision, and the guidance card goes from empty to 913 characters, opening
+with the decision, the place and the report it came from.
 The third row is the memory-off comparison, and `ablation: "memory-off"` is the field that keeps it out of
 the scenario bank so it can never be recalled by a later run.
 
@@ -99,21 +100,21 @@ comparison below is the same scenario and the same constraint run twice, with on
 | Banks queried | case, lesson and scenario banks | none at all, and no stored reflection |
 | Cases retrieved | 3 | 0 |
 | Memories cited | 7 | 0 |
-| Confidence | 64% | 28% |
-| The baseline it is scored against | 33% | 28% |
+| Confidence | 66% | 27% |
+| The baseline it is scored against | 36% | 27% |
 
-Measured on 18 December 2026 on scenario `sc-11cafa0f81`, commit `168848a`; the paragraph below gives all
+Measured on 18 December 2026 on scenario `sc-11cafa0f81`, commit `c6f9075`; the paragraph below gives all
 three runs in full.
 
 Measured on 18 December 2026 against a cold bank: the curated cases retained, and the lesson, scenario and
 notes banks emptied, so the first prediction had no lessons of its own to draw on. The first analysis came back at
 0.53 against a 0.37 baseline, with four memories cited and no guidance. Recording the verified outcome (traffic
 into the zone down 21 percent, bus journey times down 12 percent, retail sales unchanged, from the Transport for
-London congestion charging monitoring report, 2004) wrote its memories and an 872-character reflection. The same
-scenario analysed again came back at 0.64 against a 0.33 baseline, seven memories cited, the verified-lessons
+London congestion charging monitoring report, 2004) wrote its memories and a 913-character reflection. The same
+scenario analysed again came back at 0.66 against a 0.36 baseline, seven memories cited, the verified-lessons
 component at 0.75, that reflection carried in. The memory-off run, on the same scenario and the same constraint
-with every bank switched off and the stored reflection withheld as well, scored 0.28, which is exactly its own
-baseline of 0.28, with no memories, no cases and no guidance. That equality is the point worth quoting: a run with no comparable case and no
+with every bank switched off and the stored reflection withheld as well, scored 0.27, which is exactly its own
+baseline of 0.27, with no memories, no cases and no guidance. That equality is the point worth quoting: a run with no comparable case and no
 lesson to consult falls back to the prior, so the gap between the two numbers is the memory layer's own
 contribution rather than a difference in how the model was asked.
 
@@ -360,7 +361,8 @@ start from, so the pair is best read as a direction with a measured range rather
    which memory the model credits for the change, by id and with the outcome it was learned from.
 3. **Outcome recorded.** The real outcome is recorded with its source as verified. Hindsight writes the
    lesson, reflects over the lessons bank and returns guidance; the evidence panel shows that guidance
-   tagged GUIDANCE, apart from any cited case.
+   tagged GUIDANCE, apart from any cited case, opening with the decision it was learned from, the place
+   and the report that recorded it.
 4. **A second decision of the same kind.** Its analysis opens with that guidance already carried in,
    still kept apart from the recalled evidence.
 
