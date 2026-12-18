@@ -48,23 +48,24 @@ curl -s localhost:8010/api/health | jq -c '{commit, mem: .memory.backend, reacha
 {"commit":"6bcaea3","mem":"hindsight","reachable":true,"probe":"live","cases":71}
 ```
 
-Both captures are from commit `6bcaea3`, when the base held 71 cases. The duplicate MGNREGA record has since
-been merged, so a fresh run at the current commit prints `cases 70`.
+Both captures are from commit `6bcaea3`, when the base held 71 cases. Three duplicate records have since been
+merged, so a fresh run at the current commit prints `cases 68`.
 
 ```bash
-curl -s localhost:8010/api/scenarios/sc-0a4e921656/analyses | jq -c '.[] | {version, confidence: .prediction.confidence, baseline: .prediction.confidence_baseline, lessons: .prediction.confidence_components.verified_lessons, memories: (.memory_refs|length), ablation}'
+curl -s localhost:8010/api/scenarios/sc-11cafa0f81/analyses | jq -c '.[] | {version, confidence: .prediction.confidence, baseline: .prediction.confidence_baseline, lessons: .prediction.confidence_components.verified_lessons, memories: (.memory_refs|length), ablation}'
 ```
 
 ```
 {"version":1,"confidence":0.53,"baseline":0.37,"lessons":0,"memories":4,"ablation":""}
-{"version":2,"confidence":0.64,"baseline":0.34,"lessons":0.75,"memories":6,"ablation":""}
+{"version":2,"confidence":0.64,"baseline":0.33,"lessons":0.75,"memories":7,"ablation":""}
+{"version":3,"confidence":0.28,"baseline":0.28,"lessons":0,"memories":0,"ablation":"memory-off"}
 ```
 
-Version 1 is the scenario on a cold bank, before any outcome was recorded; version 2 is the same
-scenario after the verified outcome: `lessons` goes 0 to 0.75 on the same decision, and the guidance card
-goes from empty to 872 characters. Run the memory-off comparison and a third row appears carrying
-`ablation: "memory-off"`, which is the field that keeps it out of the scenario bank so it can never be
-recalled by a later run.
+Measured on 18 December 2026 on scenario `sc-11cafa0f81`, commit `168848a`. Version 1 is the scenario on a
+cold bank, before any outcome was recorded; version 2 is the same scenario after the verified outcome:
+`lessons` goes 0 to 0.75 on the same decision, and the guidance card goes from empty to 872 characters.
+The third row is the memory-off comparison, and `ablation: "memory-off"` is the field that keeps it out of
+the scenario bank so it can never be recalled by a later run.
 
 ```bash
 curl -s localhost:8010/api/scenarios/sc-d50f4775d6/analyses | jq -c '.[0] | {version, confidence: .prediction.confidence, lessons: .prediction.confidence_components.verified_lessons, memories: (.memory_refs|length), cited: [.memory_refs[] | select((.source // "") | test("London"; "i")) | .source]}'
@@ -95,11 +96,14 @@ comparison below is the same scenario and the same constraint run twice, with on
 
 | | Memory on | Memory off |
 |---|---|---|
-| Banks queried | case, lesson and scenario banks | none at all |
+| Banks queried | case, lesson and scenario banks | none at all, and no stored reflection |
 | Cases retrieved | 3 | 0 |
-| Memories cited | 6 | 0 |
-| Confidence | 65% | 36% |
-| The baseline it is scored against | 35% | 36% |
+| Memories cited | 7 | 0 |
+| Confidence | 64% | 28% |
+| The baseline it is scored against | 33% | 28% |
+
+Measured on 18 December 2026 on scenario `sc-11cafa0f81`, commit `168848a`; the paragraph below gives all
+three runs in full.
 
 Measured on 18 December 2026 against a cold bank: the curated cases retained, and the lesson, scenario and
 notes banks emptied, so the first prediction had no lessons of its own to draw on. The first analysis came back at
