@@ -301,8 +301,13 @@ class Pipeline:
         # would leave the memory-off run holding the one thing it is supposed to be without.
         stored = [] if memory_off else self.store.latest_guidance(
             2, scenario_id=scenario.scenario_id, domain=(matches[0].domain if matches else ""))
-        pieces = [((r.text or "").split(GUIDANCE_PREFIX, 1)[-1]).strip() for r in guidance_refs]
-        pieces += [row["text"].strip() for row in stored]
+        # One reflection on the card, the newest that bears on this decision. Reflections accumulate in
+        # the bank as outcomes are recorded, and concatenating an older one with the newest shows a reader
+        # two versions of the same instruction, the stale one first.
+        if stored:
+            pieces = [stored[0]["text"].strip()]
+        else:
+            pieces = [((r.text or "").split(GUIDANCE_PREFIX, 1)[-1]).strip() for r in guidance_refs]
         seen: list[str] = []
         for piece in pieces:
             if piece and piece not in seen:
