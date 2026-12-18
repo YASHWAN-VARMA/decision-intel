@@ -27,7 +27,7 @@ RUN="$ROOT/.run"
 LOG="$RUN/start.log"
 HS_LOG="$RUN/hindsight.log"
 BE_LOG="$RUN/backend.log"
-HS_WAIT="${HS_WAIT:-300}"
+HS_WAIT="${HS_WAIT:-420}"
 BE_WAIT="${BE_WAIT:-180}"
 INGEST_MINUTES="${INGEST_MINUTES:-6}"
 

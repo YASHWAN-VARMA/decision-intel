@@ -263,16 +263,24 @@ def retrieve(
     mech_scores: dict[str, float] = {}
     lex_scores: dict[str, float] = {}
     emb_scores: dict[str, float] = {}
-    for index, (case, vec) in enumerate(zip(cases, case_vecs)):
+    if len(case_vecs) != len(cases):
+        # zip() would silently stop at the shorter side and drop cases out of the ranking entirely.
+        # The vectoriser returns one row per case, so a mismatch means a defect upstream; say so and
+        # score the cases that do have a vector rather than pretending the others do not exist.
+        logger.warning("retrieval: %d case vectors for %d cases; scoring what is aligned",
+                       len(case_vecs), len(cases))
+
+    for index, case in enumerate(cases):
+        vec = case_vecs[index] if index < len(case_vecs) else None
         shared = sorted(set(case.mechanisms) & wanted_keys)
         if shared:
             weights = sorted((rarity(name) for name in shared), reverse=True)
             mech_score = min(1.0, weights[0] / 2.4 + 0.15 * (len(weights) - 1))
         else:
             mech_score = 0.0
-        lex_score = _cosine(query_vec, vec)
+        lex_score = _cosine(query_vec, vec) if vec is not None else 0.0
         emb_score = 0.0
-        if case_vectors is not None and query_vector is not None:
+        if case_vectors is not None and query_vector is not None and index < len(case_vectors):
             emb_score = float((case_vectors[index] @ query_vector[0]))
         title_terms = set(tokens(case.title + " " + " ".join(case.tags)))
         title_hit = min(1.0, len(query_terms & title_terms) / 3.0)

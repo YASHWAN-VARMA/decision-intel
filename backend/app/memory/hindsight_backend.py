@@ -168,14 +168,35 @@ class HindsightBackend:
     def retain(self, **kwargs) -> str:
         raise MemoryUnavailable("use aretain in async code")
 
-    async def amemory_ids_for_document(self, bank_id: str, document_id: str, limit: int = 50) -> list[str]:
-        """Hindsight derives its own memory ids from a retained document; resolve them for display."""
-        try:
-            data = await self._post(f"/v1/default/banks/{bank_id}/memories/list?limit={limit}", {})
-        except Exception:
-            return []
-        items = data.get("items") or data.get("memories") or []
-        return [str(i.get("id")) for i in items if str(i.get("document_id")) == document_id and i.get("id")]
+    async def amemory_ids_for_document(self, bank_id: str, document_id: str, limit: int = 200) -> list[str]:
+        """Hindsight derives its own memory ids from a retained document; resolve them for display.
+
+        The list is paginated and the bank keeps growing, so an outcome retained a minute ago can sit
+        past the first page. Walk pages until the document's ids are found or the bank is exhausted,
+        with a guard that stops if a page returns nothing new (an offset the server ignores).
+        """
+        found: list[str] = []
+        offset = 0
+        seen_first = None
+        for _ in range(25):
+            try:
+                data = await self._post(
+                    f"/v1/default/banks/{bank_id}/memories/list?limit={limit}&offset={offset}", {})
+            except Exception:
+                return found
+            items = data.get("items") or data.get("memories") or []
+            if not items:
+                break
+            first = str(items[0].get("id") or "")
+            if first and first == seen_first:
+                break                      # the server ignored offset; do not loop forever
+            seen_first = first
+            found.extend(str(i.get("id")) for i in items
+                         if str(i.get("document_id")) == document_id and i.get("id"))
+            if len(items) < limit:
+                break
+            offset += limit
+        return found
 
     async def amemories(self, *, bank_id: str, limit: int = 100) -> list[dict]:
         """The stored memories themselves, newest first as the service returns them. Read-only."""
