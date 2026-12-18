@@ -645,8 +645,11 @@ class Pipeline:
                             bank_id=self.bank_lessons,
                             query=(f"A decision is being made about: {subject or scenario_id}. "
                                    f"A verified outcome was just recorded: {lesson[:400]}. "
-                                   f"What should the next decision about this kind of choice take from the "
-                                   f"lessons in this bank?"),
+                                   f"Source of that outcome: {source or 'not recorded'}. "
+                                   f"Open with one sentence that names where the lesson comes from: the decision "
+                                   f"it was learned from, the jurisdiction, and the report or authority, using "
+                                   f"the source given above. After that sentence, say what the next decision "
+                                   f"about this kind of choice should take from the lessons in this bank."),
                         ),
                         timeout=REFLECT_TIMEOUT_S,
                     )
