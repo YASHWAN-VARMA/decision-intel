@@ -391,3 +391,6 @@ p, li, td, .meta, .summary, .status { overflow-wrap: anywhere; }
 .netChip.net_negative { color: var(--bad); border-color: rgba(251, 113, 133, 0.4); }
 .netChip.mixed { color: var(--warn); border-color: rgba(251, 191, 36, 0.4); }
 .netReason { font-size: 14px; color: var(--muted); margin: 4px 0 8px; }
+
+/* the party the decision lands on, named under the summary so it is not left to the actor list */
+.mainBearer { margin: 2px 0 10px; }

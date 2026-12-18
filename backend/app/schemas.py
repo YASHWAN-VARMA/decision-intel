@@ -286,6 +286,10 @@ class Actor(Loose):
 
 class Situation(Loose):
     summary: str
+    # Which party the decision actually lands on. Named separately because the actor list tends to fill up
+    # with the decision-maker and the institutions, and the party that bears the effect is the one that goes
+    # missing (customers in a mis-selling case, investors in a collapse).
+    main_effect_bearer: str = ""
     actors: list[Actor] = Field(default_factory=list)
     circumstances: list[Circumstance] = Field(default_factory=list)
     missing_information: list[str] = Field(default_factory=list)

@@ -220,7 +220,8 @@ class Pipeline:
             lambda: self.llm.json(stage="understand", system=SYSTEM, schema=UnderstandOut, max_tokens=1500, temperature=0.0, user=(
                 f"SCENARIO: {scenario.title}\nDECISION: {scenario.decision}\nCONTEXT: {scenario.context}\n{extra}\n\n"
                 "Return one JSON object with these keys.\n"
-                "situation: {summary (2 sentences), actors (3 objects, each {name, level: one of individual|household|group|"
+                "situation: {summary (2 sentences), main_effect_bearer (the name of the single actor the decision lands on "
+                "hardest, copied exactly from actors), actors (4 to 5 objects, each {name, level: one of individual|household|group|"
                 "organization|institution|society, interests[], resources[], constraints[]}), circumstances (a LIST of exactly 6 "
                 f"objects, one per dimension in this order: {DIMENSIONS}. Each object is {{\"dimension\": <one of those six exact "
                 "names>, \"statement\": <what the material says about that dimension, one sentence>, \"label\": "
@@ -231,6 +232,11 @@ class Pipeline:
                 f"slug. Choose names from this vocabulary wherever any of them fits the causal story; coin a new slug only "
                 f"when none does, and at most one: {vocab}\n"
                 "assumptions: 2 strings.\n"
+                "Actor rules: enumerate the parties who bear the cost and the benefit by role, not only the decision-maker and "
+                "the institutions. A product or service decision names its customers; an investment or a deal names the "
+                "investors and the employees; a tax, a ban or a charge names the households and firms who pay it or are "
+                "constrained by it; a reform names the staff who carry it out and the public who receive it. Prefer covering a "
+                "party to leaving it out, and never leave the actor list to the decision-maker alone.\n"
                 "Label rules: a figure or claim the user supplied is user_claim, never verified. A claim taken from a comparable "
                 "case is verified and names that case. Anything you assume is hypothetical; your own conclusions are inference. "
                 "Never invent a statistic. Terse, no preamble.")),
@@ -316,6 +322,7 @@ class Pipeline:
             fallback=TransferOut())
 
         actors_text = "; ".join(f"{a.name} ({a.level.value})" for a in understand.situation.actors)
+        main_bearer = (getattr(understand.situation, "main_effect_bearer", "") or "").strip()
         # Never feed a placeholder in as an actor name: the model echoes it verbatim and the panel renders
         # "not extracted" as if it were a real affected group.
         if not actors_text:
@@ -324,7 +331,10 @@ class Pipeline:
         impact = await run("impact", "Predicting impacts and alternative futures",
             lambda: self.llm.json(stage="impact", system=SYSTEM, schema=ImpactOut, max_tokens=2000, user=(
                 f"DECISION: {scenario.decision}\nSITUATION: {understand.situation.summary[:400]}\n"
-                f"ACTORS AFFECTED (use these exact names as group): {actors_text}\n{extra}\n\n"
+                f"ACTORS AFFECTED (use these exact names as group where they fit): {actors_text}\n"
+                f"MAIN EFFECT FALLS ON: {main_bearer or 'not named'}\n"
+                "If the decision clearly affects a party that is missing from that list, add an entry for it and say why it "
+                f"belongs in its net_reason.\n{extra}\n\n"
                 f"TRANSFER: {transfer.model_dump_json()[:700]}\n\n"
                 "Return: behavioural_response (2 sentences). impacts: one entry per actor above (3 to 5 entries), each with "
                 "group = that actor's own name and level = that actor's level, plus one short bullet each for benefits, "
@@ -357,7 +367,7 @@ class Pipeline:
         impacts = [i for i in impacts if (i.group or "").strip().lower() not in _placeholders]
         if not impacts and understand.situation.actors:
             impacts = [ImpactItem(group=a.name, level=a.level,
-                                  benefits=[], disadvantages=[]) for a in understand.situation.actors[:5]]
+                                  benefits=[], disadvantages=[]) for a in understand.situation.actors[:7]]
         # The understand stage names the actors; the impact stage is asked for one entry each and can
         # quietly return fewer, which is how the group the recorded outcome is about (customers in a
         # mis-selling case, investors in a collapse) disappeared from the panel before the forecast was
@@ -365,7 +375,7 @@ class Pipeline:
         # rather than invisible.
         if understand.situation.actors:
             have = {(i.group or "").strip().lower() for i in impacts}
-            for actor in understand.situation.actors[:5]:
+            for actor in understand.situation.actors[:7]:
                 if (actor.name or "").strip().lower() in have:
                     continue
                 impacts.append(ImpactItem(

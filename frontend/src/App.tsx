@@ -473,6 +473,9 @@ export default function App() {
               </p>
             )}
             <p className="summary">{latest.situation.summary}</p>
+            {(latest.situation as any).main_effect_bearer && (
+              <p className="meta mainBearer">Main effect falls on: {(latest.situation as any).main_effect_bearer}</p>
+            )}
             {reading && <p className="meta reading">Model's own reading: {reading}</p>}
             {latest.guidance && <Guidance key={latest.analysis_id} text={latest.guidance} id={latest.guidance_id} />}
 
