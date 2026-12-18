@@ -1,0 +1,494 @@
+{
+ "case_id": "in-operation-flood-1970",
+ "label": "ext",
+ "scenario_id": "sc-fa8cf73983",
+ "scenario": {
+  "title": "A national milk cooperative built on village collection",
+  "decision": "Build a national milk procurement and processing system through farmer-owned village cooperatives, financed by concessional credit and by selling dairy food aid at commercial prices inside the country instead of distributing it free.",
+  "context": "Milk is produced by millions of tiny holdings scattered across the countryside with no cold chain, while urban demand rises with incomes. Village milk traders collect and sell on their own terms. A national board with operational autonomy, state cooperative legislation and strong political backing is available to build the system; cheap rural labour and dense cattle populations make collection viable, and dairying is a supplementary activity for small and landless households rather than a specialised business. Affected groups: small and marginal farmers with one or two milch animals, landless households that could buy an animal, women's dairy cooperative societies, urban milk consumers, traditional village milk traders, the national dairy board. The open question is whether a cooperative channel raises production and rural incomes, and what it does to the traders it replaces."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-fb7e7886b0",
+  "scenario_id": "sc-fa8cf73983",
+  "version": 1,
+  "created_at": "2026-12-18T08:31:34.463866Z",
+  "recorded": false,
+  "situation": {
+   "summary": "A national milk cooperative is built on village collection to connect smallholders to rising urban demand through farmer-owned cooperatives and food aid monetization. The system relies on village-level procurement, replacing traditional traders while operating under state cooperative legislation and political backing.",
+   "main_effect_bearer": "traditional village milk traders",
+   "actors": [
+    {
+     "name": "small and marginal farmers with one or two milch animals",
+     "level": "individual",
+     "interests": [
+      "higher milk production",
+      "higher rural incomes",
+      "reliable market access"
+     ],
+     "resources": [
+      "one or two milch animals",
+      "cheap rural labour"
+     ],
+     "constraints": [
+      "no cold chain",
+      "dairying is a supplementary activity"
+     ]
+    },
+    {
+     "name": "traditional village milk traders",
+     "level": "individual",
+     "interests": [
+      "maintaining collection business and terms",
+      "preserving market share"
+     ],
+     "resources": [
+      "existing collection networks and trade terms"
+     ],
+     "constraints": [
+      "competition from new cooperative channels"
+     ]
+    },
+    {
+     "name": "women's dairy cooperative societies",
+     "level": "group",
+     "interests": [
+      "fair pricing",
+      "cooperative governance",
+      "supplementary household income"
+     ],
+     "resources": [
+      "local cooperative membership",
+      "village collection capability"
+     ],
+     "constraints": [
+      "lack of cold chain infrastructure",
+      "smallholder scale"
+     ]
+    },
+    {
+     "name": "urban milk consumers",
+     "level": "group",
+     "interests": [
+      "access to milk meeting rising incomes",
+      "stable supply"
+     ],
+     "resources": [
+      "purchasing power"
+     ],
+     "constraints": [
+      "market prices"
+     ]
+    },
+    {
+     "name": "the national dairy board",
+     "level": "organization",
+     "interests": [
+      "building national procurement and processing system",
+      "raising production and incomes"
+     ],
+     "resources": [
+      "operational autonomy",
+      "state cooperative legislation",
+      "political backing",
+      "concessional credit",
+      "dairy food aid"
+     ],
+     "constraints": [
+      "scattered tiny holdings",
+      "no existing cold chain"
+     ]
+    }
+   ],
+   "circumstances": [
+    {
+     "dimension": "psychological",
+     "statement": "Unknown.",
+     "label": "hypothetical",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "cultural",
+     "statement": "Dairying is practiced as a supplementary activity for small and landless households rather than a specialised business.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": "SCENARIO"
+    },
+    {
+     "dimension": "economic",
+     "statement": "Urban demand rises with incomes, and milk is produced by millions of tiny holdings with cheap rural labour and dense cattle populations.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": "SCENARIO"
+    },
+    {
+     "dimension": "material_geographic",
+     "statement": "Milk holdings are scattered across the countryside with no cold chain.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": "SCENARIO"
+    },
+    {
+     "dimension": "political_institutional",
+     "statement": "A national board with operational autonomy, state cooperative legislation, and strong political backing is available.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": "SCENARIO"
+    },
+    {
+     "dimension": "historical",
+     "statement": "Unknown.",
+     "label": "hypothetical",
+     "confidence": 0.5,
+     "source": null
+    }
+   ],
+   "missing_information": [
+    "The specific terms of concessional credit and quantities of dairy food aid available for sale.",
+    "The exact pricing structure and operating margins planned for the cooperative processing system versus traditional traders."
+   ]
+  },
+  "decision": {
+   "title": "Build National Milk Procurement and Processing System",
+   "description": "Establish a national milk procurement and processing system through farmer-owned village cooperatives, financed by concessional credit and sales of dairy food aid at commercial prices domestically.",
+   "objective": "Raise milk production and rural incomes while connecting scattered smallholders to rising urban demand.",
+   "decision_maker": "the national dairy board",
+   "alternatives_considered": [
+    "Distributing dairy food aid free instead of selling at commercial prices"
+   ],
+   "constraints": [
+    "Millions of tiny holdings scattered across the countryside",
+    "No existing cold chain",
+    "Traditional village milk traders operating on their own terms"
+   ]
+  },
+  "mechanisms": [
+   {
+    "name": "channel-invalidation",
+    "description": "Replacing traditional village milk traders with formal farmer-owned cooperative channels.",
+    "domain": "distribution",
+    "why_it_matters": "Directly impacts traditional traders who previously collected and sold milk on their own terms."
+   },
+   {
+    "name": "monetisation",
+    "description": "Selling dairy food aid at commercial prices inside the country instead of distributing it free to finance system buildout.",
+    "domain": "finance",
+    "why_it_matters": "Provides capital for national infrastructure through commercial sales rather than grants."
+   },
+   {
+    "name": "transaction-cost-reduction",
+    "description": "Organising scattered smallholders into village cooperative societies to aggregate milk collection despite the lack of cold chains.",
+    "domain": "operations",
+    "why_it_matters": "Enables viable collection from dense cattle populations using cheap rural labour."
+   }
+  ],
+  "cases": [],
+  "case_analyses": [],
+  "context_differences": [],
+  "adaptations": [],
+  "prediction": {
+   "behavioural_response": "Smallholders redirect milk sales from traditional traders to village cooperatives to capture guaranteed pricing and urban market access. Traditional traders face sudden displacement and contest the cooperative's supply chain monopoly through localized disruption or alternative credit terms.",
+   "affected_groups": [
+    "small and marginal farmers with one or two milch animals",
+    "traditional village milk traders",
+    "women's dairy cooperative societies",
+    "urban milk consumers",
+    "the national dairy board"
+   ],
+   "impacts": [
+    {
+     "group": "small and marginal farmers with one or two milch animals",
+     "level": "individual",
+     "net_direction": "net_positive",
+     "net_reason": "Guaranteed market access and developmental support outweigh temporary payment adjustments.",
+     "benefits": [
+      "Guaranteed year-round procurement and transparent pricing",
+      "Access to technical inputs and veterinary services"
+     ],
+     "disadvantages": [
+      "Initial delay in cooperative payment cycles compared to cash-in-hand traders",
+      "Rigid quality control rejection standards"
+     ],
+     "direct": [
+      "Replaces informal cash sales with structured cooperative milk collection."
+     ],
+     "indirect": [
+      "Improves household cash flow stability and animal husbandry practices."
+     ],
+     "short_term": [
+      "Immediate secure market access but potential adjustment pains to cooperative rules."
+     ],
+     "long_term": [
+      "Asset growth through higher milk yields and collective bargaining power."
+     ],
+     "behavioural_responses": [
+      "Divert milk deliveries to cooperatives while retaining side-selling if local traders offer cash."
+     ],
+     "adaptation_possibilities": [
+      "Increase herd size using cooperative credit",
+      "Participate in cooperative governance structures"
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "traditional village milk traders",
+     "level": "individual",
+     "net_direction": "net_negative",
+     "net_reason": "Direct displacement from procurement erodes their primary economic function.",
+     "benefits": [
+      "None within the formal cooperative structure"
+     ],
+     "disadvantages": [
+      "Loss of milk procurement monopoly and profit margins",
+      "Obsolescence of traditional intermediary role"
+     ],
+     "direct": [
+      "Loss of supplier base as smallholders shift to cooperatives."
+     ],
+     "indirect": [
+      "Erosion of informal moneylending leverage over indebted farmers."
+     ],
+     "short_term": [
+      "Severe income drop and asset write-down on collection gear."
+     ],
+     "long_term": [
+      "Permanent displacement from the dairy supply chain."
+     ],
+     "behavioural_responses": [
+      "Undercut cooperative prices temporarily or shift focus to non-cooperative pockets."
+     ],
+     "adaptation_possibilities": [
+      "Pivot to other agricultural commodities trade",
+      "Absorb into cooperative logistics as transport contractors"
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "women's dairy cooperative societies",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "Direct financial control and institutional empowerment heavily outweigh administrative friction.",
+     "benefits": [
+      "Direct control over daily milk sales revenue and household income",
+      "Empowerment through formal cooperative membership"
+     ],
+     "disadvantages": [
+      "Heavy administrative burden of managing daily collection and testing",
+      "Potential resistance from male household heads over income control"
+     ],
+     "direct": [
+      "Formalizes women's labor in dairying into institutional management roles."
+     ],
+     "indirect": [
+      "Enhances social standing and financial inclusion within the village economy."
+     ],
+     "short_term": [
+      "Operational friction during initial milk testing and record-keeping setup."
+     ],
+     "long_term": [
+      "Institutionalized economic leadership at the village level."
+     ],
+     "behavioural_responses": [
+      "Take active charge of collection centers and assert control over milk payments."
+     ],
+     "adaptation_possibilities": [
+      "Scale leadership into district-level cooperative unions",
+      "Establish women-managed cooperative ancillary services"
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "urban milk consumers",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "Reliable access to safe, quality-assured milk outweighs the absence of deep subsidies.",
+     "benefits": [
+      "Reliable supply of pasteurized, safe milk at stable prices",
+      "Elimination of urban milk adulteration common in informal markets"
+     ],
+     "disadvantages": [
+      "Commercial food aid pricing prevents subsidized below-market discounting",
+      "Vulnerability to urban supply chain price adjustments"
+     ],
+     "direct": [
+      "Access to processed dairy products sourced from organized rural procurement."
+     ],
+     "indirect": [
+      "Improved public health outcomes from standardized milk quality."
+     ],
+     "short_term": [
+      "Stable urban availability backed by food aid market stabilization."
+     ],
+     "long_term": [
+      "Dependence on a consolidated national processing monopoly for urban dairy."
+     ],
+     "behavioural_responses": [
+      "Shift brand loyalty toward cooperative pasteurized milk products."
+     ],
+     "adaptation_possibilities": [
+      "Adjust household budgets to stable commercial dairy pricing",
+      "Diversify consumption across expanded cooperative product lines"
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "the national dairy board",
+     "level": "organization",
+     "net_direction": "net_positive",
+     "net_reason": "Successful execution grants the board institutional dominance and a self-funding operational model.",
+     "benefits": [
+      "Centralized control over national milk grid and processing infrastructure",
+      "Capital generation through commercial monetization of food aid"
+     ],
+     "disadvantages": [
+      "High logistical complexity in coordinating thousands of village cooperatives",
+      "Vulnerability to political interference under state legislation"
+     ],
+     "direct": [
+      "Executes national procurement infrastructure and food aid monetization."
+     ],
+     "indirect": [
+      "Becomes the dominant policy and economic actor in the national dairy sector."
+     ],
+     "short_term": [
+      "Intense capital deployment and logistical scaling challenges."
+     ],
+     "long_term": [
+      "Establishment of a self-sustaining national dairy industry."
+     ],
+     "behavioural_responses": [
+      "Expand cooperative footprint aggressively while managing state legislative mandates."
+     ],
+     "adaptation_possibilities": [
+      "Incorporate advanced processing technologies",
+      "Refine food aid release schedules to stabilize seasonal price swings"
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "proposed",
+     "description": "Cooperatives successfully displace traders, capture urban demand, and reinvest food aid capital into scaling infrastructure.",
+     "conditions": [
+      "Concessional credit and food aid sales generate sufficient initial liquidity",
+      "Smallholders consistently deliver quality milk to village collection points"
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "optimistic",
+     "description": "Rapid adoption by smallholders creates a high-volume processing surplus, driving down urban prices while rapidly paying off concessional debt.",
+     "conditions": [
+      "Exceptional milk yield growth per milch animal",
+      "Seamless cooperation between state legislation and cooperative management"
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "adverse",
+     "description": "Traditional traders successfully disrupt village collection using existing credit ties, leaving cooperatives starved of volume while food aid monetization stalls.",
+     "conditions": [
+      "Traders offer immediate cash advances that cooperatives cannot match",
+      "Farmers experience delayed cooperative payment cycles leading to distrust"
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    }
+   ],
+   "confidence": 0.35,
+   "confidence_note": "Computed from: 0 of 11 claims verified against a cited source, 5 inference, 6 unverified (user claim or hypothetical); case support 0.00, dimension coverage 1.00, case-vs-current balance 0.50, unresolved items 1.00, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.35 against a 0.35 baseline for the same decision with no comparable case. Model's own reading: Model relies on standard institutional dynamics of cooperative development and agricultural market integration.",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.545,
+    "inference_claims": 0.455,
+    "case_support": 0.0,
+    "dimension_coverage": 1.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 1.0,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.35,
+   "uncertainty_notes": [
+    "Exact elasticity of urban demand relative to commercial food aid release pricing is unknown.",
+    "The degree of political interference permissible under state cooperative legislation is unknown."
+   ],
+   "what_would_change": [
+    "If traditional traders retain more than 50% of village milk volume through cash credit, the cooperative procurement model fails.",
+    "If food aid commodities flood the market below commercial cost, monetization revenue targets will not be met."
+   ]
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "Traditional village milk traders will be entirely displaced or economically marginalized by the new cooperative collection network.",
+   "Smallholders and landless households will willingly shift their milk supply from traditional traders to the new cooperatives."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 4,
+   "hypothetical": 2,
+   "hypothesis": 0,
+   "inference": 5
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 30548,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "ok",
+    "latency_ms": 4604,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 4,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 8033,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "ok",
+    "latency_ms": 17855,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   }
+  ]
+ }
+}

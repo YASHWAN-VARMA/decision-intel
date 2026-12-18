@@ -1,0 +1,661 @@
+{
+ "case_id": "fr-35-hour-week-1998",
+ "label": "ext",
+ "scenario_id": "sc-94a9f3fd4e",
+ "scenario": {
+  "title": "A statutory 35-hour week",
+  "decision": "Cut the legal working week from 39 to 35 hours, first for large firms and then for all firms, with payroll relief for employers who cut hours and hire, negotiated sector by sector.",
+  "context": "High structural unemployment, strong unions, sectoral bargaining and a state able to legislate hours directly, in a country where protected leisure time carries political value. The law would be phased from large firms to all firms, with negotiation at each step. Affected groups: large employers, small firms, employees, unions, job seekers. The open question is whether cutting hours shares work and cuts unemployment, and who carries the cost."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-e41fd06cb9",
+  "scenario_id": "sc-94a9f3fd4e",
+  "version": 1,
+  "created_at": "2026-12-18T08:49:04.665156Z",
+  "recorded": false,
+  "situation": {
+   "summary": "A state with high structural unemployment, strong unions, and sectoral bargaining institutes a phased reduction of the legal working week from 39 to 35 hours. The policy pairs mandatory hour cuts with payroll relief for employers who hire replacement workers, negotiated sector by sector.",
+   "main_effect_bearer": "large employers",
+   "actors": [
+    {
+     "name": "large employers",
+     "level": "organization",
+     "interests": [
+      "margin protection",
+      "output maintenance"
+     ],
+     "resources": [
+      "capital reserves",
+      "fixed assets"
+     ],
+     "constraints": [
+      "legal hour limits",
+      "payroll costs"
+     ]
+    },
+    {
+     "name": "small firms",
+     "level": "organization",
+     "interests": [
+      "survival",
+      "cost control"
+     ],
+     "resources": [
+      "firm flexibility"
+     ],
+     "constraints": [
+      "limited liquidity",
+      "phased entry"
+     ]
+    },
+    {
+     "name": "employees",
+     "level": "group",
+     "interests": [
+      "leisure time",
+      "take-home pay"
+     ],
+     "resources": [
+      "labor",
+      "union representation"
+     ],
+     "constraints": [
+      "working time regulations"
+     ]
+    },
+    {
+     "name": "unions",
+     "level": "organization",
+     "interests": [
+      "employment levels",
+      "member bargaining power"
+     ],
+     "resources": [
+      "strike power",
+      "bargaining access"
+     ],
+     "constraints": [
+      "sectoral agreement terms"
+     ]
+    },
+    {
+     "name": "job seekers",
+     "level": "group",
+     "interests": [
+      "employment acquisition"
+     ],
+     "resources": [
+      "unemployed labor"
+     ],
+     "constraints": [
+      "structural unemployment"
+     ]
+    }
+   ],
+   "circumstances": [
+    {
+     "dimension": "psychological",
+     "statement": "Protected leisure time carries political value in the country.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "cultural",
+     "statement": "The political value of leisure is high among the populace.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "economic",
+     "statement": "The country has high structural unemployment.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "material_geographic",
+     "statement": "The reform applies across large firms first and then all firms.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "political_institutional",
+     "statement": "Strong unions and sectoral bargaining exist alongside a state able to legislate hours directly.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "historical",
+     "statement": "Past hours are set at 39 hours per week.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    }
+   ],
+   "missing_information": [
+    "Exact fiscal cost of the payroll relief subsidy for employers.",
+    "Wage compensation rules for the reduced working hours."
+   ]
+  },
+  "decision": {
+   "title": "Phased Statutory 35-Hour Workweek",
+   "description": "Cut the legal working week from 39 to 35 hours, first for large firms and then for all firms, with payroll relief for employers who cut hours and hire, negotiated sector by sector.",
+   "objective": "Share work and reduce unemployment.",
+   "decision_maker": "state",
+   "alternatives_considered": [],
+   "constraints": [
+    "phased rollout requirement",
+    "sectoral negotiation requirement"
+   ]
+  },
+  "mechanisms": [
+   {
+    "name": "fixed-cost-labour",
+    "description": "Lowering mandatory hours alters the per-worker output and fixed employment overhead.",
+    "domain": "economic",
+    "why_it_matters": "Determines whether firms absorb hours cuts via hiring or intensification."
+   },
+   {
+    "name": "subsidy",
+    "description": "Payroll relief offsets the cost of hiring replacement workers to cover lost hours.",
+    "domain": "economic",
+    "why_it_matters": "Reduces employer resistance to compliance and hiring."
+   },
+   {
+    "name": "union-voice",
+    "description": "Sectoral bargaining coordinates how hour cuts and pay are implemented across firms.",
+    "domain": "political_institutional",
+    "why_it_matters": "Shapes compliance and industrial peace during the phased rollout."
+   }
+  ],
+  "cases": [
+   {
+    "case_id": "isl-shorter-week-2015",
+    "title": "Reykjavik and national shorter-working-week trials",
+    "domain": "public-sector work organisation",
+    "score": 0.78,
+    "score_breakdown": {
+     "mechanism": 1.0,
+     "lexical": 0.451,
+     "embedding": "unavailable",
+     "fused": 0.0325,
+     "title": 1.0,
+     "dimensions": 0.833,
+     "fused_rrf": 0.0489
+    },
+    "retrieval_reasons": [
+     "Shares the mechanism: union-voice",
+     "Overlapping wording with the proposal (0.45 cosine)",
+     "Title or tags use the decision's own words (sector, week, working)"
+    ],
+    "shared_mechanisms": [
+     "union-voice"
+    ],
+    "transferability": "medium",
+    "transferability_note": "Mechanism overlap is real but conditions differ: Mostly public-service and office work; High union density",
+    "evidence_quality": "medium"
+   },
+   {
+    "case_id": "kr-52-hour-week-2018",
+    "title": "South Korea's 52-hour maximum working week",
+    "domain": "national labour regulation",
+    "score": 0.7652,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.589,
+     "embedding": "unavailable",
+     "fused": 0.0313,
+     "title": 1.0,
+     "dimensions": 0.667,
+     "fused_rrf": 0.0487
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.59 cosine)",
+     "Title or tags use the decision's own words (hour, labour, week, working)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "medium"
+   },
+   {
+    "case_id": "nl-part-time-norm-1980s",
+    "title": "The Netherlands' shift to a part-time norm",
+    "domain": "labour-market and social norms",
+    "score": 0.6376,
+    "score_breakdown": {
+     "mechanism": 1.0,
+     "lexical": 0.369,
+     "embedding": "unavailable",
+     "fused": 0.0313,
+     "title": 0.333,
+     "dimensions": 0.667,
+     "fused_rrf": 0.0476
+    },
+    "retrieval_reasons": [
+     "Shares the mechanism: union-voice",
+     "Overlapping wording with the proposal (0.37 cosine)",
+     "Title or tags use the decision's own words (working)"
+    ],
+    "shared_mechanisms": [
+     "union-voice"
+    ],
+    "transferability": "medium",
+    "transferability_note": "Mechanism overlap is real but conditions differ: Corporatist bargaining structure; Specific household and gender norms",
+    "evidence_quality": "medium"
+   }
+  ],
+  "case_analyses": [
+   {
+    "case_id": "isl-shorter-week-2015",
+    "why_succeeded": [
+     "Union-negotiated terms with a no-pay-cut guarantee ([isl-shorter-week-2015], verified)."
+    ],
+    "why_failed": [
+     "Some frontline services could not cut hours without extra staff ([isl-shorter-week-2015], verified)."
+    ],
+    "essential_conditions": [
+     "Union-negotiated terms ([isl-shorter-week-2015], verified)."
+    ],
+    "incidental_conditions": [
+     "Public-sector work organisation ([isl-shorter-week-2015], verified)."
+    ],
+    "transferable_lessons": [
+     "Workplace-level redesign supports hour reduction ([isl-shorter-week-2015], inference)."
+    ],
+    "non_transferable": [
+     "Public-sector focus does not map directly to private firms ([isl-shorter-week-2015], inference)."
+    ]
+   },
+   {
+    "case_id": "kr-52-hour-week-2018",
+    "why_succeeded": [
+     "Phased coverage by firm size ([kr-52-hour-week-2018], verified)."
+    ],
+    "why_failed": [
+     "Exemptions created a two-tier labour market ([kr-52-hour-week-2018], verified)."
+    ],
+    "essential_conditions": [
+     "Phased implementation schedule ([kr-52-hour-week-2018], verified)."
+    ],
+    "incidental_conditions": [
+     "Maximum hour cap framework ([kr-52-hour-week-2018], verified)."
+    ],
+    "transferable_lessons": [
+     "Phasing by firm size staggers implementation shock ([kr-52-hour-week-2018], inference)."
+    ],
+    "non_transferable": [
+     "Korean firm-size structure ([kr-52-hour-week-2018], verified)."
+    ]
+   },
+   {
+    "case_id": "nl-part-time-norm-1980s",
+    "why_succeeded": [
+     "Equal-treatment law made part-time a real option ([nl-part-time-norm-1980s], verified)."
+    ],
+    "why_failed": [
+     "Career and wage penalties accumulated for part-timers ([nl-part-time-norm-1980s], verified)."
+    ],
+    "essential_conditions": [
+     "Legal protection against discrimination ([nl-part-time-norm-1980s], verified)."
+    ],
+    "incidental_conditions": [
+     "Wage moderation trade-off ([nl-part-time-norm-1980s], verified)."
+    ],
+    "transferable_lessons": [
+     "Legal parity prevents penalty accumulation ([nl-part-time-norm-1980s], inference)."
+    ],
+    "non_transferable": [
+     "Corporatist bargaining structure ([nl-part-time-norm-1980s], verified)."
+    ]
+   }
+  ],
+  "context_differences": [
+   {
+    "dimension": "economic",
+    "case_condition": "Low or unstated structural unemployment in comparator trials",
+    "current_condition": "High structural unemployment",
+    "direction": "neutral",
+    "note": "Aims to force hiring via payroll relief",
+    "affects": []
+   },
+   {
+    "dimension": "economic",
+    "case_condition": "Varies from public sector to corporatist norms",
+    "current_condition": "Strong unions and sectoral bargaining",
+    "direction": "neutral",
+    "note": "Facilitates sector-by-sector negotiation of relief and hours",
+    "affects": []
+   }
+  ],
+  "adaptations": [
+   {
+    "change": "",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   }
+  ],
+  "prediction": {
+   "behavioural_response": "Large employers will engage in sector-by-sector negotiations while restructuring shifts to manage reduced hours, whereas job seekers and unions will press for rapid implementation and enforcement of replacement hiring to secure employment gains.",
+   "affected_groups": [
+    "large employers",
+    "small firms",
+    "employees",
+    "unions",
+    "job seekers"
+   ],
+   "impacts": [
+    {
+     "group": "large employers",
+     "level": "organization",
+     "net_direction": "mixed",
+     "net_reason": "While payroll relief offsets some costs, mandatory hour cuts and hiring requirements introduce operational friction that balances potential productivity gains.",
+     "benefits": [
+      "Payroll relief for employers who cut hours and hire (verified)"
+     ],
+     "disadvantages": [
+      "Mandatory reduction of the legal working week from 39 to 35 hours (verified)"
+     ],
+     "direct": [
+      "Mandatory working week reduction from 39 to 35 hours (verified)"
+     ],
+     "indirect": [
+      "Negotiating sector-by-sector implementation terms (verified)"
+     ],
+     "short_term": [
+      "Operational disruption during hour adjustments and negotiations (inference)"
+     ],
+     "long_term": [
+      "Possible efficiency gains through workplace redesign offset by ongoing wage-bill pressures (inference)"
+     ],
+     "behavioural_responses": [
+      "Restructuring shifts and engaging in sectoral bargaining (inference)"
+     ],
+     "adaptation_possibilities": [
+      "Workplace-level redesign supporting hour reduction (inference)"
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "small firms",
+     "level": "organization",
+     "net_direction": "net_negative",
+     "net_reason": "They face subsequent phase-in mandates and hiring requirements without the scale advantages or administrative capacity of large firms.",
+     "benefits": [
+      "Phased implementation arriving after large firms (verified)"
+     ],
+     "disadvantages": [
+      "Future obligation to reduce hours and hire replacement workers (verified)"
+     ],
+     "direct": [
+      "Eventual legal requirement to cut working hours from 39 to 35 (verified)"
+     ],
+     "indirect": [
+      "Potential competitive disadvantage in labour markets against large firms receiving initial relief (inference)"
+     ],
+     "short_term": [
+      "Uncertainty regarding sector-by-sector terms before their phase begins (inference)"
+     ],
+     "long_term": [
+      "Cost pressures if payroll relief does not fully cover replacement worker expenses (inference)"
+     ],
+     "behavioural_responses": [
+      "Lobbying for extended transition periods or exemptions (inference)"
+     ],
+     "adaptation_possibilities": [
+      "Adopting flexible scheduling models pioneered by large firms (inference)"
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "employees",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "Shorter working hours improve work-life balance while legal protections aim to maintain pay standards.",
+     "benefits": [
+      "Shorter legal working week from 39 to 35 hours (verified)"
+     ],
+     "disadvantages": [
+      "Potential productivity pressures to accomplish prior tasks in fewer hours (inference)"
+     ],
+     "direct": [
+      "Reduction in statutory working hours (verified)"
+     ],
+     "indirect": [
+      "Better working conditions driven by workplace redesign (inference)"
+     ],
+     "short_term": [
+      "Adjustment to compressed schedules (inference)"
+     ],
+     "long_term": [
+      "Sustained reduction in weekly hours with protected earnings (inference)"
+     ],
+     "behavioural_responses": [
+      "Adapting daily routines to compressed schedules (inference)"
+     ],
+     "adaptation_possibilities": [
+      "Participating in workplace-level redesign initiatives (inference)"
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "unions",
+     "level": "organization",
+     "net_direction": "net_positive",
+     "net_reason": "Sectoral bargaining power is reinforced by mandatory negotiation requirements tied to the policy.",
+     "benefits": [
+      "Involvement in sector-by-sector negotiations for hour cuts and relief (verified)"
+     ],
+     "disadvantages": [
+      "Managing friction and compromises across diverse industry sectors (inference)"
+     ],
+     "direct": [
+      "Engagement in sectoral bargaining institutes (verified)"
+     ],
+     "indirect": [
+      "Increased organizing leverage due to mandatory hiring provisions (inference)"
+     ],
+     "short_term": [
+      "High demand for union representation during sectoral talks (inference)"
+     ],
+     "long_term": [
+      "Strengthened institutional role in workforce management (inference)"
+     ],
+     "behavioural_responses": [
+      "Pushing for strict enforcement of replacement hiring (inference)"
+     ],
+     "adaptation_possibilities": [
+      "Developing expertise in workplace-level redesign to assist negotiations (inference)"
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "job seekers",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "Payroll relief tied to hiring replacement workers directly addresses high structural unemployment.",
+     "benefits": [
+      "Increased hiring opportunities as firms replace lost hours with new workers (verified)"
+     ],
+     "disadvantages": [
+      "Delayed entry for positions in small firms during the initial large-firm phase (inference)"
+     ],
+     "direct": [
+      "New job openings generated by mandatory replacement hiring (verified)"
+     ],
+     "indirect": [
+      "Potential easing of structural unemployment in the state (verified)"
+     ],
+     "short_term": [
+      "Initial wave of hiring in large firms (inference)"
+     ],
+     "long_term": [
+      "Broader employment absorption as policy rolls out to small firms (inference)"
+     ],
+     "behavioural_responses": [
+      "Targeting sectors experiencing early hour reductions for employment (inference)"
+     ],
+     "adaptation_possibilities": [
+      "Upskilling to meet employer demands in restructured workplaces (inference)"
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "proposed",
+     "description": "Large firms cut hours and hire replacement workers under sector-negotiated payroll relief, followed smoothly by small firms.",
+     "conditions": [
+      "Payroll relief adequately offsets replacement hiring costs (inference)",
+      "Sectoral bargaining achieves consensus without extended strikes (inference)"
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "optimistic",
+     "description": "Workplace redesign successfully preserves productivity, structural unemployment drops rapidly through replacement hiring, and unions collaborate effectively.",
+     "conditions": [
+      "Workplace-level redesign supports hour reduction without output loss (verified)",
+      "High trust between strong unions and employers in sectoral talks (inference)"
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "adverse",
+     "description": "Employers resist hour cuts, sectoral negotiations stall, and structural unemployment persists as firms absorb tasks rather than hire.",
+     "conditions": [
+      "Payroll relief is perceived as inadequate by employers (inference)",
+      "Frontline and administrative services cannot cut hours without severe disruption (inference)"
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "adapted",
+     "description": "The decision as modified by the adaptations above.",
+     "conditions": [
+      "",
+      ""
+     ],
+     "likelihood": "moderate",
+     "key_risks": [
+      ""
+     ]
+    }
+   ],
+   "confidence": 0.41,
+   "confidence_note": "Computed from: 0 of 11 claims verified against a cited source, 5 inference, 6 unverified (user claim or hypothetical); case support 0.60, dimension coverage 1.00, case-vs-current balance 0.50, unresolved items 1.00, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.41 against a 0.35 baseline for the same decision with no comparable case. Model's own reading: Confidence is moderate due to clear structural levers (sectoral bargaining, payroll relief) but high uncertainty regarding firm-level behavioral compliance.",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.545,
+    "inference_claims": 0.455,
+    "case_support": 0.6,
+    "dimension_coverage": 1.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 1.0,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.35,
+   "uncertainty_notes": [
+    "Whether payroll relief will fully incentivize employers to hire replacement workers rather than increase workload on existing staff.",
+    "How effectively small firms will manage the transition compared to large firms."
+   ],
+   "what_would_change": [
+    "Evidence that payroll relief successfully covers replacement worker wages across diverse sectors.",
+    "Data showing whether workplace redesign maintains productivity in private sector firms as it did in public sector case analyses."
+   ]
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "Payroll relief is sufficient to offset the productivity loss and hiring friction of adding workers.",
+   "Firms cannot fully make up lost hours through work-intensification without hiring."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 6,
+   "hypothetical": 0,
+   "hypothesis": 0,
+   "inference": 5
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 67848,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "ok",
+    "latency_ms": 30027,
+    "retries": 1,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 3,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 25196,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "ok",
+    "latency_ms": 12572,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   }
+  ]
+ }
+}

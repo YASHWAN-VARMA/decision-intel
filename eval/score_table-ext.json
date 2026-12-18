@@ -1,0 +1,427 @@
+[
+ {
+  "case": "ie-plastic-bag-levy-2002",
+  "domain": "consumption regulation",
+  "recorded": "favourable",
+  "predicted": "mixed",
+  "hit": false,
+  "overlap": true,
+  "app_net": "favourable",
+  "app_net_hit": true,
+  "main_entry": "Shoppers",
+  "predicted_losers": [
+   "Shoppers",
+   "Retailers",
+   "Bag manufacturers",
+   "Finance Ministry"
+  ],
+  "confidence": 0.38
+ },
+ {
+  "case": "us-wells-fargo-2016",
+  "domain": "organisational incentives",
+  "recorded": "unfavourable",
+  "predicted": "unfavourable",
+  "hit": true,
+  "overlap": true,
+  "app_net": "unfavourable",
+  "app_net_hit": true,
+  "main_entry": "customers",
+  "predicted_losers": [
+   "branch employees",
+   "customers",
+   "senior management",
+   "regulators",
+   "shareholders"
+  ],
+  "confidence": 0.32
+ },
+ {
+  "case": "de-kurzarbeit-2008",
+  "domain": "labour-market policy",
+  "recorded": "favourable",
+  "predicted": "mixed",
+  "hit": false,
+  "overlap": true,
+  "app_net": "favourable",
+  "app_net_hit": true,
+  "main_entry": "skilled workers",
+  "predicted_losers": [
+   "manufacturing firms",
+   "skilled workers",
+   "federal budget",
+   "young workers entering the labour market"
+  ],
+  "confidence": 0.3
+ },
+ {
+  "case": "lk-fertiliser-import-ban-2021",
+  "domain": "agricultural input policy",
+  "recorded": "unfavourable",
+  "predicted": "unfavourable",
+  "hit": true,
+  "overlap": true,
+  "app_net": "unfavourable",
+  "app_net_hit": true,
+  "main_entry": "smallholder paddy farmers",
+  "predicted_losers": [
+   "smallholder paddy farmers",
+   "tea smallholders and estate workers",
+   "urban food consumers",
+   "the treasury",
+   "agricultural exporters"
+  ],
+  "confidence": 0.39
+ },
+ {
+  "case": "us-juicero-2017",
+  "domain": "startup strategy",
+  "recorded": "unfavourable",
+  "predicted": "mixed",
+  "hit": false,
+  "overlap": true,
+  "app_net": "unfavourable",
+  "app_net_hit": true,
+  "main_entry": "investors",
+  "predicted_losers": [
+   "subscribers",
+   "investors",
+   "produce suppliers",
+   "retail partners"
+  ],
+  "confidence": 0.52
+ },
+ {
+  "case": "in-tarl-pratham-2001",
+  "domain": "education policy",
+  "recorded": "favourable",
+  "predicted": "favourable",
+  "hit": true,
+  "overlap": null,
+  "app_net": "favourable",
+  "app_net_hit": true,
+  "main_entry": "children in government primary schools",
+  "predicted_losers": [
+   "government primary teachers",
+   "NGO instructors",
+   "parents"
+  ],
+  "confidence": 0.26
+ },
+ {
+  "case": "deu-berlin-rent-cap-2020",
+  "domain": "housing regulation",
+  "recorded": "mixed",
+  "predicted": "mixed",
+  "hit": true,
+  "overlap": true,
+  "app_net": "favourable",
+  "app_net_hit": false,
+  "main_entry": "existing tenants",
+  "predicted_losers": [
+   "existing tenants",
+   "prospective tenants",
+   "small landlords",
+   "institutional landlords",
+   "city government"
+  ],
+  "confidence": 0.52
+ },
+ {
+  "case": "mx-hoy-no-circula-1989",
+  "domain": "environmental regulation",
+  "recorded": "unfavourable",
+  "predicted": "unfavourable",
+  "hit": true,
+  "overlap": true,
+  "app_net": "unfavourable",
+  "app_net_hit": true,
+  "main_entry": "Vulnerable residents",
+  "predicted_losers": [
+   "Car-owning households",
+   "Public transport users",
+   "Used-car buyers and sellers",
+   "Vulnerable residents",
+   "City government"
+  ],
+  "confidence": 0.39
+ },
+ {
+  "case": "cn-household-responsibility-1978",
+  "domain": "agricultural land tenure",
+  "recorded": "favourable",
+  "predicted": "favourable",
+  "hit": true,
+  "overlap": null,
+  "app_net": "favourable",
+  "app_net_hit": true,
+  "main_entry": "rural households",
+  "predicted_losers": [
+   "production team members",
+   "village cadres",
+   "the state grain monopoly"
+  ],
+  "confidence": 0.45
+ },
+ {
+  "case": "in-operation-flood-1970",
+  "domain": "agricultural marketing and cooperative institutions",
+  "recorded": "favourable",
+  "predicted": "favourable",
+  "hit": true,
+  "overlap": null,
+  "app_net": "favourable",
+  "app_net_hit": true,
+  "main_entry": "small and marginal farmers with one or two milch animals",
+  "predicted_losers": [
+   "traditional village milk traders",
+   "urban milk consumers"
+  ],
+  "confidence": 0.35
+ },
+ {
+  "case": "in-green-revolution-punjab-1966",
+  "domain": "agricultural technology policy",
+  "recorded": "favourable",
+  "predicted": "mixed",
+  "hit": false,
+  "overlap": false,
+  "app_net": "favourable",
+  "app_net_hit": true,
+  "main_entry": "small wheat farmers in the demonstration districts",
+  "predicted_losers": [
+   "small wheat farmers in the demonstration districts",
+   "irrigated farmers in the northern states"
+  ],
+  "confidence": 0.27
+ },
+ {
+  "case": "us-401k-auto-enrolment-2000",
+  "domain": "behavioural economics and retirement saving",
+  "recorded": "favourable",
+  "predicted": "mixed",
+  "hit": false,
+  "overlap": null,
+  "app_net": "favourable",
+  "app_net_hit": true,
+  "main_entry": "newly hired employees",
+  "predicted_losers": [
+   "newly hired employees",
+   "long-tenured employees",
+   "the employer"
+  ],
+  "confidence": 0.35
+ },
+ {
+  "case": "usa-prohibition-1920",
+  "domain": "consumption regulation",
+  "recorded": "mixed",
+  "predicted": "unfavourable",
+  "hit": false,
+  "overlap": true,
+  "app_net": "unfavourable",
+  "app_net_hit": false,
+  "main_entry": "urban working-class drinkers",
+  "predicted_losers": [
+   "brewers and distillers",
+   "urban working-class drinkers",
+   "federal enforcement agencies",
+   "rural temperance voters"
+  ],
+  "confidence": 0.46
+ },
+ {
+  "case": "vn-doi-moi-1986",
+  "domain": "economic reform and institutional change",
+  "recorded": "favourable",
+  "predicted": "favourable",
+  "hit": true,
+  "overlap": true,
+  "app_net": "favourable",
+  "app_net_hit": true,
+  "main_entry": "rural households",
+  "predicted_losers": [
+   "state enterprise workers",
+   "ethnic minority highland communities",
+   "urban consumers",
+   "foreign investors"
+  ],
+  "confidence": 0.39
+ },
+ {
+  "case": "id-inpres-schools-1973",
+  "domain": "education infrastructure",
+  "recorded": "favourable",
+  "predicted": "mixed",
+  "hit": false,
+  "overlap": null,
+  "app_net": "mixed",
+  "app_net_hit": false,
+  "main_entry": "rural children born between 1968 and 1972",
+  "predicted_losers": [
+   "rural children born between 1968 and 1972",
+   "village communities receiving a school",
+   "primary school teachers",
+   "later cohorts",
+   "regional governments"
+  ],
+  "confidence": 0.26
+ },
+ {
+  "case": "aus-compulsory-voting-1924",
+  "domain": "electoral institutions",
+  "recorded": "favourable",
+  "predicted": "mixed",
+  "hit": false,
+  "overlap": true,
+  "app_net": "favourable",
+  "app_net_hit": true,
+  "main_entry": "voters",
+  "predicted_losers": [
+   "voters",
+   "political parties",
+   "the electoral commission",
+   "non-voters",
+   "campaign organisations"
+  ],
+  "confidence": 0.35
+ },
+ {
+  "case": "in-mgnrega-2005",
+  "domain": "employment guarantee and rural wages",
+  "recorded": "favourable",
+  "predicted": "favourable",
+  "hit": true,
+  "overlap": true,
+  "app_net": "favourable",
+  "app_net_hit": true,
+  "main_entry": "rural casual labourers",
+  "predicted_losers": [
+   "women seeking work near home",
+   "small and marginal farmers who also hire labour",
+   "village councils administering the works",
+   "private employers of casual labour"
+  ],
+  "confidence": 0.39
+ },
+ {
+  "case": "mex-sugar-tax-2014",
+  "domain": "fiscal public health policy",
+  "recorded": "favourable",
+  "predicted": "unfavourable",
+  "hit": false,
+  "overlap": true,
+  "app_net": "unfavourable",
+  "app_net_hit": false,
+  "main_entry": "low-income households",
+  "predicted_losers": [
+   "low-income households",
+   "beverage producers",
+   "retailers",
+   "health ministry"
+  ],
+  "confidence": 0.52
+ },
+ {
+  "case": "th-uhc-2002",
+  "domain": "health system policy",
+  "recorded": "favourable",
+  "predicted": "favourable",
+  "hit": true,
+  "overlap": null,
+  "app_net": "favourable",
+  "app_net_hit": true,
+  "main_entry": "informal workers",
+  "predicted_losers": [
+   "public hospitals",
+   "taxpayers"
+  ],
+  "confidence": 0.26
+ },
+ {
+  "case": "us-nummi-1984",
+  "domain": "manufacturing management transfer",
+  "recorded": "favourable",
+  "predicted": "mixed",
+  "hit": false,
+  "overlap": null,
+  "app_net": "favourable",
+  "app_net_hit": true,
+  "main_entry": "production_workers",
+  "predicted_losers": [
+   "production_workers",
+   "plant_management",
+   "the_US_partner",
+   "Toyota"
+  ],
+  "confidence": 0.25
+ },
+ {
+  "case": "us-kellogg-six-hour-1930",
+  "domain": "manufacturing work organisation",
+  "recorded": "mixed",
+  "predicted": "favourable",
+  "hit": false,
+  "overlap": null,
+  "app_net": "favourable",
+  "app_net_hit": false,
+  "main_entry": "production workers",
+  "predicted_losers": [
+   "plant management"
+  ],
+  "confidence": 0.4
+ },
+ {
+  "case": "ind-demonetisation-2016",
+  "domain": "monetary and fiscal policy",
+  "recorded": "unfavourable",
+  "predicted": "mixed",
+  "hit": false,
+  "overlap": true,
+  "app_net": "unfavourable",
+  "app_net_hit": true,
+  "main_entry": "households holding cash",
+  "predicted_losers": [
+   "households holding cash",
+   "small traders",
+   "banks and their staff",
+   "rural unbanked workers",
+   "tax authorities"
+  ],
+  "confidence": 0.51
+ },
+ {
+  "case": "fr-35-hour-week-1998",
+  "domain": "national labour regulation",
+  "recorded": "mixed",
+  "predicted": "favourable",
+  "hit": false,
+  "overlap": true,
+  "app_net": "favourable",
+  "app_net_hit": false,
+  "main_entry": "employees",
+  "predicted_losers": [
+   "large employers",
+   "small firms"
+  ],
+  "confidence": 0.41
+ },
+ {
+  "case": "in-pulse-polio-1994",
+  "domain": "public health eradication",
+  "recorded": "favourable",
+  "predicted": "favourable",
+  "hit": true,
+  "overlap": null,
+  "app_net": "favourable",
+  "app_net_hit": true,
+  "main_entry": "children under five",
+  "predicted_losers": [
+   "frontline health workers and volunteers",
+   "families in high-resistance clusters",
+   "state health systems",
+   "partner agencies and donors"
+  ],
+  "confidence": 0.34
+ }
+]

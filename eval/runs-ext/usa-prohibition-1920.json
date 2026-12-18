@@ -1,0 +1,604 @@
+{
+ "case_id": "usa-prohibition-1920",
+ "label": "ext",
+ "scenario_id": "sc-cb4c3d800e",
+ "scenario": {
+  "title": "A national ban on the production and sale of alcohol",
+  "decision": "Ban the manufacture, sale and transport of alcohol nationally and enforce the ban with a federal agency.",
+  "context": "Brewing and distilling are large industries, and alcohol tax is a significant source of revenue. A strong temperance movement has won a constitutional amendment against an urban-rural cultural split and large immigrant urban populations, and wartime sentiment helped it pass. Federal enforcement must reach into states and cities, along long land borders and coastlines, with limited policing capacity. Affected groups: brewers and distillers, urban working-class drinkers, organised crime, federal enforcement agencies, rural temperance voters. The open question is whether a national ban cuts drinking and its social harms, and what it does to the industries and the enforcement agencies that carry it."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-e456122b70",
+  "scenario_id": "sc-cb4c3d800e",
+  "version": 1,
+  "created_at": "2026-12-18T08:38:38.944941Z",
+  "recorded": false,
+  "situation": {
+   "summary": "A national constitutional amendment bans alcohol, enforced by a federal agency amid cultural splits and large industries. The open question is whether it reduces drinking and harms or empowers organised crime.",
+   "main_effect_bearer": "urban working-class drinkers",
+   "actors": [
+    {
+     "name": "brewers and distillers",
+     "level": "organization",
+     "interests": [
+      "protect production",
+      "maintain revenue"
+     ],
+     "resources": [
+      "manufacturing capital",
+      "industry infrastructure"
+     ],
+     "constraints": [
+      "national constitutional ban"
+     ]
+    },
+    {
+     "name": "urban working-class drinkers",
+     "level": "group",
+     "interests": [
+      "access to alcohol",
+      "cultural habits"
+     ],
+     "resources": [
+      "demand for product"
+     ],
+     "constraints": [
+      "illegal status",
+      "pricing pressures"
+     ]
+    },
+    {
+     "name": "organised crime",
+     "level": "organization",
+     "interests": [
+      "profit from illicit markets"
+     ],
+     "resources": [
+      "smuggling networks",
+      "violence capacity"
+     ],
+     "constraints": [
+      "federal enforcement risk"
+     ]
+    },
+    {
+     "name": "federal enforcement agencies",
+     "level": "institution",
+     "interests": [
+      "enforce ban",
+      "extend reach"
+     ],
+     "resources": [
+      "federal authority"
+     ],
+     "constraints": [
+      "long borders",
+      "limited policing capacity"
+     ]
+    },
+    {
+     "name": "rural temperance voters",
+     "level": "group",
+     "interests": [
+      "reduce social harms",
+      "enforce moral norm"
+     ],
+     "resources": [
+      "constitutional amendment"
+     ],
+     "constraints": [
+      "urban resistance"
+     ]
+    }
+   ],
+   "circumstances": [
+    {
+     "dimension": "psychological",
+     "statement": "Wartime sentiment helped pass the temperance movement's constitutional amendment.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "cultural",
+     "statement": "An urban-rural cultural split divides large immigrant urban populations from temperance voters.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "economic",
+     "statement": "Brewing and distilling are large industries and alcohol tax is a significant source of revenue.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "material_geographic",
+     "statement": "Federal enforcement must reach into states and cities along long land borders and coastlines with limited capacity.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "political_institutional",
+     "statement": "A strong temperance movement won a constitutional amendment.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "historical",
+     "statement": "Historical context is limited to the provided scenario details.",
+     "label": "inference",
+     "confidence": 0.5,
+     "source": null
+    }
+   ],
+   "missing_information": [
+    "Exact budget and headcount allocated to the federal enforcement agency.",
+    "Quantitative baseline of national alcohol consumption prior to the ban."
+   ]
+  },
+  "decision": {
+   "title": "National Alcohol Prohibition",
+   "description": "Ban the manufacture, sale and transport of alcohol nationally and enforce the ban with a federal agency.",
+   "objective": "Cut drinking and its social harms.",
+   "decision_maker": "federal government",
+   "alternatives_considered": [],
+   "constraints": [
+    "limited policing capacity",
+    "long borders and coastlines"
+   ]
+  },
+  "mechanisms": [
+   {
+    "name": "channel-invalidation",
+    "description": "Legal manufacturing and distribution channels are legally shut down.",
+    "domain": "regulatory",
+    "why_it_matters": "Forces supply underground into illicit networks."
+   },
+   {
+    "name": "enforcement-capacity",
+    "description": "Federal agencies must police long borders and vast territory with limited resources.",
+    "domain": "institutional",
+    "why_it_matters": "Determines whether illegal supply can be suppressed."
+   },
+   {
+    "name": "substitution-elasticity",
+    "description": "Consumers seek alternatives to banned substances.",
+    "domain": "behavioral",
+    "why_it_matters": "Drives demand toward illicit or unregulated substitutes."
+   }
+  ],
+  "cases": [
+   {
+    "case_id": "in-delhi-odd-even-2016",
+    "title": "Delhi's odd-even vehicle rationing",
+    "domain": "urban air quality regulation",
+    "score": 0.4105,
+    "score_breakdown": {
+     "mechanism": 1.0,
+     "lexical": 0.018,
+     "embedding": "unavailable",
+     "fused": 0.0325,
+     "title": 0.0,
+     "dimensions": 0.667,
+     "fused_rrf": 0.0489
+    },
+    "retrieval_reasons": [
+     "Shares the mechanisms: enforcement-capacity, substitution-elasticity"
+    ],
+    "shared_mechanisms": [
+     "enforcement-capacity",
+     "substitution-elasticity"
+    ],
+    "transferability": "high",
+    "transferability_note": "Mechanism overlap is real but conditions differ: Two-week episodes in one city; the result does not generalise to a sustained scheme with a wider boundary; Satellite-derived PM2.5 carries substantial uncertainty, which is why the paper reports the change as within that uncertainty rather than as zero",
+    "evidence_quality": "high"
+   },
+   {
+    "case_id": "kr-52-hour-week-2018",
+    "title": "South Korea's 52-hour maximum working week",
+    "domain": "national labour regulation",
+    "score": 0.5022,
+    "score_breakdown": {
+     "mechanism": 0.762,
+     "lexical": 0.108,
+     "embedding": "unavailable",
+     "fused": 0.0325,
+     "title": 0.333,
+     "dimensions": 0.667,
+     "fused_rrf": 0.0164
+    },
+    "retrieval_reasons": [
+     "Shares the mechanism: enforcement-capacity",
+     "Title or tags use the decision's own words (working)"
+    ],
+    "shared_mechanisms": [
+     "enforcement-capacity"
+    ],
+    "transferability": "medium",
+    "transferability_note": "Mechanism overlap is real but conditions differ: Korean firm-size structure; Strong export manufacturing",
+    "evidence_quality": "medium"
+   }
+  ],
+  "case_analyses": [
+   {
+    "case_id": "in-delhi-odd-even-2016",
+    "why_succeeded": [
+     "Unknown"
+    ],
+    "why_failed": [
+     "Policy failed to mitigate air pollution because the targeted source was a small share of the emission inventory."
+    ],
+    "essential_conditions": [
+     "Narrow scope targeting a small subset of the total offending activity."
+    ],
+    "incidental_conditions": [
+     "Urban setting and two-week duration."
+    ],
+    "transferable_lessons": [
+     "Partial restrictions on an activity leave large volumes untouched if alternative sources or channels remain available."
+    ],
+    "non_transferable": [
+     "Short-term urban traffic schemes do not generalise to permanent national consumption bans."
+    ]
+   },
+   {
+    "case_id": "kr-52-hour-week-2018",
+    "why_succeeded": [
+     "Reported hours fell for covered workers through phased coverage and statutory caps."
+    ],
+    "why_failed": [
+     "Exemptions created a two-tier labour market."
+    ],
+    "essential_conditions": [
+     "Statutory caps backed by enforcement capacity."
+    ],
+    "incidental_conditions": [
+     "Korean firm-size structure."
+    ],
+    "transferable_lessons": [
+     "National statutory caps can alter reported behaviour when backed by enforcement."
+    ],
+    "non_transferable": [
+     "Labour market structures do not directly map to illicit goods production and transport."
+    ]
+   }
+  ],
+  "context_differences": [
+   {
+    "dimension": "economic",
+    "case_condition": "Vehicle traffic or working hours",
+    "current_condition": "Manufacture, sale, and transport of a consumer good",
+    "direction": "neutral",
+    "note": "Consumer goods with high demand generate strong economic incentives for illicit supply compared to traffic or work hours.",
+    "affects": []
+   }
+  ],
+  "adaptations": [
+   {
+    "change": "Design enforcement to address large-scale industrial supply chains rather than minor participants, avoiding the source-share miscalculation observed in urban rationing.",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "Account for substitution elasticity where consumers switch to illicit or dangerous alternatives when legal supply is eliminated.",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   }
+  ],
+  "prediction": {
+   "behavioural_response": "Urban working-class drinkers shift demand to illicit suppliers and substitutes, while organized crime scales illegal production and distribution networks to capture black-market profits. Federal enforcement agencies face systemic evasion and corruption pressures as compliance fails among dissenting populations.",
+   "affected_groups": [
+    "brewers and distillers",
+    "urban working-class drinkers",
+    "organised crime",
+    "federal enforcement agencies",
+    "rural temperance voters"
+   ],
+   "impacts": [
+    {
+     "group": "brewers and distillers",
+     "level": "organization",
+     "net_direction": "net_negative",
+     "net_reason": "Total destruction of legal operations outweighs any illicit adaptation.",
+     "benefits": [
+      "None identified in materials."
+     ],
+     "disadvantages": [
+      "Loss of legal commercial operations and revenue."
+     ],
+     "direct": [
+      "Halt of legal manufacturing and sales."
+     ],
+     "indirect": [
+      "Shift of capital and personnel toward illicit markets."
+     ],
+     "short_term": [
+      "Immediate business closure and asset devaluation."
+     ],
+     "long_term": [
+      "Permanent destruction of the legal industry."
+     ],
+     "behavioural_responses": [
+      "Lobbying",
+      "underground production",
+      "liquidation"
+     ],
+     "adaptation_possibilities": [
+      "Transitioning into illicit production."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "urban working-class drinkers",
+     "level": "group",
+     "net_direction": "net_negative",
+     "net_reason": "Criminalization and physical dangers of illicit alcohol heavily outweigh unverified benefits.",
+     "benefits": [
+      "None identified in materials."
+     ],
+     "disadvantages": [
+      "Exposure to unregulated and toxic products; criminal penalties."
+     ],
+     "direct": [
+      "Criminalization of consumption habits."
+     ],
+     "indirect": [
+      "Recourse to unsafe black-market substitutes."
+     ],
+     "short_term": [
+      "Disruption of drinking habits and legal risk."
+     ],
+     "long_term": [
+      "Prolonged reliance on dangerous illicit supply chains."
+     ],
+     "behavioural_responses": [
+      "Buying from illicit sources",
+      "evading enforcement"
+     ],
+     "adaptation_possibilities": [
+      "Switching to home-brewed or smuggled alcohol."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "organised crime",
+     "level": "organization",
+     "net_direction": "net_positive",
+     "net_reason": "The ban directly empowers the organization with vast new revenue streams.",
+     "benefits": [
+      "Massive revenue growth and market monopoly on alcohol supply."
+     ],
+     "disadvantages": [
+      "Increased violent competition and law enforcement targets."
+     ],
+     "direct": [
+      "Expansion of smuggling and illicit manufacturing operations."
+     ],
+     "indirect": [
+      "Diversification into broader criminal enterprises using alcohol profits."
+     ],
+     "short_term": [
+      "Rapid accumulation of capital."
+     ],
+     "long_term": [
+      "Institutionalized corruption and entrenched criminal networks."
+     ],
+     "behavioural_responses": [
+      "Bribing officials",
+      "controlling distribution"
+     ],
+     "adaptation_possibilities": [
+      "Vertical integration of supply chains."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "federal enforcement agencies",
+     "level": "institution",
+     "net_direction": "net_negative",
+     "net_reason": "The agency faces impossible enforcement burdens and corruption risks that outweigh expanded budgets.",
+     "benefits": [
+      "Expanded jurisdiction and budget."
+     ],
+     "disadvantages": [
+      "Systemic corruption and overextended resources."
+     ],
+     "direct": [
+      "Tasked with nationwide interdiction and policing."
+     ],
+     "indirect": [
+      "Erosion of institutional integrity due to widespread non-compliance."
+     ],
+     "short_term": [
+      "Rapid scaling of personnel and operations."
+     ],
+     "long_term": [
+      "Chronic enforcement gridlock and internal corruption."
+     ],
+     "behavioural_responses": [
+      "Increasing raids",
+      "facing enforcement bottlenecks"
+     ],
+     "adaptation_possibilities": [
+      "Developing intelligence-led interdiction."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "rural temperance voters",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "Achievement of desired moral legislation outweighs the later frustration of incomplete enforcement.",
+     "benefits": [
+      "Legislative validation of moral preferences; reduction in visible public drinking."
+     ],
+     "disadvantages": [
+      "Failure of the ban to eliminate national consumption."
+     ],
+     "direct": [
+      "Constitutional protection of temperance values."
+     ],
+     "indirect": [
+      "Disillusionment as federal enforcement fails to stop supply."
+     ],
+     "short_term": [
+      "Political victory and satisfaction."
+     ],
+     "long_term": [
+      "Frustration with ongoing illicit consumption."
+     ],
+     "behavioural_responses": [
+      "Supporting harsher enforcement laws"
+     ],
+     "adaptation_possibilities": [
+      "Mobilizing political pressure for stricter penalties."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "proposed",
+     "description": "Federal enforcement successfully suppresses visible consumption while black markets grow moderately.",
+     "conditions": [
+      "Federal agency maintains high funding and low corruption.",
+      "Cultural splits remain manageable without violent resistance."
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "optimistic",
+     "description": "Temperance coalition holds firm, drinking rates drop significantly across all demographics.",
+     "conditions": [
+      "High voluntary compliance among urban populations.",
+      "Organized crime fails to establish distribution networks."
+     ],
+     "likelihood": "very_low",
+     "key_risks": []
+    },
+    {
+     "name": "adverse",
+     "description": "Complete regulatory failure with widespread corruption, dangerous illicit alcohol, and empowered organized crime.",
+     "conditions": [
+      "Uncontrolled black-market supply chains.",
+      "Systemic corruption within federal enforcement agencies."
+     ],
+     "likelihood": "high",
+     "key_risks": []
+    },
+    {
+     "name": "adapted",
+     "description": "The decision as modified by the adaptations above.",
+     "conditions": [
+      "Design enforcement to address large-scale industrial supply chains rather than minor participants, avoiding the source-share miscalculation observed in urban rationing.",
+      "Account for substitution elasticity where consumers switch to illicit or dangerous alternatives when legal supply is eliminated."
+     ],
+     "likelihood": "low",
+     "key_risks": [
+      ""
+     ]
+    }
+   ],
+   "confidence": 0.46,
+   "confidence_note": "Computed from: 0 of 11 claims verified against a cited source, 6 inference, 5 unverified (user claim or hypothetical); case support 0.80, dimension coverage 1.00, case-vs-current balance 0.50, unresolved items 1.00, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.46 against a 0.34 baseline for the same decision with no comparable case. Model's own reading: The outcome depends heavily on unstated institutional and cultural variables outside the provided text.",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.455,
+    "inference_claims": 0.545,
+    "case_support": 0.8,
+    "dimension_coverage": 1.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 1.0,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.34,
+   "uncertainty_notes": [
+    "The true elasticity of demand for alcohol among urban working-class drinkers is unknown.",
+    "The institutional capacity and corruption resistance of the federal enforcement agencies are unknown."
+   ],
+   "what_would_change": [
+    "Evidence of high voluntary compliance with the constitutional amendment would shift the balance toward the optimistic branch.",
+    "Data showing effective eradication of smuggling routes would reduce the net benefit for organized crime."
+   ]
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "Organized crime will step in to supply unmet urban demand for alcohol.",
+   "Federal enforcement resources will remain constrained relative to geographic scope."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 5,
+   "hypothetical": 0,
+   "hypothesis": 0,
+   "inference": 6
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 40783,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "ok",
+    "latency_ms": 14827,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 2,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 11532,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "ok",
+    "latency_ms": 14373,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   }
+  ]
+ }
+}

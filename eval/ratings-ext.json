@@ -1,0 +1,362 @@
+{
+ "aus-compulsory-voting-1924": {
+  "voters": {
+   "direction": "mixed",
+   "reason": "The entry highlights both the benefit of simplified civic duties and the disadvantage of coercive compulsion eroding voluntary participation, with no clear dominant effect specified."
+  },
+  "political parties": {
+   "direction": "mixed",
+   "reason": "The entry outlines both the benefit of predictable voter pools and the disadvantage of having to target unpredictable low-propensity voters, alongside significant disruptions and restructuring."
+  },
+  "the electoral commission": {
+   "direction": "mixed",
+   "reason": "The entry outlines strong operational benefits from legislative backing, but these are counterbalanced by the significant administrative burden and long-term challenges of tracking non-voters and enforcing fines across a large territory."
+  },
+  "non-voters": {
+   "direction": "unfavourable",
+   "reason": "The entry highlights financial penalties, unwanted compulsion to vote, and friction with personal beliefs without identifying any benefits."
+  },
+  "campaign organisations": {
+   "direction": "mixed",
+   "reason": "The entry outlines both benefits like broader audience reach and disadvantages such as the loss of niche mobilization strategies, resulting in a balanced two-sided impact."
+  }
+ },
+ "cn-household-responsibility-1978": {
+  "rural households": {
+   "direction": "favourable",
+   "reason": "Despite assuming new risks, the entry describes substantial long-term benefits including capital accumulation, increased land productivity, and greater operational control that outweigh the disadvantages."
+  },
+  "production team members": {
+   "direction": "mixed",
+   "reason": "The entry details a trade-off where autonomous decision-making and permanently independent farming operations are counterbalanced by the loss of shared risk-pooling and the disruption of established routines."
+  },
+  "village cadres": {
+   "direction": "mixed",
+   "reason": "The group retained local administrative authority but simultaneously lost direct operational control over agricultural production decisions."
+  },
+  "urban consumers": {
+   "direction": "favourable",
+   "reason": "The entry highlights increased food availability, alleviated shortages, and improved living standards as direct benefits, outweighing the minor mention of potential price adjustments."
+  },
+  "the state grain monopoly": {
+   "direction": "mixed",
+   "reason": "The entry highlights significant benefits in securing guaranteed procurement volumes alongside notable disadvantages in losing total control over overall agricultural output allocation."
+  }
+ },
+ "fr-35-hour-week-1998": {
+  "large employers": {
+   "direction": "unfavourable",
+   "reason": "The entry describes significant disadvantages such as a mandatory reduction in the working week, operational disruption, and ongoing wage-bill pressures that outweigh potential efficiency gains."
+  },
+  "small firms": {
+   "direction": "unfavourable",
+   "reason": "The entry highlights future legal obligations to cut working hours, cost pressures from replacement workers, and potential competitive disadvantages in labour markets."
+  },
+  "employees": {
+   "direction": "favourable",
+   "reason": "Despite potential productivity pressures and adjustment challenges, the entry highlights sustained long-term benefits of reduced weekly hours with protected earnings and better working conditions."
+  },
+  "unions": {
+   "direction": "favourable",
+   "reason": "The entry highlights significant long-term institutional strengthening and increased organizing leverage that outweigh the short-term challenges of managing diverse sectoral compromises."
+  },
+  "job seekers": {
+   "direction": "favourable",
+   "reason": "The entry highlights increased hiring opportunities, new job openings, and potential easing of structural unemployment that outweigh the temporary delay in small firms."
+  }
+ },
+ "id-inpres-schools-1973": {
+  "rural children born between 1968 and 1972": {
+   "direction": "mixed",
+   "reason": "The entry highlights a two-sided effect where immediate proximity to new schools is undermined by uneven allocation, leading to either human capital accumulation or under-resourced, vacant facilities depending on functional instruction."
+  },
+  "village communities receiving a school": {
+   "direction": "mixed",
+   "reason": "The entry highlights both the benefit of acquiring school infrastructure and the negative burden of management without guaranteed support, leading to either sustained community use or abandonment."
+  },
+  "primary school teachers": {
+   "direction": "mixed",
+   "reason": "The entry highlights both new employment opportunities and significant drawbacks like deployment to remote areas with poor administrative support and professional isolation."
+  },
+  "later cohorts": {
+   "direction": "mixed",
+   "reason": "The entry describes both the permanent benefit of established infrastructure and the significant risk of inheriting dilapidated facilities with variable attendance rates."
+  },
+  "regional governments": {
+   "direction": "mixed",
+   "reason": "The entry highlights significant immediate capital benefits alongside severe long-term fiscal liabilities and ongoing administrative strain."
+  }
+ },
+ "in-green-revolution-punjab-1966": {
+  "small wheat farmers in the demonstration districts": {
+   "direction": "mixed",
+   "reason": "The entry details significant immediate financial risks and potential long-term debt from high upfront costs alongside the benefits of higher yields and guaranteed support prices."
+  },
+  "irrigated farmers in the northern states": {
+   "direction": "mixed",
+   "reason": "The entry highlights short-term gains from high yields and expanded sown areas, balanced against long-term disadvantages including potential price drops and severe depletion of local groundwater tables."
+  },
+  "urban consumers dependent on rationed grain": {
+   "direction": "favourable",
+   "reason": "Despite potential price supports keeping costs above global markets, the entry describes overwhelmingly positive long-term food security, stable costs of living, and more reliable grain supplies for the group."
+  },
+  "seed, fertiliser and tubewell suppliers": {
+   "direction": "favourable",
+   "reason": "The entry describes surging national demand, massively increased sales, expanded distribution networks, and stabilised long-term recurring demand that clearly outweigh short-term logistical bottlenecks."
+  }
+ },
+ "in-mgnrega-2005": {
+  "rural casual labourers": {
+   "direction": "favourable",
+   "reason": "The entry outlines significant long-term economic benefits such as enhanced resilience and reduced debt, which outweigh the administrative payment delays described."
+  },
+  "women seeking work near home": {
+   "direction": "mixed",
+   "reason": "The entry highlights significant benefits like local income and financial agency alongside substantial disadvantages including conflicts with domestic care burdens."
+  },
+  "small and marginal farmers who also hire labour": {
+   "direction": "mixed",
+   "reason": "The entry describes a genuine two-sided effect consisting of additional income sources alongside increased labor costs and short-term scarcity leading to mechanization."
+  },
+  "village councils administering the works": {
+   "direction": "mixed",
+   "reason": "The entry highlights both the benefits of creating local infrastructure alongside the significant burdens of complex administrative overhead and short-term capacity bottlenecks."
+  },
+  "private employers of casual labour": {
+   "direction": "unfavourable",
+   "reason": "The entry describes significant disadvantages, labour shortages, and increased costs that outweigh the indirect demand stimulus."
+  }
+ },
+ "in-operation-flood-1970": {
+  "small and marginal farmers with one or two milch animals": {
+   "direction": "favourable",
+   "reason": "The entry describes long-term asset growth, improved cash flow stability, and guaranteed markets that outweigh initial payment delays and quality control hurdles."
+  },
+  "traditional village milk traders": {
+   "direction": "unfavourable",
+   "reason": "The entry describes severe income drops, permanent displacement, and the loss of monopolies and profit margins without any benefits."
+  },
+  "women's dairy cooperative societies": {
+   "direction": "favourable",
+   "reason": "The entry outlines significant long-term economic leadership, financial inclusion, and empowerment that outweigh the short-term administrative burdens and potential resistance."
+  },
+  "urban milk consumers": {
+   "direction": "mixed",
+   "reason": "The entry highlights significant long-term benefits such as reliable supply, food safety, and price stability, but offsets these with long-term dependence on a consolidated monopoly and vulnerability to price adjustments."
+  },
+  "the national dairy board": {
+   "direction": "favourable",
+   "reason": "Despite initial logistical challenges and vulnerability to political interference, the long-term establishment as the dominant self-sustaining national dairy actor and commercial monetization of aid yields a predominantly positive net outcome."
+  }
+ },
+ "in-pulse-polio-1994": {
+  "frontline health workers and volunteers": {
+   "direction": "mixed",
+   "reason": "The entry highlights both positive professional gains in training and significant negative impacts including physical exhaustion, security risks, hostility, and psychological stress."
+  },
+  "children under five": {
+   "direction": "favourable",
+   "reason": "The lifelong prevention of paralysis and immediate protection against polio outweigh the logistical burdens and missed doses."
+  },
+  "families in high-resistance clusters": {
+   "direction": "mixed",
+   "reason": "The entry describes both immediate disadvantages such as heightened friction, house-to-house intrusions, and potential stigmatization, alongside long-term benefits including access to broader health interventions and the gradual softening of hesitancy."
+  },
+  "state health systems": {
+   "direction": "mixed",
+   "reason": "The entry highlights severe short-term administrative strain and disruption to routine services alongside long-term benefits of improved delivery capacity and surveillance."
+  },
+  "partner agencies and donors": {
+   "direction": "mixed",
+   "reason": "The entry highlights significant strategic and long-term benefits alongside substantial financial expenditures, reputational risks, and operational hostility."
+  }
+ },
+ "ind-demonetisation-2016": {
+  "households holding cash": {
+   "direction": "mixed",
+   "reason": "The entry describes severe immediate hardships like cash scarcity and liquidity crunches alongside long-term benefits such as increased digital financial integration."
+  },
+  "small traders": {
+   "direction": "unfavourable",
+   "reason": "The entry describes severe short-term shocks, including a sharp drop in daily sales volume, a collapse in cash-based revenue, and forced infrastructure costs that outweigh the potential long-term benefits."
+  },
+  "banks and their staff": {
+   "direction": "mixed",
+   "reason": "The entry describes severe short-term operational overload and staff burnout countered by long-term benefits of an expanded deposit base and customer reach."
+  },
+  "rural unbanked workers": {
+   "direction": "unfavourable",
+   "reason": "The entry describes severe short-term consequences including destitution and complete loss of purchasing power, which heavily outweigh the distant and speculative long-term benefit of formal banking inclusion."
+  },
+  "tax authorities": {
+   "direction": "mixed",
+   "reason": "The entry highlights short-term administrative overload and investigative bottlenecks alongside long-term benefits of higher tax compliance and a broadened tax base."
+  }
+ },
+ "mex-sugar-tax-2014": {
+  "low-income households": {
+   "direction": "unfavourable",
+   "reason": "The entry highlights a regressive financial burden, reduced disposable income for essentials, and immediate out-of-pocket cost increases that outweigh the potential long-term health benefits."
+  },
+  "beverage producers": {
+   "direction": "mixed",
+   "reason": "The entry describes a genuine two-sided effect consisting of short-term revenue loss and volume contraction from taxed core products balanced against long-term market opportunities and portfolio restructuring toward lower-sugar alternatives."
+  },
+  "retailers": {
+   "direction": "mixed",
+   "reason": "The entry outlines both nominal margin gains and long-term inventory adjustments, and offsetting disadvantages such as administrative costs, operational friction, and consumer pushback."
+  },
+  "health ministry": {
+   "direction": "mixed",
+   "reason": "The entry highlights a two-sided outcome for the health ministry, balancing the significant long-term public health benefits and reduced healthcare costs against immediate political fallout and strong opposition to regressive taxation."
+  },
+  "school-age children": {
+   "direction": "favourable",
+   "reason": "The entry highlights long-term health improvements like lower childhood obesity and reduced sugar exposure, which outweigh the short-term economic impacts and uncertain behavioural shifts."
+  }
+ },
+ "th-uhc-2002": {
+  "informal workers": {
+   "direction": "favourable",
+   "reason": "The long-term benefits of better chronic condition management, lower catastrophic health expenditures, and improved productivity outweigh the minor friction of small point-of-use charges."
+  },
+  "rural households": {
+   "direction": "favourable",
+   "reason": "The long-term improvements in baseline health and financial protection outweigh the minor friction of point-of-use fees and physical distance."
+  },
+  "public hospitals": {
+   "direction": "mixed",
+   "reason": "The entry outlines a two-sided effect where predictable capitation revenue and long-term optimization are balanced against short-term operational strain and increased patient volume."
+  },
+  "health ministry": {
+   "direction": "favourable",
+   "reason": "The entry highlights significant long-term structural achievements like universal coverage and sustainable population health management that outweigh the short-term rollout complexities and fiscal risks."
+  },
+  "taxpayers": {
+   "direction": "mixed",
+   "reason": "The entry details both an immediate, guaranteed increase in the tax burden and long-term potential fiscal stabilization alongside macroeconomic gains, presenting a genuine two-sided effect for taxpayers."
+  }
+ },
+ "us-401k-auto-enrolment-2000": {
+  "newly hired employees": {
+   "direction": "mixed",
+   "reason": "The entry highlights the dual impact of securing long-term retirement readiness through automatic enrollment while simultaneously reducing immediate disposable income and risking sub-optimal fund allocation."
+  },
+  "long-tenured employees": {
+   "direction": "mixed",
+   "reason": "The entry notes no direct benefits alongside disadvantages of potential confusion and peer discussions, resulting in a balanced, two-sided effect for the group."
+  },
+  "the employer": {
+   "direction": "mixed",
+   "reason": "The entry highlights significant benefits in plan participation alongside notable disadvantages and direct costs from increased matching liabilities and implementation expenses."
+  },
+  "plan administrators": {
+   "direction": "favourable",
+   "reason": "The long-term benefits of increased assets under management and a stable base of recurring contributions outweigh the short-term operational burdens of initial inquiries and opt-outs."
+  },
+  "fund providers": {
+   "direction": "favourable",
+   "reason": "The entry highlights significant financial benefits like new capital inflows and long-term fee revenue that outweigh the manageable risk of asset concentration."
+  }
+ },
+ "us-kellogg-six-hour-1930": {
+  "production workers": {
+   "direction": "favourable",
+   "reason": "The entry highlights significant benefits such as shorter hours, preserved income, and improved well-being that outweigh the potential intensification of work pace."
+  },
+  "plant management": {
+   "direction": "mixed",
+   "reason": "The entry highlights significant operational benefits such as continuous production and workforce retention, but contrasts them with severe disadvantages including higher labor costs, administrative complexity, and financial strain on profit margins."
+  },
+  "unions": {
+   "direction": "favourable",
+   "reason": "The entry highlights benefits such as expanded employment, protected wages, and strengthened bargaining power with no identified disadvantages."
+  },
+  "local community": {
+   "direction": "favourable",
+   "reason": "The entry highlights sustained economic activity, reduced business closures, and long-term community resilience with no identified disadvantages."
+  }
+ },
+ "us-nummi-1984": {
+  "production_workers": {
+   "direction": "mixed",
+   "reason": "The entry highlights significant benefits in long-term job security and stable employment, but offsets these with the disadvantages of intensive cooperation, demanding adaptation to a new production system, and the stress of shifting workplace norms."
+  },
+  "the_union_local": {
+   "direction": "favourable",
+   "reason": "The entry highlights strong contractual job security and cooperative relations that outweigh the minor potential friction of rigid job classifications."
+  },
+  "plant_management": {
+   "direction": "mixed",
+   "reason": "The entry highlights significant long-term productivity benefits alongside substantial short-term cultural friction and the challenge of adapting traditional US management norms."
+  },
+  "the_US_partner": {
+   "direction": "mixed",
+   "reason": "The entry highlights significant long-term productivity and asset revival benefits alongside notable capital exposure and potential friction over operational control."
+  },
+  "Toyota": {
+   "direction": "mixed",
+   "reason": "The entry highlights significant benefits such as US footprint expansion alongside notable disadvantages and risks regarding cross-cultural labor norms and reputation."
+  },
+  "production workers": {
+   "direction": "favourable",
+   "reason": "The entry notes that production workers engage positively with the process redesign due to the benefit of an employment security guarantee."
+  },
+  "the union local": {
+   "direction": "favourable",
+   "reason": "The entry describes constructive engagement with management's redesign enabled by an employment security guarantee, indicating a positive outcome for the union local."
+  },
+  "plant management": {
+   "direction": "mixed",
+   "reason": "The entry describes the group adapting to new norms without explicitly stating clear benefits or disadvantages, resulting in a balanced and unvalued adaptation process."
+  },
+  "the US partner": {
+   "direction": "favourable",
+   "reason": "The entry describes successful adaptation of US workplace norms to the Toyota production system without noting any disadvantages or negative impacts for the US partner."
+  }
+ },
+ "usa-prohibition-1920": {
+  "brewers and distillers": {
+   "direction": "unfavourable",
+   "reason": "The entry describes the complete loss of legal commercial operations, business closures, and the permanent destruction of the legal industry with no identified benefits."
+  },
+  "urban working-class drinkers": {
+   "direction": "unfavourable",
+   "reason": "The entry identifies only disadvantages such as exposure to toxic products and criminal penalties, with no benefits listed."
+  },
+  "organised crime": {
+   "direction": "favourable",
+   "reason": "Despite increased violence and law enforcement pressure, the entry describes massive long-term revenue growth, market monopoly, capital accumulation, and entrenched criminal networks as the dominant outcomes."
+  },
+  "federal enforcement agencies": {
+   "direction": "unfavourable",
+   "reason": "The entry describes severe long-term negative consequences, including chronic enforcement gridlock, internal corruption, and eroded institutional integrity that outweigh the initial benefits of expanded jurisdiction and budget."
+  },
+  "rural temperance voters": {
+   "direction": "mixed",
+   "reason": "The entry describes an initial political victory and moral satisfaction in the short term, offset by long-term frustration and disillusionment as federal enforcement fails to stop illicit consumption."
+  }
+ },
+ "vn-doi-moi-1986": {
+  "rural households": {
+   "direction": "favourable",
+   "reason": "Despite short-term adjustment challenges and the loss of state inputs, the long-term productivity gains, asset accumulation, retention of agricultural surplus, and freedom to determine crop output indicate a predominantly positive net outcome for rural households."
+  },
+  "state enterprise workers": {
+   "direction": "unfavourable",
+   "reason": "The entry describes severe short-term purchasing power decline, food insecurity, and high vulnerability to hyperinflation that outweigh the long-term prospect of reallocation to private employment."
+  },
+  "ethnic minority highland communities": {
+   "direction": "mixed",
+   "reason": "The entry weighs the economic benefits of cash market access against the severe and long-term risks of land dispossession and cultural loss."
+  },
+  "urban consumers": {
+   "direction": "unfavourable",
+   "reason": "The entry describes severe disadvantages, including prohibitive market prices during hyperinflation, loss of ration-card guarantees, acute deprivation, and social unrest, which outweigh the potential long-term stabilization."
+  },
+  "foreign investors": {
+   "direction": "mixed",
+   "reason": "The entry highlights significant long-term expansion opportunities and legal protections alongside severe short-term risks from hyperinflation and bureaucratic friction."
+  }
+ }
+}

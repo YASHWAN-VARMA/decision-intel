@@ -101,8 +101,14 @@ def ask(entry: dict, behavioural: str) -> dict:
             continue
         r.raise_for_status()
         text = r.json()["choices"][0]["message"]["content"]
-        m = re.search(r"\{.*\}", text, re.S)
-        payload = json.loads(m.group(0)) if m else {}
+        # a reply occasionally carries a second object or trailing prose; take the first complete one
+        start = text.find("{")
+        payload = {}
+        if start >= 0:
+            try:
+                payload, _end = json.JSONDecoder().raw_decode(text[start:])
+            except json.JSONDecodeError:
+                payload = {}
         direction = str(payload.get("direction", "")).strip().lower()
         if direction not in ("favourable", "unfavourable", "mixed"):
             raise ValueError(f"bad direction {direction!r} from {text[:200]!r}")

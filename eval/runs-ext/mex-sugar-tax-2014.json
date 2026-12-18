@@ -1,0 +1,667 @@
+{
+ "case_id": "mex-sugar-tax-2014",
+ "label": "ext",
+ "scenario_id": "sc-9976ceb37c",
+ "scenario": {
+  "title": "A per-litre tax on sugary drinks",
+  "decision": "Levy a one-peso-per-litre excise tax on sugar-sweetened drinks, passed through into retail prices.",
+  "context": "A country with very high soft-drink consumption, an obesity crisis with visible fiscal costs, and a large beverage industry that lobbies hard. A presidential pact has put the tax on the agenda; years of voluntary agreements with the industry have not shifted consumption, and public-health framing now has political purchase. Retail is dense and informal, so substitution between products is easy to observe. Affected groups: low-income households, beverage producers, retailers, the health ministry, school-age children. The open question is whether a tax of that size changes what people drink, and who pays for it."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-188b80d23e",
+  "scenario_id": "sc-9976ceb37c",
+  "version": 1,
+  "created_at": "2026-12-18T08:41:50.480373Z",
+  "recorded": false,
+  "situation": {
+   "summary": "A country facing an obesity crisis and high soft-drink consumption considers a one-peso-per-litre excise tax on sugary drinks passed to retail. Voluntary industry agreements failed, while public-health framing and a presidential pact have pushed the tax onto the agenda.",
+   "main_effect_bearer": "beverage producers",
+   "actors": [
+    {
+     "name": "low-income households",
+     "level": "household",
+     "interests": [
+      "affordable food and drink",
+      "health"
+     ],
+     "resources": [
+      "disposable income"
+     ],
+     "constraints": [
+      "budget limits",
+      "high consumption"
+     ]
+    },
+    {
+     "name": "beverage producers",
+     "level": "organization",
+     "interests": [
+      "profitability",
+      "sales volume"
+     ],
+     "resources": [
+      "capital",
+      "lobbying capacity"
+     ],
+     "constraints": [
+      "hard lobbying environment",
+      "tax burden"
+     ]
+    },
+    {
+     "name": "retailers",
+     "level": "organization",
+     "interests": [
+      "sales margins"
+     ],
+     "resources": [
+      "dense informal retail network"
+     ],
+     "constraints": [
+      "substitution observation capacity"
+     ]
+    },
+    {
+     "name": "health ministry",
+     "level": "institution",
+     "interests": [
+      "public health outcomes",
+      "lowering obesity"
+     ],
+     "resources": [
+      "policy authority",
+      "public-health framing"
+     ],
+     "constraints": [
+      "fiscal costs of obesity"
+     ]
+    },
+    {
+     "name": "school-age children",
+     "level": "group",
+     "interests": [
+      "consumption of sugary drinks"
+     ],
+     "resources": [
+      "None"
+     ],
+     "constraints": [
+      "dietary exposure"
+     ]
+    }
+   ],
+   "circumstances": [
+    {
+     "dimension": "psychological",
+     "statement": "Public-health framing now has political purchase.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "cultural",
+     "statement": "Very high soft-drink consumption characterizes the population.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "economic",
+     "statement": "Retail is dense and informal, making substitution between products easy to observe.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "material_geographic",
+     "statement": "An obesity crisis exists with visible fiscal costs.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "political_institutional",
+     "statement": "A presidential pact put the tax on the agenda and the beverage industry lobbies hard.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "historical",
+     "statement": "Years of voluntary agreements with the industry have not shifted consumption.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    }
+   ],
+   "missing_information": [
+    "Exact baseline price elasticity of demand for sugary drinks across income tiers.",
+    "Degree of pass-through from the excise tax to retail prices in informal channels."
+   ]
+  },
+  "decision": {
+   "title": "One-peso-per-litre excise tax on sugar-sweetened drinks",
+   "description": "Levy a one-peso-per-litre excise tax on sugar-sweetened drinks, passed through into retail prices.",
+   "objective": "Change consumption patterns and address fiscal costs of obesity.",
+   "decision_maker": "presidential administration / health ministry",
+   "alternatives_considered": [
+    "voluntary agreements"
+   ],
+   "constraints": [
+    "heavy industry lobbying",
+    "informal retail density"
+   ]
+  },
+  "mechanisms": [
+   {
+    "name": "price-signal",
+    "description": "Passing the tax through to retail prices increases the cost of sugary drinks.",
+    "domain": "economics",
+    "why_it_matters": "Triggers consumer awareness of the price change."
+   },
+   {
+    "name": "substitution-elasticity",
+    "description": "Consumers switch to untaxed beverages due to dense informal retail options.",
+    "domain": "economics",
+    "why_it_matters": "Determines whether overall sugar consumption drops or merely shifts to substitutes."
+   },
+   {
+    "name": "supplier-power",
+    "description": "Large beverage industry lobbies hard against the tax burden.",
+    "domain": "economics",
+    "why_it_matters": "Affects political durability and implementation success."
+   }
+  ],
+  "cases": [
+   {
+    "case_id": "us-classpass-2018",
+    "title": "ClassPass's pricing change",
+    "domain": "startup strategy",
+    "score": 0.6292,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.338,
+     "embedding": "unavailable",
+     "fused": 0.0318,
+     "title": 0.333,
+     "dimensions": 0.833,
+     "fused_rrf": 0.0492
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.34 cosine)",
+     "Title or tags use the decision's own words (change)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "medium"
+   },
+   {
+    "case_id": "se-stockholm-congestion-2006",
+    "title": "Stockholm congestion charge: trial, referendum, permanence",
+    "domain": "urban transport pricing",
+    "score": 0.586,
+    "score_breakdown": {
+     "mechanism": 1.0,
+     "lexical": 0.322,
+     "embedding": "unavailable",
+     "fused": 0.0323,
+     "title": 0.0,
+     "dimensions": 0.667,
+     "fused_rrf": 0.0484
+    },
+    "retrieval_reasons": [
+     "Shares the mechanism: price-elasticity",
+     "Overlapping wording with the proposal (0.32 cosine)"
+    ],
+    "shared_mechanisms": [
+     "price-elasticity"
+    ],
+    "transferability": "high",
+    "transferability_note": "Mechanism overlap is real but conditions differ: Single city with a natural cordon; Strong institutional trust",
+    "evidence_quality": "high"
+   },
+   {
+    "case_id": "sg-erp-congestion-1975",
+    "title": "Singapore's congestion pricing (ALS then ERP)",
+    "domain": "urban transport pricing",
+    "score": 0.5845,
+    "score_breakdown": {
+     "mechanism": 1.0,
+     "lexical": 0.319,
+     "embedding": "unavailable",
+     "fused": 0.0323,
+     "title": 0.0,
+     "dimensions": 0.667,
+     "fused_rrf": 0.0476
+    },
+    "retrieval_reasons": [
+     "Shares the mechanism: price-elasticity",
+     "Overlapping wording with the proposal (0.32 cosine)"
+    ],
+    "shared_mechanisms": [
+     "price-elasticity"
+    ],
+    "transferability": "high",
+    "transferability_note": "Mechanism overlap is real but conditions differ: City-state with strong administrative capacity; Dense public transport alternatives",
+    "evidence_quality": "high"
+   }
+  ],
+  "case_analyses": [
+   {
+    "case_id": "us-classpass-2018",
+    "why_succeeded": [
+     "Willingness to change pricing in public (verified)."
+    ],
+    "why_failed": [
+     "Each change surprised members (verified)."
+    ],
+    "essential_conditions": [
+     "Iterative pricing adjustments (verified)."
+    ],
+    "incidental_conditions": [
+     "Urban fitness market context (verified)."
+    ],
+    "transferable_lessons": [
+     "Unannounced retail price shocks trigger pushback."
+    ],
+    "non_transferable": [
+     "Startup marketplace dynamics do not govern excise taxes."
+    ]
+   },
+   {
+    "case_id": "se-stockholm-congestion-2006",
+    "why_succeeded": [
+     "A defined trial period with published evaluation (verified)."
+    ],
+    "why_failed": [
+     "Initial public opposition was strong (verified)."
+    ],
+    "essential_conditions": [
+     "Price elasticity and transparent evaluation (verified)."
+    ],
+    "incidental_conditions": [
+     "Single city with a natural cordon (verified)."
+    ],
+    "transferable_lessons": [
+     "Public-health framing and trial evidence can build legitimacy for price instruments."
+    ],
+    "non_transferable": [
+     "Geographic cordon infrastructure does not apply to consumer goods taxation."
+    ]
+   },
+   {
+    "case_id": "sg-erp-congestion-1975",
+    "why_succeeded": [
+     "Enforcement by camera with penalties (verified)."
+    ],
+    "why_failed": [
+     "Regressive incidence on lower-income drivers unless offset (verified)."
+    ],
+    "essential_conditions": [
+     "Cost-shifting and enforcement capacity (verified)."
+    ],
+    "incidental_conditions": [
+     "City-state with strong administrative capacity (verified)."
+    ],
+    "transferable_lessons": [
+     "Direct price increases create regressive incidence that requires monitoring or offsets."
+    ],
+    "non_transferable": [
+     "Urban traffic electronic road pricing mechanisms differ from retail excise taxes."
+    ]
+   }
+  ],
+  "context_differences": [
+   {
+    "dimension": "economic",
+    "case_condition": "Direct government-operated congestion pricing trials or platform subscription repricing",
+    "current_condition": "One-peso-per-litre excise tax passed through to retail prices",
+    "direction": "neutral",
+    "note": "Excise taxes depend on supply-chain pass-through rather than direct government billing.",
+    "affects": []
+   },
+   {
+    "dimension": "economic",
+    "case_condition": "City-state or localized urban market with centralized cordon/platform control",
+    "current_condition": "Country-wide consumer goods market facing an obesity crisis",
+    "direction": "neutral",
+    "note": "National scope requires broader collection mechanisms than a municipal cordon.",
+    "affects": []
+   },
+   {
+    "dimension": "political_institutional",
+    "case_condition": "Traffic management trials or startup revenue balancing",
+    "current_condition": "Public-health framing following failed voluntary industry agreements and a presidential pact",
+    "direction": "neutral",
+    "note": "Presidential pact and health crisis framing provide political backing absent in trial cases.",
+    "affects": []
+   }
+  ],
+  "adaptations": [
+   {
+    "change": "Incorporate a structured evaluation period or phased implementation to measure retail pass-through and consumer elasticity, similar to Stockholm's trial methodology (se-stockholm-congestion-2006).",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "Monitor and plan for regressive cost incidence on lower-income consumers, addressing the equity risks identified in Singapore's pricing experience (sg-erp-congestion-1975).",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "Avoid sudden retail price shocks by pairing the tax announcement with clear public-health justifications, mitigating the surprise factor seen in subscription repricing (us-classpass-2018).",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   }
+  ],
+  "prediction": {
+   "behavioural_response": "Consumers will reduce high-sugar drink purchases due to unannounced retail price shocks. Beverage producers and retailers will absorb or pass through the tax, shifting product portfolios toward lower-sugar alternatives.",
+   "affected_groups": [
+    "low-income households",
+    "beverage producers",
+    "retailers",
+    "health ministry",
+    "school-age children"
+   ],
+   "impacts": [
+    {
+     "group": "low-income households",
+     "level": "household",
+     "net_direction": "net_negative",
+     "net_reason": "The immediate regressive financial burden on household budgets outweighs the distant health benefits.",
+     "benefits": [
+      "Potential reduction in sugary drink consumption leading to long-term health improvements."
+     ],
+     "disadvantages": [
+      "Regressive financial burden from higher retail prices on daily consumption."
+     ],
+     "direct": [
+      "Increased purchase price of sugar-sweetened beverages."
+     ],
+     "indirect": [
+      "Reduced disposable income for other household essentials."
+     ],
+     "short_term": [
+      "Immediate out-of-pocket cost increase for sweetened beverages."
+     ],
+     "long_term": [
+      "Potential decrease in obesity and diet-related chronic diseases."
+     ],
+     "behavioural_responses": [
+      "Substitution of taxed drinks with cheaper untaxed alternatives like water."
+     ],
+     "adaptation_possibilities": [
+      "Switching to cheaper local beverages or reducing total volume consumed."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "beverage producers",
+     "level": "organization",
+     "net_direction": "net_negative",
+     "net_reason": "Core revenue losses from volume drops outweigh the benefits of reformulation.",
+     "benefits": [
+      "Market opportunity to reformulate and launch low-sugar or zero-sugar product lines."
+     ],
+     "disadvantages": [
+      "Volume sales contraction and loss of revenue from core taxed products."
+     ],
+     "direct": [
+      "Levy applied directly to beverage volume production or distribution."
+     ],
+     "indirect": [
+      "Pressure to alter product formulations to avoid the tax threshold."
+     ],
+     "short_term": [
+      "Sales volume drop following retail price increases."
+     ],
+     "long_term": [
+      "Permanent restructuring of product portfolios toward healthier alternatives."
+     ],
+     "behavioural_responses": [
+      "Reformulating drinks to lower sugar content or aggressive lobbying."
+     ],
+     "adaptation_possibilities": [
+      "Shifting marketing budgets toward untaxed product variants."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "retailers",
+     "level": "organization",
+     "net_direction": "mixed",
+     "net_reason": "Operational friction and possible volume drops pull negative, while shelf-space reallocations offer offsetting margin opportunities, tipping slightly negative due to consumer pushback.",
+     "benefits": [
+      "Nominal margin gains if percentage markups are applied to higher tax-inclusive base prices."
+     ],
+     "disadvantages": [
+      "Administrative cost of updating pricing systems and potential consumer friction."
+     ],
+     "direct": [
+      "Obligation to pass the one-peso-per-litre tax through into retail prices."
+     ],
+     "indirect": [
+      "Altered shopper footfall and basket composition."
+     ],
+     "short_term": [
+      "Operational friction during price implementation and consumer pushback."
+     ],
+     "long_term": [
+      "Adjusted inventory mix favouring untaxed categories."
+     ],
+     "behavioural_responses": [
+      "Passing the tax fully to consumers to protect margins."
+     ],
+     "adaptation_possibilities": [
+      "Reallocating shelf space to untaxed beverages."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "health ministry",
+     "level": "institution",
+     "net_direction": "net_positive",
+     "net_reason": "The primary institutional goal of addressing the obesity crisis is advanced despite political friction.",
+     "benefits": [
+      "Alignment with public-health framing and potential reduction in obesity metrics."
+     ],
+     "disadvantages": [
+      "Political fallout if the tax is deeply unpopular among low-income households."
+     ],
+     "direct": [
+      "Implementation and monitoring of the public health policy outcomes."
+     ],
+     "indirect": [
+      "Decreased public healthcare expenditure on diet-related diseases over time."
+     ],
+     "short_term": [
+      "Increased political opposition and debate over regressive taxation."
+     ],
+     "long_term": [
+      "Improved national health indicators related to obesity and diabetes."
+     ],
+     "behavioural_responses": [
+      "Defending the tax against industry and consumer backlash."
+     ],
+     "adaptation_possibilities": [
+      "Directing tax revenues toward complementary public health campaigns."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "school-age children",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "Reduced consumption of sugar-sweetened beverages directly supports better childhood health outcomes.",
+     "benefits": [
+      "Lower exposure to high-sugar beverages in environments influenced by health policies."
+     ],
+     "disadvantages": [
+      "Unknown direct impact if consumption shifts to unregulated untaxed high-calorie foods."
+     ],
+     "direct": [
+      "Reduced availability or higher cost of sugary drinks in school-adjacent retail."
+     ],
+     "indirect": [
+      "Shift in community norms regarding sweet drink consumption."
+     ],
+     "short_term": [
+      "Reduced pocket-money purchasing power for soft drinks."
+     ],
+     "long_term": [
+      "Lower incidence of childhood obesity and associated dental issues."
+     ],
+     "behavioural_responses": [
+      "Consuming fewer sugary beverages during school hours."
+     ],
+     "adaptation_possibilities": [
+      "Seeking alternative high-sugar snacks not covered by the liquid excise."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "proposed",
+     "description": "Standard implementation where the tax is fully passed to retail prices, causing a moderate volume drop and steady health gains.",
+     "conditions": [
+      "Retailers pass the full one-peso levy to consumers.",
+      "Producers maintain standard product portfolios with gradual reformulation."
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "optimistic",
+     "description": "Producers rapidly reformulate products to fall below tax thresholds, achieving large obesity reductions with minimal regressive financial impact.",
+     "conditions": [
+      "Rapid industry-wide reformulation of beverage recipes.",
+      "High consumer elasticity leading to substitution toward healthy alternatives."
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "adverse",
+     "description": "Severe consumer backlash and black-market substitution render the tax ineffective while causing acute regressive hardship.",
+     "conditions": [
+      "High reliance on informal retail channels that evade the tax.",
+      "Intense public protest over cost-of-living pressures."
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "adapted",
+     "description": "The decision as modified by the adaptations above.",
+     "conditions": [
+      "Incorporate a structured evaluation period or phased implementation to measure retail pass-through and consumer elasticity, similar to Stockholm's trial methodology (se-stockholm-congestion-2006).",
+      "Monitor and plan for regressive cost incidence on lower-income consumers, addressing the equity risks identified in Singapore's pricing experience (sg-erp-congestion-1975)."
+     ],
+     "likelihood": "moderate",
+     "key_risks": [
+      ""
+     ]
+    }
+   ],
+   "confidence": 0.52,
+   "confidence_note": "Computed from: 0 of 11 claims verified against a cited source, 5 inference, 6 unverified (user claim or hypothetical); case support 1.00, dimension coverage 1.00, case-vs-current balance 0.50, unresolved items 1.00, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.52 against a 0.35 baseline for the same decision with no comparable case. Model's own reading: Confidence is moderate due to clear historical evidence on retail price pass-through mechanics, balanced by uncertainty regarding consumer substitution in this specific country context.",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.545,
+    "inference_claims": 0.455,
+    "case_support": 1.0,
+    "dimension_coverage": 1.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 1.0,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.35,
+   "uncertainty_notes": [
+    "Exact price elasticity of demand for sugary drinks among low-income households in this market is unknown.",
+    "The degree to which informal retailers will absorb or evade the excise tax is unknown."
+   ],
+   "what_would_change": [
+    "Definitive data showing low-income consumers do not substitute sugary drinks for other unhealthy items would increase confidence in net health benefits.",
+    "Evidence of widespread tax evasion through informal retail channels would decrease confidence in the policy's efficacy."
+   ]
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "Retailers will pass the one-peso excise tax through to final consumer prices.",
+   "Consumers in informal retail settings can readily identify and access substitutes."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 6,
+   "hypothetical": 0,
+   "hypothesis": 0,
+   "inference": 5
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 42346,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "ok",
+    "latency_ms": 14959,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 3,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 12307,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "ok",
+    "latency_ms": 15026,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   }
+  ]
+ }
+}

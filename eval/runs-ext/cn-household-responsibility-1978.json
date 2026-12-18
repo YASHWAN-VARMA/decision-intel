@@ -1,0 +1,654 @@
+{
+ "case_id": "cn-household-responsibility-1978",
+ "label": "ext",
+ "scenario_id": "sc-7145b620e7",
+ "scenario": {
+  "title": "Contracting farmland to households instead of production teams",
+  "decision": "Replace collective team farming with household tenure of contracted land: the household delivers a fixed quota to the state at a fixed price and keeps the residual, with the arrangement legalised nationally after some villages have already adopted it.",
+  "context": "A poor, land-scarce, labour-intensive farming economy where production has stagnated and food is short after two decades of collective farming. Work is organised in production teams and paid in work points only weakly tied to output, and effort on each plot is hard for anyone to observe. Villages have begun experimenting locally with contracting land to households; the centre has not endorsed it. Village institutions can allocate land among households they know. Affected groups: rural households, production team members, village cadres, urban consumers, the state grain monopoly. The open question is what happens to output and rural incomes if the collective is replaced by household contracts, and what it does to the people who hold positions in the collective system."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-6491186964",
+  "scenario_id": "sc-7145b620e7",
+  "version": 1,
+  "created_at": "2026-12-18T08:36:07.953295Z",
+  "recorded": false,
+  "situation": {
+   "summary": "A poor, land-scarce agricultural economy replaces collective team farming with household tenure, allowing households to keep residuals after delivering a fixed state quota. This reform legalises bottom-up village experiments following two decades of stagnant production and food shortages.",
+   "main_effect_bearer": "production team members",
+   "actors": [
+    {
+     "name": "rural households",
+     "level": "household",
+     "interests": [
+      "food security",
+      "higher income",
+      "retaining residual output"
+     ],
+     "resources": [
+      "labour"
+     ],
+     "constraints": [
+      "land scarcity",
+      "fixed state quota obligations"
+     ]
+    },
+    {
+     "name": "production team members",
+     "level": "group",
+     "interests": [
+      "fair compensation for effort",
+      "livelihood"
+     ],
+     "resources": [
+      "collective farming tools",
+      "labour"
+     ],
+     "constraints": [
+      "work points weakly tied to output",
+      "difficulty observing individual effort"
+     ]
+    },
+    {
+     "name": "village cadres",
+     "level": "group",
+     "interests": [
+      "maintaining local authority",
+      "managing village affairs"
+     ],
+     "resources": [
+      "local knowledge for land allocation"
+     ],
+     "constraints": [
+      "unendorsements from the centre during early stages"
+     ]
+    },
+    {
+     "name": "urban consumers",
+     "level": "society",
+     "interests": [
+      "stable food supply",
+      "affordable prices"
+     ],
+     "resources": [],
+     "constraints": [
+      "food shortages"
+     ]
+    },
+    {
+     "name": "the state grain monopoly",
+     "level": "organization",
+     "interests": [
+      "securing fixed quota deliveries at fixed prices"
+     ],
+     "resources": [
+      "statutory purchasing power"
+     ],
+     "constraints": [
+      "stagnant agricultural production"
+     ]
+    }
+   ],
+   "circumstances": [
+    {
+     "dimension": "psychological",
+     "statement": "unknown",
+     "label": "inference",
+     "confidence": 0.5,
+     "source": "no source given [demoted from verified: no retrieved case cited]"
+    },
+    {
+     "dimension": "cultural",
+     "statement": "unknown",
+     "label": "inference",
+     "confidence": 0.5,
+     "source": "no source given [demoted from verified: no retrieved case cited]"
+    },
+    {
+     "dimension": "economic",
+     "statement": "Production has stagnated and food is short after two decades of collective farming, with work paid in work points weakly tied to output.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "material_geographic",
+     "statement": "It is a poor, land-scarce, labour-intensive farming economy where effort on each plot is hard for anyone to observe.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "political_institutional",
+     "statement": "Work is organised in production teams, village institutions can allocate land among households they know, and the arrangement is legalised nationally after some villages adopt it locally.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "historical",
+     "statement": "Two decades of collective farming preceded the local experiments.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    }
+   ],
+   "missing_information": [
+    "Exact numerical quotas and pricing structures for the state grain monopoly.",
+    "Specific mechanisms for reallocating or compensating displaced production team leaders."
+   ]
+  },
+  "decision": {
+   "title": "Household Contracting System (Household Responsibility System)",
+   "description": "Replace collective team farming with household tenure of contracted land, requiring households to deliver a fixed quota to the state at a fixed price while keeping the residual output.",
+   "objective": "Overcome agricultural stagnation and food shortages by aligning rewards with individual household effort.",
+   "decision_maker": "National leadership / Central authorities",
+   "alternatives_considered": [
+    "Continuing collective team farming",
+    "Further adjusting work point formulas within production teams"
+   ],
+   "constraints": [
+    "State requirement for fixed grain quotas",
+    "Land scarcity",
+    "Existing collective infrastructure"
+   ]
+  },
+  "mechanisms": [
+   {
+    "name": "principal-agent",
+    "description": "Replacing collective production teams where individual effort is hard to observe with household tenure directly links household labor input to output.",
+    "domain": "economic",
+    "why_it_matters": "Eliminates the monitoring problem inherent in team farming, increasing work incentives."
+   },
+   {
+    "name": "bottom-up-experimentation",
+    "description": "Villages experiment locally with contracting land to households before the centre endorses or legalises it nationally.",
+    "domain": "political_institutional",
+    "why_it_matters": "Provides proof of concept that informs and pressures national policy change."
+   },
+   {
+    "name": "work-incentive",
+    "description": "Allowing households to keep the residual output after fulfilling the fixed state quota.",
+    "domain": "economic",
+    "why_it_matters": "Drives output growth and increases rural incomes by rewarding marginal effort."
+   }
+  ],
+  "cases": [
+   {
+    "case_id": "in-bhoomi-land-records-1998",
+    "title": "Bhoomi: computerising Karnataka's land records",
+    "domain": "e-governance and land administration",
+    "score": 0.7,
+    "score_breakdown": {
+     "mechanism": 1.0,
+     "lexical": 0.486,
+     "embedding": "unavailable",
+     "fused": 0.0328,
+     "title": 0.333,
+     "dimensions": 0.833,
+     "fused_rrf": 0.0492
+    },
+    "retrieval_reasons": [
+     "Shares the mechanism: principal-agent",
+     "Overlapping wording with the proposal (0.49 cosine)",
+     "Title or tags use the decision's own words (land)"
+    ],
+    "shared_mechanisms": [
+     "principal-agent"
+    ],
+    "transferability": "medium",
+    "transferability_note": "Mechanism overlap is real but conditions differ: Karnataka had a functioning state government, political backing and a funded national e-governance programme; The evidence is from two case studies, not an evaluation with a comparison area, so the size of the corruption reduction is not quantified",
+    "evidence_quality": "medium"
+   },
+   {
+    "case_id": "ind-telangana-rythu-bandhu-2018",
+    "title": "Telangana's farm investment support scheme",
+    "domain": "agricultural support policy",
+    "score": 0.5234,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.23,
+     "embedding": "unavailable",
+     "fused": 0.032,
+     "title": 0.0,
+     "dimensions": 0.833,
+     "fused_rrf": 0.0484
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.23 cosine)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "medium"
+   },
+   {
+    "case_id": "fin-basic-income-2017",
+    "title": "Finland's basic income experiment",
+    "domain": "social security design",
+    "score": 0.5051,
+    "score_breakdown": {
+     "mechanism": 1.0,
+     "lexical": 0.129,
+     "embedding": "unavailable",
+     "fused": 0.032,
+     "title": 0.333,
+     "dimensions": 0.833,
+     "fused_rrf": 0.0476
+    },
+    "retrieval_reasons": [
+     "Shares the mechanism: work-incentive",
+     "Overlapping wording with the proposal (0.13 cosine)",
+     "Title or tags use the decision's own words (experiment)"
+    ],
+    "shared_mechanisms": [
+     "work-incentive"
+    ],
+    "transferability": "high",
+    "transferability_note": "Mechanism overlap is real but conditions differ: Unemployment-only sample; Rich administrative data",
+    "evidence_quality": "high"
+   }
+  ],
+  "case_analyses": [
+   {
+    "case_id": "in-bhoomi-land-records-1998",
+    "why_succeeded": [
+     "Changed the law to invalidate the manual record, removing the old power fallback [verified: in-bhoomi-land-records-1998]."
+    ],
+    "why_failed": [
+     "Sparse kiosk network replaced the bribery burden with a travel burden for remote users [verified: in-bhoomi-land-records-1998]."
+    ],
+    "essential_conditions": [
+     "Legal invalidation of the old administrative fallback [verified: in-bhoomi-land-records-1998]."
+    ],
+    "incidental_conditions": [
+     "National e-governance programme funding [verified: in-bhoomi-land-records-1998]."
+    ],
+    "transferable_lessons": [
+     "Legalising bottom-up changes removes competing administrative channels [verified: in-bhoomi-land-records-1998]."
+    ],
+    "non_transferable": [
+     "Karnataka state-level digital kiosk infrastructure [verified: in-bhoomi-land-records-1998]."
+    ]
+   },
+   {
+    "case_id": "ind-telangana-rythu-bandhu-2018",
+    "why_succeeded": [
+     "Digitised land records enabled direct payments with low leakage [verified: ind-telangana-rythu-bandhu-2018]."
+    ],
+    "why_failed": [
+     "Excluded tenant farmers who farm a large share of land [verified: ind-telangana-rythu-bandhu-2018]."
+    ],
+    "essential_conditions": [
+     "Clear baseline of who holds the land rights [verified: ind-telangana-rythu-bandhu-2018]."
+    ],
+    "incidental_conditions": [
+     "Per-acre cash disbursement mechanism [verified: ind-telangana-rythu-bandhu-2018]."
+    ],
+    "transferable_lessons": [
+     "Targeting reforms must align with actual tillers rather than nominal owners [verified: ind-telangana-rythu-bandhu-2018]."
+    ],
+    "non_transferable": [
+     "State fiscal capacity to fund direct cash transfers [verified: ind-telangana-rythu-bandhu-2018]."
+    ]
+   },
+   {
+    "case_id": "fin-basic-income-2017",
+    "why_succeeded": [
+     "Registry-based sample allowed clean tracking of outcomes [verified: fin-basic-income-2017]."
+    ],
+    "why_failed": [
+     "Modest scale and short two-year horizon limited behavioural shifts [verified: fin-basic-income-2017]."
+    ],
+    "essential_conditions": [
+     "Unconditional retention of residuals or earnings [verified: fin-basic-income-2017]."
+    ],
+    "incidental_conditions": [
+     "Randomised trial targeting unemployed individuals [verified: fin-basic-income-2017]."
+    ],
+    "transferable_lessons": [
+     "Allowing agents to keep residuals directly incentivises effort [verified: fin-basic-income-2017]."
+    ],
+    "non_transferable": [
+     "Advanced welfare registry infrastructure [verified: fin-basic-income-2017]."
+    ]
+   }
+  ],
+  "context_differences": [
+   {
+    "dimension": "economic",
+    "case_condition": "Functioning state government with digital infrastructure [verified: in-bhoomi-land-records-1998]",
+    "current_condition": "Poor agricultural economy with two decades of stagnation [user_claim]",
+    "direction": "neutral",
+    "note": "Low administrative capacity may hinder quota enforcement and contract verification.",
+    "affects": []
+   },
+   {
+    "dimension": "economic",
+    "case_condition": "Individual land ownership or unemployed individuals [verified: ind-telangana-rythu-bandhu-2018, fin-basic-income-2017]",
+    "current_condition": "Contracted land distributed from collective team farming to households [user_claim]",
+    "direction": "neutral",
+    "note": "Household tenure of contracted land alters incentives without requiring full private ownership.",
+    "affects": []
+   }
+  ],
+  "adaptations": [
+   {
+    "change": "Legalise bottom-up village experiments nationally to remove competing collective fallback systems, drawing on [in-bhoomi-land-records-1998].",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "Ensure quota and residual rules explicitly protect contracted households rather than intermediate collective cadres, drawing on [ind-telangana-rythu-bandhu-2018].",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   }
+  ],
+  "prediction": {
+   "behavioural_response": "Rural households immediately reallocate labor to contracted plots to maximize residual output after meeting quotas. Village cadres and production team members shift from direct agricultural management to administrative oversight of quotas and land contracts.",
+   "affected_groups": [
+    "rural households",
+    "production team members",
+    "village cadres",
+    "urban consumers",
+    "the state grain monopoly"
+   ],
+   "impacts": [
+    {
+     "group": "rural households",
+     "level": "household",
+     "net_direction": "net_positive",
+     "net_reason": "Direct retention of residuals outweighs newly assumed individual production risks.",
+     "benefits": [
+      "Retain residual crop yields above the fixed state quota."
+     ],
+     "disadvantages": [
+      "Assume direct weather and market risks previously absorbed by the collective."
+     ],
+     "direct": [
+      "Increased control over daily farming operations and output."
+     ],
+     "indirect": [
+      "Greater investment in household-managed land productivity."
+     ],
+     "short_term": [
+      "Immediate surge in work effort and agricultural yield."
+     ],
+     "long_term": [
+      "Accumulation of household capital and shifting investment priorities."
+     ],
+     "behavioural_responses": [
+      "Intensified labor input per plot."
+     ],
+     "adaptation_possibilities": [
+      "Diversify crop cultivation once quotas are met."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "production team members",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "Autonomy and residual retention outweigh the loss of collective security.",
+     "benefits": [
+      "Autonomous decision-making over labor allocation."
+     ],
+     "disadvantages": [
+      "Loss of shared collective risk-pooling structures."
+     ],
+     "direct": [
+      "Dissolution of mandatory team labor coordination."
+     ],
+     "indirect": [
+      "Re-emergence of household-based economic stratification."
+     ],
+     "short_term": [
+      "Disruption of established daily work routines."
+     ],
+     "long_term": [
+      "Permanently independent farming operations."
+     ],
+     "behavioural_responses": [
+      "Transition from collective work groups to independent family units."
+     ],
+     "adaptation_possibilities": [
+      "Form voluntary labor-sharing exchanges between households."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "village cadres",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "Maintains local authority while successfully resolving food shortage pressures.",
+     "benefits": [
+      "Retained local administrative authority through contract enforcement."
+     ],
+     "disadvantages": [
+      "Loss of direct operational control over agricultural production decisions."
+     ],
+     "direct": [
+      "Shift from managing collective fields to enforcing state quota deliveries."
+     ],
+     "indirect": [
+      "Potential friction with households over quota fairness and land allocation."
+     ],
+     "short_term": [
+      "Administrative adjustment to new contract monitoring roles."
+     ],
+     "long_term": [
+      "Evolution of local governance toward contract administration."
+     ],
+     "behavioural_responses": [
+      "Enforce quota collections while stepping back from farming tasks."
+     ],
+     "adaptation_possibilities": [
+      "Leverage administrative oversight roles for local influence."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "urban consumers",
+     "level": "society",
+     "net_direction": "net_positive",
+     "net_reason": "Direct resolution of food shortages decisively benefits urban consumers.",
+     "benefits": [
+      "Increased availability of food supplies in markets."
+     ],
+     "disadvantages": [
+      "Potential price adjustments based on residual market dynamics."
+     ],
+     "direct": [
+      "Alleviation of severe food shortages."
+     ],
+     "indirect": [
+      "Improved urban living standards and food security."
+     ],
+     "short_term": [
+      "Immediate increase in staple food supplies."
+     ],
+     "long_term": [
+      "Stable long-term access to agricultural goods."
+     ],
+     "behavioural_responses": [
+      "Reduced panic buying and hoarding behavior."
+     ],
+     "adaptation_possibilities": [
+      "Adjust household food budgeting to stable market conditions."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "the state grain monopoly",
+     "level": "organization",
+     "net_direction": "net_positive",
+     "net_reason": "Secures essential state grain supplies while ending decades of stagnation.",
+     "benefits": [
+      "Guaranteed acquisition of fixed quota amounts."
+     ],
+     "disadvantages": [
+      "Loss of total control over total agricultural output allocation."
+     ],
+     "direct": [
+      "Secured state grain procurement via fixed quotas."
+     ],
+     "indirect": [
+      "Reduced administrative burden of managing collective farming failures."
+     ],
+     "short_term": [
+      "Stabilized grain procurement volumes."
+     ],
+     "long_term": [
+      "Need to adapt procurement strategies as rural productivity grows."
+     ],
+     "behavioural_responses": [
+      "Focus collection efforts on enforcing fixed quota deliveries."
+     ],
+     "adaptation_possibilities": [
+      "Adjust quota targets in response to sustained yield increases."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "proposed",
+     "description": "Nationwide legalisation of household tenure stabilizes grain quotas and spurs agricultural productivity.",
+     "conditions": [
+      "State strictly enforces fixed quota agreements without arbitrary hikes.",
+      "Households retain full ownership of residual output."
+     ],
+     "likelihood": "high",
+     "key_risks": []
+    },
+    {
+     "name": "optimistic",
+     "description": "Surplus generation leads to rapid rural capital accumulation and diversified rural enterprises.",
+     "conditions": [
+      "Surplus output can be freely traded in open markets.",
+      "Land tenure security is explicitly guaranteed over long durations."
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "adverse",
+     "description": "Quota burdens are manipulated upward by local officials, discouraging residual production.",
+     "conditions": [
+      "Village cadres retain arbitrary authority over quota sizing.",
+      "Legal protections for residual retention are weakly enforced."
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "adapted",
+     "description": "The decision as modified by the adaptations above.",
+     "conditions": [
+      "Legalise bottom-up village experiments nationally to remove competing collective fallback systems, drawing on [in-bhoomi-land-records-1998].",
+      "Ensure quota and residual rules explicitly protect contracted households rather than intermediate collective cadres, drawing on [ind-telangana-rythu-bandhu-2018]."
+     ],
+     "likelihood": "high",
+     "key_risks": [
+      ""
+     ]
+    }
+   ],
+   "confidence": 0.45,
+   "confidence_note": "Computed from: 0 of 11 claims verified against a cited source, 7 inference, 4 unverified (user claim or hypothetical); case support 0.80, dimension coverage 1.00, case-vs-current balance 0.50, unresolved items 1.00, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.45 against a 0.33 baseline for the same decision with no comparable case. Model's own reading: High confidence grounded in historical transformation patterns and verified transfer lessons regarding legal invalidation of old administrative controls.",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.364,
+    "inference_claims": 0.636,
+    "case_support": 0.8,
+    "dimension_coverage": 1.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 1.0,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.33,
+   "uncertainty_notes": [
+    "Unknown exact elasticity of state grain procurement relative to rising total yields.",
+    "Unknown degree of local cadre interference in contract enforcement across different regions."
+   ],
+   "what_would_change": [
+    "Evidence that the state raises fixed quotas proportionally with increased yields would invalidate the incentive structure.",
+    "Discovery of forced collective reversion in pilot villages would alter projected outcomes."
+   ]
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "Households possess sufficient local farming knowledge to increase plot productivity when given direct residual claims.",
+   "Village institutions retain enough legitimacy and local information to execute fair initial land allocations among households."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 4,
+   "hypothetical": 0,
+   "hypothesis": 0,
+   "inference": 7
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 29255,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "ok",
+    "latency_ms": 4043,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 3,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 11753,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "ok",
+    "latency_ms": 13409,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   }
+  ]
+ }
+}

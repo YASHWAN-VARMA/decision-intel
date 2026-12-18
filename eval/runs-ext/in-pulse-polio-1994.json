@@ -1,0 +1,474 @@
+{
+ "case_id": "in-pulse-polio-1994",
+ "label": "ext",
+ "scenario_id": "sc-4b50293efb",
+ "scenario": {
+  "title": "Eradicating polio through repeated mass immunisation days",
+  "decision": "Pursue eradication rather than control: repeated national and sub-national immunisation days, house-to-house searches for missed children, and community-level mobilisation designed for the specific resistance in each cluster.",
+  "context": "A country that accounts for around 60% of the world's polio cases, with a large public health system and uneven routine immunisation coverage, worst in the northern states. Settlements are dense, population mobility is high, and some clusters are hard to reach along the Ganges plain. Vaccine hesitancy in some communities has resisted decree and needs local volunteers and religious leaders. Affected groups: children under five, frontline health workers and volunteers, families in high-resistance clusters, state health systems, partner agencies and donors. The open question is whether repeated campaigns can reach every child and stop transmission, and what it costs the health workers who deliver it."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-f5617c0e87",
+  "scenario_id": "sc-4b50293efb",
+  "version": 1,
+  "created_at": "2026-12-18T08:51:06.447278Z",
+  "recorded": false,
+  "situation": {
+   "summary": "A country accounting for 60% of global polio cases pursues eradication through repeated immunisation campaigns and community mobilisation. Dense settlements, high mobility, and localized vaccine hesitancy complicate delivery across northern states.",
+   "main_effect_bearer": "frontline health workers and volunteers",
+   "actors": [
+    {
+     "name": "frontline health workers and volunteers",
+     "level": "group",
+     "interests": [
+      "personal safety",
+      "community trust"
+     ],
+     "resources": [
+      "local access",
+      "immunisation delivery tools"
+     ],
+     "constraints": [
+      "physical danger",
+      "high workload"
+     ]
+    },
+    {
+     "name": "children under five",
+     "level": "individual",
+     "interests": [
+      "health",
+      "polio immunity"
+     ],
+     "resources": [],
+     "constraints": [
+      "vulnerability to infection",
+      "missed by routine systems"
+     ]
+    },
+    {
+     "name": "families in high-resistance clusters",
+     "level": "household",
+     "interests": [
+      "community standing",
+      "family health"
+     ],
+     "resources": [
+      "local social networks"
+     ],
+     "constraints": [
+      "vaccine hesitancy",
+      "resistance to decrees"
+     ]
+    },
+    {
+     "name": "state health systems",
+     "level": "organization",
+     "interests": [
+      "disease control",
+      "system performance"
+     ],
+     "resources": [
+      "public health infrastructure"
+     ],
+     "constraints": [
+      "uneven routine coverage",
+      "hard-to-reach areas"
+     ]
+    },
+    {
+     "name": "partner agencies and donors",
+     "level": "organization",
+     "interests": [
+      "eradication success",
+      "resource accountability"
+     ],
+     "resources": [
+      "funding",
+      "technical support"
+     ],
+     "constraints": [
+      "dependency on campaign outcomes"
+     ]
+    }
+   ],
+   "circumstances": [
+    {
+     "dimension": "psychological",
+     "statement": "Vaccine hesitancy in some communities has resisted decree and requires local volunteers and religious leaders.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "cultural",
+     "statement": "Resistance in clusters requires community-level mobilisation designed for specific local contexts.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "economic",
+     "statement": "Costs are borne by the health workers who deliver the repeated campaigns.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "material_geographic",
+     "statement": "Settlements are dense, population mobility is high, and some clusters are hard to reach along the Ganges plain.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "political_institutional",
+     "statement": "The country accounts for around 60% of the world's polio cases with a large public health system and uneven routine coverage worst in northern states.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "historical",
+     "statement": "Historical contextual data is unknown.",
+     "label": "inference",
+     "confidence": 0.5,
+     "source": null
+    }
+   ],
+   "missing_information": [
+    "Exact financial cost and compensation structures for frontline health workers.",
+    "Baseline vaccination coverage rates across specific northern state clusters."
+   ]
+  },
+  "decision": {
+   "title": "Pursue Polio Eradication via Mass Immunisation Days",
+   "description": "Execute repeated national and sub-national immunisation days, house-to-house searches for missed children, and community-level mobilisation tailored to local resistance.",
+   "objective": "Stop polio transmission and achieve eradication.",
+   "decision_maker": "state health systems and partner agencies",
+   "alternatives_considered": [
+    "Maintain routine immunisation control without mass campaigns"
+   ],
+   "constraints": [
+    "uneven routine coverage",
+    "high population mobility",
+    "vaccine hesitancy",
+    "hard-to-reach settlements"
+   ]
+  },
+  "mechanisms": [
+   {
+    "name": "engagement",
+    "description": "Using local volunteers and religious leaders to address vaccine hesitancy.",
+    "domain": "social",
+    "why_it_matters": "Overcomes resistance that decrees cannot shift."
+   },
+   {
+    "name": "work-intensification",
+    "description": "Deploying repeated national and sub-national days alongside house-to-house searches.",
+    "domain": "operational",
+    "why_it_matters": "Places high physical and operational costs on frontline workers."
+   },
+   {
+    "name": "trust",
+    "description": "Leveraging community-level mobilisation for specific cluster resistance.",
+    "domain": "social",
+    "why_it_matters": "Enables access to missed children in dense and mobile populations."
+   }
+  ],
+  "cases": [],
+  "case_analyses": [],
+  "context_differences": [],
+  "adaptations": [],
+  "prediction": {
+   "behavioural_response": "Frontline workers will conduct intensive house-to-house tracing amidst local hostility, while resistant households will initially refuse vaccination before potential persuasion through tailored community mobilization. State health systems and partners will pivot operations toward localized tactical adaptations to overcome mobility and density barriers.",
+   "affected_groups": [
+    "frontline health workers and volunteers",
+    "children under five",
+    "families in high-resistance clusters",
+    "state health systems",
+    "partner agencies and donors"
+   ],
+   "impacts": [
+    {
+     "group": "frontline health workers and volunteers",
+     "level": "group",
+     "net_direction": "net_negative",
+     "net_reason": "The direct physical and security burdens placed on workers outweigh the operational experience gained.",
+     "benefits": [
+      "Gain specialized community engagement training and operational experience."
+     ],
+     "disadvantages": [
+      "Face high physical exhaustion, security risks, and direct hostility during house-to-house searches."
+     ],
+     "direct": [
+      "Increased operational exposure and confrontation in dense, high-resistance clusters."
+     ],
+     "indirect": [
+      "Heightened psychological stress and security vulnerability."
+     ],
+     "short_term": [
+      "Immediate surge in workload and localized resistance encounters."
+     ],
+     "long_term": [
+      "Potential erosion of community trust or sustained occupational hazard."
+     ],
+     "behavioural_responses": [
+      "Persistent door-to-door canvassing combined with localized negotiation tactics."
+     ],
+     "adaptation_possibilities": [
+      "Deploying trusted local figures as escorts to mitigate hostility."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "children under five",
+     "level": "individual",
+     "net_direction": "net_positive",
+     "net_reason": "Direct protection from a debilitating disease outweighs the administrative inconveniences.",
+     "benefits": [
+      "Direct immunization against polio, preventing paralysis."
+     ],
+     "disadvantages": [
+      "Repeated administration burdens and missed doses due to mobility or resistance."
+     ],
+     "direct": [
+      "Receipt of oral or injectable polio vaccine doses."
+     ],
+     "indirect": [
+      "Improved overall community herd immunity if coverage targets are met."
+     ],
+     "short_term": [
+      "Immediate protection against circulating poliovirus strains."
+     ],
+     "long_term": [
+      "Lifelong freedom from polio-induced paralysis."
+     ],
+     "behavioural_responses": [
+      "Compliance or resistance driven by household decision-makers."
+     ],
+     "adaptation_possibilities": [
+      "Catch-up campaigns tailored to mobile populations."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "families in high-resistance clusters",
+     "level": "household",
+     "net_direction": "mixed",
+     "net_reason": "Benefits depend on whether community mobilization successfully resolves resistance without heavy-handed coercion.",
+     "benefits": [
+      "Access to broader health interventions delivered alongside polio campaigns."
+     ],
+     "disadvantages": [
+      "Intrusion of repeated house-to-house searches and friction with local authorities over vaccine hesitancy."
+     ],
+     "direct": [
+      "Targeted community mobilization and engagement addressing specific local resistance."
+     ],
+     "indirect": [
+      "Potential stigmatization or pressure from authorities to comply."
+     ],
+     "short_term": [
+      "Heightened friction and refusal episodes during initial searches."
+     ],
+     "long_term": [
+      "Gradual softening of hesitancy through context-specific dialogue."
+     ],
+     "behavioural_responses": [
+      "Initial refusal followed by potential acceptance as trust is built."
+     ],
+     "adaptation_possibilities": [
+      "Engaging respected community leaders to address specific localized concerns."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "state health systems",
+     "level": "organization",
+     "net_direction": "net_positive",
+     "net_reason": "The structural improvements and progress toward eradication outweigh temporary logistical strain.",
+     "benefits": [
+      "Strengthened campaign infrastructure and refined micro-planning data."
+     ],
+     "disadvantages": [
+      "Strain on routine health service delivery due to resource diversion toward campaign blitzes."
+     ],
+     "direct": [
+      "Execution of repeated national and sub-national immunisation days."
+     ],
+     "indirect": [
+      "Enhanced capacity for disease surveillance and localized response."
+     ],
+     "short_term": [
+      "Severe administrative and logistical overload."
+     ],
+     "long_term": [
+      "Improved permanent delivery capacity if campaign structures are integrated."
+     ],
+     "behavioural_responses": [
+      "Reallocating personnel and logistics to northern high-risk states."
+     ],
+     "adaptation_possibilities": [
+      "Integrating polio workers into broader primary healthcare delivery."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "partner agencies and donors",
+     "level": "organization",
+     "net_direction": "net_positive",
+     "net_reason": "Alignment with global eradication goals justifies high financial and administrative investments.",
+     "benefits": [
+      "Clear strategic direction toward global eradication goals."
+     ],
+     "disadvantages": [
+      "High financial expenditure and reputational risk if eradication targets are missed."
+     ],
+     "direct": [
+      "Provision of funding, technical assistance, and vaccine supplies."
+     ],
+     "indirect": [
+      "Shifting global health security dynamics based on country success."
+     ],
+     "short_term": [
+      "Immediate capital deployment for intensive campaigns."
+     ],
+     "long_term": [
+      "Achieving global milestone reduction in polio reservoirs."
+     ],
+     "behavioural_responses": [
+      "Disbursing funds tied to strict accountability and coverage metrics."
+     ],
+     "adaptation_possibilities": [
+      "Flexible grant structures allowing rapid redirection to localized resistance bottlenecks."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "proposed",
+     "description": "Intensive house-to-house campaigns combined with tailored mobilization gradually overcome local hesitancy and mobility barriers in northern states.",
+     "conditions": [
+      "Community mobilization effectively addresses specific local resistance drivers.",
+      "Frontline workers maintain high retention and safety despite dense settlement challenges."
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "optimistic",
+     "description": "Rapid trust-building through local leaders eliminates vaccine refusal entirely, leading to near-complete coverage of children under five and halting transmission.",
+     "conditions": [
+      "Trusted local intermediaries successfully vouch for vaccine safety.",
+      "High population mobility is accurately tracked by updated micro-plans."
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "adverse",
+     "description": "Aggressive eradication tactics provoke severe pushback from resistant households, resulting in worker safety crises, widespread refusals, and persistent virus circulation.",
+     "conditions": [
+      "House-to-house searches are perceived as coercive by hesitant families.",
+      "Security conditions deteriorate, preventing workers from accessing dense settlements."
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    }
+   ],
+   "confidence": 0.34,
+   "confidence_note": "Computed from: 0 of 11 claims verified against a cited source, 6 inference, 5 unverified (user claim or hypothetical); case support 0.00, dimension coverage 1.00, case-vs-current balance 0.50, unresolved items 1.00, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.34 against a 0.34 baseline for the same decision with no comparable case. Model's own reading: Confidence is moderate due to the inherent unpredictability of localized resistance and security dynamics in dense northern settlements.",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.455,
+    "inference_claims": 0.545,
+    "case_support": 0.0,
+    "dimension_coverage": 1.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 1.0,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.34,
+   "uncertainty_notes": [
+    "The exact tipping point where localized community mobilization overcomes entrenched vaccine hesitancy is unknown.",
+    "The degree to which high population mobility undermines fixed micro-planning remains unquantified."
+   ],
+   "what_would_change": [
+    "Verified reports of systemic security improvements or deterioration in northern states.",
+    "Measurable shifts in refusal rates following the deployment of tailored community-level mobilization."
+   ]
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "Local volunteers and religious leaders can effectively shift community hesitancy.",
+   "House-to-house searches can successfully identify and reach highly mobile children."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 5,
+   "hypothetical": 0,
+   "hypothesis": 0,
+   "inference": 6
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 78716,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "ok",
+    "latency_ms": 51736,
+    "retries": 2,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 68,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 8592,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "ok",
+    "latency_ms": 18270,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   }
+  ]
+ }
+}

@@ -1,0 +1,548 @@
+{
+ "case_id": "fr-35-hour-week-1998",
+ "label": "ext",
+ "scenario_id": "sc-0ae26d3ef1",
+ "scenario": {
+  "title": "A statutory 35-hour week",
+  "decision": "Cut the legal working week from 39 to 35 hours, first for large firms and then for all firms, with payroll relief for employers who cut hours and hire, negotiated sector by sector.",
+  "context": "High structural unemployment, strong unions, sectoral bargaining and a state able to legislate hours directly, in a country where protected leisure time carries political value. The law would be phased from large firms to all firms, with negotiation at each step. Affected groups: large employers, small firms, employees, unions, job seekers. The open question is whether cutting hours shares work and cuts unemployment, and who carries the cost."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-714db776b4",
+  "scenario_id": "sc-0ae26d3ef1",
+  "version": 1,
+  "created_at": "2026-12-18T08:47:27.934789Z",
+  "recorded": false,
+  "situation": {
+   "summary": "A state legislates a phased reduction of the working week from 39 to 35 hours, accompanied by payroll relief and sectoral negotiations. The open question is whether this shares work, reduces structural unemployment, and who carries the cost.",
+   "main_effect_bearer": "Large employers",
+   "actors": [
+    {
+     "name": "Large employers",
+     "level": "organization",
+     "interests": [
+      "margin protection",
+      "output stability"
+     ],
+     "resources": [
+      "capital",
+      "firm scale"
+     ],
+     "constraints": [
+      "phased mandates",
+      "fixed labor costs"
+     ]
+    },
+    {
+     "name": "Small firms",
+     "level": "organization",
+     "interests": [
+      "survival",
+      "exemption or subsidy"
+     ],
+     "resources": [
+      "firm flexibility"
+     ],
+     "constraints": [
+      "tight margins",
+      "hiring friction"
+     ]
+    },
+    {
+     "name": "Employees",
+     "level": "group",
+     "interests": [
+      "leisure time",
+      "wage maintenance"
+     ],
+     "resources": [
+      "labor power"
+     ],
+     "constraints": [
+      "schedule compression"
+     ]
+    },
+    {
+     "name": "Unions",
+     "level": "organization",
+     "interests": [
+      "sectoral leverage",
+      "employment growth"
+     ],
+     "resources": [
+      "collective bargaining power"
+     ],
+     "constraints": [
+      "negotiation deadlocks"
+     ]
+    },
+    {
+     "name": "Job seekers",
+     "level": "group",
+     "interests": [
+      "securing employment"
+     ],
+     "resources": [
+      "unemployed labor"
+     ],
+     "constraints": [
+      "high structural unemployment"
+     ]
+    }
+   ],
+   "circumstances": [
+    {
+     "dimension": "psychological",
+     "statement": "Protected leisure time carries political value in the society.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "cultural",
+     "statement": "Protected leisure time carries political value.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "economic",
+     "statement": "There is high structural unemployment.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "material_geographic",
+     "statement": "The state is able to legislate hours directly.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "political_institutional",
+     "statement": "There are strong unions and sectoral bargaining.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "historical",
+     "statement": "The statutory working week is currently 39 hours.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    }
+   ],
+   "missing_information": [
+    "Exact fiscal cost of the payroll relief for employers.",
+    "Net impact on hourly productivity and wage rates."
+   ]
+  },
+  "decision": {
+   "title": "Statutory 35-Hour Working Week",
+   "description": "Cut the legal working week from 39 to 35 hours, first for large firms and then for all firms, with payroll relief for employers who cut hours and hire, negotiated sector by sector.",
+   "objective": "Share work and cut unemployment.",
+   "decision_maker": "State",
+   "alternatives_considered": [
+    "Status quo 39-hour week",
+    "Unsubsidized working time reduction"
+   ],
+   "constraints": [
+    "Phased rollout from large to small firms",
+    "Sectoral negotiation requirement"
+   ]
+  },
+  "mechanisms": [
+   {
+    "name": "fixed-cost-labour",
+    "description": "Employers face fixed overhead per worker, changing the marginal cost of hiring versus extending hours.",
+    "domain": "economics",
+    "why_it_matters": "Determines whether firms hire new workers or increase work-intensification."
+   },
+   {
+    "name": "subsidy",
+    "description": "Payroll relief offsets the cost for employers who reduce hours and hire.",
+    "domain": "fiscal",
+    "why_it_matters": "Influences employer compliance and net job creation."
+   },
+   {
+    "name": "union-voice",
+    "description": "Sectoral bargaining shapes the implementation and terms of the hour reduction.",
+    "domain": "institutional",
+    "why_it_matters": "Ensures enforceability and manages labor resistance."
+   }
+  ],
+  "cases": [
+   {
+    "case_id": "kr-52-hour-week-2018",
+    "title": "South Korea's 52-hour maximum working week",
+    "domain": "national labour regulation",
+    "score": 0.768,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.49,
+     "embedding": "unavailable",
+     "fused": 0.0315,
+     "title": 1.0,
+     "dimensions": 0.667,
+     "fused_rrf": 0.0492
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.49 cosine)",
+     "Title or tags use the decision's own words (hour, labour, week, working)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "medium"
+   },
+   {
+    "case_id": "isl-shorter-week-2015",
+    "title": "Reykjavik and national shorter-working-week trials",
+    "domain": "public-sector work organisation",
+    "score": 0.6928,
+    "score_breakdown": {
+     "mechanism": 1.0,
+     "lexical": 0.368,
+     "embedding": "unavailable",
+     "fused": 0.0325,
+     "title": 0.667,
+     "dimensions": 0.833,
+     "fused_rrf": 0.0484
+    },
+    "retrieval_reasons": [
+     "Shares the mechanism: union-voice",
+     "Overlapping wording with the proposal (0.37 cosine)",
+     "Title or tags use the decision's own words (week, working)"
+    ],
+    "shared_mechanisms": [
+     "union-voice"
+    ],
+    "transferability": "medium",
+    "transferability_note": "Mechanism overlap is real but conditions differ: Mostly public-service and office work; High union density",
+    "evidence_quality": "medium"
+   },
+   {
+    "case_id": "nl-part-time-norm-1980s",
+    "title": "The Netherlands' shift to a part-time norm",
+    "domain": "labour-market and social norms",
+    "score": 0.5955,
+    "score_breakdown": {
+     "mechanism": 1.0,
+     "lexical": 0.296,
+     "embedding": "unavailable",
+     "fused": 0.0313,
+     "title": 0.333,
+     "dimensions": 0.667,
+     "fused_rrf": 0.0476
+    },
+    "retrieval_reasons": [
+     "Shares the mechanism: union-voice",
+     "Overlapping wording with the proposal (0.30 cosine)",
+     "Title or tags use the decision's own words (working)"
+    ],
+    "shared_mechanisms": [
+     "union-voice"
+    ],
+    "transferability": "medium",
+    "transferability_note": "Mechanism overlap is real but conditions differ: Corporatist bargaining structure; Specific household and gender norms",
+    "evidence_quality": "medium"
+   }
+  ],
+  "case_analyses": [
+   {
+    "case_id": "kr-52-hour-week-2018",
+    "why_succeeded": [
+     "Verified (kr-52-hour-week-2018): Phased coverage by firm size allowed large enterprises to absorb administrative adjustments first."
+    ],
+    "why_failed": [
+     "Verified (kr-52-hour-week-2018): Exemptions created a two-tier labour market between covered and uncovered firms."
+    ],
+    "essential_conditions": [
+     "Verified (kr-52-hour-week-2018): Phased roll-out by firm size to manage administrative capacity."
+    ],
+    "incidental_conditions": [
+     "Verified (kr-52-hour-week-2018): Specific cap set at 52 hours in national manufacturing and services context."
+    ],
+    "transferable_lessons": [
+     "Hypothesis: Phased implementation by firm size staggers administrative and compliance load."
+    ],
+    "non_transferable": [
+     "Verified (kr-52-hour-week-2018): Korean firm-size structure and specific overtime reduction targets do not match a 39-to-35 hour shift."
+    ]
+   },
+   {
+    "case_id": "isl-shorter-week-2015",
+    "why_succeeded": [
+     "Verified (isl-shorter-week-2015): Union-negotiated terms with a no-pay-cut guarantee secured worker buy-in."
+    ],
+    "why_failed": [
+     "Verified (isl-shorter-week-2015): Some frontline services could not cut hours without extra staff, risking service delivery."
+    ],
+    "essential_conditions": [
+     "Verified (isl-shorter-week-2015): Workplace-level process redesign to maintain output."
+    ],
+    "incidental_conditions": [
+     "Verified (isl-shorter-week-2015): Trials were conducted primarily in public-sector and office environments."
+    ],
+    "transferable_lessons": [
+     "Hypothesis: Sectoral negotiations must account for substitute capacity to prevent service bottlenecks."
+    ],
+    "non_transferable": [
+     "Verified (isl-shorter-week-2015): Public-sector work organisation does not directly map to private multi-sector mandates."
+    ]
+   },
+   {
+    "case_id": "nl-part-time-norm-1980s",
+    "why_succeeded": [
+     "Verified (nl-part-time-norm-1980s): Legal equal treatment removed pay and status penalties for reduced hours."
+    ],
+    "why_failed": [
+     "Verified (nl-part-time-norm-1980s): Career and wage penalties accumulated over time for part-time workers."
+    ],
+    "essential_conditions": [
+     "Verified (nl-part-time-norm-1980s): Statutory protection against discrimination for reduced-hour employees."
+    ],
+    "incidental_conditions": [
+     "Verified (nl-part-time-norm-1980s): Integration via a broader national wage moderation pact."
+    ],
+    "transferable_lessons": [
+     "Hypothesis: Legal protections are required to prevent reduced hours from creating secondary-tier job statuses."
+    ],
+    "non_transferable": [
+     "Verified (nl-part-time-norm-1980s): Dutch corporatist bargaining structures and long-term part-time norms are distinct from a mandated weekly hour cut."
+    ]
+   }
+  ],
+  "context_differences": [
+   {
+    "dimension": "economic",
+    "case_condition": "kr-52-hour-week-2018 capped maximum allowable hours rather than lowering the standard full-time baseline.",
+    "current_condition": "Proposed decision legally cuts the standard working week from 39 to 35 hours.",
+    "direction": "neutral",
+    "note": "Lowering the standard baseline creates different cost structures and overtime triggers than capping extreme hours.",
+    "affects": []
+   },
+   {
+    "dimension": "economic",
+    "case_condition": "nl-part-time-norm-1980s traded wage moderation voluntarily for part-time options with equal treatment laws.",
+    "current_condition": "Proposed decision mandates a 35-hour week with payroll relief and sectoral negotiations.",
+    "direction": "neutral",
+    "note": "Mandated cuts combined with payroll subsidies alter fiscal burdens differently than voluntary wage-hour tradeoffs.",
+    "affects": []
+   }
+  ],
+  "adaptations": [
+   {
+    "change": "",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   }
+  ],
+  "prediction": {
+   "behavioural_response": "Impact prediction was degraded in this run. The decision under analysis is unchanged: Cut the legal working week from 39 to 35 hours, first for large firms and then for all firms, with payroll relief for employers who cut hours and hire, negotiated sector by sector.",
+   "affected_groups": [
+    "Large employers",
+    "Small firms",
+    "Employees",
+    "Unions",
+    "Job seekers"
+   ],
+   "impacts": [
+    {
+     "group": "Large employers",
+     "level": "organization",
+     "net_direction": "mixed",
+     "net_reason": "",
+     "benefits": [],
+     "disadvantages": [],
+     "direct": [],
+     "indirect": [],
+     "short_term": [],
+     "long_term": [],
+     "behavioural_responses": [],
+     "adaptation_possibilities": [],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "Small firms",
+     "level": "organization",
+     "net_direction": "mixed",
+     "net_reason": "",
+     "benefits": [],
+     "disadvantages": [],
+     "direct": [],
+     "indirect": [],
+     "short_term": [],
+     "long_term": [],
+     "behavioural_responses": [],
+     "adaptation_possibilities": [],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "Employees",
+     "level": "group",
+     "net_direction": "mixed",
+     "net_reason": "",
+     "benefits": [],
+     "disadvantages": [],
+     "direct": [],
+     "indirect": [],
+     "short_term": [],
+     "long_term": [],
+     "behavioural_responses": [],
+     "adaptation_possibilities": [],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "Unions",
+     "level": "organization",
+     "net_direction": "mixed",
+     "net_reason": "",
+     "benefits": [],
+     "disadvantages": [],
+     "direct": [],
+     "indirect": [],
+     "short_term": [],
+     "long_term": [],
+     "behavioural_responses": [],
+     "adaptation_possibilities": [],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "Job seekers",
+     "level": "group",
+     "net_direction": "mixed",
+     "net_reason": "",
+     "benefits": [],
+     "disadvantages": [],
+     "direct": [],
+     "indirect": [],
+     "short_term": [],
+     "long_term": [],
+     "behavioural_responses": [],
+     "adaptation_possibilities": [],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "adapted",
+     "description": "The decision as modified by the adaptations above.",
+     "conditions": [
+      "",
+      ""
+     ],
+     "likelihood": "moderate",
+     "key_risks": [
+      ""
+     ]
+    }
+   ],
+   "confidence": 0.41,
+   "confidence_note": "Computed from: 0 of 11 claims verified against a cited source, 5 inference, 6 unverified (user claim or hypothetical); case support 0.60, dimension coverage 1.00, case-vs-current balance 0.50, unresolved items 1.00, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.41 against a 0.35 baseline for the same decision with no comparable case. Model's own reading: The impact stage failed or timed out, so no forecast was produced. The run is marked degraded.",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.545,
+    "inference_claims": 0.455,
+    "case_support": 0.6,
+    "dimension_coverage": 1.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 1.0,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.35,
+   "uncertainty_notes": [
+    "Impact prediction unavailable: the reasoning call failed or timed out."
+   ],
+   "what_would_change": []
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "Payroll relief is sufficient to offset the initial friction of hiring and reorganizing schedules.",
+   "Sectors can successfully negotiate adjustments without triggering widespread output loss."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 6,
+   "hypothetical": 0,
+   "hypothesis": 0,
+   "inference": 5
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 85498,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "ok",
+    "latency_ms": 30560,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 3,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 10687,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "degraded",
+    "latency_ms": 44198,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": "gemini: provider error 503 after 3 retries"
+   }
+  ]
+ }
+}

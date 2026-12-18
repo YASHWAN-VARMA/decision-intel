@@ -1,0 +1,84 @@
+{
+ "cn-household-responsibility-1978": {
+  "main_entry": "rural households",
+  "loser_map": {}
+ },
+ "in-operation-flood-1970": {
+  "main_entry": "small and marginal farmers with one or two milch animals",
+  "loser_map": {}
+ },
+ "in-green-revolution-punjab-1966": {
+  "main_entry": "small wheat farmers in the demonstration districts",
+  "loser_map": {
+   "future generations of farmers on depleted aquifers": null
+  }
+ },
+ "us-401k-auto-enrolment-2000": {
+  "main_entry": "newly hired employees",
+  "loser_map": {}
+ },
+ "usa-prohibition-1920": {
+  "main_entry": "urban working-class drinkers",
+  "loser_map": {
+   "brewers and distillers": "brewers and distillers"
+  }
+ },
+ "vn-doi-moi-1986": {
+  "main_entry": "rural households",
+  "loser_map": {
+   "ethnic minority highland communities": "ethnic minority highland communities"
+  }
+ },
+ "id-inpres-schools-1973": {
+  "main_entry": "rural children born between 1968 and 1972",
+  "loser_map": {}
+ },
+ "aus-compulsory-voting-1924": {
+  "main_entry": "voters",
+  "loser_map": {
+   "non-voters": "non-voters"
+  }
+ },
+ "in-mgnrega-2005": {
+  "main_entry": "rural casual labourers",
+  "loser_map": {
+   "small and marginal farmers who also hire labour": "small and marginal farmers who also hire labour",
+   "private employers of casual labour": "private employers of casual labour"
+  }
+ },
+ "mex-sugar-tax-2014": {
+  "main_entry": "low-income households",
+  "loser_map": {
+   "beverage producers": "beverage producers"
+  }
+ },
+ "th-uhc-2002": {
+  "main_entry": "informal workers",
+  "loser_map": {}
+ },
+ "us-nummi-1984": {
+  "main_entry": "production_workers",
+  "loser_map": {}
+ },
+ "us-kellogg-six-hour-1930": {
+  "main_entry": "production workers",
+  "loser_map": {}
+ },
+ "ind-demonetisation-2016": {
+  "main_entry": "households holding cash",
+  "loser_map": {
+   "small traders": "small traders",
+   "rural unbanked workers": "rural unbanked workers"
+  }
+ },
+ "fr-35-hour-week-1998": {
+  "main_entry": "employees",
+  "loser_map": {
+   "small firms": "small firms"
+  }
+ },
+ "in-pulse-polio-1994": {
+  "main_entry": "children under five",
+  "loser_map": {}
+ }
+}

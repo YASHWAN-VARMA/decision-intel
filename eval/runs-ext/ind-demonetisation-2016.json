@@ -1,0 +1,675 @@
+{
+ "case_id": "ind-demonetisation-2016",
+ "label": "ext",
+ "scenario_id": "sc-fb115e7b66",
+ "scenario": {
+  "title": "Withdrawing high-value notes overnight",
+  "decision": "Remove the 500 and 1,000 rupee notes from legal tender overnight, 86% of currency in circulation by value, to be exchanged or deposited within a short window.",
+  "context": "A large, populous country with a big informal economy, heavy cash dependence, a narrow formal tax base and uneven banking access in rural areas. The central bank would have to design the logistics, and the government can act without prior public debate; a national election was won the previous year, leaving a long runway before the next. Public tolerance of short-term disruption for an anti-corruption goal is assumed. Affected groups: households holding cash, small traders, banks and their staff, rural unbanked workers, tax authorities. The open question is whether pulling the notes forces undeclared wealth into the open and shifts payments to digital channels, and what the disruption does in the meantime."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-12767fae02",
+  "scenario_id": "sc-fb115e7b66",
+  "version": 1,
+  "created_at": "2026-12-18T08:44:41.394070Z",
+  "recorded": false,
+  "situation": {
+   "summary": "A government removes high-value currency notes from legal tender overnight, invalidating 86% of currency in circulation to force undeclared wealth into the open and shift payments to digital channels. This abrupt intervention creates severe short-term disruption for households, small traders, and rural unbanked workers dependent on cash.",
+   "main_effect_bearer": "small traders",
+   "actors": [
+    {
+     "name": "households holding cash",
+     "level": "group",
+     "interests": [
+      "preserving value of savings",
+      "accessing liquidity for daily needs"
+     ],
+     "resources": [
+      "cash holdings in 500 and 1000 rupee notes"
+     ],
+     "constraints": [
+      "short window for exchange",
+      "uneven banking access"
+     ]
+    },
+    {
+     "name": "small traders",
+     "level": "group",
+     "interests": [
+      "maintaining daily cash flow",
+      "avoiding business interruption"
+     ],
+     "resources": [
+      "local business operations",
+      "customer base"
+     ],
+     "constraints": [
+      "heavy cash dependence",
+      "limited digital payment infrastructure"
+     ]
+    },
+    {
+     "name": "banks and their staff",
+     "level": "organization",
+     "interests": [
+      "managing operations smoothly",
+      "complying with central bank directives"
+     ],
+     "resources": [
+      "branch networks",
+      "staff capacity"
+     ],
+     "constraints": [
+      "sudden surge in exchange demand",
+      "logistical bottlenecks"
+     ]
+    },
+    {
+     "name": "rural unbanked workers",
+     "level": "group",
+     "interests": [
+      "receiving wages",
+      "purchasing essentials"
+     ],
+     "resources": [
+      "labor capacity"
+     ],
+     "constraints": [
+      "uneven banking access",
+      "absence of formal accounts"
+     ]
+    },
+    {
+     "name": "tax authorities",
+     "level": "institution",
+     "interests": [
+      "expanding formal tax base",
+      "capturing undeclared wealth"
+     ],
+     "resources": [
+      "regulatory authority",
+      "enforcement powers"
+     ],
+     "constraints": [
+      "administrative processing limits"
+     ]
+    }
+   ],
+   "circumstances": [
+    {
+     "dimension": "psychological",
+     "statement": "Public tolerance of short-term disruption for an anti-corruption goal is assumed.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "cultural",
+     "statement": "The context involves a large, populous country with a big informal economy and heavy cash dependence.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "economic",
+     "statement": "The informal economy is large, the formal tax base is narrow, and 86% of currency in circulation by value is affected.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "material_geographic",
+     "statement": "There is uneven banking access in rural areas, and the central bank must design the logistics.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "political_institutional",
+     "statement": "The government can act without prior public debate, having won a national election the previous year which leaves a long runway before the next.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "historical",
+     "statement": "Specific historical analogies are unknown from the provided text.",
+     "label": "inference",
+     "confidence": 0.5,
+     "source": null
+    }
+   ],
+   "missing_information": [
+    "The exact duration of the short exchange window.",
+    "The specific technological readiness and penetration of digital payment channels among small traders."
+   ]
+  },
+  "decision": {
+   "title": "Overnight Demonetization of High-Value Notes",
+   "description": "Remove the 500 and 1,000 rupee notes from legal tender overnight, requiring them to be exchanged or deposited within a short window.",
+   "objective": "Force undeclared wealth into the open and shift payments to digital channels.",
+   "decision_maker": "the government",
+   "alternatives_considered": [],
+   "constraints": [
+    "central bank must design logistics",
+    "uneven banking access in rural areas",
+    "narrow formal tax base"
+   ]
+  },
+  "mechanisms": [
+   {
+    "name": "channel-invalidation",
+    "description": "Abruptly terminating the legal tender status of specific high-value currency denominations.",
+    "domain": "monetary policy",
+    "why_it_matters": "Forces holders of the targeted notes to bring them into the formal banking system within a compressed timeframe."
+   },
+   {
+    "name": "forced-adoption",
+    "description": "Removing cash alternatives to compel users toward digital payment channels.",
+    "domain": "payments",
+    "why_it_matters": "Aims to accelerate electronic transaction growth by eliminating physical cash availability."
+   },
+   {
+    "name": "administrative-capacity",
+    "description": "Straining the logistical and operational limits of banks and tax authorities.",
+    "domain": "institutional operations",
+    "why_it_matters": "Determines whether the system can process note exchanges without triggering systemic paralysis or severe operational failure."
+   }
+  ],
+  "cases": [
+   {
+    "case_id": "gbr-congestion-charge-2003",
+    "title": "London congestion charge",
+    "domain": "urban transport pricing",
+    "score": 0.5678,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.301,
+     "embedding": "unavailable",
+     "fused": 0.032,
+     "title": 0.0,
+     "dimensions": 0.833,
+     "fused_rrf": 0.0164
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.30 cosine)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "high"
+   },
+   {
+    "case_id": "uk-london-congestion-charge-2003",
+    "title": "London's central congestion charge",
+    "domain": "urban transport pricing",
+    "score": 0.5602,
+    "score_breakdown": {
+     "mechanism": 0.762,
+     "lexical": 0.225,
+     "embedding": "unavailable",
+     "fused": 0.0317,
+     "title": 0.333,
+     "dimensions": 0.667,
+     "fused_rrf": 0.0161
+    },
+    "retrieval_reasons": [
+     "Shares the mechanism: enforcement-capacity",
+     "Overlapping wording with the proposal (0.22 cosine)",
+     "Title or tags use the decision's own words (central)"
+    ],
+    "shared_mechanisms": [
+     "enforcement-capacity"
+    ],
+    "transferability": "high",
+    "transferability_note": "Mechanism overlap is real but conditions differ: London had a dense bus and rail network, a compact charged area and a mayor with an explicit mandate; The monitoring is the operator's own before-and-after measurement with no control area, so citywide trends cannot be fully separated from the charge",
+    "evidence_quality": "high"
+   },
+   {
+    "case_id": "sg-erp-congestion-1975",
+    "title": "Singapore's congestion pricing (ALS then ERP)",
+    "domain": "urban transport pricing",
+    "score": 0.5429,
+    "score_breakdown": {
+     "mechanism": 0.762,
+     "lexical": 0.247,
+     "embedding": "unavailable",
+     "fused": 0.0325,
+     "title": 0.0,
+     "dimensions": 0.667,
+     "fused_rrf": 0.0159
+    },
+    "retrieval_reasons": [
+     "Shares the mechanism: enforcement-capacity",
+     "Overlapping wording with the proposal (0.25 cosine)"
+    ],
+    "shared_mechanisms": [
+     "enforcement-capacity"
+    ],
+    "transferability": "high",
+    "transferability_note": "Mechanism overlap is real but conditions differ: City-state with strong administrative capacity; Dense public transport alternatives",
+    "evidence_quality": "high"
+   }
+  ],
+  "case_analyses": [
+   {
+    "case_id": "gbr-congestion-charge-2003",
+    "why_succeeded": [
+     "Verified (gbr-congestion-charge-2003): Traffic entering the zone fell by roughly a fifth within a year due to visible revenue recycling into alternative transit.",
+     "Verified (gbr-congestion-charge-2003): Price-signal and visible enforcement mechanisms altered driver behavior."
+    ],
+    "why_failed": [
+     "Verified (gbr-congestion-charge-2003): Retail and small-business objections persisted."
+    ],
+    "essential_conditions": [
+     "Verified (gbr-congestion-charge-2003): A capital city context with a strong pre-existing transit network."
+    ],
+    "incidental_conditions": [
+     "Verified (gbr-congestion-charge-2003): Application to urban transport pricing rather than monetary supply."
+    ],
+    "transferable_lessons": [
+     "Price-signals and enforcement can alter behavior if substitutes exist."
+    ],
+    "non_transferable": [
+     "Transport pricing mechanisms do not transfer to monetary note invalidation."
+    ]
+   },
+   {
+    "case_id": "uk-london-congestion-charge-2003",
+    "why_succeeded": [
+     "Verified (uk-london-congestion-charge-2003): Traffic entering the zone fell by 18% because it used a price mechanism rather than a total prohibition, allowing individual choice."
+    ],
+    "why_failed": [
+     "Verified (uk-london-congestion-charge-2003): Reallocating road space reduced general capacity and pushed congestion back up over time."
+    ],
+    "essential_conditions": [
+     "Verified (uk-london-congestion-charge-2003): Dense bus and rail network, compact charged area, and explicit political mandate."
+    ],
+    "incidental_conditions": [
+     "Verified (uk-london-congestion-charge-2003): Implementation via automated camera enforcement for road use."
+    ],
+    "transferable_lessons": [
+     "Providing viable substitutes is essential when restricting access to a primary resource."
+    ],
+    "non_transferable": [
+     "Infrastructure and pricing dynamics of urban transit do not apply to nationwide currency withdrawal."
+    ]
+   },
+   {
+    "case_id": "sg-erp-congestion-1975",
+    "why_succeeded": [
+     "Verified (sg-erp-congestion-1975): Traffic volumes fell and speeds were maintained through camera enforcement and adjustable charges."
+    ],
+    "why_failed": [
+     "Verified (sg-erp-congestion-1975): Created a regressive incidence on lower-income drivers unless offset."
+    ],
+    "essential_conditions": [
+     "Verified (sg-erp-congestion-1975): City-state with strong administrative capacity."
+    ],
+    "incidental_conditions": [
+     "Verified (sg-erp-congestion-1975): Applied specifically to vehicle entry into a central restricted zone."
+    ],
+    "transferable_lessons": [
+     "Abrupt system interventions create regressive burdens on vulnerable populations."
+    ],
+    "non_transferable": [
+     "City-state administrative capacity does not map to a nationwide monetary intervention."
+    ]
+   }
+  ],
+  "context_differences": [
+   {
+    "dimension": "economic",
+    "case_condition": "Urban transport pricing and congestion management.",
+    "current_condition": "Nationwide removal of 86% of currency value from legal tender.",
+    "direction": "neutral",
+    "note": "Transport pricing relies on substitute transit modes; currency removal affects all daily transactions.",
+    "affects": []
+   },
+   {
+    "dimension": "economic",
+    "case_condition": "Dense pre-existing alternative transport networks (buses/rail).",
+    "current_condition": "A short-window cash invalidation affecting unbanked workers lacking digital alternatives.",
+    "direction": "neutral",
+    "note": "Lack of immediate substitutes causes severe short-term disruption unlike transport pricing.",
+    "affects": []
+   },
+   {
+    "dimension": "economic",
+    "case_condition": "Localized, city-level zones.",
+    "current_condition": "Nationwide economic disruption.",
+    "direction": "neutral",
+    "note": "Localized enforcement and management do not translate to national monetary shocks.",
+    "affects": []
+   }
+  ],
+  "adaptations": [
+   {
+    "change": "",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   }
+  ],
+  "prediction": {
+   "behavioural_response": "Economic agents rapidly shifted liquidity management strategies by queuing at bank branches, hoarding alternative assets, and accelerating digital payment adoption. Small traders and unbanked populations altered immediate transaction methods by relying on informal credit lines and peer-to-peer cash exchanges.",
+   "affected_groups": [
+    "households holding cash",
+    "small traders",
+    "banks and their staff",
+    "rural unbanked workers",
+    "tax authorities"
+   ],
+   "impacts": [
+    {
+     "group": "households holding cash",
+     "level": "group",
+     "net_direction": "net_negative",
+     "net_reason": "The severe short-term liquidity shock and disruption to daily life outweigh potential long-term formalization benefits.",
+     "benefits": [
+      "Potential long-term formalization of the economy."
+     ],
+     "disadvantages": [
+      "Immediate inability to purchase daily essentials due to cash scarcity."
+     ],
+     "direct": [
+      "Invalidation of stored cash savings requiring physical exchange."
+     ],
+     "indirect": [
+      "Disruption of household budgeting and reliance on informal borrowing."
+     ],
+     "short_term": [
+      "Severe liquidity crunch and long queues at financial institutions."
+     ],
+     "long_term": [
+      "Increased integration into digital financial systems."
+     ],
+     "behavioural_responses": [
+      "Queuing to deposit invalid notes",
+      "Adopting digital wallets"
+     ],
+     "adaptation_possibilities": [
+      "Transitioning to mobile banking",
+      "Using informal credit"
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "small traders",
+     "level": "group",
+     "net_direction": "net_negative",
+     "net_reason": "Immediate revenue contraction and compliance burdens heavily penalize cash-reliant small enterprises.",
+     "benefits": [
+      "Potential expansion of digital customer base over time."
+     ],
+     "disadvantages": [
+      "Sharp drop in daily sales volume due to customer cash shortages."
+     ],
+     "direct": [
+      "Immediate loss of transactional medium for cash-dependent sales."
+     ],
+     "indirect": [
+      "Forced adoption of new point-of-sale infrastructure."
+     ],
+     "short_term": [
+      "Collapse in cash-based revenue and inventory management issues."
+     ],
+     "long_term": [
+      "Broader formal tax compliance and digital record-keeping."
+     ],
+     "behavioural_responses": [
+      "Accepting delayed payments from regular customers",
+      "Installing digital payment terminals"
+     ],
+     "adaptation_possibilities": [
+      "Integrating QR-code payment systems",
+      "Extending credit to trusted buyers"
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "banks and their staff",
+     "level": "organization",
+     "net_direction": "mixed",
+     "net_reason": "Severe short-term operational strain is counterbalanced by a permanent expansion of the formal deposit base.",
+     "benefits": [
+      "Massive influx of low-cost deposits into the formal banking system."
+     ],
+     "disadvantages": [
+      "Extreme operational overload and staff burnout from handling exchange queues."
+     ],
+     "direct": [
+      "Mandated processing and verification of demonetized notes."
+     ],
+     "indirect": [
+      "Shift in liquidity profile and expanded customer acquisition base."
+     ],
+     "short_term": [
+      "Operational gridlock, exhausted staff, and logistical strain."
+     ],
+     "long_term": [
+      "Expanded deposit base and customer reach."
+     ],
+     "behavioural_responses": [
+      "Extending working hours",
+      "Rationing cash withdrawals"
+     ],
+     "adaptation_possibilities": [
+      "Deploying emergency staffing",
+      "Accelerating digital KYC procedures"
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "rural unbanked workers",
+     "level": "group",
+     "net_direction": "net_negative",
+     "net_reason": "The total absence of local banking infrastructure makes the shock uniquely destructive for this group with minimal offsetting benefits.",
+     "benefits": [
+      "Potential future access to formal financial services."
+     ],
+     "disadvantages": [
+      "Complete loss of purchasing power due to lack of bank access and digital tools."
+     ],
+     "direct": [
+      "Inability to exchange invalid notes locally without banking infrastructure."
+     ],
+     "indirect": [
+      "Disruption of wage payments and remittance flows."
+     ],
+     "short_term": [
+      "Destitution, wage arrears, and reliance on barter or informal debt."
+     ],
+     "long_term": [
+      "Inclusion in the formal banking network if accounts are successfully opened."
+     ],
+     "behavioural_responses": [
+      "Accepting delayed wage payments",
+      "Relying on local moneylenders"
+     ],
+     "adaptation_possibilities": [
+      "Opening basic bank accounts",
+      "Using micro-ATM networks"
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "tax authorities",
+     "level": "institution",
+     "net_direction": "net_positive",
+     "net_reason": "The institutional objective of uncovering undeclared wealth is directly advanced through forced deposit disclosure.",
+     "benefits": [
+      "Increased visibility into previously undeclared cash deposits."
+     ],
+     "disadvantages": [
+      "Massive verification workload and potential legal backlogs."
+     ],
+     "direct": [
+      "Receipt of suspicious deposit data from financial institutions."
+     ],
+     "indirect": [
+      "Enhanced capacity to target tax evasion audits."
+     ],
+     "short_term": [
+      "Data processing overload and investigative bottlenecks."
+     ],
+     "long_term": [
+      "Higher direct tax compliance and broadened tax base."
+     ],
+     "behavioural_responses": [
+      "Launching audits on high-value depositors",
+      "Analyzing systemic transaction anomalies"
+     ],
+     "adaptation_possibilities": [
+      "Automating data matching processes",
+      "Deploying algorithmic risk scoring"
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "proposed",
+     "description": "Implementation proceeds as planned, causing severe short-term friction followed by a permanent shift toward digital payments and tax formalization.",
+     "conditions": [
+      "Banks maintain adequate currency replenishment rates.",
+      "Digital payment infrastructure scales rapidly to absorb demand."
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "optimistic",
+     "description": "Black money is successfully flushed out, tax revenues surge permanently, and the economy rapidly leapfrogs to a secure digital-first payment ecosystem.",
+     "conditions": [
+      "High public compliance and rapid deployment of digital gateways.",
+      "Targeted tax enforcement uncovers significant illicit hoards."
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "adverse",
+     "description": "Severe systemic disruption halts GDP growth, small businesses collapse en masse, and illicit wealth is successfully laundered through complicit intermediaries without expanding the tax base.",
+     "conditions": [
+      "Banking infrastructure fails to reach rural and unbanked populations.",
+      "Informal credit markets completely replace formal liquidity channels."
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "adapted",
+     "description": "The decision as modified by the adaptations above.",
+     "conditions": [
+      "",
+      ""
+     ],
+     "likelihood": "moderate",
+     "key_risks": [
+      ""
+     ]
+    }
+   ],
+   "confidence": 0.51,
+   "confidence_note": "Computed from: 0 of 11 claims verified against a cited source, 6 inference, 5 unverified (user claim or hypothetical); case support 1.00, dimension coverage 1.00, case-vs-current balance 0.50, unresolved items 1.00, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.51 against a 0.34 baseline for the same decision with no comparable case. Model's own reading: Confidence is based on historical documentation of abrupt currency interventions, tempered by the unpredictability of informal sector resilience.",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.455,
+    "inference_claims": 0.545,
+    "case_support": 1.0,
+    "dimension_coverage": 1.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 1.0,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.34,
+   "uncertainty_notes": [
+    "The exact volume of undeclared wealth successfully laundered versus permanently surrendered remains unknown.",
+    "The speed at which rural and unbanked populations can access alternative liquidity channels is uncertain."
+   ],
+   "what_would_change": [
+    "The presence of a pre-existing universal digital payment infrastructure prior to the announcement.",
+    "A phased withdrawal timeline rather than an overnight invalidation."
+   ]
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "Public tolerance for short-term disruption will hold throughout the exchange window.",
+   "Banks possess sufficient logistical capacity to handle the surge in deposits and exchanges despite rural access gaps."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 5,
+   "hypothetical": 0,
+   "hypothesis": 0,
+   "inference": 6
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 30292,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "ok",
+    "latency_ms": 4368,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 5,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 11454,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "ok",
+    "latency_ms": 14413,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   }
+  ]
+ }
+}

@@ -53,6 +53,27 @@ Run configuration: Gemini `gemini-3.5-flash-lite` (the app's default), `LLM_MIN_
 `MEMORY_BACKEND=dev` with an empty store (a cold run: no prior analyses, no lessons), one case at a
 time, fresh database per label.
 
+## Provenance and one known leak
+
+The held-out snapshot was taken from the 71-entry dataset of 18 Dec 2026. The dataset has since merged
+three duplicate records (MGNREGA, London congestion charge, Stockholm congestion charge) and now holds 68
+distinct decisions. The surviving ids are `in-mgnrega-2005`, `uk-london-congestion-charge-2003` and
+`se-stockholm-congestion-2006`; `ind-mngrega-2005`, `gbr-congestion-charge-2003` and
+`swe-stockholm-congestion-2006` no longer exist in the live dataset but are still referenced by the
+frozen snapshot, which is deliberately not updated so the four runs stay comparable. A score table row
+naming one of those three ids therefore refers to a case the current dataset no longer carries.
+
+The snapshot contains both MGNREGA entries, `in-mgnrega-2005` and `ind-mgnrega-2005`. Neither was held
+out in runs 1 to 3, so those numbers are unaffected. The extension holds out `in-mgnrega-2005`, and its
+twin stays in the 47-case retrieval corpus (the frozen snapshot keeps it even though the live dataset is
+deleting it): the corpus contains the same decision with its recorded outcome. That case's result therefore cannot be read as a blind prediction. It is kept in the extended
+set and flagged, and the extended number is also reported without it, because dropping a case after
+seeing its result would be worse than disclosing it. No other held-out case has a close relative in the
+corpus: the nearest by title-and-decision overlap are France's 35-hour week against South Korea's
+52-hour week (0.31) and Kellogg's six-hour day against Gothenburg's six-hour trial (0.25), both different
+countries and different decisions, which is ordinary analogue retrieval rather than an answer in the
+corpus.
+
 ## What the number does and does not show
 
 It shows that on eight cases drawn from its own corpus, with the answers withheld, the app's forecast

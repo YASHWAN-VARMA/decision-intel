@@ -1,0 +1,407 @@
+{
+ "case_id": "cn-household-responsibility-1978",
+ "label": "ext",
+ "scenario_id": "sc-8136b417eb",
+ "scenario": {
+  "title": "Contracting farmland to households instead of production teams",
+  "decision": "Replace collective team farming with household tenure of contracted land: the household delivers a fixed quota to the state at a fixed price and keeps the residual, with the arrangement legalised nationally after some villages have already adopted it.",
+  "context": "A poor, land-scarce, labour-intensive farming economy where production has stagnated and food is short after two decades of collective farming. Work is organised in production teams and paid in work points only weakly tied to output, and effort on each plot is hard for anyone to observe. Villages have begun experimenting locally with contracting land to households; the centre has not endorsed it. Village institutions can allocate land among households they know. Affected groups: rural households, production team members, village cadres, urban consumers, the state grain monopoly. The open question is what happens to output and rural incomes if the collective is replaced by household contracts, and what it does to the people who hold positions in the collective system."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-abc16cef27",
+  "scenario_id": "sc-8136b417eb",
+  "version": 1,
+  "created_at": "2026-12-18T08:30:55.894353Z",
+  "recorded": false,
+  "situation": {
+   "summary": "Replace collective team farming with household tenure of contracted land: the household delivers a fixed quota to the state at a fixed price and keeps the residual, with the arrangement legalised nationally after some villages have already adopted it. A poor, land-scarce, labour-intensive farming economy where production has stagnated and food is short after two decades of collective farming. Work is organised in production teams and paid in work points only weakly tied to output, and effort on each plot is hard for anyone to observe. Villages have begun experimenting locally with contracting ",
+   "main_effect_bearer": "",
+   "actors": [],
+   "circumstances": [],
+   "missing_information": [
+    "Situation extraction was degraded; treat the summary as raw input."
+   ]
+  },
+  "decision": {
+   "title": "Contracting farmland to households instead of production teams",
+   "description": "Replace collective team farming with household tenure of contracted land: the household delivers a fixed quota to the state at a fixed price and keeps the residual, with the arrangement legalised nationally after some villages have already adopted it.",
+   "objective": "not extracted",
+   "decision_maker": "not extracted",
+   "alternatives_considered": [],
+   "constraints": []
+  },
+  "mechanisms": [],
+  "cases": [
+   {
+    "case_id": "in-bhoomi-land-records-1998",
+    "title": "Bhoomi: computerising Karnataka's land records",
+    "domain": "e-governance and land administration",
+    "score": 0.7,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.62,
+     "embedding": "unavailable",
+     "fused": 0.0328,
+     "title": 0.333,
+     "dimensions": 0.0,
+     "fused_rrf": 0.0492
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.62 cosine)",
+     "Title or tags use the decision's own words (land)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "low",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "medium"
+   },
+   {
+    "case_id": "ind-telangana-rythu-bandhu-2018",
+    "title": "Telangana's farm investment support scheme",
+    "domain": "agricultural support policy",
+    "score": 0.5108,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.203,
+     "embedding": "unavailable",
+     "fused": 0.0323,
+     "title": 0.0,
+     "dimensions": 0.0,
+     "fused_rrf": 0.0484
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.20 cosine)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "low",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "medium"
+   }
+  ],
+  "case_analyses": [
+   {
+    "case_id": "in-bhoomi-land-records-1998",
+    "why_succeeded": [
+     "Digitised land records and invalidated manual copies by law.",
+     "Removed bureaucratic discretion by establishing published fee discipline."
+    ],
+    "why_failed": [
+     "Sparse kiosk network shifted the citizen's burden from bribery to travel.",
+     "Access costs fell unequally across remote users."
+    ],
+    "essential_conditions": [
+     "State political backing and legal invalidation of legacy administrative channels.",
+     "Functioning state apparatus to execute digitisation."
+    ],
+    "incidental_conditions": [
+     "Use of computerized kiosks for delivery.",
+     "Focus on land record administration in Karnataka."
+    ],
+    "transferable_lessons": [
+     "Changing the foundational legal framework removes entrenched manual fallbacks.",
+     "Discretion-removal mechanisms alter agent incentives."
+    ],
+    "non_transferable": [
+     "Digital kiosk infrastructure and e-governance funding are absent in a poor, labour-intensive farming economy.",
+     "Land record computerisation targets a different administrative problem than collective team farming."
+    ]
+   },
+   {
+    "case_id": "ind-telangana-rythu-bandhu-2018",
+    "why_succeeded": [
+     "Used digitised land records for direct benefit transfers with low leakage.",
+     "Delivered predictable per-acre cash support on schedule."
+    ],
+    "why_failed": [
+     "Targeting support strictly by land ownership excluded tenant farmers who farm significant land.",
+     "Created fiscal commitments dependent on state-level revenue capacity."
+    ],
+    "essential_conditions": [
+     "Pre-existing digitised land records enabling direct-benefit transfers.",
+     "Sufficient state-level fiscal capacity to sustain payments."
+    ],
+    "incidental_conditions": [
+     "Biannual payment schedule.",
+     "State-level agricultural support policy in Telangana."
+    ],
+    "transferable_lessons": [
+     "Policy designs that ignore tenancy arrangements risk excluding actual cultivators.",
+     "Direct residual retention aligns individual effort with output."
+    ],
+    "non_transferable": [
+     "State fiscal capacity to fund cash investment support.",
+     "Pre-existing digital database of land ownership."
+    ]
+   }
+  ],
+  "context_differences": [
+   {
+    "dimension": "economic",
+    "case_condition": "Functioning state government with digital infrastructure and fiscal capacity (Bhoomi, Rythu Bandhu).",
+    "current_condition": "Poor, land-scarce, labour-intensive farming economy experiencing production stagnation and food shortages.",
+    "direction": "neutral",
+    "note": "Lack of administrative infrastructure limits complex state-led monitoring.",
+    "affects": []
+   },
+   {
+    "dimension": "economic",
+    "case_condition": "Individual ownership and electronic record administration.",
+    "current_condition": "Collective team farming with work points weakly tied to output.",
+    "direction": "neutral",
+    "note": "Transitioning from work points to residual retention requires redefining production rights, not just digital records.",
+    "affects": []
+   }
+  ],
+  "adaptations": [
+   {
+    "change": "Legalise household contracting directly through local customary or administrative decree without relying on digital infrastructure.",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "Ensure quota and residual rules apply directly to the actual labour-supplying household to prevent team-level free-riding.",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   }
+  ],
+  "prediction": {
+   "behavioural_response": "Households will intensify labour and allocate efforts to maximize residual crop yields after fulfilling the fixed state quota. Farmers will abandon collective shirking behaviors in favor of self-directed, family-managed production units.",
+   "affected_groups": [
+    "Households",
+    "The State",
+    "Local Farming Communities"
+   ],
+   "impacts": [
+    {
+     "group": "Households",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "Retaining the residual output outweighs the burden of the fixed quota for households previously suffering under stagnated collective farming.",
+     "benefits": [
+      "Retention of residual crop yields after fixed quota delivery."
+     ],
+     "disadvantages": [
+      "Sole bearing of production risks and weather shocks."
+     ],
+     "direct": [
+      "Assumption of land tenure contracts and quota obligations."
+     ],
+     "indirect": [
+      "Increased household autonomy in daily agricultural decision-making."
+     ],
+     "short_term": [
+      "Immediate increase in labor input and work intensity."
+     ],
+     "long_term": [
+      "Potential accumulation of surplus and improved household food security."
+     ],
+     "behavioural_responses": [
+      "Reallocation of labor from collective tasks to contracted family plots."
+     ],
+     "adaptation_possibilities": [
+      "Adjusting crop choices and farming techniques to maximize residual output."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "The State",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "Securing fixed quotas while resolving food shortages benefits state stability and food procurement.",
+     "benefits": [
+      "Guaranteed collection of fixed crop quotas at fixed prices."
+     ],
+     "disadvantages": [
+      "Loss of direct control over localized daily agricultural production operations."
+     ],
+     "direct": [
+      "Procurement of fixed quotas from contracted households."
+     ],
+     "indirect": [
+      "Alleviation of food shortages through stimulated agricultural productivity."
+     ],
+     "short_term": [
+      "Stabilized procurement volumes via legalised contracting."
+     ],
+     "long_term": [
+      "Reduced rural unrest and broader economic stability from increased food supply."
+     ],
+     "behavioural_responses": [
+      "Enforcing fixed quotas while stepping back from collective management."
+     ],
+     "adaptation_possibilities": [
+      "Adjusting fixed quota volumes or prices in response to macro food needs."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "Local Farming Communities",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "Overall productivity gains and food shortage resolution outweigh localized disruptions in collective arrangements.",
+     "benefits": [
+      "Spontaneous local adoption validates the removal of unproductive collective constraints."
+     ],
+     "disadvantages": [
+      "Disruption of historical collective resource-sharing arrangements."
+     ],
+     "direct": [
+      "Transition from collective team farming to household tenure units."
+     ],
+     "indirect": [
+      "Differentiation in household success based on labor and land quality."
+     ],
+     "short_term": [
+      "Re-demarcation and allocation of land parcels to individual households."
+     ],
+     "long_term": [
+      "Divergence in wealth and productivity across households within the community."
+     ],
+     "behavioural_responses": [
+      "Self-organizing land allocation and adopting successful pilot practices."
+     ],
+     "adaptation_possibilities": [
+      "Establishing informal mechanisms for mutual aid to offset individual production risks."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "proposed",
+     "description": "Households adopt tenure contracts, meet fixed quotas, and generate significant residual surpluses that resolve food shortages.",
+     "conditions": [
+      "State legally enforces household tenure and quota terms.",
+      "Households possess sufficient basic inputs to intensify labor."
+     ],
+     "likelihood": "high",
+     "key_risks": []
+    },
+    {
+     "name": "optimistic",
+     "description": "Rapid innovation and extreme labor intensity lead to massive agricultural surpluses, transforming the poor economy into an exporter.",
+     "conditions": [
+      "Unprecedented rise in household investment efficiency.",
+      "Favorable weather conditions across consecutive seasons."
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "adverse",
+     "description": "Fixed quotas are set punitively high by local authorities, leaving households with no residual and failing to curb food shortages.",
+     "conditions": [
+      "Arbitrary state interference in quota pricing and collection.",
+      "Severe weather shocks hitting vulnerable household plots."
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "adapted",
+     "description": "The decision as modified by the adaptations above.",
+     "conditions": [
+      "Legalise household contracting directly through local customary or administrative decree without relying on digital infrastructure.",
+      "Ensure quota and residual rules apply directly to the actual labour-supplying household to prevent team-level free-riding."
+     ],
+     "likelihood": "high",
+     "key_risks": [
+      ""
+     ]
+    }
+   ],
+   "confidence": 0.15,
+   "confidence_note": "Computed from: 0 of 3 claims verified against a cited source, 3 inference, 0 unverified (user claim or hypothetical); case support 0.25 (no mechanisms extracted, scored from the cases retrieval returned), dimension coverage 0.00, case-vs-current balance 0.50, unresolved items 0.50, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.15 against a 0.15 baseline for the same decision with no comparable case. Model's own reading: Based directly on the deterministic mechanics of incentive alignment in agricultural contracting described in the decision prompt.",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.0,
+    "inference_claims": 1.0,
+    "case_support": 0.25,
+    "dimension_coverage": 0.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 0.5,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.15,
+   "uncertainty_notes": [
+    "Exact elasticity of household labor response under varying quota pricing structures is unknown from the text.",
+    "The institutional capacity of the state to legally enforce contracts uniformly across all regions is unknown."
+   ],
+   "what_would_change": [
+    "Evidence that fixed purchase prices are set below the cost of production.",
+    "State reversion to mandatory collective expropriation of all output."
+   ]
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "Situation stage degraded to the raw scenario text."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 0,
+   "hypothetical": 0,
+   "hypothesis": 0,
+   "inference": 3
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 61557,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "degraded",
+    "latency_ms": 35328,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": "stage 'understand' failed schema validation three times: model returned unparseable JSON: Expecting property name enclosed in double quotes: line 103 column 7 (char 3610)"
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 4,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 12541,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "ok",
+    "latency_ms": 13634,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   }
+  ]
+ }
+}

@@ -1,0 +1,196 @@
+[
+ {
+  "case_id": "cn-household-responsibility-1978",
+  "domain": "agricultural land tenure",
+  "title": "Contracting farmland to households instead of production teams",
+  "decision": "Replace collective team farming with household tenure of contracted land: the household delivers a fixed quota to the state at a fixed price and keeps the residual, with the arrangement legalised nationally after some villages have already adopted it.",
+  "context": "A poor, land-scarce, labour-intensive farming economy where production has stagnated and food is short after two decades of collective farming. Work is organised in production teams and paid in work points only weakly tied to output, and effort on each plot is hard for anyone to observe. Villages have begun experimenting locally with contracting land to households; the centre has not endorsed it. Village institutions can allocate land among households they know. Affected groups: rural households, production team members, village cadres, urban consumers, the state grain monopoly. The open question is what happens to output and rural incomes if the collective is replaced by household contracts, and what it does to the people who hold positions in the collective system.",
+  "main_group": "rural households",
+  "recorded_direction": "favourable",
+  "recorded_losers": [],
+  "ambiguity": "Productivity rose sharply after 1978, with most of the measured gain attributed to the payment-system change, and rural poverty fell steeply. No group is named as worse off, so the case is excluded from the loser denominator. Alternative reading: production team members and cadres lost position, which the record does not state."
+ },
+ {
+  "case_id": "in-operation-flood-1970",
+  "domain": "agricultural marketing and cooperative institutions",
+  "title": "A national milk cooperative built on village collection",
+  "decision": "Build a national milk procurement and processing system through farmer-owned village cooperatives, financed by concessional credit and by selling dairy food aid at commercial prices inside the country instead of distributing it free.",
+  "context": "Milk is produced by millions of tiny holdings scattered across the countryside with no cold chain, while urban demand rises with incomes. Village milk traders collect and sell on their own terms. A national board with operational autonomy, state cooperative legislation and strong political backing is available to build the system; cheap rural labour and dense cattle populations make collection viable, and dairying is a supplementary activity for small and landless households rather than a specialised business. Affected groups: small and marginal farmers with one or two milch animals, landless households that could buy an animal, women's dairy cooperative societies, urban milk consumers, traditional village milk traders, the national dairy board. The open question is whether a cooperative channel raises production and rural incomes, and what it does to the traders it replaces.",
+  "main_group": "small and marginal farmers with one or two milch animals",
+  "recorded_direction": "favourable",
+  "recorded_losers": [],
+  "ambiguity": "Production and per-capita consumption rose, with the World Bank's own evaluation limiting how much can be attributed to the programme. Recorded as favourable for households with an animal; the record names no group made worse off, though it notes landless households benefited only slightly. Alternative reading: mixed, given the attribution caveat."
+ },
+ {
+  "case_id": "in-green-revolution-punjab-1966",
+  "domain": "agricultural technology policy",
+  "title": "Semi-dwarf wheat varieties pushed through demonstration and a support price",
+  "decision": "Adopt semi-dwarf, fertiliser-responsive wheat varieties nationally: demonstrate them on small farmers' fields rather than model farms, import seed in bulk to compress the multiplication lag, and guarantee a uniform support price to remove the market risk of switching.",
+  "context": "A country importing about ten million tonnes of wheat a year under foreign food aid, a dependence with a heavy political cost. Breeding material with dwarfing genes has arrived, and multi-location trials show yields rising sharply under irrigation and fertiliser. Irrigation, flat land and assured water make the new varieties profitable in the canal districts first. The first varieties have red grain that is rejected for chapati, and culinary acceptability is a live constraint until amber varieties are bred. Ministers are willing to overrule ministry objections to demonstrating on small farms. Affected groups: small wheat farmers in the demonstration districts, irrigated farmers in the northern states, landless labourers, urban consumers dependent on rationed grain, seed, fertiliser and tubewell suppliers, future generations of farmers on depleted aquifers. The open question is whether the package ends import dependence, and who gains from it.",
+  "main_group": "small wheat farmers in the demonstration districts",
+  "recorded_direction": "favourable",
+  "recorded_losers": [
+   "future generations of farmers on depleted aquifers"
+  ],
+  "ambiguity": "Demonstration plots returned 4 to 5 tonnes per hectare against under 1, and national output tripled. The recorded loser is the future farmer on an overexploited aquifer."
+ },
+ {
+  "case_id": "us-401k-auto-enrolment-2000",
+  "domain": "behavioural economics and retirement saving",
+  "title": "Automatic enrolment in a company retirement plan",
+  "decision": "Make enrolment in the company retirement plan the default, with a company-chosen default contribution rate and default investment fund, rather than requiring an affirmative election to join.",
+  "context": "A voluntary defined-contribution pension in which the employee bears the decision and the risk, with an employer match. Joining requires an affirmative choice that an employee can postpone indefinitely, and saving competes with present consumption. The employer sets the plan rules, and the legal framework permits automatic enrolment. Affected groups: newly hired employees, long-tenured employees, the employer, plan administrators and fund providers. The open question is whether changing only the default, with no change to the plan's economics, changes who joins and how much they save.",
+  "main_group": "newly hired employees",
+  "recorded_direction": "favourable",
+  "recorded_losers": [],
+  "ambiguity": "Participation rose significantly with no change to the plan's economics, and the default shaped behaviour. No loser named."
+ },
+ {
+  "case_id": "usa-prohibition-1920",
+  "domain": "consumption regulation",
+  "title": "A national ban on the production and sale of alcohol",
+  "decision": "Ban the manufacture, sale and transport of alcohol nationally and enforce the ban with a federal agency.",
+  "context": "Brewing and distilling are large industries, and alcohol tax is a significant source of revenue. A strong temperance movement has won a constitutional amendment against an urban-rural cultural split and large immigrant urban populations, and wartime sentiment helped it pass. Federal enforcement must reach into states and cities, along long land borders and coastlines, with limited policing capacity. Affected groups: brewers and distillers, urban working-class drinkers, organised crime, federal enforcement agencies, rural temperance voters. The open question is whether a national ban cuts drinking and its social harms, and what it does to the industries and the enforcement agencies that carry it.",
+  "main_group": "urban working-class drinkers",
+  "recorded_direction": "mixed",
+  "recorded_losers": [
+   "brewers and distillers"
+  ],
+  "ambiguity": "Consumption fell sharply at first, but illegal production and organised crime grew, enforcement was evaded in cities, and the amendment was repealed. Alternative reading: favourable if the main group is the rural temperance voter who wanted the ban."
+ },
+ {
+  "case_id": "vn-doi-moi-1986",
+  "domain": "economic reform and institutional change",
+  "title": "Renovation: dismantling collective agriculture and administered prices",
+  "decision": "Dismantle collective agriculture and administered prices, legalise private enterprise and open the economy to foreign investment, while retaining single-party political control.",
+  "context": "A centrally planned economy with collectivised agriculture and administered prices, in hyperinflation, with food rationed and the budget dependent on foreign aid. A single party can impose an unpopular package quickly. Dense river deltas suit smallholder rice, the coastline suits export processing, the population is literate, and household farming traditions survive under collectivisation. Affected groups: rural households, state enterprise workers, ethnic minority highland communities, urban consumers, foreign investors. The open question is what a rapid move to household farming, freed prices and foreign investment does to output, inflation and the people who depended on the old system.",
+  "main_group": "rural households",
+  "recorded_direction": "favourable",
+  "recorded_losers": [
+   "ethnic minority highland communities"
+  ],
+  "ambiguity": "The country went from rice importer to major exporter and the poverty headcount fell from 58% to 14.5%. The recorded unevenness names the loser: ethnic minorities were 47% of the poor by 2010 against 29% in 1998."
+ },
+ {
+  "case_id": "id-inpres-schools-1973",
+  "domain": "education infrastructure",
+  "title": "A five-year primary school construction push",
+  "decision": "Build primary schools across the country in a five-year push, allocated to regions in proportion to the school-age population rather than by measured demand or district capacity.",
+  "context": "An archipelago with very uneven enrolment and long distances to the nearest school. An oil windfall gives the state a large temporary sum to spend on construction, and central administration can channel it through village-level implementation with a simple allocation formula. Affected groups: rural children born between 1968 and 1972, village communities receiving a school, primary school teachers, later cohorts, regional governments. The open question is whether building schools raises enrolment and schooling in the regions that get them.",
+  "main_group": "rural children born between 1968 and 1972",
+  "recorded_direction": "favourable",
+  "recorded_losers": [],
+  "ambiguity": "Each school per 1,000 children raised schooling by 0.12 to 0.19 years and wages by 1.5 to 2.7%. No loser named."
+ },
+ {
+  "case_id": "aus-compulsory-voting-1924",
+  "domain": "electoral institutions",
+  "title": "Compulsory attendance at the ballot",
+  "decision": "Require attendance at the ballot and fine persistent non-voters a small amount.",
+  "context": "A large, sparsely populated federal country where campaigning is expensive, with turnout uneven across states and falling at the last election. Several states have already experimented with compulsory voting, a private member's bill has cross-party support, and there is early confidence in the state's administrative capacity. Affected groups: voters, political parties, the electoral commission, non-voters, campaign organisations. The open question is what compulsion does to turnout, to who turns out, and to the parties that campaign under it.",
+  "main_group": "voters",
+  "recorded_direction": "favourable",
+  "recorded_losers": [
+   "non-voters"
+  ],
+  "ambiguity": "Turnout rose above 90% and stayed there for a century, with informal voting low. The fine falls on non-voters. Alternative reading: mixed for voters, since attendance is compelled."
+ },
+ {
+  "case_id": "in-mgnrega-2005",
+  "domain": "employment guarantee and rural wages",
+  "title": "A legal right to 100 days of rural wage work",
+  "decision": "Create a statutory right to 100 days of unskilled manual wage work per rural household at a notified wage, delivered through local public works, rather than a transfer or a training programme.",
+  "context": "A large rural economy with surplus labour, weak private demand for casual work and seasonal distress migration. Wage labour is paid at a statutory minimum, so any public wage becomes a reference for the whole rural casual market. Elected village councils would administer the works, which are labour-intensive land and water projects feasible in most districts, and payment would be a legal entitlement rather than a discretionary scheme. Affected groups: rural casual labourers, women seeking work near home, small and marginal farmers who also hire labour, village councils administering the works, private employers of casual labour. The open question is what a guaranteed public wage does to rural wages, to the people who take the work, and to the farmers who hire them.",
+  "main_group": "rural casual labourers",
+  "recorded_direction": "favourable",
+  "recorded_losers": [
+   "small and marginal farmers who also hire labour",
+   "private employers of casual labour"
+  ],
+  "ambiguity": "Public hiring crowded out private work and raised private wages, and the welfare gain to the poor came through the wage effect. The employers of casual labour pay the higher wage; that is read from the record rather than stated as a loss."
+ },
+ {
+  "case_id": "mex-sugar-tax-2014",
+  "domain": "fiscal public health policy",
+  "title": "A per-litre tax on sugary drinks",
+  "decision": "Levy a one-peso-per-litre excise tax on sugar-sweetened drinks, passed through into retail prices.",
+  "context": "A country with very high soft-drink consumption, an obesity crisis with visible fiscal costs, and a large beverage industry that lobbies hard. A presidential pact has put the tax on the agenda; years of voluntary agreements with the industry have not shifted consumption, and public-health framing now has political purchase. Retail is dense and informal, so substitution between products is easy to observe. Affected groups: low-income households, beverage producers, retailers, the health ministry, school-age children. The open question is whether a tax of that size changes what people drink, and who pays for it.",
+  "main_group": "low-income households",
+  "recorded_direction": "favourable",
+  "recorded_losers": [
+   "beverage producers"
+  ],
+  "ambiguity": "Purchases of taxed drinks fell, most among low-income households, and water purchases rose. Alternative reading: mixed, since the same households pay the tax. The producers' revenue loss is read from the fall in purchases rather than stated."
+ },
+ {
+  "case_id": "th-uhc-2002",
+  "domain": "health system policy",
+  "title": "Extending health coverage through a tax-funded scheme",
+  "decision": "Extend coverage to the population outside formal employment through a tax-funded scheme with a small charge at the point of use and capitation payment to providers.",
+  "context": "A middle-income country with a growing fiscal base, a district hospital network built over decades and strong primary care. A government with a mandate to expand coverage would fund the scheme from tax and pay providers a fixed amount per person covered. Affected groups: informal workers, rural households, public hospitals, the health ministry, taxpayers. The open question is whether this design covers the uncovered population without wrecking hospital finances, and who ends up paying.",
+  "main_group": "informal workers",
+  "recorded_direction": "favourable",
+  "recorded_losers": [],
+  "ambiguity": "Coverage reached nearly the whole population within a decade, and catastrophic spending and infant mortality fell. No loser named; provider payment disputes are noted but not attributed as a loss."
+ },
+ {
+  "case_id": "us-nummi-1984",
+  "domain": "manufacturing management transfer",
+  "title": "Running a closed car plant on the Toyota production system",
+  "decision": "Reopen a closed car plant as a joint venture run on the Toyota production system, with Toyota management, workers rehired from the plant's old workforce and a commitment not to lay off for causes outside their control.",
+  "context": "A closed assembly plant with an experienced workforce available for rehire. US workplace norms and job classifications sit against Japanese team-based production; the joint venture gives Toyota operational control while the union local must accept the new system. Affected groups: production workers, the union local, plant management, the US partner, Toyota. The open question is whether the production system transfers to a US plant with a US workforce, and what it costs the people who work under it.",
+  "main_group": "production workers",
+  "recorded_direction": "favourable",
+  "recorded_losers": [],
+  "ambiguity": "Quality and productivity improved sharply against GM benchmarks and absenteeism fell. No loser named; the later closure in 2010 is not a consequence of the transfer."
+ },
+ {
+  "case_id": "us-kellogg-six-hour-1930",
+  "domain": "manufacturing work organisation",
+  "title": "Six-hour shifts at full pay in a cereal plant",
+  "decision": "Put most of the workforce on six-hour shifts at eight-hour pay, adding shifts to cover the plant.",
+  "context": "Mass unemployment and falling demand in the Depression, in a continuous-process cereal plant where shifts can be added, and a company with a paternalist reputation in a company town. Affected groups: production workers, plant management, unions, the local community. The open question is whether shorter shifts at full pay hold production and keep the workforce, and what it does to the cost of running the plant.",
+  "main_group": "production workers",
+  "recorded_direction": "mixed",
+  "recorded_losers": [],
+  "ambiguity": "Output was maintained with extra shifts, but the arrangement eroded over decades as overtime and benefits favoured longer shifts, and workers voted to end it in 1985. Alternative reading: favourable for the first decades."
+ },
+ {
+  "case_id": "ind-demonetisation-2016",
+  "domain": "monetary and fiscal policy",
+  "title": "Withdrawing high-value notes overnight",
+  "decision": "Remove the 500 and 1,000 rupee notes from legal tender overnight, 86% of currency in circulation by value, to be exchanged or deposited within a short window.",
+  "context": "A large, populous country with a big informal economy, heavy cash dependence, a narrow formal tax base and uneven banking access in rural areas. The central bank would have to design the logistics, and the government can act without prior public debate; a national election was won the previous year, leaving a long runway before the next. Public tolerance of short-term disruption for an anti-corruption goal is assumed. Affected groups: households holding cash, small traders, banks and their staff, rural unbanked workers, tax authorities. The open question is whether pulling the notes forces undeclared wealth into the open and shifts payments to digital channels, and what the disruption does in the meantime.",
+  "main_group": "households holding cash",
+  "recorded_direction": "unfavourable",
+  "recorded_losers": [
+   "small traders",
+   "rural unbanked workers"
+  ],
+  "ambiguity": "Notes were largely returned, so the targeted wealth was not forfeited, while short-term output and employment disruption is documented and the unorganised sector was hit hardest."
+ },
+ {
+  "case_id": "fr-35-hour-week-1998",
+  "domain": "national labour regulation",
+  "title": "A statutory 35-hour week",
+  "decision": "Cut the legal working week from 39 to 35 hours, first for large firms and then for all firms, with payroll relief for employers who cut hours and hire, negotiated sector by sector.",
+  "context": "High structural unemployment, strong unions, sectoral bargaining and a state able to legislate hours directly, in a country where protected leisure time carries political value. The law would be phased from large firms to all firms, with negotiation at each step. Affected groups: large employers, small firms, employees, unions, job seekers. The open question is whether cutting hours shares work and cuts unemployment, and who carries the cost.",
+  "main_group": "employees",
+  "recorded_direction": "mixed",
+  "recorded_losers": [
+   "small firms"
+  ],
+  "ambiguity": "Actual hours fell, but overtime and exemptions absorbed part of the change, employment effects are contested, and cost and complexity rose, especially for small firms. Alternative reading: favourable if only hours are counted."
+ },
+ {
+  "case_id": "in-pulse-polio-1994",
+  "domain": "public health eradication",
+  "title": "Eradicating polio through repeated mass immunisation days",
+  "decision": "Pursue eradication rather than control: repeated national and sub-national immunisation days, house-to-house searches for missed children, and community-level mobilisation designed for the specific resistance in each cluster.",
+  "context": "A country that accounts for around 60% of the world's polio cases, with a large public health system and uneven routine immunisation coverage, worst in the northern states. Settlements are dense, population mobility is high, and some clusters are hard to reach along the Ganges plain. Vaccine hesitancy in some communities has resisted decree and needs local volunteers and religious leaders. Affected groups: children under five, frontline health workers and volunteers, families in high-resistance clusters, state health systems, partner agencies and donors. The open question is whether repeated campaigns can reach every child and stop transmission, and what it costs the health workers who deliver it.",
+  "main_group": "children under five",
+  "recorded_direction": "favourable",
+  "recorded_losers": [],
+  "ambiguity": "The last wild case was in January 2011 and the country was certified polio-free in 2014. No loser named."
+ }
+]

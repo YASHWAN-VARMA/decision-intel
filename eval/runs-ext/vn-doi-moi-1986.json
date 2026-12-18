@@ -1,0 +1,664 @@
+{
+ "case_id": "vn-doi-moi-1986",
+ "label": "ext",
+ "scenario_id": "sc-26fbfed181",
+ "scenario": {
+  "title": "Renovation: dismantling collective agriculture and administered prices",
+  "decision": "Dismantle collective agriculture and administered prices, legalise private enterprise and open the economy to foreign investment, while retaining single-party political control.",
+  "context": "A centrally planned economy with collectivised agriculture and administered prices, in hyperinflation, with food rationed and the budget dependent on foreign aid. A single party can impose an unpopular package quickly. Dense river deltas suit smallholder rice, the coastline suits export processing, the population is literate, and household farming traditions survive under collectivisation. Affected groups: rural households, state enterprise workers, ethnic minority highland communities, urban consumers, foreign investors. The open question is what a rapid move to household farming, freed prices and foreign investment does to output, inflation and the people who depended on the old system."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-c14427f6f2",
+  "scenario_id": "sc-26fbfed181",
+  "version": 1,
+  "created_at": "2026-12-18T08:37:48.356054Z",
+  "recorded": false,
+  "situation": {
+   "summary": "A centrally planned economy in hyperinflation with rationed food and foreign aid dependence dismantling collective agriculture and administered prices. The reform introduces household farming, legalised private enterprise, and foreign investment under single-party political control.",
+   "main_effect_bearer": "state enterprise workers",
+   "actors": [
+    {
+     "name": "rural households",
+     "level": "household",
+     "interests": [
+      "food security",
+      "land use rights",
+      "surplus income"
+     ],
+     "resources": [
+      "household farming traditions",
+      "literate population",
+      "river delta geography"
+     ],
+     "constraints": [
+      "historical collectivisation framework"
+     ]
+    },
+    {
+     "name": "state enterprise workers",
+     "level": "group",
+     "interests": [
+      "secure employment",
+      "subsidised rations",
+      "price stability"
+     ],
+     "resources": [
+      "industrial employment"
+     ],
+     "constraints": [
+      "administered pricing structures",
+      "hyperinflation"
+     ]
+    },
+    {
+     "name": "ethnic minority highland communities",
+     "level": "group",
+     "interests": [
+      "land access",
+      "cultural preservation"
+     ],
+     "resources": [
+      "highland territory"
+     ],
+     "constraints": [
+      "integration pressures",
+      "market integration barriers"
+     ]
+    },
+    {
+     "name": "urban consumers",
+     "level": "group",
+     "interests": [
+      "affordable food",
+      "access to rationed goods",
+      "stable currency"
+     ],
+     "resources": [
+      "urban wages"
+     ],
+     "constraints": [
+      "hyperinflation",
+      "food rationing"
+     ]
+    },
+    {
+     "name": "foreign investors",
+     "level": "organization",
+     "interests": [
+      "export processing opportunities",
+      "regulatory predictability",
+      "return on capital"
+     ],
+     "resources": [
+      "capital",
+      "coastline access"
+     ],
+     "constraints": [
+      "single-party political control"
+     ]
+    }
+   ],
+   "circumstances": [
+    {
+     "dimension": "psychological",
+     "statement": "The population holds survival habits adapted to hyperinflation and rationing under a single-party state.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "cultural",
+     "statement": "Household farming traditions survive underneath the framework of collectivisation.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "economic",
+     "statement": "The economy suffers from hyperinflation, food rationing, and a budget dependent on foreign aid.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "material_geographic",
+     "statement": "Dense river deltas suit smallholder rice production and the coastline suits export processing.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "political_institutional",
+     "statement": "Single-party political control is maintained and can impose an unpopular package quickly.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "historical",
+     "statement": "The economy is centrally planned with collectivised agriculture and administered prices.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    }
+   ],
+   "missing_information": [
+    "Exact magnitude and composition of the current foreign aid dependency and budget deficit.",
+    "Specific legal mechanisms and timeframes established for foreign investment and private enterprise ownership."
+   ]
+  },
+  "decision": {
+   "title": "Dismantling collective agriculture and administered prices",
+   "description": "Dismantle collective agriculture and administered prices, legalise private enterprise and open the economy to foreign investment, while retaining single-party political control.",
+   "objective": "Reform the centrally planned economy to address hyperinflation, food shortages, and budgetary dependency.",
+   "decision_maker": "Single-party leadership",
+   "alternatives_considered": [
+    "Maintain central planning and administered pricing",
+    "Seek additional foreign aid without structural reform"
+   ],
+   "constraints": [
+    "Retention of single-party political control",
+    "Severe hyperinflation",
+    "Budget dependent on foreign aid"
+   ]
+  },
+  "mechanisms": [
+   {
+    "name": "price-signal",
+    "description": "Removal of administered prices allows market prices to coordinate agricultural production and consumer goods supply.",
+    "domain": "economic",
+    "why_it_matters": "Directs resources to high-demand sectors like smallholder rice and export processing."
+   },
+   {
+    "name": "work-incentive",
+    "description": "Transition from collective farming to household farming aligns individual output directly with household revenue.",
+    "domain": "economic",
+    "why_it_matters": "Increases agricultural productivity by leveraging surviving household farming traditions."
+   },
+   {
+    "name": "credibility-of-commitment",
+    "description": "Single-party enforcement capability ensures the reform package is executed despite immediate popular disruption.",
+    "domain": "political",
+    "why_it_matters": "Prevents interest groups from blocking market liberalisation measures."
+   }
+  ],
+  "cases": [
+   {
+    "case_id": "ee-flat-tax-1994",
+    "title": "Estonia's flat income tax",
+    "domain": "taxation",
+    "score": 0.6653,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.39,
+     "embedding": "unavailable",
+     "fused": 0.0323,
+     "title": 0.333,
+     "dimensions": 0.5,
+     "fused_rrf": 0.0492
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.39 cosine)",
+     "Title or tags use the decision's own words (transition)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "high"
+   },
+   {
+    "case_id": "sg-erp-congestion-1975",
+    "title": "Singapore's congestion pricing (ALS then ERP)",
+    "domain": "urban transport pricing",
+    "score": 0.604,
+    "score_breakdown": {
+     "mechanism": 1.0,
+     "lexical": 0.284,
+     "embedding": "unavailable",
+     "fused": 0.0323,
+     "title": 0.333,
+     "dimensions": 0.667,
+     "fused_rrf": 0.0484
+    },
+    "retrieval_reasons": [
+     "Shares the mechanism: price-elasticity",
+     "Overlapping wording with the proposal (0.28 cosine)",
+     "Title or tags use the decision's own words (enforcement)"
+    ],
+    "shared_mechanisms": [
+     "price-elasticity"
+    ],
+    "transferability": "high",
+    "transferability_note": "Mechanism overlap is real but conditions differ: City-state with strong administrative capacity; Dense public transport alternatives",
+    "evidence_quality": "high"
+   },
+   {
+    "case_id": "gbr-congestion-charge-2003",
+    "title": "London congestion charge",
+    "domain": "urban transport pricing",
+    "score": 0.5933,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.351,
+     "embedding": "unavailable",
+     "fused": 0.0315,
+     "title": 0.0,
+     "dimensions": 0.833,
+     "fused_rrf": 0.0476
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.35 cosine)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "high"
+   }
+  ],
+  "case_analyses": [
+   {
+    "case_id": "ee-flat-tax-1994",
+    "why_succeeded": [
+     "Simplified administration for a new tax authority."
+    ],
+    "why_failed": [
+     "Income tax revenue fell as a share of GDP."
+    ],
+    "essential_conditions": [
+     "Building a tax system from nothing after 1991."
+    ],
+    "incidental_conditions": [
+     "Specific 26% tax rate level."
+    ],
+    "transferable_lessons": [
+     "Simplicity reduces administrative burden in nascent market systems."
+    ],
+    "non_transferable": [
+     "Estonian post-independence state-building context does not apply to a centrally planned economy in hyperinflation."
+    ]
+   },
+   {
+    "case_id": "sg-erp-congestion-1975",
+    "why_succeeded": [
+     "Camera enforcement with penalties controlled traffic volumes."
+    ],
+    "why_failed": [
+     "Regressive incidence on lower-income drivers."
+    ],
+    "essential_conditions": [
+     "Strong administrative enforcement capacity."
+    ],
+    "incidental_conditions": [
+     "City-state geography."
+    ],
+    "transferable_lessons": [
+     "Clear pricing and strict enforcement alter economic behavior."
+    ],
+    "non_transferable": [
+     "Urban transport pricing mechanisms do not transfer to dismantling a centrally planned macroeconomic system."
+    ]
+   },
+   {
+    "case_id": "gbr-congestion-charge-2003",
+    "why_succeeded": [
+     "Visible recycling of revenue into alternative transit modes."
+    ],
+    "why_failed": [
+     "Retail and small-business objections persisted."
+    ],
+    "essential_conditions": [
+     "Existing alternative transport substitute capacity."
+    ],
+    "incidental_conditions": [
+     "Capital city setting."
+    ],
+    "transferable_lessons": [
+     "Visible public investment helps offset the pain of new user fees."
+    ],
+    "non_transferable": [
+     "Targeted urban road pricing does not map to systemic agricultural and price deregulation."
+    ]
+   }
+  ],
+  "context_differences": [
+   {
+    "dimension": "economic",
+    "case_condition": "Market economies or nascent post-independence tax administration [ee-flat-tax-1994]",
+    "current_condition": "Centrally planned economy in hyperinflation with rationed food and foreign aid dependence",
+    "direction": "neutral",
+    "note": "Hyperinflation and rationing create extreme volatility absent in the comparison cases.",
+    "affects": []
+   }
+  ],
+  "adaptations": [
+   {
+    "change": "",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   }
+  ],
+  "prediction": {
+   "behavioural_response": "State enterprise workers shift focus from state allocations to informal trading or private employment as administered prices disappear. Rural households rapidly transition from collective quotas to independent household farming to capture newly freed agricultural market prices.",
+   "affected_groups": [
+    "rural households",
+    "state enterprise workers",
+    "ethnic minority highland communities",
+    "urban consumers",
+    "foreign investors"
+   ],
+   "impacts": [
+    {
+     "group": "rural households",
+     "level": "household",
+     "net_direction": "net_positive",
+     "net_reason": "Dismantling collective agriculture directly transfers production control and market pricing benefits to rural families.",
+     "benefits": [
+      "Retention of agricultural surplus",
+      "Freedom to determine crop output"
+     ],
+     "disadvantages": [
+      "Loss of state-provided agricultural inputs",
+      "Exposure to weather and market price volatility"
+     ],
+     "direct": [
+      "Immediate abolition of collective farming and introduction of household tenure."
+     ],
+     "indirect": [
+      "Increased rural food availability dampens hyperinflationary food pressures."
+     ],
+     "short_term": [
+      "Initial adjustment to self-managed production and procurement."
+     ],
+     "long_term": [
+      "Sustained productivity gains and asset accumulation."
+     ],
+     "behavioural_responses": [
+      "Withdrawing labor from collectives into family plots",
+      "Selling surplus in newly legalized local markets"
+     ],
+     "adaptation_possibilities": [
+      "Forming informal credit and seed-sharing cooperatives"
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "state enterprise workers",
+     "level": "group",
+     "net_direction": "net_negative",
+     "net_reason": "Abolition of administered prices removes guaranteed state subsidies and rations while inflation erodes fixed wages.",
+     "benefits": [
+      "Access to newly legalized private sector employment options"
+     ],
+     "disadvantages": [
+      "Loss of subsidized rations and administered price protections",
+      "High vulnerability to hyperinflation without safety nets"
+     ],
+     "direct": [
+      "Removal of price controls on basic goods coupled with stagnant state wages."
+     ],
+     "indirect": [
+      "Layoffs as state enterprises face hard budget constraints."
+     ],
+     "short_term": [
+      "Severe purchasing power decline and food insecurity."
+     ],
+     "long_term": [
+      "Gradual reallocation toward private enterprises or foreign-invested firms."
+     ],
+     "behavioural_responses": [
+      "Engaging in secondary informal economy jobs",
+      "Protesting against subsidy removals"
+     ],
+     "adaptation_possibilities": [
+      "Migrating to regions with active foreign investment"
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "ethnic minority highland communities",
+     "level": "group",
+     "net_direction": "mixed",
+     "net_reason": "While market openings offer sales opportunities, commercialization pressures threaten traditional land use and tenure security.",
+     "benefits": [
+      "Access to cash markets for highland crops"
+     ],
+     "disadvantages": [
+      "Risk of land dispossession from incoming lowland or foreign investors",
+      "Disruption of traditional communal resource management"
+     ],
+     "direct": [
+      "Encroachment of market incentives into traditional highland territories."
+     ],
+     "indirect": [
+      "Integration into broader national supply chains for agricultural inputs."
+     ],
+     "short_term": [
+      "Uncertainty regarding land rights under new legal frameworks."
+     ],
+     "long_term": [
+      "Potential economic integration offset by cultural and territorial loss."
+     ],
+     "behavioural_responses": [
+      "Resisting external land claims",
+      "Selectively participating in cash-crop production"
+     ],
+     "adaptation_possibilities": [
+      "Registering customary land holdings if legal mechanisms permit"
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "urban consumers",
+     "level": "group",
+     "net_direction": "net_negative",
+     "net_reason": "Hyperinflation combined with the removal of administered prices creates immediate severe scarcity and unaffordability of food.",
+     "benefits": [
+      "End of rigid rationing systems as private supply enters markets"
+     ],
+     "disadvantages": [
+      "Prohibitive market prices for basic commodities during hyperinflation",
+      "Loss of ration-card guarantees"
+     ],
+     "direct": [
+      "Immediate exposure of food purchases to free-market prices."
+     ],
+     "indirect": [
+      "Social unrest triggered by cost-of-living spikes."
+     ],
+     "short_term": [
+      "Acute deprivation and reliance on alternative survival strategies."
+     ],
+     "long_term": [
+      "Stabilization only if agricultural reforms successfully scale supply."
+     ],
+     "behavioural_responses": [
+      "Hoarding non-perishable goods",
+      "Participating in black markets"
+     ],
+     "adaptation_possibilities": [
+      "Sourcing food directly from rural relatives"
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "foreign investors",
+     "level": "organization",
+     "net_direction": "net_positive",
+     "net_reason": "Legalization of private enterprise and opening of the economy directly create new profit-seeking opportunities.",
+     "benefits": [
+      "Access to unexploited markets and low-cost labor",
+      "Legal protections for private ventures"
+     ],
+     "disadvantages": [
+      "Macroeconomic instability from ongoing hyperinflation",
+      "Bureaucratic friction under single-party administrative structures"
+     ],
+     "direct": [
+      "Authorization to establish operations and invest capital."
+     ],
+     "indirect": [
+      "Infrastructure bottlenecks due to the transitioning central plan."
+     ],
+     "short_term": [
+      "High risk assessment and cautious capital deployment."
+     ],
+     "long_term": [
+      "Expanded operations as market institutions mature."
+     ],
+     "behavioural_responses": [
+      "Structuring projects for rapid capital recovery",
+      "Demanding explicit state guarantees"
+     ],
+     "adaptation_possibilities": [
+      "Partnering with state-connected entities for regulatory navigation"
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "proposed",
+     "description": "Agricultural liberalization rapidly increases food supply, neutralizing hyperinflation while foreign investment absorbs displaced state workers.",
+     "conditions": [
+      "Favorable weather for initial household farming yields",
+      "Immediate foreign capital inflow into labor-intensive sectors"
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "optimistic",
+     "description": "Hyperinflation breaks under a surge of private agricultural output, and single-party control maintains enough order for rapid industrial export growth.",
+     "conditions": [
+      "Instantaneous response of rural households to land tenure security",
+      "Foreign investors inject hard currency to stabilize local exchange rates"
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "adverse",
+     "description": "Removing administered prices amid hyperinflation destroys urban working-class living standards without offsetting foreign investment, causing systemic collapse.",
+     "conditions": [
+      "State enterprise workers reject wage stagnation and paralyze industrial output",
+      "Foreign investors withhold capital due to macroeconomic volatility"
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "adapted",
+     "description": "The decision as modified by the adaptations above.",
+     "conditions": [
+      "",
+      ""
+     ],
+     "likelihood": "moderate",
+     "key_risks": [
+      ""
+     ]
+    }
+   ],
+   "confidence": 0.39,
+   "confidence_note": "Computed from: 0 of 11 claims verified against a cited source, 5 inference, 6 unverified (user claim or hypothetical); case support 0.50, dimension coverage 1.00, case-vs-current balance 0.50, unresolved items 1.00, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.39 against a 0.35 baseline for the same decision with no comparable case. Model's own reading: Grounded in historical trajectories of centrally planned transitions, but outcomes depend heavily on the velocity of agricultural supply response.",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.545,
+    "inference_claims": 0.455,
+    "case_support": 0.5,
+    "dimension_coverage": 1.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 1.0,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.35,
+   "uncertainty_notes": [
+    "Unknown exact foreign aid dependence volume and whether it can cushion the transition period.",
+    "Unknown administrative capacity of the single-party state to enforce new commercial laws while dismantling old ones."
+   ],
+   "what_would_change": [
+    "A massive, immediate injection of foreign currency reserves would shift the adverse branch toward the proposed branch.",
+    "Severe structural drought destroying initial household farming yields would shift the proposed branch into the adverse branch."
+   ]
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "Household farming traditions can be rapidly scaled up using dense river delta geography to generate agricultural surpluses.",
+   "Coastal export processing zones will absorb displaced state enterprise workers as administered pricing is dismantled."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 6,
+   "hypothetical": 0,
+   "hypothesis": 0,
+   "inference": 5
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 29854,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "ok",
+    "latency_ms": 5396,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 3,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 9319,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "ok",
+    "latency_ms": 15089,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   }
+  ]
+ }
+}

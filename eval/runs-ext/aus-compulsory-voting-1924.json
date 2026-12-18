@@ -1,0 +1,469 @@
+{
+ "case_id": "aus-compulsory-voting-1924",
+ "label": "ext",
+ "scenario_id": "sc-6e36c934d2",
+ "scenario": {
+  "title": "Compulsory attendance at the ballot",
+  "decision": "Require attendance at the ballot and fine persistent non-voters a small amount.",
+  "context": "A large, sparsely populated federal country where campaigning is expensive, with turnout uneven across states and falling at the last election. Several states have already experimented with compulsory voting, a private member's bill has cross-party support, and there is early confidence in the state's administrative capacity. Affected groups: voters, political parties, the electoral commission, non-voters, campaign organisations. The open question is what compulsion does to turnout, to who turns out, and to the parties that campaign under it."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-d5b98c4245",
+  "scenario_id": "sc-6e36c934d2",
+  "version": 1,
+  "created_at": "2026-12-18T08:40:20.773436Z",
+  "recorded": false,
+  "situation": {
+   "summary": "A large, sparsely populated federal country with expensive campaigning and falling turnout considers federal compulsory voting with a small fine for persistent non-voters. Several states have already experimented with the policy, a cross-party private member's bill is supported, and administrative capacity is viewed with early confidence.",
+   "main_effect_bearer": "non-voters",
+   "actors": [
+    {
+     "name": "voters",
+     "level": "group",
+     "interests": [
+      "civic duty",
+      "minimizing inconvenience"
+     ],
+     "resources": [
+      "ballot access"
+     ],
+     "constraints": [
+      "geographical distance",
+      "time"
+     ]
+    },
+    {
+     "name": "political parties",
+     "level": "organization",
+     "interests": [
+      "winning elections",
+      "optimizing campaign spend"
+     ],
+     "resources": [
+      "campaign funds",
+      "organisational networks"
+     ],
+     "constraints": [
+      "expensive campaigning",
+      "uneven state turnout"
+     ]
+    },
+    {
+     "name": "the electoral commission",
+     "level": "organization",
+     "interests": [
+      "administrative efficiency",
+      "high turnout"
+     ],
+     "resources": [
+      "administrative capacity"
+     ],
+     "constraints": [
+      "sparse population",
+      "federal scale"
+     ]
+    },
+    {
+     "name": "non-voters",
+     "level": "group",
+     "interests": [
+      "avoiding fines",
+      "avoiding compulsion"
+     ],
+     "resources": [
+      "none specified"
+     ],
+     "constraints": [
+      "persistent non-voting status"
+     ]
+    },
+    {
+     "name": "campaign organisations",
+     "level": "organization",
+     "interests": [
+      "influencing election outcomes"
+     ],
+     "resources": [
+      "mobilisation capacity"
+     ],
+     "constraints": [
+      "expensive operating environment"
+     ]
+    }
+   ],
+   "circumstances": [
+    {
+     "dimension": "psychological",
+     "statement": "There is early confidence in the state's administrative capacity.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "cultural",
+     "statement": "Turnout is uneven across states and falling at the last election.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "economic",
+     "statement": "Campaigning is expensive in the country.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "material_geographic",
+     "statement": "The country is a large, sparsely populated federal nation.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "political_institutional",
+     "statement": "Several states have already experimented with compulsory voting, and a private member's bill has cross-party support.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "historical",
+     "statement": "Turnout fell at the last election.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    }
+   ],
+   "missing_information": [
+    "The exact size of the proposed fine for persistent non-voters.",
+    "The legal framework governing state versus federal electoral enforcement."
+   ]
+  },
+  "decision": {
+   "title": "Federal Compulsory Attendance at the Ballot",
+   "description": "Require attendance at the ballot and fine persistent non-voters a small amount.",
+   "objective": "Increase and stabilize voter turnout across all states.",
+   "decision_maker": "Federal Legislature",
+   "alternatives_considered": [],
+   "constraints": [
+    "large and sparsely populated geography",
+    "expensive campaigning"
+   ]
+  },
+  "mechanisms": [
+   {
+    "name": "default-effects",
+    "description": "Making voting legally compulsory shifts participation by altering the default expectation of civic action.",
+    "domain": "behavioral",
+    "why_it_matters": "Drives baseline participation up without requiring persuasion."
+   },
+   {
+    "name": "enforcement-capacity",
+    "description": "The administrative ability to track non-voters and levy small fines.",
+    "domain": "administrative",
+    "why_it_matters": "Determines whether the compulsion is perceived as credible or toothless across sparse regions."
+   },
+   {
+    "name": "participation-cost",
+    "description": "The time and geographical friction required to reach a polling place in a sparsely populated country.",
+    "domain": "economic",
+    "why_it_matters": "Interacts with the small fine to determine whether compliance is cheaper than abstention for remote voters."
+   }
+  ],
+  "cases": [],
+  "case_analyses": [],
+  "context_differences": [],
+  "adaptations": [],
+  "prediction": {
+   "behavioural_response": "Non-voters will experience a sudden compliance push, resulting in a spike in turnout as infrequent voters cast ballots primarily to avoid the fine rather than out of renewed political engagement. Political parties and campaign organizations will shift resource allocation away from mobilization toward persuasion and low-cost digital outreach.",
+   "affected_groups": [
+    "voters",
+    "political parties",
+    "the electoral commission",
+    "non-voters",
+    "campaign organisations"
+   ],
+   "impacts": [
+    {
+     "group": "voters",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "The direct burden of compliance is low relative to the clear legal mandate.",
+     "benefits": [
+      "Simplified civic duty expectations through clear statutory requirements."
+     ],
+     "disadvantages": [
+      "Risk of coercive compulsion eroding the voluntary sense of civic participation."
+     ],
+     "direct": [
+      "Mandatory turnout requirement shifts individual voting calculus."
+     ],
+     "indirect": [
+      "Social norms around voting strengthen due to broader participation."
+     ],
+     "short_term": [
+      "Immediate increase in ballot paper volume at polling stations."
+     ],
+     "long_term": [
+      "Habituation to voting may institutionalize higher baseline turnout."
+     ],
+     "behavioural_responses": [
+      "Complying with the mandate by casting ballots, potentially including informal or donkey votes."
+     ],
+     "adaptation_possibilities": [
+      "Developing automated reminders or personal tracking to ensure compliance."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "political parties",
+     "level": "group",
+     "net_direction": "mixed",
+     "net_reason": "While total turnout rises, parties face higher unpredictability among newly compelled voters who may register protest or informal votes.",
+     "benefits": [
+      "Guaranteed high voter pools reduce uncertainty in electoral forecasting."
+     ],
+     "disadvantages": [
+      "Campaign strategies must pivot to target disengaged, unpredictable low-propensity voters."
+     ],
+     "direct": [
+      "Alteration of electoral targeting models to include the whole registered population."
+     ],
+     "indirect": [
+      "Shift in campaign spending from turnout drives to persuasion messaging."
+     ],
+     "short_term": [
+      "Initial disruption to established voter-turnout field operations."
+     ],
+     "long_term": [
+      "Restructuring of party platforms to appeal to a more involuntary, less ideological electorate."
+     ],
+     "behavioural_responses": [
+      "Broadening messaging appeal to capture low-information compulsory voters."
+     ],
+     "adaptation_possibilities": [
+      "Investing in broad-reach digital analytics rather than targeted door-to-door mobilization."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "the electoral commission",
+     "level": "group",
+     "net_direction": "net_negative",
+     "net_reason": "The administrative drag of tracking and penalizing non-voters across vast, sparse areas outweighs operational confidence.",
+     "benefits": [
+      "Legislative backing and early administrative confidence provide a solid operational foundation."
+     ],
+     "disadvantages": [
+      "Increased administrative burden in tracking non-voters and issuing fines across a sparsely populated territory."
+     ],
+     "direct": [
+      "Implementation of tracking systems for persistent non-voters."
+     ],
+     "indirect": [
+      "Increased public inquiries and appeals regarding fine enforcement."
+     ],
+     "short_term": [
+      "Surge in registry updates and ballot paper distribution."
+     ],
+     "long_term": [
+      "Establishment of a permanent enforcement and adjudication process for fine collection."
+     ],
+     "behavioural_responses": [
+      "Scaling up operational capacity and fine-processing workflows."
+     ],
+     "adaptation_possibilities": [
+      "Automating the fine issuance process to manage large volumes efficiently."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "non-voters",
+     "level": "group",
+     "net_direction": "net_negative",
+     "net_reason": "The policy directly penalizes their preferred behavior, forcing compliance or financial cost.",
+     "benefits": [
+      "None identified."
+     ],
+     "disadvantages": [
+      "Financial penalty for non-compliance and potential friction with personal beliefs against voting."
+     ],
+     "direct": [
+      "Receipt of statutory fines for persistent abstention."
+     ],
+     "indirect": [
+      "Possible social pressure from peers regarding civic participation."
+     ],
+     "short_term": [
+      "Faced with immediate choice between paying a fine or casting an unwanted ballot."
+     ],
+     "long_term": [
+      "Gradual reduction in the pool of persistent abstainers as compliance becomes habit."
+     ],
+     "behavioural_responses": [
+      "Casting compliant ballots or paying the fine to avoid participation."
+     ],
+     "adaptation_possibilities": [
+      "Submitting informal, blank, or donkey votes to satisfy the attendance rule without expressing candidate preference."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "campaign organisations",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "Guaranteed broad audiences simplify reach, even if persuasion becomes more challenging.",
+     "benefits": [
+      "Broader audience reach due to universal turnout."
+     ],
+     "disadvantages": [
+      "Loss of niche mobilization strategies that previously relied on high-intensity base turnout."
+     ],
+     "direct": [
+      "Forced adaptation of campaign messaging to resonate with unmotivated electors."
+     ],
+     "indirect": [
+      "Potential shift in donor funding priorities toward broad media buys."
+     ],
+     "short_term": [
+      "Re-evaluation of field campaign effectiveness in a compulsory environment."
+     ],
+     "long_term": [
+      "Consolidation of campaign tactics around mass-media compliance framing."
+     ],
+     "behavioural_responses": [
+      "Redesigning outreach campaigns to address apathy rather than apathy-driven mobilization."
+     ],
+     "adaptation_possibilities": [
+      "Partnering with civic groups to encourage valid voting over informal voting."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "proposed",
+     "description": "The policy is implemented smoothly with high initial compliance, minor fine collection, and a permanent lift in turnout.",
+     "conditions": [
+      "Electoral commission maintains administrative efficiency",
+      "Fine amount remains low enough to avoid widespread political backlash"
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "optimistic",
+     "description": "Compulsory voting successfully integrates non-voters, sparking greater civic engagement and long-term political dialogue.",
+     "conditions": [
+      "Parties successfully engage low-propensity voters with meaningful policies",
+      "Public perceives the fine as a fair administrative fee rather than punitive overreach"
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "adverse",
+     "description": "Widespread resistance leads to massive administrative failure in fine collection, political polarization, and high volumes of informal votes.",
+     "conditions": [
+      "Sparsely populated regions resist enforcement mechanisms",
+      "Opposition parties weaponize the fines as government overreach"
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    }
+   ],
+   "confidence": 0.35,
+   "confidence_note": "Computed from: 0 of 11 claims verified against a cited source, 5 inference, 6 unverified (user claim or hypothetical); case support 0.00, dimension coverage 1.00, case-vs-current balance 0.50, unresolved items 1.00, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.35 against a 0.35 baseline for the same decision with no comparable case. Model's own reading: Grounded in the operational clarity provided by early administrative confidence and cross-party support, balanced against the logistical challenges of a sparsely populated country.",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.545,
+    "inference_claims": 0.455,
+    "case_support": 0.0,
+    "dimension_coverage": 1.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 1.0,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.35,
+   "uncertainty_notes": [
+    "Unknown exact elasticity of the proposed fine amount on persistent non-voters.",
+    "Unclear logistical cost of tracking non-voters across a sparsely populated federal territory."
+   ],
+   "what_would_change": [
+    "Evidence that fine collection costs exceed the revenue generated.",
+    "A sudden shift in cross-party support prior to legislative enactment."
+   ]
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "A small fine is sufficient to alter the cost-benefit calculation of persistent non-voters.",
+   "State-level experimentation provides a reliable indicator of federal administrative capacity."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 6,
+   "hypothetical": 0,
+   "hypothesis": 0,
+   "inference": 5
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 30564,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "ok",
+    "latency_ms": 3897,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 4,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 9376,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "ok",
+    "latency_ms": 17240,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   }
+  ]
+ }
+}

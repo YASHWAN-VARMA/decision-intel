@@ -1,0 +1,472 @@
+{
+ "case_id": "us-401k-auto-enrolment-2000",
+ "label": "ext",
+ "scenario_id": "sc-a69e508c37",
+ "scenario": {
+  "title": "Automatic enrolment in a company retirement plan",
+  "decision": "Make enrolment in the company retirement plan the default, with a company-chosen default contribution rate and default investment fund, rather than requiring an affirmative election to join.",
+  "context": "A voluntary defined-contribution pension in which the employee bears the decision and the risk, with an employer match. Joining requires an affirmative choice that an employee can postpone indefinitely, and saving competes with present consumption. The employer sets the plan rules, and the legal framework permits automatic enrolment. Affected groups: newly hired employees, long-tenured employees, the employer, plan administrators and fund providers. The open question is whether changing only the default, with no change to the plan's economics, changes who joins and how much they save."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-72844336a6",
+  "scenario_id": "sc-a69e508c37",
+  "version": 1,
+  "created_at": "2026-12-18T08:33:28.984597Z",
+  "recorded": false,
+  "situation": {
+   "summary": "The employer changes company retirement plan enrolment from an affirmative choice to an automatic default with preset contribution and fund selections. Saving must compete with present consumption while an employer match is available.",
+   "main_effect_bearer": "newly hired employees",
+   "actors": [
+    {
+     "name": "newly hired employees",
+     "level": "individual",
+     "interests": [
+      "retirement security",
+      "present consumption"
+     ],
+     "resources": [
+      "income"
+     ],
+     "constraints": [
+      "competing present consumption",
+      "indefinite postponement tendency"
+     ]
+    },
+    {
+     "name": "long-tenured employees",
+     "level": "individual",
+     "interests": [
+      "retirement security",
+      "present consumption"
+     ],
+     "resources": [
+      "income"
+     ],
+     "constraints": [
+      "competing present consumption"
+     ]
+    },
+    {
+     "name": "the employer",
+     "level": "organization",
+     "interests": [
+      "plan administration",
+      "workforce management"
+     ],
+     "resources": [
+      "plan rules authority",
+      "employer match funds"
+     ],
+     "constraints": [
+      "legal framework limits"
+     ]
+    },
+    {
+     "name": "plan administrators",
+     "level": "group",
+     "interests": [
+      "efficient plan execution"
+     ],
+     "resources": [
+      "administrative systems"
+     ],
+     "constraints": [
+      "employer plan rules"
+     ]
+    },
+    {
+     "name": "fund providers",
+     "level": "organization",
+     "interests": [
+      "asset management growth"
+     ],
+     "resources": [
+      "investment funds"
+     ],
+     "constraints": [
+      "default fund selection"
+     ]
+    }
+   ],
+   "circumstances": [
+    {
+     "dimension": "psychological",
+     "statement": "Saving competes with present consumption and joining requires an affirmative choice that employees can postpone indefinitely.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "cultural",
+     "statement": "unknown",
+     "label": "hypothetical",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "economic",
+     "statement": "The pension is a voluntary defined-contribution scheme where the employee bears the decision and risk, supplemented by an employer match.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "material_geographic",
+     "statement": "unknown",
+     "label": "hypothetical",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "political_institutional",
+     "statement": "The legal framework permits automatic enrolment, and the employer sets the plan rules.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "historical",
+     "statement": "unknown",
+     "label": "hypothetical",
+     "confidence": 0.5,
+     "source": null
+    }
+   ],
+   "missing_information": [
+    "Exact demographic breakdown and baseline savings rates of affected employee groups.",
+    "Specific details of the company-chosen default contribution rate and default investment fund."
+   ]
+  },
+  "decision": {
+   "title": "Automatic Enrolment Retirement Plan Default",
+   "description": "Make enrolment in the company retirement plan the default, utilizing a company-chosen default contribution rate and default investment fund, replacing the requirement for an affirmative election to join.",
+   "objective": "Determine whether changing only the default without altering plan economics changes who joins and how much they save.",
+   "decision_maker": "the employer",
+   "alternatives_considered": [
+    "Affirmative election required to join"
+   ],
+   "constraints": [
+    "Voluntary defined-contribution pension structure",
+    "Employee bears decision and risk",
+    "Legal framework permitting automatic enrolment"
+   ]
+  },
+  "mechanisms": [
+   {
+    "name": "default-effects",
+    "description": "Setting enrolment as the automatic default leverages status quo bias to increase participation rates without changing economic incentives.",
+    "domain": "behavioral",
+    "why_it_matters": "Directly alters participation outcomes by removing the requirement for active affirmative choice."
+   },
+   {
+    "name": "habit-formation",
+    "description": "Automatic deduction of contributions establishes a persistent savings routine for employees who do not actively opt out.",
+    "domain": "behavioral",
+    "why_it_matters": "Reduces the likelihood of indefinite postponement of saving."
+   },
+   {
+    "name": "transaction-cost-reduction",
+    "description": "Removing the procedural friction of making an affirmative election lowers the barrier to entering the retirement plan.",
+    "domain": "administrative",
+    "why_it_matters": "Enables employees burdened by decision friction to participate effortlessly."
+   }
+  ],
+  "cases": [],
+  "case_analyses": [],
+  "context_differences": [],
+  "adaptations": [],
+  "prediction": {
+   "behavioural_response": "Default enrolment will capture the inertia of newly hired employees, significantly increasing initial participation rates due to status quo bias. However, a predictable subset of participants will actively adjust their contribution rates or opt out after reviewing the preset selections.",
+   "affected_groups": [
+    "newly hired employees",
+    "long-tenured employees",
+    "the employer",
+    "plan administrators",
+    "fund providers"
+   ],
+   "impacts": [
+    {
+     "group": "newly hired employees",
+     "level": "individual",
+     "net_direction": "net_positive",
+     "net_reason": "The reduction in friction to start saving outweighs the initial risk of suboptimal default settings for most individuals.",
+     "benefits": [
+      "Instant initiation of retirement savings without requiring immediate cognitive effort or paperwork."
+     ],
+     "disadvantages": [
+      "Potential assignment to a sub-optimal default contribution rate or investment fund for their specific financial situation."
+     ],
+     "direct": [
+      "Automatic deduction from payroll into the designated retirement fund."
+     ],
+     "indirect": [
+      "Reduced immediate disposable income for present consumption."
+     ],
+     "short_term": [
+      "Higher participation and savings accumulation rates."
+     ],
+     "long_term": [
+      "Potentially greater retirement readiness, contingent on fund performance and sustained contributions."
+     ],
+     "behavioural_responses": [
+      "Acceptance of the default parameters.",
+      "Opting out entirely.",
+      "Adjusting contribution rates or fund selections away from the default."
+     ],
+     "adaptation_possibilities": [
+      "Changing contribution percentages or reallocating investment funds to match personal risk tolerance."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "long-tenured employees",
+     "level": "individual",
+     "net_direction": "net_positive",
+     "net_reason": "They experience no direct disruption while benefiting from a stronger institutional savings culture.",
+     "benefits": [
+      "None directly, as policy changes typically apply prospectively to new hires unless explicitly retrofitted."
+     ],
+     "disadvantages": [
+      "Potential confusion if they misinterpret the policy change as applying to their existing accounts."
+     ],
+     "direct": [
+      "Unaffected if the policy applies only to new hires."
+     ],
+     "indirect": [
+      "Possible peer discussions regarding company benefits and savings rates."
+     ],
+     "short_term": [
+      "No operational change in their personal accounts."
+     ],
+     "long_term": [
+      "Potential broader cultural shift toward higher company-wide retirement awareness."
+     ],
+     "behavioural_responses": [
+      "Maintaining current contribution strategies.",
+      "Inquiring about eligibility for the new default terms."
+     ],
+     "adaptation_possibilities": [
+      "Opting into new fund selections if the employer updates plan offerings broadly."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "the employer",
+     "level": "organization",
+     "net_direction": "net_positive",
+     "net_reason": "The administrative and financial costs of higher participation are offset by better plan metrics and workforce alignment.",
+     "benefits": [
+      "Higher plan participation rates and potential fulfillment of non-discrimination testing requirements."
+     ],
+     "disadvantages": [
+      "Increased matching fund liabilities due to higher overall employee participation."
+     ],
+     "direct": [
+      "Implementation costs for updating payroll and onboarding systems."
+     ],
+     "indirect": [
+      "Enhanced employee financial wellness branding."
+     ],
+     "short_term": [
+      "Administrative rollout effort and increased matching expenditure."
+     ],
+     "long_term": [
+      "Potentially more efficient workforce transitions as employees reach retirement age."
+     ],
+     "behavioural_responses": [
+      "Monitoring opt-out rates and adjusting default parameters over time."
+     ],
+     "adaptation_possibilities": [
+      "Modifying default contribution rates or default funds based on workforce feedback."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "plan administrators",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "The administrative burden of onboarding volume is outweighed by the long-term growth in plan assets.",
+     "benefits": [
+      "Increased total assets under management and higher transaction volume."
+     ],
+     "disadvantages": [
+      "Higher volume of initial participant inquiries, opt-out requests, and asset reallocations."
+     ],
+     "direct": [
+      "Processing automated enrolment files for all new hires."
+     ],
+     "indirect": [
+      "Increased need for participant education and support channels."
+     ],
+     "short_term": [
+      "Surge in account creation and initial inquiries."
+     ],
+     "long_term": [
+      "Stable base of recurring contributions from automated payroll feeds."
+     ],
+     "behavioural_responses": [
+      "Scaling customer support to handle initial default adjustments."
+     ],
+     "adaptation_possibilities": [
+      "Introducing targeted digital tools to help employees modify defaults easily."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "fund providers",
+     "level": "organization",
+     "net_direction": "net_positive",
+     "net_reason": "Guaranteed inflows via automated enrolment directly increase fund assets and revenue.",
+     "benefits": [
+      "Inflow of new capital into the designated default investment fund."
+     ],
+     "disadvantages": [
+      "Concentration risk if a large volume of assets flows into a single default fund without diversified initial choice."
+     ],
+     "direct": [
+      "Receipt of automatic contribution allocations from newly enrolled members."
+     ],
+     "indirect": [
+      "Elevated profile within the employer's plan structure."
+     ],
+     "short_term": [
+      "Immediate growth in fund capitalization."
+     ],
+     "long_term": [
+      "Long-term fee revenue from sustained default contributions."
+     ],
+     "behavioural_responses": [
+      "Ensuring liquidity and stability within the designated default fund."
+     ],
+     "adaptation_possibilities": [
+      "Adjusting fund composition to safely absorb high volumes of risk-averse default investors."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "proposed",
+     "description": "Default enrolment is implemented, resulting in high initial participation with a moderate, steady rate of subsequent adjustments by employees.",
+     "conditions": [
+      "Default contribution rate is set at a manageable percentage of salary.",
+      "Clear communication channels are provided to new hires regarding their right to opt out or change funds."
+     ],
+     "likelihood": "high",
+     "key_risks": []
+    },
+    {
+     "name": "optimistic",
+     "description": "Default enrolment drives near-universal participation, and employees actively engage to optimize their contributions and investment choices.",
+     "conditions": [
+      "Employer provides intuitive digital tools for immediate plan customization.",
+      "Default fund delivers strong early returns, reinforcing positive participant sentiment."
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "adverse",
+     "description": "High opt-out rates occur because the default contribution rate is set too high for entry-level salaries, causing employee friction.",
+     "conditions": [
+      "Default contribution rate exceeds what newly hired employees can comfortably spare from present consumption.",
+      "Plan communication fails to explain how to change or exit the default arrangement."
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    }
+   ],
+   "confidence": 0.35,
+   "confidence_note": "Computed from: 0 of 11 claims verified against a cited source, 5 inference, 6 unverified (user claim or hypothetical); case support 0.00, dimension coverage 1.00, case-vs-current balance 0.50, unresolved items 1.00, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.35 against a 0.35 baseline for the same decision with no comparable case. Model's own reading: Based on established behavioural economic principles regarding default effects in retirement savings, though exact participation rates depend on unstated workforce demographics.",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.545,
+    "inference_claims": 0.455,
+    "case_support": 0.0,
+    "dimension_coverage": 1.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 1.0,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.35,
+   "uncertainty_notes": [
+    "The exact financial literacy and baseline savings constraints of newly hired employees are unknown.",
+    "The specific design, risk profile, and fee structure of the company-chosen default fund are not provided."
+   ],
+   "what_would_change": [
+    "Knowing the specific default contribution percentage relative to average entry-level salaries.",
+    "Knowing whether automatic escalation of contribution rates is also part of the policy."
+   ]
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "Employees maintain inertia regarding default settings established by the employer.",
+   "The legal framework governing automatic enrolment remains stable throughout the implementation."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 3,
+   "hypothetical": 3,
+   "hypothesis": 0,
+   "inference": 5
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 30148,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "ok",
+    "latency_ms": 3260,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 4,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 9303,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "ok",
+    "latency_ms": 17531,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   }
+  ]
+ }
+}

@@ -35,7 +35,7 @@ wanted = set(argv)
 
 KEY_FILE = Path(os.environ.get("EVAL_KEY_FILE", "/home/sandbox/.vault/gemini-api-key-decision-intel-cff00e/password"))
 
-os.environ["CASE_FILE"] = str(HERE / "cases_heldout.jsonl")
+os.environ["CASE_FILE"] = os.environ.get("EVAL_CORPUS", str(HERE / "cases_heldout.jsonl"))
 os.environ["DB_PATH"] = str(HERE / f"eval-{label}.db")
 os.environ["MEMORY_BACKEND"] = "dev"
 os.environ["LLM_PROVIDER"] = "gemini"
@@ -56,7 +56,7 @@ RUNS.mkdir(exist_ok=True)
 
 
 async def main() -> None:
-    scenarios = json.load(open(HERE / "scenarios.json"))
+    scenarios = json.load(open(os.environ.get("EVAL_SCENARIOS", str(HERE / "scenarios.json"))))
     store = Store()
     pipe = Pipeline(store)
     print(f"label={label} corpus={len(pipe.cases)} model={pipe.llm.model} "

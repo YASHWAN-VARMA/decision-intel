@@ -1,0 +1,617 @@
+{
+ "case_id": "id-inpres-schools-1973",
+ "label": "ext",
+ "scenario_id": "sc-06f37880af",
+ "scenario": {
+  "title": "A five-year primary school construction push",
+  "decision": "Build primary schools across the country in a five-year push, allocated to regions in proportion to the school-age population rather than by measured demand or district capacity.",
+  "context": "An archipelago with very uneven enrolment and long distances to the nearest school. An oil windfall gives the state a large temporary sum to spend on construction, and central administration can channel it through village-level implementation with a simple allocation formula. Affected groups: rural children born between 1968 and 1972, village communities receiving a school, primary school teachers, later cohorts, regional governments. The open question is whether building schools raises enrolment and schooling in the regions that get them."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-f883425e5a",
+  "scenario_id": "sc-06f37880af",
+  "version": 1,
+  "created_at": "2026-12-18T08:39:39.974885Z",
+  "recorded": false,
+  "situation": {
+   "summary": "An archipelago uses an oil windfall to fund a five-year primary school construction push allocated by school-age population rather than measured demand. The program channels funds through village-level implementation across regions with very uneven enrolment and long distances to schools.",
+   "main_effect_bearer": "rural children born between 1968 and 1972",
+   "actors": [
+    {
+     "name": "rural children born between 1968 and 1972",
+     "level": "group",
+     "interests": [
+      "access to schooling",
+      "educational attainment"
+     ],
+     "resources": [
+      "time"
+     ],
+     "constraints": [
+      "long distances to the nearest school"
+     ]
+    },
+    {
+     "name": "village communities receiving a school",
+     "level": "group",
+     "interests": [
+      "local infrastructure",
+      "community development"
+     ],
+     "resources": [
+      "village-level implementation capacity"
+     ],
+     "constraints": [
+      "uneven local enrolment"
+     ]
+    },
+    {
+     "name": "primary school teachers",
+     "level": "group",
+     "interests": [
+      "employment",
+      "working conditions"
+     ],
+     "resources": [
+      "teaching labor"
+     ],
+     "constraints": [
+      "geographical isolation across an archipelago"
+     ]
+    },
+    {
+     "name": "later cohorts",
+     "level": "group",
+     "interests": [
+      "access to built educational infrastructure"
+     ],
+     "resources": [
+      "time"
+     ],
+     "constraints": [
+      "fixed school locations determined by past allocation"
+     ]
+    },
+    {
+     "name": "regional governments",
+     "level": "organization",
+     "interests": [
+      "regional development",
+      "resource acquisition"
+     ],
+     "resources": [
+      "administrative authority"
+     ],
+     "constraints": [
+      "allocation formula tied to school-age population rather than measured demand or district capacity"
+     ]
+    }
+   ],
+   "circumstances": [
+    {
+     "dimension": "psychological",
+     "statement": "unknown",
+     "label": "hypothetical",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "cultural",
+     "statement": "unknown",
+     "label": "hypothetical",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "economic",
+     "statement": "An oil windfall gives the state a large temporary sum to spend on construction.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "material_geographic",
+     "statement": "An archipelago with very uneven enrolment and long distances to the nearest school.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "political_institutional",
+     "statement": "Central administration can channel funds through village-level implementation with a simple allocation formula.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "historical",
+     "statement": "unknown",
+     "label": "hypothetical",
+     "confidence": 0.5,
+     "source": null
+    }
+   ],
+   "missing_information": [
+    "baseline teacher availability and deployment capacity across the islands",
+    "actual local enrolment baselines and capacity constraints per district prior to the push"
+   ]
+  },
+  "decision": {
+   "title": "Five-year primary school construction push",
+   "description": "Build primary schools across the country in a five-year push, allocated to regions in proportion to the school-age population rather than by measured demand or district capacity.",
+   "objective": "Raise enrolment and schooling in the regions that get them.",
+   "decision_maker": "Central administration",
+   "alternatives_considered": [],
+   "constraints": [
+    "five-year time frame",
+    "allocation proportional to school-age population",
+    "central administration channelled through village-level implementation"
+   ]
+  },
+  "mechanisms": [
+   {
+    "name": "transaction-cost-reduction",
+    "description": "Building schools closer to rural children reduces the distance and time required to attend primary school.",
+    "domain": "infrastructure and access",
+    "why_it_matters": "Directly lowers the barrier of long distances across the archipelago, enabling higher attendance."
+   },
+   {
+    "name": "devolved-allocation",
+    "description": "Channelling funds through village-level implementation using a simple population-proportion formula.",
+    "domain": "administrative execution",
+    "why_it_matters": "Enables rapid execution using a temporary oil windfall without complex centralized demand measurement."
+   },
+   {
+    "name": "mismatch",
+    "description": "Allocating supply by population proportion rather than measured demand or district capacity creates a risk of over-building in low-demand areas and under-building where capacity is constrained.",
+    "domain": "resource allocation",
+    "why_it_matters": "Determines whether the physical assets successfully translate into increased enrolment across uneven regional baselines."
+   }
+  ],
+  "cases": [
+   {
+    "case_id": "mx-progresa-1997",
+    "title": "Mexico's PROGRESA conditional cash transfer programme",
+    "domain": "social policy and cash transfers",
+    "score": 0.6489,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.431,
+     "embedding": "unavailable",
+     "fused": 0.0325,
+     "title": 0.0,
+     "dimensions": 0.667,
+     "fused_rrf": 0.0492
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.43 cosine)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "high"
+   },
+   {
+    "case_id": "hk-icac-1974",
+    "title": "Hong Kong's Independent Commission Against Corruption",
+    "domain": "institutional reform and anti-corruption",
+    "score": 0.5691,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.293,
+     "embedding": "unavailable",
+     "fused": 0.0325,
+     "title": 0.0,
+     "dimensions": 0.5,
+     "fused_rrf": 0.0484
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.29 cosine)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "medium"
+   }
+  ],
+  "case_analyses": [
+   {
+    "case_id": "mx-progresa-1997",
+    "why_succeeded": [
+     "Verified (Mexico (rural), 1997-2000): Preventive care utilisation increased by more than half in evaluated communities.",
+     "Targeting cash transfers to mothers improved intra-household resource allocation toward children."
+    ],
+    "why_failed": [
+     "Conditions only bind where schools and clinics actually exist and function.",
+     "Untested scale-up risks failure if implementation infrastructure is absent."
+    ],
+    "essential_conditions": [
+     "Pre-existing functioning primary health and education networks to absorb demand.",
+     "Rigorous targeting and verification mechanisms."
+    ],
+    "incidental_conditions": [
+     "Conditional cash transfer financial vehicle.",
+     "Proxy-means score targeting methodology."
+    ],
+    "transferable_lessons": [
+     "Program interventions fail if physical service capacity is missing in target areas.",
+     "Implementation through decentralized local structures requires operational capacity."
+    ],
+    "non_transferable": [
+     "Rural Mexico's near-universal baseline primary enrolment does not apply to uneven archipelagic enrolment.",
+     "Proxy-means cash transfer mechanics do not apply to direct school infrastructure construction."
+    ]
+   },
+   {
+    "case_id": "hk-icac-1974",
+    "why_succeeded": [
+     "Verified (Hong Kong, 1974-2000s): Established an independent anti-corruption agency with a three-pronged mandate.",
+     "Independence from the policed civil service ensured credibility."
+    ],
+    "why_failed": [
+     "Agency authority depends entirely on continuing political backing.",
+     "Vulnerable to institutional overreach without strict oversight."
+    ],
+    "essential_conditions": [
+     "Direct executive backing and operational independence.",
+     "Clear institutional mandate combining enforcement, prevention, and education."
+    ],
+    "incidental_conditions": [
+     "Colonial administration governance structure.",
+     "Specific focus on police corruption via the Godber case."
+    ],
+    "transferable_lessons": [
+     "Large infrastructure pushes require independent oversight to prevent oil-windfall corruption.",
+     "Centralized mandates require robust local execution capacity."
+    ],
+    "non_transferable": [
+     "Hong Kong's dense city-territory geography does not match a dispersed archipelago.",
+     "Anti-corruption institutional design does not govern school construction allocation methods."
+    ]
+   }
+  ],
+  "context_differences": [
+   {
+    "dimension": "economic",
+    "case_condition": "Rural Mexico had near-universal primary enrolment and existing school networks.",
+    "current_condition": "Archipelago has very uneven enrolment and long distances to schools.",
+    "direction": "neutral",
+    "note": "Allocating by population without checking existing capacity will build schools where they are unneeded and miss unserved distant areas.",
+    "affects": []
+   },
+   {
+    "dimension": "economic",
+    "case_condition": "PROGRESA targeted via proxy-means scores and measured demand.",
+    "current_condition": "Allocation proportional to school-age population, ignoring measured demand.",
+    "direction": "neutral",
+    "note": "Population proportion does not reflect actual educational need or geographic accessibility.",
+    "affects": []
+   }
+  ],
+  "adaptations": [
+   {
+    "change": "Condition school construction funds on verified local demand and accessibility rather than raw school-age population proportions.",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "Phase the construction push through pilot regions to test village-level implementation capacity before nationwide scale-up.",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "Establish an independent oversight mechanism to monitor oil-windfall disbursements across dispersed village-level implementers.",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   }
+  ],
+  "prediction": {
+   "behavioural_response": "Village communities mobilize local labor to construct school buildings to secure the infrastructure funds. Households adjust their expectations regarding education access, though geographic distance and uneven regional enrolment cause highly variable attendance rates.",
+   "affected_groups": [
+    "rural children born between 1968 and 1972",
+    "village communities receiving a school",
+    "primary school teachers",
+    "later cohorts",
+    "regional governments"
+   ],
+   "impacts": [
+    {
+     "group": "rural children born between 1968 and 1972",
+     "level": "individual",
+     "net_direction": "mixed",
+     "net_reason": "While physical access improves, the absence of measured demand or district capacity means educational quality and functioning vary unpredictably.",
+     "benefits": [
+      "Potential proximity to newly constructed primary schools reducing travel distance."
+     ],
+     "disadvantages": [
+      "Uneven school-age population allocation ignores actual demand and district capacity, leading to under-resourced or vacant facilities."
+     ],
+     "direct": [
+      "Access to local primary school infrastructure."
+     ],
+     "indirect": [
+      "Altered foundational literacy rates influencing life-cycle earnings."
+     ],
+     "short_term": [
+      "Immediate availability of a school building within the village."
+     ],
+     "long_term": [
+      "Cumulative human capital accumulation or lack thereof depending on functional instruction."
+     ],
+     "behavioural_responses": [
+      "Enrollment in newly built village schools where operational."
+     ],
+     "adaptation_possibilities": [
+      "Migration or commuting to districts with functioning educational capacity."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "village communities receiving a school",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "The direct acquisition of permanent physical infrastructure provides net local asset value regardless of administrative targeting flaws.",
+     "benefits": [
+      "Receipt of capital investment and localized infrastructure assets."
+     ],
+     "disadvantages": [
+      "Burden of village-level implementation without guaranteed pedagogical support or maintenance funding."
+     ],
+     "direct": [
+      "Acquisition of a primary school facility."
+     ],
+     "indirect": [
+      "Enhanced community mobilization around construction."
+     ],
+     "short_term": [
+      "Construction activity and infrastructure presence."
+     ],
+     "long_term": [
+      "Sustained community management or abandonment of non-functional schools."
+     ],
+     "behavioural_responses": [
+      "Participating in village-level construction implementation."
+     ],
+     "adaptation_possibilities": [
+      "Repurposing school structures for alternative community uses if teachers are absent."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "primary school teachers",
+     "level": "individual",
+     "net_direction": "net_negative",
+     "net_reason": "Deployment to distant, uncalibrated locations without infrastructure backstopping increases operational friction for teachers.",
+     "benefits": [
+      "Creation of new teaching posts across regional areas."
+     ],
+     "disadvantages": [
+      "Deployment to remote, distant locations with uneven local enrolment and poor administrative support."
+     ],
+     "direct": [
+      "Employment opportunities tied to the construction push."
+     ],
+     "indirect": [
+      "Increased professional isolation in remote archipelago regions."
+     ],
+     "short_term": [
+      "Assignment to newly built village schools."
+     ],
+     "long_term": [
+      "Career stagnation or mobility based on regional resource allocation."
+     ],
+     "behavioural_responses": [
+      "Relocating to assigned villages or seeking urban transfers."
+     ],
+     "adaptation_possibilities": [
+      "Absenteeism or quitting due to lack of operational support."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "later cohorts",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "Permanent physical presence of schools lowers barriers for subsequent cohorts once initial friction passes.",
+     "benefits": [
+      "Permanent availability of established primary school infrastructure."
+     ],
+     "disadvantages": [
+      "Inheriting dilapidated facilities if maintenance systems fail due to poor initial demand matching."
+     ],
+     "direct": [
+      "Access to built classrooms in subsequent years."
+     ],
+     "indirect": [
+      "Cumulative regional educational attainment trends."
+     ],
+     "short_term": [
+      "Steady state enrollment in constructed schools."
+     ],
+     "long_term": [
+      "Long-term regional human capital divergence."
+     ],
+     "behavioural_responses": [
+      "Standardizing primary school attendance as baseline behavior."
+     ],
+     "adaptation_possibilities": [
+      "Utilizing mature school networks for secondary education transition."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "regional governments",
+     "level": "organization",
+     "net_direction": "net_negative",
+     "net_reason": "Population-based allocation divorced from demand creates severe administrative and fiscal mismatches for regional authorities.",
+     "benefits": [
+      "Rapid capital disbursement utilizing oil windfall revenues."
+     ],
+     "disadvantages": [
+      "Managing misaligned allocations where school-age population metrics fail to match actual district capacity and demand."
+     ],
+     "direct": [
+      "Execution of the five-year construction push."
+     ],
+     "indirect": [
+      "Strain on regional administrative and monitoring capacity."
+     ],
+     "short_term": [
+      "Intense capital expenditure and construction management."
+     ],
+     "long_term": [
+      "Ongoing fiscal liability for teacher salaries and facility upkeep."
+     ],
+     "behavioural_responses": [
+      "Accelerating construction targets to meet five-year deadlines."
+     ],
+     "adaptation_possibilities": [
+      "Reallocating operational budgets to cover demand mismatches."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "proposed",
+     "description": "The five-year push proceeds exactly as allocated by school-age population through village-level implementation.",
+     "conditions": [
+      "Village-level actors successfully construct physical facilities.",
+      "Oil windfall funding remains stable over the five-year period."
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "optimistic",
+     "description": "Village implementation overcomes distance barriers, and latent demand converts population-allocated schools into functional hubs.",
+     "conditions": [
+      "High latent demand exists across all targeted remote regions.",
+      "Teacher deployment successfully scales to match newly built facilities."
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "adverse",
+     "description": "Funds are spent on physical structures in regions with zero capacity or demand, leading to widespread abandonment and fiscal waste.",
+     "conditions": [
+      "Implementation infrastructure is entirely absent in distant regions.",
+      "No verification mechanisms exist to link construction with teacher deployment."
+     ],
+     "likelihood": "high",
+     "key_risks": []
+    },
+    {
+     "name": "adapted",
+     "description": "The decision as modified by the adaptations above.",
+     "conditions": [
+      "Condition school construction funds on verified local demand and accessibility rather than raw school-age population proportions.",
+      "Phase the construction push through pilot regions to test village-level implementation capacity before nationwide scale-up."
+     ],
+     "likelihood": "moderate",
+     "key_risks": [
+      ""
+     ]
+    }
+   ],
+   "confidence": 0.26,
+   "confidence_note": "Computed from: 0 of 11 claims verified against a cited source, 5 inference, 6 unverified (user claim or hypothetical); case support 0.00, dimension coverage 1.00, case-vs-current balance 0.50, unresolved items 1.00, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.26 against a 0.35 baseline for the same decision with no comparable case. Model's own reading: Confidence is high regarding the structural risks of allocating by population rather than capacity, based on verified implementation failure modes.",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.545,
+    "inference_claims": 0.455,
+    "case_support": 0.0,
+    "dimension_coverage": 1.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 1.0,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.35,
+   "uncertainty_notes": [
+    "The exact elasticity of latent demand versus measured demand in remote archipelago regions is unknown.",
+    "The operational capacity of village-level implementation networks is unknown."
+   ],
+   "what_would_change": [
+    "Evidence that village implementation mechanisms possess pre-existing pedagogical support networks.",
+    "Confirmation that regional governments adjust allocations dynamically based on measured district capacity."
+   ]
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "The temporary oil windfall is fully disbursed and translated into physical school buildings within the five-year timeframe.",
+   "Village-level implementation has the local execution capacity required to complete construction without centralized monitoring of demand."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 3,
+   "hypothetical": 3,
+   "hypothesis": 0,
+   "inference": 5
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 53016,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "ok",
+    "latency_ms": 3348,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 3,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 12234,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "ok",
+    "latency_ms": 37382,
+    "retries": 2,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   }
+  ]
+ }
+}

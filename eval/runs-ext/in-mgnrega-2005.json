@@ -1,0 +1,610 @@
+{
+ "case_id": "in-mgnrega-2005",
+ "label": "ext",
+ "scenario_id": "sc-7cd798a5a2",
+ "scenario": {
+  "title": "A legal right to 100 days of rural wage work",
+  "decision": "Create a statutory right to 100 days of unskilled manual wage work per rural household at a notified wage, delivered through local public works, rather than a transfer or a training programme.",
+  "context": "A large rural economy with surplus labour, weak private demand for casual work and seasonal distress migration. Wage labour is paid at a statutory minimum, so any public wage becomes a reference for the whole rural casual market. Elected village councils would administer the works, which are labour-intensive land and water projects feasible in most districts, and payment would be a legal entitlement rather than a discretionary scheme. Affected groups: rural casual labourers, women seeking work near home, small and marginal farmers who also hire labour, village councils administering the works, private employers of casual labour. The open question is what a guaranteed public wage does to rural wages, to the people who take the work, and to the farmers who hire them."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-d120304d6e",
+  "scenario_id": "sc-7cd798a5a2",
+  "version": 1,
+  "created_at": "2026-12-18T08:40:57.624759Z",
+  "recorded": false,
+  "situation": {
+   "summary": "A statutory right provides 100 days of unskilled manual wage work per rural household through local public works at a notified wage. This decision directly impacts rural casual labourers, private employers, and village councils within a large rural economy.",
+   "main_effect_bearer": "rural casual labourers",
+   "actors": [
+    {
+     "name": "rural casual labourers",
+     "level": "group",
+     "interests": [
+      "higher earnings",
+      "local employment",
+      "mitigating seasonal distress"
+     ],
+     "resources": [
+      "surplus labour"
+     ],
+     "constraints": [
+      "weak private demand for casual work"
+     ]
+    },
+    {
+     "name": "women seeking work near home",
+     "level": "group",
+     "interests": [
+      "employment near home",
+      "income generation"
+     ],
+     "resources": [
+      "unskilled labour"
+     ],
+     "constraints": [
+      "mobility or distance limits"
+     ]
+    },
+    {
+     "name": "small and marginal farmers who also hire labour",
+     "level": "group",
+     "interests": [
+      "affordable labour costs",
+      "harvesting and cultivating crops"
+     ],
+     "resources": [
+      "land",
+      "agricultural capital"
+     ],
+     "constraints": [
+      "competing with public works wages"
+     ]
+    },
+    {
+     "name": "village councils administering the works",
+     "level": "institution",
+     "interests": [
+      "local infrastructure development"
+     ],
+     "resources": [
+      "administrative authority"
+     ],
+     "constraints": [
+      "administrative capacity"
+     ]
+    },
+    {
+     "name": "private employers of casual labour",
+     "level": "group",
+     "interests": [
+      "low wage rates",
+      "abundant labour supply"
+     ],
+     "resources": [
+      "capital"
+     ],
+     "constraints": [
+      "statutory minimum wage requirements"
+     ]
+    }
+   ],
+   "circumstances": [
+    {
+     "dimension": "psychological",
+     "statement": "unknown",
+     "label": "hypothetical",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "cultural",
+     "statement": "unknown",
+     "label": "hypothetical",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "economic",
+     "statement": "The economy features surplus labour, weak private demand for casual work, seasonal distress migration, and statutory minimum wage rates where public wages serve as a reference for the rural casual market.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": "SCENARIO"
+    },
+    {
+     "dimension": "material_geographic",
+     "statement": "Works consist of labour-intensive land and water projects feasible in most districts.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": "SCENARIO"
+    },
+    {
+     "dimension": "political_institutional",
+     "statement": "Elected village councils administer the works, and payment is a legal entitlement rather than a discretionary scheme.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": "SCENARIO"
+    },
+    {
+     "dimension": "historical",
+     "statement": "unknown",
+     "label": "hypothetical",
+     "confidence": 0.5,
+     "source": null
+    }
+   ],
+   "missing_information": [
+    "The exact notified wage rate relative to prevailing market wages.",
+    "The specific administrative and fiscal capacity constraints of the elected village councils."
+   ]
+  },
+  "decision": {
+   "title": "Statutory Right to 100 Days of Rural Wage Work",
+   "description": "Create a statutory right to 100 days of unskilled manual wage work per rural household at a notified wage, delivered through local public works.",
+   "objective": "Provide guaranteed employment and establish a wage reference in a rural economy with weak private demand.",
+   "decision_maker": "State authority / Legislature",
+   "alternatives_considered": [
+    "direct cash transfer",
+    "training programme"
+   ],
+   "constraints": [
+    "must be delivered through local public works",
+    "restricted to unskilled manual wage work"
+   ]
+  },
+  "mechanisms": [
+   {
+    "name": "wage-floor",
+    "description": "The public wage acts as a reference point for the whole rural casual market, influencing private employer wage offers.",
+    "domain": "economic",
+    "why_it_matters": "Alters overall rural wage rates and increases labour costs for private employers."
+   },
+   {
+    "name": "demand-driven-entitlement",
+    "description": "Payment and work are delivered as a legal entitlement triggered by household demand rather than a discretionary scheme.",
+    "domain": "institutional",
+    "why_it_matters": "Shifts bargaining power to labourers and forces administrative accountability on village councils."
+   },
+   {
+    "name": "decentralisation",
+    "description": "Elected village councils administer the labour-intensive land and water projects locally.",
+    "domain": "governance",
+    "why_it_matters": "Ties project selection to local geographic needs while testing administrative capacity."
+   }
+  ],
+  "cases": [
+   {
+    "case_id": "ind-mgnrega-2005",
+    "title": "India's rural employment guarantee",
+    "domain": "employment guarantee and rural wages",
+    "score": 0.74,
+    "score_breakdown": {
+     "mechanism": 1.0,
+     "lexical": 0.669,
+     "embedding": "unavailable",
+     "fused": 0.0328,
+     "title": 0.667,
+     "dimensions": 0.833,
+     "fused_rrf": 0.0492
+    },
+    "retrieval_reasons": [
+     "Shares the mechanisms: demand-driven-entitlement, wage-floor",
+     "Overlapping wording with the proposal (0.67 cosine)",
+     "Title or tags use the decision's own words (employment, rural)"
+    ],
+    "shared_mechanisms": [
+     "demand-driven-entitlement",
+     "wage-floor"
+    ],
+    "transferability": "high",
+    "transferability_note": "Mechanism overlap is real but conditions differ: Large rural population with low formal employment; Delivery through local government",
+    "evidence_quality": "high"
+   },
+   {
+    "case_id": "ind-telangana-rythu-bandhu-2018",
+    "title": "Telangana's farm investment support scheme",
+    "domain": "agricultural support policy",
+    "score": 0.5544,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.209,
+     "embedding": "unavailable",
+     "fused": 0.0323,
+     "title": 0.333,
+     "dimensions": 0.833,
+     "fused_rrf": 0.0484
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.21 cosine)",
+     "Title or tags use the decision's own words (scheme)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "medium"
+   }
+  ],
+  "case_analyses": [
+   {
+    "case_id": "ind-mgnrega-2005",
+    "why_succeeded": [
+     "Legal entitlement gave workers a justiciable claim rather than a discretionary favour.",
+     "Participation acted counter-cyclically, scaling up automatically in drought years."
+    ],
+    "why_failed": [
+     "Persistent payment delays undermined household income smoothing.",
+     "Administrative leakage reduced the effective delivery of funds."
+    ],
+    "essential_conditions": [
+     "Legal mandate requiring work provision on demand.",
+     "Local administrative capacity to design and execute public works."
+    ],
+    "incidental_conditions": [
+     "100 days duration specification.",
+     "Unskilled manual wage work focus."
+    ],
+    "transferable_lessons": [
+     "Demand-driven legal entitlements empower workers to claim employment.",
+     "Public works naturally attract counter-cyclical participation during shocks."
+    ],
+    "non_transferable": [
+     "Specific implementation structures of Indian village councils.",
+     "Exact demographic scale of rural India."
+    ]
+   },
+   {
+    "case_id": "ind-telangana-rythu-bandhu-2018",
+    "why_succeeded": [
+     "Digitised land records enabled efficient direct payments.",
+     "Low leakage relative to traditional input subsidies."
+    ],
+    "why_failed": [
+     "Excluded tenant farmers who actually farmed a large share of the land.",
+     "High permanent fiscal commitment required from state capacity."
+    ],
+    "essential_conditions": [
+     "Reliable registries for beneficiary identification.",
+     "Sustained fiscal capacity."
+    ],
+    "incidental_conditions": [
+     "Per-acre cash format.",
+     "Biannual payment schedule."
+    ],
+    "transferable_lessons": [
+     "Accurate registries are vital for minimizing leakage.",
+     "Unconditional support models simplify distribution but risk exclusion."
+    ],
+    "non_transferable": [
+     "Landownership-based targeting mechanism.",
+     "State-level agricultural focus."
+    ]
+   }
+  ],
+  "context_differences": [
+   {
+    "dimension": "economic",
+    "case_condition": "Cash transfer to landowners based on acreage (ind-telangana-rythu-bandhu-2018)",
+    "current_condition": "Statutory right to 100 days of manual wage work per household",
+    "direction": "neutral",
+    "note": "Work guarantees self-target the destitute, whereas asset-based transfers miss landless labourers.",
+    "affects": []
+   }
+  ],
+  "adaptations": [
+   {
+    "change": "Implement robust digital tracking for work allocation and wage disbursement to mitigate payment delays observed in historical public works.",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "Establish clear administrative capacity at the village council level before scaling the statutory mandate to prevent delivery bottlenecks.",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   }
+  ],
+  "prediction": {
+   "behavioural_response": "Rural casual labourers exercise their statutory right by demanding work during agricultural slack periods, shifting reservation wages upward. Private employers adapt by raising local wage offers or mechanising operations to reduce reliance on casual labour.",
+   "affected_groups": [
+    "rural casual labourers",
+    "women seeking work near home",
+    "small and marginal farmers who also hire labour",
+    "village councils administering the works",
+    "private employers of casual labour"
+   ],
+   "impacts": [
+    {
+     "group": "rural casual labourers",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "Guaranteed employment and higher bargaining power outweigh the friction of payment delays.",
+     "benefits": [
+      "Guaranteed wage income during lean agricultural seasons."
+     ],
+     "disadvantages": [
+      "Persistent administrative payment delays."
+     ],
+     "direct": [
+      "Receipt of wages for manual labour provided on public works."
+     ],
+     "indirect": [
+      "Upward pressure on private agricultural wage rates."
+     ],
+     "short_term": [
+      "Immediate income smoothing during unemployment spells."
+     ],
+     "long_term": [
+      "Enhanced economic resilience and reduced debt dependence."
+     ],
+     "behavioural_responses": [
+      "Demanding work on demand and negotiating higher private sector wages."
+     ],
+     "adaptation_possibilities": [
+      "Allocating household labour flexibly between public works and private farms."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "women seeking work near home",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "Proximity of local works enables female labour force participation without migration.",
+     "benefits": [
+      "Access to local income-earning opportunities."
+     ],
+     "disadvantages": [
+      "Potential conflict with unpaid domestic and care work burdens."
+     ],
+     "direct": [
+      "Direct employment within village boundaries."
+     ],
+     "indirect": [
+      "Increased intra-household financial agency."
+     ],
+     "short_term": [
+      "Immediate cash availability for household consumption."
+     ],
+     "long_term": [
+      "Higher female workforce attachment in rural areas."
+     ],
+     "behavioural_responses": [
+      "Registering households and participating actively in local worksites."
+     ],
+     "adaptation_possibilities": [
+      "Dividing tasks to manage both farm/domestic chores and public works."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "small and marginal farmers who also hire labour",
+     "level": "group",
+     "net_direction": "mixed",
+     "net_reason": "Higher wage costs squeeze operating margins, but off-farm public wages supplement household income during crop failures.",
+     "benefits": [
+      "Additional income source when farming yields are low."
+     ],
+     "disadvantages": [
+      "Increased cost of hiring farm labour during peak seasons."
+     ],
+     "direct": [
+      "Higher wage outlays when employing casual labour."
+     ],
+     "indirect": [
+      "Public creation of rural infrastructure assets that may benefit local agriculture."
+     ],
+     "short_term": [
+      "Labour scarcity and higher wage expenses for farm operations."
+     ],
+     "long_term": [
+      "Adoption of labor-saving agricultural machinery."
+     ],
+     "behavioural_responses": [
+      "Competing with public works wage rates or mechanising farm tasks."
+     ],
+     "adaptation_possibilities": [
+      "Switching to family labour and machine harvesting."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "village councils administering the works",
+     "level": "group",
+     "net_direction": "mixed",
+     "net_reason": "Empowerment via local development funds is offset by high administrative burdens and leakage risks.",
+     "benefits": [
+      "Ability to create useful local community infrastructure."
+     ],
+     "disadvantages": [
+      "Complex administrative overhead and audit compliance pressures."
+     ],
+     "direct": [
+      "Responsibility for planning, executing, and monitoring public works."
+     ],
+     "indirect": [
+      "Increased local political accountability."
+     ],
+     "short_term": [
+      "Capacity bottlenecks in project design and muster roll management."
+     ],
+     "long_term": [
+      "Strengthened local governance institutions if capacity improves."
+     ],
+     "behavioural_responses": [
+      "Setting up work sites and managing muster rolls."
+     ],
+     "adaptation_possibilities": [],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "private employers of casual labour",
+     "level": "group",
+     "net_direction": "net_negative",
+     "net_reason": "Loss of cheap, captive labour pools forces wage increases and operational adjustments.",
+     "benefits": [
+      "Indirect demand stimulus from higher rural purchasing power."
+     ],
+     "disadvantages": [
+      "Significantly higher labour costs and recruitment difficulties."
+     ],
+     "direct": [
+      "Loss of workers to guaranteed public works programmes."
+     ],
+     "indirect": [
+      "Need to invest in mechanisation or alternative labour sources."
+     ],
+     "short_term": [
+      "Labour shortages during peak agricultural or construction cycles."
+     ],
+     "long_term": [
+      "Structural shift toward capital-intensive operations."
+     ],
+     "behavioural_responses": [
+      "Lobbying for wage caps or adjusting offer rates upwards."
+     ],
+     "adaptation_possibilities": [
+      "Transitioning to mechanised farming and construction methods."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "proposed",
+     "description": "The statutory right operates as intended, providing demand-driven employment with minimal leakage and regular payments.",
+     "conditions": [
+      "Robust local administrative capacity.",
+      "Transparent fund flows and digital tracking."
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "optimistic",
+     "description": "Public works create durable community assets, significantly raise rural wages, and drastically reduce seasonal distress migration.",
+     "conditions": [
+      "High-quality asset planning by village councils.",
+      "Strict anti-corruption enforcement."
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "adverse",
+     "description": "High leakage, severe payment delays, and worker harassment lead to low uptake, while private employers face unmanageable cost spikes.",
+     "conditions": [
+      "Weak local governance and lack of oversight.",
+      "Chronic delays in central fund disbursements."
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "adapted",
+     "description": "The decision as modified by the adaptations above.",
+     "conditions": [
+      "Implement robust digital tracking for work allocation and wage disbursement to mitigate payment delays observed in historical public works.",
+      "Establish clear administrative capacity at the village council level before scaling the statutory mandate to prevent delivery bottlenecks."
+     ],
+     "likelihood": "moderate",
+     "key_risks": [
+      ""
+     ]
+    }
+   ],
+   "confidence": 0.39,
+   "confidence_note": "Computed from: 0 of 11 claims verified against a cited source, 5 inference, 6 unverified (user claim or hypothetical); case support 0.50, dimension coverage 1.00, case-vs-current balance 0.50, unresolved items 1.00, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.39 against a 0.35 baseline for the same decision with no comparable case. Model's own reading: Based on historical precedents of legal employment guarantees, though outcomes depend heavily on local implementation quality.",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.545,
+    "inference_claims": 0.455,
+    "case_support": 0.5,
+    "dimension_coverage": 1.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 1.0,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.35,
+   "uncertainty_notes": [
+    "Exact administrative capacity of local village councils in the target region is unknown.",
+    "The baseline elasticity of private agricultural wages relative to public wage rates is unverified."
+   ],
+   "what_would_change": [
+    "Introduction of direct benefit transfer systems with biometric authentication would alter payment delay risks.",
+    "Mandating a higher skill component or linking works to private farm productivity would change actor dynamics."
+   ]
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "Elected village councils possess sufficient administrative capacity to plan, manage, and audit labour-intensive public works.",
+   "The notified public wage is set at a level that alters local reservation wages and attracts surplus or distressed workers without collapsing local agricultural hiring entirely."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 3,
+   "hypothetical": 3,
+   "hypothesis": 0,
+   "inference": 5
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 28760,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "ok",
+    "latency_ms": 3497,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 3,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 11306,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "ok",
+    "latency_ms": 13906,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   }
+  ]
+ }
+}

@@ -1,0 +1,677 @@
+{
+ "case_id": "us-nummi-1984",
+ "label": "ext",
+ "scenario_id": "sc-126acac301",
+ "scenario": {
+  "title": "Running a closed car plant on the Toyota production system",
+  "decision": "Reopen a closed car plant as a joint venture run on the Toyota production system, with Toyota management, workers rehired from the plant's old workforce and a commitment not to lay off for causes outside their control.",
+  "context": "A closed assembly plant with an experienced workforce available for rehire. US workplace norms and job classifications sit against Japanese team-based production; the joint venture gives Toyota operational control while the union local must accept the new system. Affected groups: production workers, the union local, plant management, the US partner, Toyota. The open question is whether the production system transfers to a US plant with a US workforce, and what it costs the people who work under it."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-d741a4ec90",
+  "scenario_id": "sc-126acac301",
+  "version": 1,
+  "created_at": "2026-12-18T08:43:09.852028Z",
+  "recorded": false,
+  "situation": {
+   "summary": "A closed car assembly plant is reopened as a joint venture operated on the Toyota production system, utilizing an experienced rehired workforce and Toyota management under a no-layoff commitment. The primary challenge is whether this Japanese team-based production system can successfully transfer to a US plant with US workplace norms and job classifications.",
+   "main_effect_bearer": "production workers",
+   "actors": [
+    {
+     "name": "production workers",
+     "level": "group",
+     "interests": [
+      "job security",
+      "fair wages",
+      "safe working conditions"
+     ],
+     "resources": [
+      "experience",
+      "local workforce availability"
+     ],
+     "constraints": [
+      "US workplace norms",
+      "traditional job classifications"
+     ]
+    },
+    {
+     "name": "the union local",
+     "level": "organization",
+     "interests": [
+      "representation",
+      "worker protection",
+      "contract compliance"
+     ],
+     "resources": [
+      "bargaining power",
+      "access to workers"
+     ],
+     "constraints": [
+      "must accept the new system"
+     ]
+    },
+    {
+     "name": "plant management",
+     "level": "group",
+     "interests": [
+      "operational efficiency",
+      "productivity targets"
+     ],
+     "resources": [
+      "operational control"
+     ],
+     "constraints": [
+      "Toyota management methods",
+      "joint venture terms"
+     ]
+    },
+    {
+     "name": "the US partner",
+     "level": "organization",
+     "interests": [
+      "plant viability",
+      "financial return",
+      "market share"
+     ],
+     "resources": [
+      "capital",
+      "facilities"
+     ],
+     "constraints": [
+      "operational control ceded to Toyota"
+     ]
+    },
+    {
+     "name": "Toyota",
+     "level": "organization",
+     "interests": [
+      "successful system transfer",
+      "production quality",
+      "brand reputation"
+     ],
+     "resources": [
+      "management expertise",
+      "production system IP"
+     ],
+     "constraints": [
+      "different cultural and workplace norms in the US"
+     ]
+    }
+   ],
+   "circumstances": [
+    {
+     "dimension": "psychological",
+     "statement": "Workers face the adjustment from traditional US workplace norms to team-based Japanese production methods under a new management structure.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "cultural",
+     "statement": "US workplace norms and rigid job classifications sit in tension with Japanese team-based production systems.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "economic",
+     "statement": "The venture operates through a joint venture structure reopening a previously closed assembly plant.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "material_geographic",
+     "statement": "The setting is a closed assembly plant utilizing an experienced workforce available for rehire.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "political_institutional",
+     "statement": "The union local must accept the new system while Toyota holds operational control, backed by a commitment not to lay off for causes outside their control.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "historical",
+     "statement": "The facility is a closed car plant with an experienced workforce available for rehire.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    }
+   ],
+   "missing_information": [
+    "Exact terms of the agreement between the union local and joint venture management regarding job classifications.",
+    "Financial metrics and capital allocation details agreed upon by the US partner and Toyota."
+   ]
+  },
+  "decision": {
+   "title": "Reopen Closed Car Plant on Toyota Production System",
+   "description": "Reopen a closed car assembly plant as a joint venture run on the Toyota production system, utilizing Toyota management, a rehired local workforce, and a no-layoff commitment for causes outside worker control.",
+   "objective": "Successfully transfer the Toyota production system to a US plant and resume viable vehicle manufacturing.",
+   "decision_maker": "Toyota and the US partner",
+   "alternatives_considered": [],
+   "constraints": [
+    "Must operate under US workplace norms",
+    "Union local must accept the new system",
+    "Commitment not to lay off for causes outside worker control"
+   ]
+  },
+  "mechanisms": [
+   {
+    "name": "credibility-of-commitment",
+    "description": "The pledge not to lay off workers for causes outside their control secures workforce buy-in for a novel production system.",
+    "domain": "governance",
+    "why_it_matters": "Reduces worker resistance to operational changes by mitigating job loss fears."
+   },
+   {
+    "name": "forced-adoption",
+    "description": "The union local is required to accept the Toyota production system as a condition of the joint venture reopening the plant.",
+    "domain": "operational",
+    "why_it_matters": "Bypasses legacy institutional friction by mandating structural change."
+   },
+   {
+    "name": "work-intensification",
+    "description": "Transitioning from traditional US job classifications to team-based Japanese production alters the pace and breadth of tasks required of workers.",
+    "domain": "labor",
+    "why_it_matters": "Directly impacts the physical and psychological cost borne by production workers."
+   }
+  ],
+  "cases": [
+   {
+    "case_id": "isl-shorter-week-2015",
+    "title": "Reykjavik and national shorter-working-week trials",
+    "domain": "public-sector work organisation",
+    "score": 0.5482,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.256,
+     "embedding": "unavailable",
+     "fused": 0.0328,
+     "title": 0.0,
+     "dimensions": 0.833,
+     "fused_rrf": 0.0492
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.26 cosine)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "medium"
+   },
+   {
+    "case_id": "nl-part-time-norm-1980s",
+    "title": "The Netherlands' shift to a part-time norm",
+    "domain": "labour-market and social norms",
+    "score": 0.5244,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.226,
+     "embedding": "unavailable",
+     "fused": 0.0323,
+     "title": 0.0,
+     "dimensions": 0.667,
+     "fused_rrf": 0.0484
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.23 cosine)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "medium"
+   }
+  ],
+  "case_analyses": [
+   {
+    "case_id": "isl-shorter-week-2015",
+    "why_succeeded": [
+     "Worked because union-negotiated terms provided a no-pay-cut guarantee [verified: isl-shorter-week-2015]."
+    ],
+    "why_failed": [
+     "Failed because some frontline services could not cut hours without extra staff [verified: isl-shorter-week-2015]."
+    ],
+    "essential_conditions": [
+     "Local process redesign under guaranteed job or income security [verified: isl-shorter-week-2015]."
+    ],
+    "incidental_conditions": [
+     "Public-sector office setting [verified: isl-shorter-week-2015]."
+    ],
+    "transferable_lessons": [
+     "Security guarantees enable workforce cooperation in process redesign [inference]."
+    ],
+    "non_transferable": [
+     "Public-sector service delivery constraints do not apply to heavy manufacturing [inference]."
+    ]
+   },
+   {
+    "case_id": "nl-part-time-norm-1980s",
+    "why_succeeded": [
+     "Worked because equal-treatment law removed penalties for non-standard arrangements [verified: nl-part-time-norm-1980s]."
+    ],
+    "why_failed": [
+     "Failed because career and wage penalties still accumulated over time [verified: nl-part-time-norm-1980s]."
+    ],
+    "essential_conditions": [
+     "Institutional backing and legal protections supporting alternative norms [verified: nl-part-time-norm-1980s]."
+    ],
+    "incidental_conditions": [
+     "National corporatist bargaining structure [verified: nl-part-time-norm-1980s]."
+    ],
+    "transferable_lessons": [
+     "Binding commitments reduce resistance to structural changes in work norms [inference]."
+    ],
+    "non_transferable": [
+     "National labor-market-wide legislative shifts do not map to single-plant management [inference]."
+    ]
+   }
+  ],
+  "context_differences": [
+   {
+    "dimension": "economic",
+    "case_condition": "Public-sector services and national labor markets [verified: isl-shorter-week-2015, nl-part-time-norm-1980s]",
+    "current_condition": "Automotive manufacturing plant assembly [verified: user_claim]",
+    "direction": "neutral",
+    "note": "Manufacturing relies on strict assembly-line pacing unlike office or public services.",
+    "affects": []
+   },
+   {
+    "dimension": "economic",
+    "case_condition": "Decentralized workplace redesign and national legislation [verified: isl-shorter-week-2015, nl-part-time-norm-1980s]",
+    "current_condition": "Toyota production system managed by Toyota leadership with rehired legacy workforce [verified: user_claim]",
+    "direction": "neutral",
+    "note": "Introduces specific cross-cultural management transfer challenges not present in the cases.",
+    "affects": []
+   }
+  ],
+  "adaptations": [
+   {
+    "change": "Leverage the no-layoff commitment to secure active worker participation in redesigning plant processes, mirroring the security guarantees in [isl-shorter-week-2015].",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "Ensure transparent operational rules to prevent the informal friction that undermines new workplace norms.",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   }
+  ],
+  "prediction": {
+   "behavioural_response": "Production workers and the union local engage with Toyota management's team-based process redesign due to the employment security guarantee. Meanwhile, plant management and the US partner adapt US workplace norms to align with the Toyota production system.",
+   "affected_groups": [
+    "production_workers",
+    "the_union_local",
+    "plant_management",
+    "the_US_partner",
+    "Toyota",
+    "production workers",
+    "the union local",
+    "plant management",
+    "the US partner"
+   ],
+   "impacts": [
+    {
+     "group": "production_workers",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "The explicit no-layoff commitment provides the essential security needed for workers to accept and engage with the new production system.",
+     "benefits": [
+      "Job security via the no-layoff commitment and participation in team-based process redesign."
+     ],
+     "disadvantages": [
+      "Demand for intensive cooperation and adaptation to a demanding foreign production system."
+     ],
+     "direct": [
+      "Rehired by the joint venture and subjected to Toyota management practices."
+     ],
+     "indirect": [
+      "Shift from adversarial US workplace norms to collaborative Japanese team structures."
+     ],
+     "short_term": [
+      "Initial adjustment to new job classifications and team-based workflows."
+     ],
+     "long_term": [
+      "Stable employment paired with continuous process improvement responsibilities."
+     ],
+     "behavioural_responses": [
+      "Cooperation with process redesign facilitated by the security guarantee [inference]."
+     ],
+     "adaptation_possibilities": [
+      "Learning multi-skilling and participating in standardization teams."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "the_union_local",
+     "level": "organization",
+     "net_direction": "net_positive",
+     "net_reason": "Secures jobs for former plant workers under a binding no-layoff agreement despite operational adjustments.",
+     "benefits": [
+      "Re-employment of members and strong contractual job security commitments."
+     ],
+     "disadvantages": [
+      "Potential conflict between rigid US job classifications and flexible Toyota work rules."
+     ],
+     "direct": [
+      "Negotiation and partnership within the joint venture structure."
+     ],
+     "indirect": [
+      "Shift in representative role from adversarial bargaining to cooperative problem-solving."
+     ],
+     "short_term": [
+      "Integration of legacy workforce into new team structures."
+     ],
+     "long_term": [
+      "Redefined union-management relations centered on continuous improvement."
+     ],
+     "behavioural_responses": [
+      "Acceptance of flexible classifications in exchange for security guarantees."
+     ],
+     "adaptation_possibilities": [
+      "Transitioning shop-steward roles into joint problem-solving facilitators."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "plant_management",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "Gains a structured, high-performing operational model backed by an experienced workforce.",
+     "benefits": [
+      "Implementation of an efficient, globally proven production system with an experienced workforce."
+     ],
+     "disadvantages": [
+      "Navigating cultural friction between traditional US norms and Toyota management practices."
+     ],
+     "direct": [
+      "Execution of the Toyota production system under Japanese management oversight."
+     ],
+     "indirect": [
+      "Re-tooling supervisory approaches away from traditional US hierarchical control."
+     ],
+     "short_term": [
+      "Managing the operational transition and workforce re-training."
+     ],
+     "long_term": [
+      "Sustaining high productivity and low defect rates using team-based methods."
+     ],
+     "behavioural_responses": [
+      "Adopting Toyota's standardized work and continuous improvement routines."
+     ],
+     "adaptation_possibilities": [
+      "Blending US administrative requirements with Toyota operational principles."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "the_US_partner",
+     "level": "organization",
+     "net_direction": "net_positive",
+     "net_reason": "Transforms a dormant liability into a functioning, high-efficiency asset via partnership.",
+     "benefits": [
+      "Revival of a closed asset and access to Toyota's manufacturing expertise."
+     ],
+     "disadvantages": [
+      "Capital exposure and potential friction over operational control."
+     ],
+     "direct": [
+      "Joint venture partnership agreements and shared governance."
+     ],
+     "indirect": [
+      "Reputational and financial stakes in transferring foreign management systems to the US."
+     ],
+     "short_term": [
+      "Establishing the joint venture framework and facility reopening."
+     ],
+     "long_term": [
+      "Realizing long-term productivity and profitability from the revived plant."
+     ],
+     "behavioural_responses": [
+      "Ceding operational control to Toyota management to ensure system integrity."
+     ],
+     "adaptation_possibilities": [
+      "Applying lessons from the joint venture to other domestic facilities."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "Toyota",
+     "level": "organization",
+     "net_direction": "net_positive",
+     "net_reason": "Extends its operational philosophy successfully by leveraging essential security guarantees for the workforce.",
+     "benefits": [
+      "Expansion of US manufacturing footprint and validation of its production system in a US cultural setting."
+     ],
+     "disadvantages": [
+      "Risk to reputation if the production system fails to transfer across workplace norms."
+     ],
+     "direct": [
+      "Providing management personnel and enforcing the Toyota production system."
+     ],
+     "indirect": [
+      "Managing cross-cultural labor relations and union dynamics in the US."
+     ],
+     "short_term": [
+      "Deploying management teams and retraining the rehired workforce."
+     ],
+     "long_term": [
+      "Establishing a successful precedent for US-based Toyota production."
+     ],
+     "behavioural_responses": [
+      "Imposing standardized work routines while accommodating local legal frameworks."
+     ],
+     "adaptation_possibilities": [
+      "Refining cross-cultural transfer methodologies for future international plants."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "production workers",
+     "level": "group",
+     "net_direction": "mixed",
+     "net_reason": "no forecast was produced for this group in this run: it was named as affected but the impact stage did not cover it",
+     "benefits": [],
+     "disadvantages": [],
+     "direct": [],
+     "indirect": [],
+     "short_term": [],
+     "long_term": [],
+     "behavioural_responses": [],
+     "adaptation_possibilities": [],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "the union local",
+     "level": "organization",
+     "net_direction": "mixed",
+     "net_reason": "no forecast was produced for this group in this run: it was named as affected but the impact stage did not cover it",
+     "benefits": [],
+     "disadvantages": [],
+     "direct": [],
+     "indirect": [],
+     "short_term": [],
+     "long_term": [],
+     "behavioural_responses": [],
+     "adaptation_possibilities": [],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "plant management",
+     "level": "group",
+     "net_direction": "mixed",
+     "net_reason": "no forecast was produced for this group in this run: it was named as affected but the impact stage did not cover it",
+     "benefits": [],
+     "disadvantages": [],
+     "direct": [],
+     "indirect": [],
+     "short_term": [],
+     "long_term": [],
+     "behavioural_responses": [],
+     "adaptation_possibilities": [],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "the US partner",
+     "level": "organization",
+     "net_direction": "mixed",
+     "net_reason": "no forecast was produced for this group in this run: it was named as affected but the impact stage did not cover it",
+     "benefits": [],
+     "disadvantages": [],
+     "direct": [],
+     "indirect": [],
+     "short_term": [],
+     "long_term": [],
+     "behavioural_responses": [],
+     "adaptation_possibilities": [],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "proposed",
+     "description": "Toyota management successfully transfers the production system to the rehired US workforce under the no-layoff commitment, achieving high productivity.",
+     "conditions": [
+      "Workforce accepts process redesign in exchange for job security.",
+      "Management bridges US workplace norms with Toyota methods."
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "optimistic",
+     "description": "Seamless cultural integration occurs, with the union and workforce enthusiastically adopting continuous improvement, exceeding baseline productivity targets.",
+     "conditions": [
+      "Union local fully embraces cooperative problem-solving structures.",
+      "Zero disruption from historical adversarial labor relations."
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "adverse",
+     "description": "Rigid US job classifications and union resistance clash with Toyota management, causing operational paralysis and failure of the system transfer.",
+     "conditions": [
+      "No-layoff commitment proves financially unsustainable during a market downturn.",
+      "Workforce rejects flexible task assignments as a violation of historical norms."
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "adapted",
+     "description": "The decision as modified by the adaptations above.",
+     "conditions": [
+      "Leverage the no-layoff commitment to secure active worker participation in redesigning plant processes, mirroring the security guarantees in [isl-shorter-week-2015].",
+      "Ensure transparent operational rules to prevent the informal friction that undermines new workplace norms."
+     ],
+     "likelihood": "moderate",
+     "key_risks": [
+      ""
+     ]
+    }
+   ],
+   "confidence": 0.25,
+   "confidence_note": "Computed from: 0 of 15 claims verified against a cited source, 9 inference, 6 unverified (user claim or hypothetical); case support 0.00, dimension coverage 1.00, case-vs-current balance 0.50, unresolved items 1.00, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.25 against a 0.33 baseline for the same decision with no comparable case. Model's own reading: Confidence is supported by documented historical cases where job security guarantees enabled process redesign, though cross-cultural transfer introduces variability.",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.4,
+    "inference_claims": 0.6,
+    "case_support": 0.0,
+    "dimension_coverage": 1.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 1.0,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.33,
+   "uncertainty_notes": [
+    "The exact degree of resistance from legacy US job classifications is unknown.",
+    "The long-term financial sustainability of the unconditional no-layoff commitment under severe market downturns is unknown."
+   ],
+   "what_would_change": [
+    "Evidence that the union local actively blocks flexible job classifications would shift the adverse branch to high likelihood.",
+    "A market collapse rendering the no-layoff commitment financially impossible to maintain would invalidate the primary success condition."
+   ]
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "The experienced workforce from the closed plant will apply for rehire under the new joint venture terms.",
+   "Toyota management possesses the authority to restructure workplace roles despite prevailing US norms."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 6,
+   "hypothetical": 0,
+   "hypothesis": 0,
+   "inference": 9
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 32488,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "ok",
+    "latency_ms": 3972,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 4,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 10488,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "ok",
+    "latency_ms": 17976,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   }
+  ]
+ }
+}

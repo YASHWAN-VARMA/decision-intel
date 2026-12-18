@@ -1,0 +1,668 @@
+{
+ "case_id": "th-uhc-2002",
+ "label": "ext",
+ "scenario_id": "sc-884e28c293",
+ "scenario": {
+  "title": "Extending health coverage through a tax-funded scheme",
+  "decision": "Extend coverage to the population outside formal employment through a tax-funded scheme with a small charge at the point of use and capitation payment to providers.",
+  "context": "A middle-income country with a growing fiscal base, a district hospital network built over decades and strong primary care. A government with a mandate to expand coverage would fund the scheme from tax and pay providers a fixed amount per person covered. Affected groups: informal workers, rural households, public hospitals, the health ministry, taxpayers. The open question is whether this design covers the uncovered population without wrecking hospital finances, and who ends up paying."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-f593c5f786",
+  "scenario_id": "sc-884e28c293",
+  "version": 1,
+  "created_at": "2026-12-18T08:42:27.602562Z",
+  "recorded": false,
+  "situation": {
+   "summary": "A middle-income country with a growing fiscal base, strong primary care, and an established district hospital network considers extending health coverage to the uncovered population outside formal employment. The proposed scheme is tax-funded with a small point-of-use charge and capitation payments to providers.",
+   "main_effect_bearer": "public hospitals",
+   "actors": [
+    {
+     "name": "informal workers",
+     "level": "group",
+     "interests": [
+      "affordable health care",
+      "low out-of-pocket costs"
+     ],
+     "resources": [
+      "labor",
+      "household savings"
+     ],
+     "constraints": [
+      "outside formal employment",
+      "limited liquidity"
+     ]
+    },
+    {
+     "name": "rural households",
+     "level": "group",
+     "interests": [
+      "health service access",
+      "low financial risk"
+     ],
+     "resources": [
+      "local community networks",
+      "land or agricultural assets"
+     ],
+     "constraints": [
+      "distance to facilities",
+      "cash flow seasonality"
+     ]
+    },
+    {
+     "name": "public hospitals",
+     "level": "organization",
+     "interests": [
+      "financial solvency",
+      "stable operating budgets"
+     ],
+     "resources": [
+      "district hospital network",
+      "medical staff"
+     ],
+     "constraints": [
+      "capitation payment limits",
+      "point-of-use revenue dependency"
+     ]
+    },
+    {
+     "name": "health ministry",
+     "level": "organization",
+     "interests": [
+      "universal coverage mandate",
+      "system performance"
+     ],
+     "resources": [
+      "policy authority",
+      "budgetary oversight"
+     ],
+     "constraints": [
+      "fiscal limits",
+      "delivery capacity"
+     ]
+    },
+    {
+     "name": "taxpayers",
+     "level": "group",
+     "interests": [
+      "tax rate stability",
+      "efficient public spending"
+     ],
+     "resources": [
+      "taxable income",
+      "wealth"
+     ],
+     "constraints": [
+      "tax compliance obligations"
+     ]
+    }
+   ],
+   "circumstances": [
+    {
+     "dimension": "psychological",
+     "statement": "Unknown.",
+     "label": "hypothetical",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "cultural",
+     "statement": "Unknown.",
+     "label": "hypothetical",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "economic",
+     "statement": "The country has a growing fiscal base.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": "scenario"
+    },
+    {
+     "dimension": "material_geographic",
+     "statement": "The country has a district hospital network built over decades and strong primary care.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": "scenario"
+    },
+    {
+     "dimension": "political_institutional",
+     "statement": "The government has a mandate to expand coverage.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": "scenario"
+    },
+    {
+     "dimension": "historical",
+     "statement": "Unknown.",
+     "label": "hypothetical",
+     "confidence": 0.5,
+     "source": null
+    }
+   ],
+   "missing_information": [
+    "Exact administrative cost and collection efficiency of the proposed tax funding.",
+    "Actuarial adequacy of the capitation payment rate relative to actual utilization costs."
+   ]
+  },
+  "decision": {
+   "title": "Extend tax-funded health coverage with capitation and point-of-use charges",
+   "description": "Extend health coverage to the population outside formal employment through a tax-funded scheme with a small charge at the point of use and capitation payment to providers.",
+   "objective": "Cover the uncovered population without wrecking hospital finances.",
+   "decision_maker": "health ministry",
+   "alternatives_considered": [],
+   "constraints": [
+    "fiscal base limits",
+    "existing primary care capacity",
+    "district hospital network capacity"
+   ]
+  },
+  "mechanisms": [
+   {
+    "name": "subsidy",
+    "description": "Tax funding subsidizes healthcare access for informal and rural populations who lack employer-sponsored schemes.",
+    "domain": "fiscal",
+    "why_it_matters": "Enables coverage expansion without relying on direct out-of-pocket premium payments from low-income groups."
+   },
+   {
+    "name": "unit-economics",
+    "description": "Providers receive a fixed capitation payment per person covered alongside small point-of-use charges.",
+    "domain": "financial",
+    "why_it_matters": "Determines whether fixed revenues cover provider operational costs under variable patient utilization."
+   },
+   {
+    "name": "access-cost-migration",
+    "description": "Small point-of-use charges alter the net price of seeking care, influencing whether patients utilize primary care versus delaying treatment until conditions require costly hospital care.",
+    "domain": "behavioral",
+    "why_it_matters": "Affects both patient utilization patterns and downstream hospital financial strain."
+   }
+  ],
+  "cases": [
+   {
+    "case_id": "gbr-congestion-charge-2003",
+    "title": "London congestion charge",
+    "domain": "urban transport pricing",
+    "score": 0.5643,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.231,
+     "embedding": "unavailable",
+     "fused": 0.0315,
+     "title": 0.333,
+     "dimensions": 0.833,
+     "fused_rrf": 0.0492
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.23 cosine)",
+     "Title or tags use the decision's own words (charge)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "high"
+   },
+   {
+    "case_id": "sg-erp-congestion-1975",
+    "title": "Singapore's congestion pricing (ALS then ERP)",
+    "domain": "urban transport pricing",
+    "score": 0.5444,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.25,
+     "embedding": "unavailable",
+     "fused": 0.0323,
+     "title": 0.0,
+     "dimensions": 0.667,
+     "fused_rrf": 0.0484
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.25 cosine)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "high"
+   },
+   {
+    "case_id": "se-stockholm-congestion-2006",
+    "title": "Stockholm congestion charge: trial, referendum, permanence",
+    "domain": "urban transport pricing",
+    "score": 0.5419,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.203,
+     "embedding": "unavailable",
+     "fused": 0.031,
+     "title": 0.333,
+     "dimensions": 0.667,
+     "fused_rrf": 0.0476
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.20 cosine)",
+     "Title or tags use the decision's own words (charge)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "high"
+   }
+  ],
+  "case_analyses": [
+   {
+    "case_id": "gbr-congestion-charge-2003",
+    "why_succeeded": [
+     "- Revenue visibly spent on an alternative mode [verified source: gbr-congestion-charge-2003].\n- Traffic entering the zone fell by roughly a fifth within a year [verified source: gbr-congestion-charge-2003]."
+    ],
+    "why_failed": [
+     "- Retail and small-business objections persisted [verified source: gbr-congestion-charge-2003]."
+    ],
+    "essential_conditions": [
+     "- Availability of substitute capacity.\n- Visible revenue recycling."
+    ],
+    "incidental_conditions": [
+     "- Capital city setting.\n- Transport pricing domain."
+    ],
+    "transferable_lessons": [
+     "- Visible reinvestment of collected funds secures public buy-in.\n- Price signals reduce demand only when alternatives exist."
+    ],
+    "non_transferable": [
+     "- Urban traffic management mechanisms do not map directly to health service utilization."
+    ]
+   },
+   {
+    "case_id": "sg-erp-congestion-1975",
+    "why_succeeded": [
+     "- Enforcement by camera with penalties [verified source: sg-erp-congestion-1975].\n- Traffic volumes fell and speeds maintained [verified source: sg-erp-congestion-1975]."
+    ],
+    "why_failed": [
+     "- Regressive incidence on lower-income drivers unless offset [verified source: sg-erp-congestion-1975]."
+    ],
+    "essential_conditions": [
+     "- Strong administrative capacity [verified source: sg-erp-congestion-1975].\n- Automated enforcement mechanisms."
+    ],
+    "incidental_conditions": [
+     "- City-state jurisdiction [verified source: sg-erp-congestion-1975].\n- Vehicle transit sector."
+    ],
+    "transferable_lessons": [
+     "- Point-of-use fees risk regressive impacts on lower-income populations without offsets.\n- Enforcement and monitoring capacity determine compliance."
+    ],
+    "non_transferable": [
+     "- City-state administrative scale does not match a nationwide health system."
+    ]
+   },
+   {
+    "case_id": "se-stockholm-congestion-2006",
+    "why_succeeded": [
+     "- A defined trial period with published evaluation [verified source: se-stockholm-congestion-2006].\n- Traffic fell about 20% and remained lower [verified source: se-stockholm-congestion-2006]."
+    ],
+    "why_failed": [
+     "- Initial public opposition was strong [verified source: se-stockholm-congestion-2006]."
+    ],
+    "essential_conditions": [
+     "- Defined trial period with public evaluation [verified source: se-stockholm-congestion-2006].\n- Natural physical boundaries."
+    ],
+    "incidental_conditions": [
+     "- Single European city [verified source: se-stockholm-congestion-2006].\n- Cordon toll infrastructure."
+    ],
+    "transferable_lessons": [
+     "- Public trials and transparent evaluation can overcome initial opposition.\n- Direct charging alters behavioral patterns."
+    ],
+    "non_transferable": [
+     "- Geographic cordon boundaries do not apply to nationwide healthcare coverage."
+    ]
+   }
+  ],
+  "context_differences": [
+   {
+    "dimension": "economic",
+    "case_condition": "Urban transport pricing and congestion management",
+    "current_condition": "National health coverage extension for informal populations",
+    "direction": "neutral",
+    "note": "Mechanisms from transport pricing do not govern health-seeking behavior directly.",
+    "affects": []
+   },
+   {
+    "dimension": "material_geographic",
+    "case_condition": "Single cities or city-states (London, Singapore, Stockholm)",
+    "current_condition": "Nationwide implementation in a middle-income country",
+    "direction": "neutral",
+    "note": "National rollout requires administrative coordination far exceeding city-level cordons.",
+    "affects": []
+   },
+   {
+    "dimension": "economic",
+    "case_condition": "Existing transit alternatives or cordon toll technology",
+    "current_condition": "Strong primary care and established district hospital network",
+    "direction": "neutral",
+    "note": "Existing primary care and district hospitals provide the necessary substitute capacity for service delivery.",
+    "affects": []
+   }
+  ],
+  "adaptations": [
+   {
+    "change": "Exempt or heavily subsidize the small point-of-use charge for the lowest-income informal workers to prevent regressive cost barriers.",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "Ensure capitation payments to providers are visibly tied to improved primary care availability, mirroring revenue-recycling logic.",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "Implement a regional pilot phase with public evaluation before nationwide rollout to address potential public resistance.",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   }
+  ],
+  "prediction": {
+   "behavioural_response": "Informal workers and rural households will utilize primary care more frequently due to removal of severe financial barriers, while providers will manage utilization via capitation constraints. Small point-of-use charges will act as minor friction but are unlikely to deter necessary primary care seeking significantly.",
+   "affected_groups": [
+    "informal workers",
+    "rural households",
+    "public hospitals",
+    "health ministry",
+    "taxpayers"
+   ],
+   "impacts": [
+    {
+     "group": "informal workers",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "Access to subsidized care outweighs the minor burden of point-of-use charges.",
+     "benefits": [
+      "- Access to subsidized primary care and district hospital networks."
+     ],
+     "disadvantages": [
+      "- Small point-of-use charges accumulate for frequent users."
+     ],
+     "direct": [
+      "Extension of health coverage via tax-funded scheme."
+     ],
+     "indirect": [
+      "Improved health status leading to better productivity."
+     ],
+     "short_term": [
+      "Increased initial utilization of primary care facilities."
+     ],
+     "long_term": [
+      "Better management of chronic conditions and lower catastrophic health expenditures."
+     ],
+     "behavioural_responses": [
+      "Seeking care earlier before conditions worsen."
+     ],
+     "adaptation_possibilities": [
+      "Budgeting small cash amounts for point-of-use charges."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "rural households",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "Substantial financial protection outweighs minor access frictions.",
+     "benefits": [
+      "- Financial protection against severe health shocks through district network access."
+     ],
+     "disadvantages": [
+      "- Potential physical distance to facilities combined with point-of-use fees."
+     ],
+     "direct": [
+      "Coverage extension to non-formal populations."
+     ],
+     "indirect": [
+      "Reduced reliance on informal or unregulated healers."
+     ],
+     "short_term": [
+      "Higher attendance at established primary care clinics."
+     ],
+     "long_term": [
+      "Improved baseline health metrics in rural areas."
+     ],
+     "behavioural_responses": [
+      "Utilizing primary care networks instead of delaying treatment."
+     ],
+     "adaptation_possibilities": [
+      "Pooling community resources for transportation and fees."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "public hospitals",
+     "level": "organization",
+     "net_direction": "mixed",
+     "net_reason": "Predictable capitation funding is balanced against the risk of severe operational strain from increased patient volume.",
+     "benefits": [
+      "- Capitation payments provide predictable revenue streams."
+     ],
+     "disadvantages": [
+      "- Potential influx of patients increasing operational strain."
+     ],
+     "direct": [
+      "Main effect falls on public hospitals managing expanded covered populations."
+     ],
+     "indirect": [
+      "Shift in referral patterns from primary care."
+     ],
+     "short_term": [
+      "Increased patient volume and administrative workload."
+     ],
+     "long_term": [
+      "Optimized patient flow if primary care gatekeeping functions effectively."
+     ],
+     "behavioural_responses": [
+      "Managing patient intake through gatekeeping protocols."
+     ],
+     "adaptation_possibilities": [
+      "Triage optimization and expanding outpatient capacity."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "health ministry",
+     "level": "organization",
+     "net_direction": "net_positive",
+     "net_reason": "Advances policy objectives despite administrative complexity.",
+     "benefits": [
+      "- Achievement of universal coverage goals and formalized provider networks."
+     ],
+     "disadvantages": [
+      "- Fiscal risk if capitation rates are miscalculated or tax base shrinks."
+     ],
+     "direct": [
+      "Administration and funding of the tax-backed scheme."
+     ],
+     "indirect": [
+      "Enhanced public health data collection."
+     ],
+     "short_term": [
+      "Complex rollout of capitation contracts and collection mechanisms."
+     ],
+     "long_term": [
+      "Sustainable population health management."
+     ],
+     "behavioural_responses": [
+      "Monitoring provider performance and expenditure growth."
+     ],
+     "adaptation_possibilities": [
+      "Adjusting capitation rates and tax allocations dynamically."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "taxpayers",
+     "level": "group",
+     "net_direction": "mixed",
+     "net_reason": "Increased fiscal contributions create friction, balanced by long-term societal stability.",
+     "benefits": [
+      "- Healthier workforce and lower societal disease burden."
+     ],
+     "disadvantages": [
+      "- Increased tax burden to fund the expanded scheme."
+     ],
+     "direct": [
+      "Financing the tax-funded health coverage scheme."
+     ],
+     "indirect": [
+      "Potential macroeconomic gains from productivity."
+     ],
+     "short_term": [
+      "Higher visible or implicit tax contributions."
+     ],
+     "long_term": [
+      "Stabilized public finances if preventative care reduces acute care costs."
+     ],
+     "behavioural_responses": [
+      "Scrutinizing public expenditure and service quality."
+     ],
+     "adaptation_possibilities": [
+      "Demanding transparency in fund allocation."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "proposed",
+     "description": "The tax-funded scheme rolls out smoothly, leveraging strong primary care to absorb informal workers with capitation keeping provider incentives aligned.",
+     "conditions": [
+      "Fiscal base remains stable.",
+      "Primary care network capacity matches demand."
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "optimistic",
+     "description": "Rapid enrollment of informal workers drastically cuts untreated illness, and point-of-use charges generate minor co-funds without deterring care.",
+     "conditions": [
+      "Fiscal base grows faster than projected.",
+      "High public trust in the scheme's revenue recycling."
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "adverse",
+     "description": "Fiscal base stalls, point-of-use charges exclude the poorest, and capitation payments fail to cover provider costs, overwhelming public hospitals.",
+     "conditions": [
+      "Economic downturn shrinks tax revenue.",
+      "Primary care capacity is insufficient for the newly covered surge."
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "adapted",
+     "description": "The decision as modified by the adaptations above.",
+     "conditions": [
+      "Exempt or heavily subsidize the small point-of-use charge for the lowest-income informal workers to prevent regressive cost barriers.",
+      "Ensure capitation payments to providers are visibly tied to improved primary care availability, mirroring revenue-recycling logic."
+     ],
+     "likelihood": "moderate",
+     "key_risks": [
+      ""
+     ]
+    }
+   ],
+   "confidence": 0.26,
+   "confidence_note": "Computed from: 0 of 11 claims verified against a cited source, 5 inference, 6 unverified (user claim or hypothetical); case support 0.00, dimension coverage 1.00, case-vs-current balance 0.50, unresolved items 1.00, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.26 against a 0.35 baseline for the same decision with no comparable case. Model's own reading: Based on a middle-income context with strong primary care, but outcomes heavily depend on exact fiscal execution and capitation calibration.",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.545,
+    "inference_claims": 0.455,
+    "case_support": 0.0,
+    "dimension_coverage": 1.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 1.0,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.35,
+   "uncertainty_notes": [
+    "Unknown exact elasticity of demand regarding the small point-of-use charge for informal and rural populations.",
+    "Uncertainty regarding whether public hospital infrastructure can absorb primary care referral surges without breaking."
+   ],
+   "what_would_change": [
+    "Discovery of a shrinking fiscal base would invalidate the tax-funded model's sustainability.",
+    "Evidence that primary care capacity is weaker than stated would shift the main burden onto district hospitals."
+   ]
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "The growing fiscal base can reliably sustain the ongoing tax subsidy required for the newly covered population.",
+   "Capitation payments will be set at a level that covers the average cost of care for the newly enrolled demographics."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 3,
+   "hypothetical": 3,
+   "hypothesis": 0,
+   "inference": 5
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 29109,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "ok",
+    "latency_ms": 3565,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 3,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 11591,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "ok",
+    "latency_ms": 13906,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   }
+  ]
+ }
+}

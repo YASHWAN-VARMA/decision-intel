@@ -1,0 +1,599 @@
+{
+ "case_id": "in-green-revolution-punjab-1966",
+ "label": "ext",
+ "scenario_id": "sc-f26afe6785",
+ "scenario": {
+  "title": "Semi-dwarf wheat varieties pushed through demonstration and a support price",
+  "decision": "Adopt semi-dwarf, fertiliser-responsive wheat varieties nationally: demonstrate them on small farmers' fields rather than model farms, import seed in bulk to compress the multiplication lag, and guarantee a uniform support price to remove the market risk of switching.",
+  "context": "A country importing about ten million tonnes of wheat a year under foreign food aid, a dependence with a heavy political cost. Breeding material with dwarfing genes has arrived, and multi-location trials show yields rising sharply under irrigation and fertiliser. Irrigation, flat land and assured water make the new varieties profitable in the canal districts first. The first varieties have red grain that is rejected for chapati, and culinary acceptability is a live constraint until amber varieties are bred. Ministers are willing to overrule ministry objections to demonstrating on small farms. Affected groups: small wheat farmers in the demonstration districts, irrigated farmers in the northern states, landless labourers, urban consumers dependent on rationed grain, seed, fertiliser and tubewell suppliers, future generations of farmers on depleted aquifers. The open question is whether the package ends import dependence, and who gains from it."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-5d46a4653f",
+  "scenario_id": "sc-f26afe6785",
+  "version": 1,
+  "created_at": "2026-12-18T08:37:10.491812Z",
+  "recorded": false,
+  "situation": {
+   "summary": "A country heavily dependent on foreign wheat food aid introduces semi-dwarf, fertiliser-responsive wheat varieties nationally. The strategy combines small-farmer demonstrations, bulk seed imports to compress multiplication lags, and a uniform support price.",
+   "main_effect_bearer": "small wheat farmers in the demonstration districts",
+   "actors": [
+    {
+     "name": "small wheat farmers in the demonstration districts",
+     "level": "group",
+     "interests": [
+      "higher yields",
+      "lower market risk"
+     ],
+     "resources": [
+      "land in demonstration districts"
+     ],
+     "constraints": [
+      "culinary unacceptability of red grain",
+      "capital limits"
+     ]
+    },
+    {
+     "name": "irrigated farmers in the northern states",
+     "level": "group",
+     "interests": [
+      "profitability under irrigation",
+      "fertiliser response"
+     ],
+     "resources": [
+      "canal access",
+      "irrigation infrastructure",
+      "flat land"
+     ],
+     "constraints": [
+      "groundwater depletion risks"
+     ]
+    },
+    {
+     "name": "urban consumers dependent on rationed grain",
+     "level": "group",
+     "interests": [
+      "stable food supply",
+      "affordable calories"
+     ],
+     "resources": [
+      "ration access"
+     ],
+     "constraints": [
+      "import dependence vulnerability"
+     ]
+    },
+    {
+     "name": "seed, fertiliser and tubewell suppliers",
+     "level": "group",
+     "interests": [
+      "increased input demand"
+     ],
+     "resources": [
+      "supply networks"
+     ],
+     "constraints": [
+      "bulk import dynamics"
+     ]
+    }
+   ],
+   "circumstances": [
+    {
+     "dimension": "psychological",
+     "statement": "Culinary acceptability of red grain is a live constraint until amber varieties are bred.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "cultural",
+     "statement": "Red grain is rejected for chapati, constraining initial adoption.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "economic",
+     "statement": "Yields rise sharply under irrigation and fertiliser, making new varieties profitable in canal districts.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "material_geographic",
+     "statement": "Irrigation, flat land, and assured water make canal districts profitable first, while aquifers face depletion.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "political_institutional",
+     "statement": "Ministers are willing to overrule ministry objections to demonstrating on small farms.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "historical",
+     "statement": "The country currently imports about ten million tonnes of wheat a year under foreign food aid.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    }
+   ],
+   "missing_information": [
+    "Exact fiscal cost of the uniform support price and bulk seed imports",
+    "Timeline for breeding acceptable amber-grained varieties"
+   ]
+  },
+  "decision": {
+   "title": "National Adoption of Semi-Dwarf Wheat",
+   "description": "Adopt semi-dwarf, fertiliser-responsive wheat varieties nationally via small-farmer demonstrations, bulk seed imports, and a guaranteed uniform support price.",
+   "objective": "End import dependence for wheat and increase domestic production",
+   "decision_maker": "Ministers",
+   "alternatives_considered": [
+    "Model farm demonstrations instead of small farmer fields"
+   ],
+   "constraints": [
+    "Red grain rejection for chapati",
+    "Ministry objections"
+   ]
+  },
+  "mechanisms": [
+   {
+    "name": "bottom-up-experimentation",
+    "description": "Demonstrating varieties on small farmers' fields rather than model farms.",
+    "domain": "agricultural extension",
+    "why_it_matters": "Accelerates local trust and adoption by peers."
+   },
+   {
+    "name": "schedule-compression",
+    "description": "Importing seed in bulk to compress the multiplication lag.",
+    "domain": "supply chain",
+    "why_it_matters": "Bypasses domestic seed multiplication bottlenecks."
+   },
+   {
+    "name": "price-signal",
+    "description": "Guaranteeing a uniform support price to remove market risk.",
+    "domain": "market economics",
+    "why_it_matters": "Incentivises switching by insulating farmers from price volatility."
+   }
+  ],
+  "cases": [
+   {
+    "case_id": "ee-flat-tax-1994",
+    "title": "Estonia's flat income tax",
+    "domain": "taxation",
+    "score": 0.6435,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.421,
+     "embedding": "unavailable",
+     "fused": 0.0323,
+     "title": 0.0,
+     "dimensions": 0.5,
+     "fused_rrf": 0.0492
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.42 cosine)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "high"
+   },
+   {
+    "case_id": "ind-telangana-rythu-bandhu-2018",
+    "title": "Telangana's farm investment support scheme",
+    "domain": "agricultural support policy",
+    "score": 0.6029,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.298,
+     "embedding": "unavailable",
+     "fused": 0.0315,
+     "title": 0.333,
+     "dimensions": 0.833,
+     "fused_rrf": 0.0484
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.30 cosine)",
+     "Title or tags use the decision's own words (support)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "medium"
+   },
+   {
+    "case_id": "gbr-congestion-charge-2003",
+    "title": "London congestion charge",
+    "domain": "urban transport pricing",
+    "score": 0.5323,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.24,
+     "embedding": "unavailable",
+     "fused": 0.0318,
+     "title": 0.0,
+     "dimensions": 0.833,
+     "fused_rrf": 0.0476
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.24 cosine)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "high"
+   }
+  ],
+  "case_analyses": [
+   {
+    "case_id": "ee-flat-tax-1994",
+    "why_succeeded": [
+     "Simplification was real: one rate and a single allowance is administrable by a new tax authority (verified)."
+    ],
+    "why_failed": [
+     "The revenue claim did not hold: income tax revenue fell as a share of GDP (verified)."
+    ],
+    "essential_conditions": [
+     "New tax authority needing administrable rules (verified)."
+    ],
+    "incidental_conditions": [
+     "Post-1991 reconstruction context (verified)."
+    ],
+    "transferable_lessons": [
+     "Radical simplification works when administrative capacity is low."
+    ],
+    "non_transferable": [
+     "Tax revenue dynamics do not transfer to agricultural input adoption."
+    ]
+   },
+   {
+    "case_id": "ind-telangana-rythu-bandhu-2018",
+    "why_succeeded": [
+     "Payments reached a large number of farmers on schedule, with low leakage by the standards of input subsidies (verified)."
+    ],
+    "why_failed": [
+     "Excludes tenants, who farm a large share of land (verified)."
+    ],
+    "essential_conditions": [
+     "Digitised land records enabled direct payment (verified)."
+    ],
+    "incidental_conditions": [
+     "State-level fiscal capacity (verified)."
+    ],
+    "transferable_lessons": [
+     "Reaching large numbers of farmers requires structured delivery mechanisms."
+    ],
+    "non_transferable": [
+     "Direct cash support mechanisms do not automatically transfer to seed multiplication and support pricing."
+    ]
+   },
+   {
+    "case_id": "gbr-congestion-charge-2003",
+    "why_succeeded": [
+     "Traffic entering the zone fell by roughly a fifth within a year (verified)."
+    ],
+    "why_failed": [
+     "Retail and small-business objections persisted (verified)."
+    ],
+    "essential_conditions": [
+     "Revenue visibly spent on an alternative mode (verified)."
+    ],
+    "incidental_conditions": [
+     "Capital city with a strong transit network (verified)."
+    ],
+    "transferable_lessons": [
+     "Providing visible alternatives or price certainty alters user behavior."
+    ],
+    "non_transferable": [
+     "Urban pricing mechanics do not transfer to rural agricultural input markets."
+    ]
+   }
+  ],
+  "context_differences": [
+   {
+    "dimension": "economic",
+    "case_condition": "Estonia built a tax system from nothing after 1991 (ee-flat-tax-1994)",
+    "current_condition": "A country heavily dependent on foreign wheat food aid introduces national agricultural changes",
+    "direction": "neutral",
+    "note": "Different institutional domains; historical similarity does not equal contextual similarity.",
+    "affects": []
+   },
+   {
+    "dimension": "economic",
+    "case_condition": "Telangana's support targeted landowners via digitised land records, excluding tenants (ind-telangana-rythu-bandhu-2018)",
+    "current_condition": "Small-farmer demonstrations and national uniform support price",
+    "direction": "neutral",
+    "note": "Tenant inclusion status in current proposal is unknown.",
+    "affects": []
+   }
+  ],
+  "adaptations": [
+   {
+    "change": "Verify whether small-farmer demonstrations include tenant farmers to avoid exclusion failures observed in land-based support schemes [hypothesis].",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "Ensure bulk seed imports and uniform support prices are backed by fiscal capacity to sustain price guarantees [inference].",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   }
+  ],
+  "prediction": {
+   "behavioural_response": "Small farmers in demonstration districts adopt semi-dwarf wheat seed and increased fertiliser inputs due to guaranteed price support and visible local yields. Suppliers scale distribution to meet surges in demand for seed, fertiliser, and tubewells.",
+   "affected_groups": [
+    "small wheat farmers in the demonstration districts",
+    "irrigated farmers in the northern states",
+    "urban consumers dependent on rationed grain",
+    "seed, fertiliser and tubewell suppliers"
+   ],
+   "impacts": [
+    {
+     "group": "small wheat farmers in the demonstration districts",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "Guaranteed price support and visible yields outweigh higher initial input costs for smallholders.",
+     "benefits": [
+      "Higher crop yields and guaranteed support price reduce market risk."
+     ],
+     "disadvantages": [
+      "Higher upfront costs for chemical fertilisers and irrigation equipment."
+     ],
+     "direct": [
+      "Increased adoption of semi-dwarf seed and chemical fertiliser."
+     ],
+     "indirect": [
+      "Improved household food security and rising local land values."
+     ],
+     "short_term": [
+      "Immediate cash outlays for inputs offset by guaranteed prices at harvest."
+     ],
+     "long_term": [
+      "Accumulation of capital or debt depending on input cost inflation."
+     ],
+     "behavioural_responses": [
+      "Investing in tubewells and expanding fertiliser application rates."
+     ],
+     "adaptation_possibilities": [
+      "Diversifying into secondary cash crops if wheat price supports shift."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "irrigated farmers in the northern states",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "Direct access to improved seeds and secure pricing drives clear net gains despite input intensity.",
+     "benefits": [
+      "Nationally scaled input supply chains improve local access to seed and fertiliser."
+     ],
+     "disadvantages": [
+      "Potential downward pressure on open-market prices if supply outstrips ration demand."
+     ],
+     "direct": [
+      "Adoption of high-yielding varieties facilitated by bulk seed imports."
+     ],
+     "indirect": [
+      "Increased regional demand for irrigation water and power."
+     ],
+     "short_term": [
+      "Rapid expansion of sown area under the new varieties."
+     ],
+     "long_term": [
+      "Depletion of local groundwater tables due to intensive tubewell usage."
+     ],
+     "behavioural_responses": [
+      "Accelerated installation of private tubewells."
+     ],
+     "adaptation_possibilities": [
+      "Shifting to micro-irrigation systems if water tables drop."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "urban consumers dependent on rationed grain",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "Greater supply stability directly reduces food security risks for vulnerable urban consumers.",
+     "benefits": [
+      "Increased domestic production reduces dependence on vulnerable foreign food aid."
+     ],
+     "disadvantages": [
+      "Support prices may maintain consumer prices above global market equivalents."
+     ],
+     "direct": [
+      "More reliable grain supply in public ration distribution systems."
+     ],
+     "indirect": [
+      "Stabilised cost of living via reduced volatility in staple food prices."
+     ],
+     "short_term": [
+      "More consistent availability of rationed wheat."
+     ],
+     "long_term": [
+      "Long-term food security anchored by domestic surplus production."
+     ],
+     "behavioural_responses": [
+      "Reliance on state ration shops rather than open markets."
+     ],
+     "adaptation_possibilities": [
+      "Substituting wheat with alternative grains if ration supplies fluctuate."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "seed, fertiliser and tubewell suppliers",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "Surging demand and guaranteed national adoption drive sustained commercial revenue growth.",
+     "benefits": [
+      "Surging national demand multiplies revenue and business volume."
+     ],
+     "disadvantages": [
+      "Logistical bottlenecks from compressed seed multiplication lags and import surges."
+     ],
+     "direct": [
+      "Massive increase in sales of seed, chemical fertiliser, and irrigation hardware."
+     ],
+     "indirect": [
+      "Expansion of commercial distribution networks into rural demonstration districts."
+     ],
+     "short_term": [
+      "Immediate inventory depletion and high capacity utilisation."
+     ],
+     "long_term": [
+      "Stabilised recurring demand for seasonal inputs and maintenance parts."
+     ],
+     "behavioural_responses": [
+      "Expanding import channels and domestic distribution footprints."
+     ],
+     "adaptation_possibilities": [
+      "Scaling up private storage and logistics to smooth seasonal supply spikes."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "proposed",
+     "description": "Small farmers successfully adopt the new varieties, supported by bulk seed imports and a functioning support price mechanism.",
+     "conditions": [
+      "Support price purchases absorb surplus production without fiscal failure",
+      "Fertiliser and irrigation supplies match demand in demonstration districts"
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "optimistic",
+     "description": "Rapid supply response eliminates food aid dependency ahead of schedule, generating national grain surpluses.",
+     "conditions": [
+      "Seed multiplication lags are fully compressed without purity loss",
+      "Groundwater reserves prove adequate for intensive irrigation expansion"
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "adverse",
+     "description": "Support price mechanism collapses under fiscal strain, leaving smallholders indebted for expensive inputs.",
+     "conditions": [
+      "State budget fails to purchase grain at the guaranteed uniform support price",
+      "Imported seed varieties prove vulnerable to local pests or droughts"
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "adapted",
+     "description": "The decision as modified by the adaptations above.",
+     "conditions": [
+      "Verify whether small-farmer demonstrations include tenant farmers to avoid exclusion failures observed in land-based support schemes [hypothesis].",
+      "Ensure bulk seed imports and uniform support prices are backed by fiscal capacity to sustain price guarantees [inference]."
+     ],
+     "likelihood": "moderate",
+     "key_risks": [
+      ""
+     ]
+    }
+   ],
+   "confidence": 0.27,
+   "confidence_note": "Computed from: 0 of 10 claims verified against a cited source, 4 inference, 6 unverified (user claim or hypothetical); case support 0.00, dimension coverage 1.00, case-vs-current balance 0.50, unresolved items 1.00, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.27 against a 0.36 baseline for the same decision with no comparable case. Model's own reading: Historical precedents show high agronomic adoption under price guarantees, but fiscal sustainability of support prices remains uncertain.",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.6,
+    "inference_claims": 0.4,
+    "case_support": 0.0,
+    "dimension_coverage": 1.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 1.0,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.36,
+   "uncertainty_notes": [
+    "Unknown fiscal capacity of the state to sustain uniform support prices during multi-year surplus production.",
+    "Unquantified ecological impact of intensive tubewell extraction on regional water tables."
+   ],
+   "what_would_change": [
+    "Evidence of state budget deficits preventing the execution of the uniform support price.",
+    "Agronomic data showing high susceptibility of imported semi-nana varieties to local plant pathogens."
+   ]
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "Uniform support prices will remain fiscally sustainable over multiple harvest cycles.",
+   "Amber-grained varieties will be successfully bred before red grain rejection stalls national scaling."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 6,
+   "hypothetical": 0,
+   "hypothesis": 0,
+   "inference": 4
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 52981,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "ok",
+    "latency_ms": 27454,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 2,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 11142,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "ok",
+    "latency_ms": 14335,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   }
+  ]
+ }
+}

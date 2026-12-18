@@ -1,0 +1,424 @@
+{
+ "case_id": "in-green-revolution-punjab-1966",
+ "label": "ext",
+ "scenario_id": "sc-cc38f2f714",
+ "scenario": {
+  "title": "Semi-dwarf wheat varieties pushed through demonstration and a support price",
+  "decision": "Adopt semi-dwarf, fertiliser-responsive wheat varieties nationally: demonstrate them on small farmers' fields rather than model farms, import seed in bulk to compress the multiplication lag, and guarantee a uniform support price to remove the market risk of switching.",
+  "context": "A country importing about ten million tonnes of wheat a year under foreign food aid, a dependence with a heavy political cost. Breeding material with dwarfing genes has arrived, and multi-location trials show yields rising sharply under irrigation and fertiliser. Irrigation, flat land and assured water make the new varieties profitable in the canal districts first. The first varieties have red grain that is rejected for chapati, and culinary acceptability is a live constraint until amber varieties are bred. Ministers are willing to overrule ministry objections to demonstrating on small farms. Affected groups: small wheat farmers in the demonstration districts, irrigated farmers in the northern states, landless labourers, urban consumers dependent on rationed grain, seed, fertiliser and tubewell suppliers, future generations of farmers on depleted aquifers. The open question is whether the package ends import dependence, and who gains from it."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-cb33a56693",
+  "scenario_id": "sc-cc38f2f714",
+  "version": 1,
+  "created_at": "2026-12-18T08:32:50.816509Z",
+  "recorded": false,
+  "situation": {
+   "summary": "Adopt semi-dwarf, fertiliser-responsive wheat varieties nationally: demonstrate them on small farmers' fields rather than model farms, import seed in bulk to compress the multiplication lag, and guarantee a uniform support price to remove the market risk of switching. A country importing about ten million tonnes of wheat a year under foreign food aid, a dependence with a heavy political cost. Breeding material with dwarfing genes has arrived, and multi-location trials show yields rising sharply under irrigation and fertiliser. Irrigation, flat land and assured water make the new varieties prof",
+   "main_effect_bearer": "",
+   "actors": [],
+   "circumstances": [],
+   "missing_information": [
+    "Situation extraction was degraded; treat the summary as raw input."
+   ]
+  },
+  "decision": {
+   "title": "Semi-dwarf wheat varieties pushed through demonstration and a support price",
+   "description": "Adopt semi-dwarf, fertiliser-responsive wheat varieties nationally: demonstrate them on small farmers' fields rather than model farms, import seed in bulk to compress the multiplication lag, and guarantee a uniform support price to remove the market risk of switching.",
+   "objective": "not extracted",
+   "decision_maker": "not extracted",
+   "alternatives_considered": [],
+   "constraints": []
+  },
+  "mechanisms": [],
+  "cases": [
+   {
+    "case_id": "ind-telangana-rythu-bandhu-2018",
+    "title": "Telangana's farm investment support scheme",
+    "domain": "agricultural support policy",
+    "score": 0.6244,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.319,
+     "embedding": "unavailable",
+     "fused": 0.0325,
+     "title": 0.333,
+     "dimensions": 0.0,
+     "fused_rrf": 0.0492
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.32 cosine)",
+     "Title or tags use the decision's own words (support)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "low",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "medium"
+   },
+   {
+    "case_id": "in-bhoomi-land-records-1998",
+    "title": "Bhoomi: computerising Karnataka's land records",
+    "domain": "e-governance and land administration",
+    "score": 0.5612,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.21,
+     "embedding": "unavailable",
+     "fused": 0.0325,
+     "title": 0.333,
+     "dimensions": 0.0,
+     "fused_rrf": 0.0484
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.21 cosine)",
+     "Title or tags use the decision's own words (land)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "low",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "medium"
+   }
+  ],
+  "case_analyses": [
+   {
+    "case_id": "ind-telangana-rythu-bandhu-2018",
+    "why_succeeded": [
+     "Payments reached a large number of farmers on schedule with low leakage.",
+     "Digitised land records enabled direct payment."
+    ],
+    "why_failed": [
+     "Excludes tenants, who farm a large share of land."
+    ],
+    "essential_conditions": [
+     "Digitised land records",
+     "State-level fiscal capacity"
+    ],
+    "incidental_conditions": [
+     "Payments made twice a year"
+    ],
+    "transferable_lessons": [
+     "Direct support structures require accurate registry infrastructure to function effectively."
+    ],
+    "non_transferable": [
+     "Per-acre cash transfer mechanics do not apply to seed import and variety adoption."
+    ]
+   },
+   {
+    "case_id": "in-bhoomi-land-records-1998",
+    "why_succeeded": [
+     "All 20 million land records were digitised and made available through kiosks."
+    ],
+    "why_failed": [
+     "Kiosk network was sparse, replacing bribery burden with travel burden for remote users."
+    ],
+    "essential_conditions": [
+     "Changing the law to invalidate the manual record",
+     "Political backing"
+    ],
+    "incidental_conditions": [
+     "Fixed fee structure for printed records"
+    ],
+    "transferable_lessons": [
+     "Removing fallback systems prevents the persistence of old bottlenecks."
+    ],
+    "non_transferable": [
+     "Land record computerisation does not directly translate to biological seed multiplication."
+    ]
+   }
+  ],
+  "context_differences": [
+   {
+    "dimension": "economic",
+    "case_condition": "Digital infrastructure and cash/record reforms",
+    "current_condition": "Biological and agronomic adoption: seed importation, on-farm demonstrations, and price guarantees",
+    "direction": "neutral",
+    "note": "Historical cases involve administrative and digital process changes, whereas the current decision involves physical agricultural inputs and market guarantees.",
+    "affects": []
+   }
+  ],
+  "adaptations": [
+   {
+    "change": "Verify that small farmers targeted for demonstrations have secure access to water and fertilizer inputs required by semi-dwarf varieties, as biological responsiveness is conditional on inputs.",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "Ensure the agency guaranteeing the uniform support price possesses the fiscal reserves to absorb surplus production if yields rise sharply as multi-location trials predict.",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   }
+  ],
+  "prediction": {
+   "behavioural_response": "Farmers will likely adopt the high-yielding semi-dwarf seed varieties on their own plots to capture guaranteed support prices. State agencies will accelerate seed distribution and procurement logistics to manage the sudden surge in domestic supply.",
+   "affected_groups": [
+    "small farmers",
+    "national government",
+    "agricultural input suppliers",
+    "foreign food aid donors"
+   ],
+   "impacts": [
+    {
+     "group": "small farmers",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "Guaranteed support prices and demonstration effects outweigh input dependency risks for smallholders.",
+     "benefits": [
+      "Higher yields and guaranteed support prices reduce the financial risk of adopting new varieties."
+     ],
+     "disadvantages": [
+      "Dependence on timely fertilizer inputs and bulk seed availability creates new operational vulnerabilities."
+     ],
+     "direct": [
+      "Immediate access to demonstration plots and bulk-imported seeds."
+     ],
+     "indirect": [
+      "Increased demand for local agricultural labor and input supply chains."
+     ],
+     "short_term": [
+      "Higher crop yields and guaranteed revenue upon harvest."
+     ],
+     "long_term": [
+      "Permanent shift toward high-input farming systems and commercial orientation."
+     ],
+     "behavioural_responses": [
+      "Adopting semi-dwarf seeds on small plots and utilizing uniform support pricing."
+     ],
+     "adaptation_possibilities": [
+      "Adjusting fertilizer application rates based on local soil responsiveness."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "national government",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "Ending foreign food aid dependence justifies the fiscal cost of support prices and seed logistics.",
+     "benefits": [
+      "Elimination of heavy political and economic costs associated with importing ten million tonnes of food aid."
+     ],
+     "disadvantages": [
+      "Fiscal exposure from guaranteeing uniform support prices and financing bulk seed imports."
+     ],
+     "direct": [
+      "Halting large-scale foreign food aid dependence."
+     ],
+     "indirect": [
+      "Stabilized domestic food security and reduced foreign exchange drain."
+     ],
+     "short_term": [
+      "Logistical strain of importing bulk seed and organizing small-farmer demonstrations."
+     ],
+     "long_term": [
+      "Achieved national food self-sufficiency and altered agricultural trade balances."
+     ],
+     "behavioural_responses": [
+      "Scaling procurement infrastructure and subsidizing seed and fertilizer inputs."
+     ],
+     "adaptation_possibilities": [
+      "Modifying support price levels if fiscal deficits expand beyond sustainable limits."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "agricultural input suppliers",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "Surging demand for fertiliser creates sustained commercial growth for suppliers.",
+     "benefits": [
+      "Massive surge in commercial demand for chemical fertilizers required by responsive varieties."
+     ],
+     "disadvantages": [
+      "Supply chain bottlenecks in meeting sudden national-scale demand peaks."
+     ],
+     "direct": [
+      "Increased sales volume for fertilizer and associated agricultural inputs."
+     ],
+     "indirect": [
+      "Expansion of local distribution networks to reach small farmers."
+     ],
+     "short_term": [
+      "Rapid inventory depletion and high sales revenues."
+     ],
+     "long_term": [
+      "Established long-term commercial relationships with smallholders transitioning to high-input farming."
+     ],
+     "behavioural_responses": [
+      "Ramping up distribution to small farmers' fields."
+     ],
+     "adaptation_possibilities": [
+      "Importing additional fertilizer stock to match seed adoption rates."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "foreign food aid donors",
+     "level": "group",
+     "net_direction": "mixed",
+     "net_reason": "Reduces financial burden but diminishes diplomatic leverage; tips neutral depending on strategic priorities.",
+     "benefits": [
+      "Relief from financial and logistical burden of supplying ten million tonnes of annual aid."
+     ],
+     "disadvantages": [
+      "Loss of geopolitical leverage derived from food dependency."
+     ],
+     "direct": [
+      "Termination of large-scale wheat aid shipments to the recipient country."
+     ],
+     "indirect": [
+      "Shift in bilateral diplomatic dynamics away from food security assistance."
+     ],
+     "short_term": [
+      "Phase-out of existing aid allocations and schedules."
+     ],
+     "long_term": [
+      "Complete cessation of routine wheat shipments as domestic production rises."
+     ],
+     "behavioural_responses": [
+      "Reallocating aid budgets to other regions."
+     ],
+     "adaptation_possibilities": [
+      "Transitioning development assistance from emergency food aid to technical agricultural support."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "proposed",
+     "description": "Small farmers successfully adopt semi-dwarf varieties via local demonstrations, eliminating food aid dependence through rapid self-sufficiency.",
+     "conditions": [
+      "Bulk seed imports arrive without logistical delay",
+      "Fertiliser supply matches the adoption rate of new varieties"
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "optimistic",
+     "description": "Seed multiplication lag is compressed entirely, yield surges exceed projections, and national food self-sufficiency is achieved ahead of schedule.",
+     "conditions": [
+      "Unprecedented uptake by small farmers on demonstration plots",
+      "Fiscal reserves easily absorb uniform support price purchases"
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "adverse",
+     "description": "Uniform support prices overwhelm state finances while bulk-imported seeds fail to adapt to local soil conditions, preserving food aid dependence.",
+     "conditions": [
+      "Imported seed varieties prove vulnerable to local pests or climate",
+      "Support price guarantees trigger unmanageable fiscal deficits"
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "adapted",
+     "description": "The decision as modified by the adaptations above.",
+     "conditions": [
+      "Verify that small farmers targeted for demonstrations have secure access to water and fertilizer inputs required by semi-dwarf varieties, as biological responsiveness is conditional on inputs.",
+      "Ensure the agency guaranteeing the uniform support price possesses the fiscal reserves to absorb surplus production if yields rise sharply as multi-location trials predict."
+     ],
+     "likelihood": "moderate",
+     "key_risks": [
+      ""
+     ]
+    }
+   ],
+   "confidence": 0.15,
+   "confidence_note": "Computed from: 0 of 4 claims verified against a cited source, 4 inference, 0 unverified (user claim or hypothetical); case support 0.25 (no mechanisms extracted, scored from the cases retrieval returned), dimension coverage 0.00, case-vs-current balance 0.50, unresolved items 0.50, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.15 against a 0.15 baseline for the same decision with no comparable case. Model's own reading: The decision combines high-leverage agricultural interventions with complex logistical and fiscal dependencies not fully specified in the text.",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.0,
+    "inference_claims": 1.0,
+    "case_support": 0.25,
+    "dimension_coverage": 0.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 0.5,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.15,
+   "uncertainty_notes": [
+    "It is unknown whether the domestic fiscal capacity can sustain a uniform support price for nationwide yields.",
+    "It is unknown if the imported bulk seed varieties are resistant to local pests and climatic stressors."
+   ],
+   "what_would_change": [
+    "Evidence of existing digitized land registries or functional procurement infrastructure would alter feasibility assessments.",
+    "Data confirming local fertilizer manufacturing capacity would change supply chain risk ratings."
+   ]
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "Situation stage degraded to the raw scenario text."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 0,
+   "hypothetical": 0,
+   "hypothesis": 0,
+   "inference": 4
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 65579,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "degraded",
+    "latency_ms": 40161,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": "stage 'understand' failed schema validation three times: model returned unparseable JSON: Expecting property name enclosed in double quotes: line 90 column 5 (char 3761)"
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 4,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 10023,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "ok",
+    "latency_ms": 15343,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   }
+  ]
+ }
+}

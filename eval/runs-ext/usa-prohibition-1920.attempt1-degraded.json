@@ -1,0 +1,496 @@
+{
+ "case_id": "usa-prohibition-1920",
+ "label": "ext",
+ "scenario_id": "sc-202b3241de",
+ "scenario": {
+  "title": "A national ban on the production and sale of alcohol",
+  "decision": "Ban the manufacture, sale and transport of alcohol nationally and enforce the ban with a federal agency.",
+  "context": "Brewing and distilling are large industries, and alcohol tax is a significant source of revenue. A strong temperance movement has won a constitutional amendment against an urban-rural cultural split and large immigrant urban populations, and wartime sentiment helped it pass. Federal enforcement must reach into states and cities, along long land borders and coastlines, with limited policing capacity. Affected groups: brewers and distillers, urban working-class drinkers, organised crime, federal enforcement agencies, rural temperance voters. The open question is whether a national ban cuts drinking and its social harms, and what it does to the industries and the enforcement agencies that carry it."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-5873a82d19",
+  "scenario_id": "sc-202b3241de",
+  "version": 1,
+  "created_at": "2026-12-18T08:35:04.995748Z",
+  "recorded": false,
+  "situation": {
+   "summary": "A national ban on alcohol is enacted via constitutional amendment, pitting rural temperance voters against urban immigrant populations and creating major enforcement challenges. The policy lands hardest on organised crime, which fills the supply gap created by the prohibition of large brewing and distilling industries.",
+   "main_effect_bearer": "organised crime",
+   "actors": [
+    {
+     "name": "brewers and distillers",
+     "level": "organization",
+     "interests": [
+      "industry survival",
+      "revenue generation"
+     ],
+     "resources": [
+      "production facilities",
+      "capital"
+     ],
+     "constraints": [
+      "national ban on manufacturing and sale"
+     ]
+    },
+    {
+     "name": "urban working-class drinkers",
+     "level": "group",
+     "interests": [
+      "access to alcohol",
+      "cultural habits"
+     ],
+     "resources": [
+      "demand for alcohol"
+     ],
+     "constraints": [
+      "ban on purchase and consumption",
+      "urban-rural cultural split"
+     ]
+    },
+    {
+     "name": "organised crime",
+     "level": "organization",
+     "interests": [
+      "profit maximisation",
+      "black market control"
+     ],
+     "resources": [
+      "underground distribution networks"
+     ],
+     "constraints": [
+      "federal law enforcement"
+     ]
+    },
+    {
+     "name": "federal enforcement agencies",
+     "level": "organization",
+     "interests": [
+      "enforcing the constitutional amendment"
+     ],
+     "resources": [
+      "federal authority"
+     ],
+     "constraints": [
+      "limited policing capacity",
+      "long land borders and coastlines",
+      "jurisdiction spanning states and cities"
+     ]
+    },
+    {
+     "name": "rural temperance voters",
+     "level": "group",
+     "interests": [
+      "reducing social harms",
+      "upholding the ban"
+     ],
+     "resources": [
+      "constitutional amendment",
+      "wartime sentiment"
+     ],
+     "constraints": [
+      "urban-rural cultural split"
+     ]
+    }
+   ],
+   "circumstances": [
+    {
+     "dimension": "psychological",
+     "statement": "Wartime sentiment helped the temperance movement pass the constitutional amendment.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "cultural",
+     "statement": "An urban-rural cultural split exists between temperance voters and large immigrant urban populations.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "economic",
+     "statement": "Brewing and distilling are large industries, and alcohol tax is a significant source of revenue.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "material_geographic",
+     "statement": "Federal enforcement must reach into states and cities, along long land borders and coastlines, with limited policing capacity.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "political_institutional",
+     "statement": "A strong temperance movement won a constitutional amendment establishing the national ban.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "historical",
+     "statement": "The historical context involves the rise of a strong temperance movement capitalizing on wartime sentiment.",
+     "label": "inference",
+     "confidence": 0.5,
+     "source": null
+    }
+   ],
+   "missing_information": [
+    "Exact figures for federal enforcement staffing and budget constraints.",
+    "Quantitative data on pre-ban alcohol consumption levels across urban and rural demographics."
+   ]
+  },
+  "decision": {
+   "title": "National Alcohol Prohibition",
+   "description": "Ban the manufacture, sale and transport of alcohol nationally and enforce the ban with a federal agency.",
+   "objective": "Cut drinking and its social harms.",
+   "decision_maker": "Federal Government / Temperance Coalition",
+   "alternatives_considered": [],
+   "constraints": [
+    "Limited policing capacity",
+    "Long land borders and coastlines"
+   ]
+  },
+  "mechanisms": [
+   {
+    "name": "enforcement-capacity",
+    "description": "Federal agencies must police vast borders and urban centers with limited staff.",
+    "domain": "regulatory",
+    "why_it_matters": "Determines whether the ban can physically suppress supply."
+   },
+   {
+    "name": "channel-invalidation",
+    "description": "Legitimate brewing and distilling channels are legally eliminated.",
+    "domain": "economic",
+    "why_it_matters": "Destroys tax revenue and shifts production to illicit actors."
+   },
+   {
+    "name": "substitution-elasticity",
+    "description": "Urban drinkers seek alternatives through black markets run by organised crime.",
+    "domain": "behavioral",
+    "why_it_matters": "Explains the persistence of consumption despite legal bans."
+   }
+  ],
+  "cases": [
+   {
+    "case_id": "in-delhi-odd-even-2016",
+    "title": "Delhi's odd-even vehicle rationing",
+    "domain": "urban air quality regulation",
+    "score": 0.4795,
+    "score_breakdown": {
+     "mechanism": 1.0,
+     "lexical": 0.068,
+     "embedding": "unavailable",
+     "fused": 0.0325,
+     "title": 0.333,
+     "dimensions": 0.667,
+     "fused_rrf": 0.0489
+    },
+    "retrieval_reasons": [
+     "Shares the mechanisms: enforcement-capacity, substitution-elasticity",
+     "Title or tags use the decision's own words (policy)"
+    ],
+    "shared_mechanisms": [
+     "enforcement-capacity",
+     "substitution-elasticity"
+    ],
+    "transferability": "high",
+    "transferability_note": "Mechanism overlap is real but conditions differ: Two-week episodes in one city; the result does not generalise to a sustained scheme with a wider boundary; Satellite-derived PM2.5 carries substantial uncertainty, which is why the paper reports the change as within that uncertainty rather than as zero",
+    "evidence_quality": "high"
+   },
+   {
+    "case_id": "in-bhoomi-land-records-1998",
+    "title": "Bhoomi: computerising Karnataka's land records",
+    "domain": "e-governance and land administration",
+    "score": 0.6256,
+    "score_breakdown": {
+     "mechanism": 1.0,
+     "lexical": 0.321,
+     "embedding": "unavailable",
+     "fused": 0.0325,
+     "title": 0.333,
+     "dimensions": 0.833,
+     "fused_rrf": 0.0164
+    },
+    "retrieval_reasons": [
+     "Shares the mechanism: channel-invalidation",
+     "Overlapping wording with the proposal (0.32 cosine)",
+     "Title or tags use the decision's own words (land)"
+    ],
+    "shared_mechanisms": [
+     "channel-invalidation"
+    ],
+    "transferability": "medium",
+    "transferability_note": "Mechanism overlap is real but conditions differ: Karnataka had a functioning state government, political backing and a funded national e-governance programme; The evidence is from two case studies, not an evaluation with a comparison area, so the size of the corruption reduction is not quantified",
+    "evidence_quality": "medium"
+   }
+  ],
+  "case_analyses": [
+   {
+    "case_id": "in-delhi-odd-even-2016",
+    "why_succeeded": [
+     "Verified: reduced private cars on the road."
+    ],
+    "why_failed": [
+     "Verified: targeted source was a small share of the emission inventory, yielding an imperceptible pollution change."
+    ],
+    "essential_conditions": [
+     "Targeted activity accounted for a small share of the broader problem."
+    ],
+    "incidental_conditions": [
+     "Applied to urban vehicle use for two-week periods."
+    ],
+    "transferable_lessons": [
+     "Banning a subset of supply fails if demand shifts to unmonitored substitutes or alternate channels."
+    ],
+    "non_transferable": [
+     "Two-week urban traffic duration does not model a sustained national industry ban."
+    ]
+   },
+   {
+    "case_id": "in-bhoomi-land-records-1998",
+    "why_succeeded": [
+     "Verified: digitised all 20 million land records and eliminated manual fallbacks by law."
+    ],
+    "why_failed": [
+     "Verified: sparse kiosks shifted access costs to remote users."
+    ],
+    "essential_conditions": [
+     "Changing the law to invalidate the old manual fallback method."
+    ],
+    "incidental_conditions": [
+     "Applied to land administration in Karnataka via kiosks."
+    ],
+    "transferable_lessons": [
+     "Removing legal fallbacks prevents the old system from surviving, but creates access gaps."
+    ],
+    "non_transferable": [
+     "Land record computerisation relies on state bureaucratic capacity, unlike illicit consumer goods markets."
+    ]
+   }
+  ],
+  "context_differences": [
+   {
+    "dimension": "economic",
+    "case_condition": "Targeted urban vehicle rationing or bureaucratic land digitisation.",
+    "current_condition": "National prohibition of large-scale manufacturing, sale, and transport of alcohol.",
+    "direction": "neutral",
+    "note": "Prohibition creates massive profit margins that incentivise organised crime to fill supply gaps, unlike minor traffic restrictions or administrative digitisation.",
+    "affects": []
+   },
+   {
+    "dimension": "economic",
+    "case_condition": "Technical policy implementations without acute cultural-demographic fractures.",
+    "current_condition": "Pits rural temperance voters against urban immigrant populations.",
+    "direction": "neutral",
+    "note": "Deep cultural divides create high non-compliance and resistance in urban centers.",
+    "affects": []
+   }
+  ],
+  "adaptations": [
+   {
+    "change": "Recognise that banning commercial alcohol supply shifts production to illicit networks rather than eliminating consumption, mirroring the supply substitution seen in transport policies.",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "Ensure federal enforcement capacity matches the geographic and demographic scale of urban resistance to prevent localized enforcement failure.",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   }
+  ],
+  "prediction": {
+   "behavioural_response": "Impact prediction was degraded in this run. The decision under analysis is unchanged: Ban the manufacture, sale and transport of alcohol nationally and enforce the ban with a federal agency.",
+   "affected_groups": [
+    "brewers and distillers",
+    "urban working-class drinkers",
+    "organised crime",
+    "federal enforcement agencies",
+    "rural temperance voters"
+   ],
+   "impacts": [
+    {
+     "group": "brewers and distillers",
+     "level": "organization",
+     "net_direction": "mixed",
+     "net_reason": "",
+     "benefits": [],
+     "disadvantages": [],
+     "direct": [],
+     "indirect": [],
+     "short_term": [],
+     "long_term": [],
+     "behavioural_responses": [],
+     "adaptation_possibilities": [],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "urban working-class drinkers",
+     "level": "group",
+     "net_direction": "mixed",
+     "net_reason": "",
+     "benefits": [],
+     "disadvantages": [],
+     "direct": [],
+     "indirect": [],
+     "short_term": [],
+     "long_term": [],
+     "behavioural_responses": [],
+     "adaptation_possibilities": [],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "organised crime",
+     "level": "organization",
+     "net_direction": "mixed",
+     "net_reason": "",
+     "benefits": [],
+     "disadvantages": [],
+     "direct": [],
+     "indirect": [],
+     "short_term": [],
+     "long_term": [],
+     "behavioural_responses": [],
+     "adaptation_possibilities": [],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "federal enforcement agencies",
+     "level": "organization",
+     "net_direction": "mixed",
+     "net_reason": "",
+     "benefits": [],
+     "disadvantages": [],
+     "direct": [],
+     "indirect": [],
+     "short_term": [],
+     "long_term": [],
+     "behavioural_responses": [],
+     "adaptation_possibilities": [],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "rural temperance voters",
+     "level": "group",
+     "net_direction": "mixed",
+     "net_reason": "",
+     "benefits": [],
+     "disadvantages": [],
+     "direct": [],
+     "indirect": [],
+     "short_term": [],
+     "long_term": [],
+     "behavioural_responses": [],
+     "adaptation_possibilities": [],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "adapted",
+     "description": "The decision as modified by the adaptations above.",
+     "conditions": [
+      "Recognise that banning commercial alcohol supply shifts production to illicit networks rather than eliminating consumption, mirroring the supply substitution seen in transport policies.",
+      "Ensure federal enforcement capacity matches the geographic and demographic scale of urban resistance to prevent localized enforcement failure."
+     ],
+     "likelihood": "moderate",
+     "key_risks": [
+      ""
+     ]
+    }
+   ],
+   "confidence": 0.46,
+   "confidence_note": "Computed from: 0 of 11 claims verified against a cited source, 6 inference, 5 unverified (user claim or hypothetical); case support 0.80, dimension coverage 1.00, case-vs-current balance 0.50, unresolved items 1.00, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.46 against a 0.34 baseline for the same decision with no comparable case. Model's own reading: The impact stage failed or timed out, so no forecast was produced. The run is marked degraded.",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.455,
+    "inference_claims": 0.545,
+    "case_support": 0.8,
+    "dimension_coverage": 1.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 1.0,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.34,
+   "uncertainty_notes": [
+    "Impact prediction unavailable: the reasoning call failed or timed out."
+   ],
+   "what_would_change": []
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "Organised crime will step in to supply the unmet urban demand for alcohol.",
+   "Federal enforcement will struggle to cover long borders and uncooperative urban areas."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 5,
+   "hypothetical": 0,
+   "hypothesis": 0,
+   "inference": 6
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 86323,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "ok",
+    "latency_ms": 27769,
+    "retries": 1,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 3,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 12907,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "degraded",
+    "latency_ms": 45597,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": "gemini: provider error 503 after 3 retries"
+   }
+  ]
+ }
+}

@@ -1,0 +1,610 @@
+{
+ "case_id": "us-kellogg-six-hour-1930",
+ "label": "ext",
+ "scenario_id": "sc-1d082e2c9c",
+ "scenario": {
+  "title": "Six-hour shifts at full pay in a cereal plant",
+  "decision": "Put most of the workforce on six-hour shifts at eight-hour pay, adding shifts to cover the plant.",
+  "context": "Mass unemployment and falling demand in the Depression, in a continuous-process cereal plant where shifts can be added, and a company with a paternalist reputation in a company town. Affected groups: production workers, plant management, unions, the local community. The open question is whether shorter shifts at full pay hold production and keep the workforce, and what it does to the cost of running the plant."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-34d7dc3dba",
+  "scenario_id": "sc-1d082e2c9c",
+  "version": 1,
+  "created_at": "2026-12-18T08:44:00.386295Z",
+  "recorded": false,
+  "situation": {
+   "summary": "A company operating a continuous-process cereal plant during the Depression considers shifting its workforce to six-hour shifts at eight-hour pay with added shifts to cover the plant. The open question is whether this maintains production and workforce retention while altering plant operating costs.",
+   "main_effect_bearer": "production workers",
+   "actors": [
+    {
+     "name": "production workers",
+     "level": "group",
+     "interests": [
+      "maintaining income",
+      "job security",
+      "shorter working hours"
+     ],
+     "resources": [
+      "labor",
+      "plant operational knowledge"
+     ],
+     "constraints": [
+      "mass unemployment environment"
+     ]
+    },
+    {
+     "name": "plant management",
+     "level": "organization",
+     "interests": [
+      "maintaining production",
+      "managing plant operating costs",
+      "retaining workforce"
+     ],
+     "resources": [
+      "decision-making authority",
+      "capital assets"
+     ],
+     "constraints": [
+      "falling demand",
+      "fixed cost structures"
+     ]
+    },
+    {
+     "name": "unions",
+     "level": "organization",
+     "interests": [
+      "worker welfare",
+      "fair compensation",
+      "job preservation"
+     ],
+     "resources": [
+      "collective bargaining power"
+     ],
+     "constraints": [
+      "economic downturn pressures"
+     ]
+    },
+    {
+     "name": "local community",
+     "level": "society",
+     "interests": [
+      "local economic stability",
+      "employment"
+     ],
+     "resources": [
+      "local labor pool"
+     ],
+     "constraints": [
+      "mass unemployment"
+     ]
+    }
+   ],
+   "circumstances": [
+    {
+     "dimension": "psychological",
+     "statement": "The text states the company has a paternalist reputation in a company town.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "cultural",
+     "statement": "Unknown.",
+     "label": "inference",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "economic",
+     "statement": "The context involves mass unemployment and falling demand in the Depression.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "material_geographic",
+     "statement": "It is a continuous-process cereal plant located in a company town where shifts can be added.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "political_institutional",
+     "statement": "Unknown.",
+     "label": "inference",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "historical",
+     "statement": "The scenario takes place during the Depression.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    }
+   ],
+   "missing_information": [
+    "Exact financial impact on per-unit production costs under the eight-hour pay rate for six-hour shifts.",
+    "Specific operational productivity metrics per shift under the proposed schedule."
+   ]
+  },
+  "decision": {
+   "title": "Six-Hour Shifts at Eight-Hour Pay",
+   "description": "Put most of the workforce on six-hour shifts at eight-hour pay, adding shifts to cover the plant.",
+   "objective": "Determine if shorter shifts at full pay hold production, keep the workforce, and understand the effect on plant running costs.",
+   "decision_maker": "plant management",
+   "alternatives_considered": [],
+   "constraints": [
+    "falling demand",
+    "continuous-process plant requirements"
+   ]
+  },
+  "mechanisms": [
+   {
+    "name": "work-intensification",
+    "description": "Shorter operating hours compressed into tighter schedules potentially increase output rates per hour.",
+    "domain": "operational efficiency",
+    "why_it_matters": "Determines whether shorter shifts can successfully maintain total production levels."
+   },
+   {
+    "name": "fixed-cost-labour",
+    "description": "Paying eight hours of wages for six hours of work increases the labor cost component per operational hour.",
+    "domain": "financial economics",
+    "why_it_matters": "Directly impacts the overall cost of running the plant during falling demand."
+   },
+   {
+    "name": "trust",
+    "description": "A paternalist reputation and maintaining full pay during mass unemployment reinforce organizational loyalty.",
+    "domain": "organizational culture",
+    "why_it_matters": "Drives workforce retention within the company town."
+   }
+  ],
+  "cases": [
+   {
+    "case_id": "isl-shorter-week-2015",
+    "title": "Reykjavik and national shorter-working-week trials",
+    "domain": "public-sector work organisation",
+    "score": 0.6961,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.443,
+     "embedding": "unavailable",
+     "fused": 0.0323,
+     "title": 0.333,
+     "dimensions": 0.833,
+     "fused_rrf": 0.0492
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.44 cosine)",
+     "Title or tags use the decision's own words (shorter)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "medium"
+   },
+   {
+    "case_id": "se-six-hour-day-2015",
+    "title": "Gothenburg six-hour day trial in elderly care",
+    "domain": "public-service work organisation",
+    "score": 0.6712,
+    "score_breakdown": {
+     "mechanism": 1.0,
+     "lexical": 0.267,
+     "embedding": "unavailable",
+     "fused": 0.032,
+     "title": 1.0,
+     "dimensions": 0.5,
+     "fused_rrf": 0.0484
+    },
+    "retrieval_reasons": [
+     "Shares the mechanisms: fixed-cost-labour, work-intensification",
+     "Overlapping wording with the proposal (0.27 cosine)",
+     "Title or tags use the decision's own words (hour, six, work)"
+    ],
+    "shared_mechanisms": [
+     "fixed-cost-labour",
+     "work-intensification"
+    ],
+    "transferability": "medium",
+    "transferability_note": "Mechanism overlap is real but conditions differ: Coverage-bound care work; Public funding",
+    "evidence_quality": "medium"
+   },
+   {
+    "case_id": "us-utah-4-10-2008",
+    "title": "Utah state government four-day (4x10) schedule",
+    "domain": "public-sector work organisation",
+    "score": 0.5642,
+    "score_breakdown": {
+     "mechanism": 1.0,
+     "lexical": 0.146,
+     "embedding": "unavailable",
+     "fused": 0.0323,
+     "title": 0.667,
+     "dimensions": 0.667,
+     "fused_rrf": 0.0471
+    },
+    "retrieval_reasons": [
+     "Shares the mechanism: fixed-cost-labour",
+     "Overlapping wording with the proposal (0.15 cosine)",
+     "Title or tags use the decision's own words (compressed, hours)"
+    ],
+    "shared_mechanisms": [
+     "fixed-cost-labour"
+    ],
+    "transferability": "medium",
+    "transferability_note": "Mechanism overlap is real but conditions differ: Public services with statutory access duties; 2008 energy prices",
+    "evidence_quality": "medium"
+   }
+  ],
+  "case_analyses": [
+   {
+    "case_id": "isl-shorter-week-2015",
+    "why_succeeded": [
+     "Workers reported lower stress and burnout (verified source: isl-shorter-week-2015)."
+    ],
+    "why_failed": [
+     "Some frontline services could not cut hours without extra staff (verified source: isl-shorter-week-2015)."
+    ],
+    "essential_conditions": [
+     "Union-negotiated terms with a no-pay-cut guarantee (verified source: isl-shorter-week-2015)."
+    ],
+    "incidental_conditions": [
+     "Public-sector work organisation (verified source: isl-shorter-week-2015)."
+    ],
+    "transferable_lessons": [
+     "Shorter hours reduce worker fatigue when paired with process redesign."
+    ],
+    "non_transferable": [
+     "Public-sector service delivery models do not apply to continuous industrial manufacturing."
+    ]
+   },
+   {
+    "case_id": "se-six-hour-day-2015",
+    "why_succeeded": [
+     "Sick leave fell and staff health and continuity improved (verified source: se-six-hour-day-2015)."
+    ],
+    "why_failed": [
+     "Extra headcount cost was not offset (verified source: se-six-hour-day-2015)."
+    ],
+    "essential_conditions": [
+     "Extra staff hired to cover (verified source: se-six-hour-day-2015)."
+    ],
+    "incidental_conditions": [
+     "Elderly care sector (verified source: se-six-hour-day-2015)."
+    ],
+    "transferable_lessons": [
+     "Adding shifts to cover continuous operations increases labour costs unless offset by productivity gains."
+    ],
+    "non_transferable": [
+     "Elderly care staff tasks differ fundamentally from continuous cereal plant operations."
+    ]
+   },
+   {
+    "case_id": "us-utah-4-10-2008",
+    "why_succeeded": [
+     "Energy savings were real but smaller than projected (verified source: us-utah-4-10-2008)."
+    ],
+    "why_failed": [
+     "Compressed hours are not reduced hours, so no labour-cost saving (verified source: us-utah-4-10-2008)."
+    ],
+    "essential_conditions": [
+     "Clear cost target (verified source: us-utah-4-10-2008)."
+    ],
+    "incidental_conditions": [
+     "Friday office closures (verified source: us-utah-4-10-2008)."
+    ],
+    "transferable_lessons": [
+     "Schedule changes do not automatically reduce total wage costs."
+    ],
+    "non_transferable": [
+     "Office schedule compression does not apply to continuous-process plant coverage."
+    ]
+   }
+  ],
+  "context_differences": [
+   {
+    "dimension": "economic",
+    "case_condition": "Modern public-sector/service economies (verified sources: isl-shorter-week-2015, se-six-hour-day-2015, us-utah-4-10-2008)",
+    "current_condition": "Depression-era private industrial manufacturing",
+    "direction": "neutral",
+    "note": "Depression-era revenue constraints severely limit ability to absorb increased labor costs from paying eight hours for six hours of work plus extra shift headcount.",
+    "affects": []
+   },
+   {
+    "dimension": "economic",
+    "case_condition": "Day-shift or office-based schedules with flexible coverage (verified sources: isl-shorter-week-2015, us-utah-4-10-2008)",
+    "current_condition": "Continuous-process cereal plant requiring unbroken coverage",
+    "direction": "neutral",
+    "note": "Adding shifts to maintain continuous processing with higher hourly wage equivalents multiplies total payroll expense.",
+    "affects": []
+   }
+  ],
+  "adaptations": [
+   {
+    "change": "Model the exact payroll cost increase of adding shifts at eight-hour pay before implementation, as trial cases showed unoffset extra headcount costs fail economically (verified source: se-six-hour-day-2015).",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "Incorporate plant-level process redesign alongside any hour reductions to capture productivity offsets for the higher wage rate (inference based on isl-shorter-week-2015).",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   }
+  ],
+  "prediction": {
+   "behavioural_response": "Production workers [group] (label: user_claim) will likely increase focus and reduce fatigue-driven errors during their compressed six-hour shifts while retaining their eight-hour standard of living. Plant management [organization] (label: user_claim) will need to restructure scheduling and absorb higher unit labor costs per hour to maintain continuous operations. Unions [organization] (label: user_claim) will support the maintenance of take-home pay despite hour reductions, and the local community [society] (label: user_claim) will experience stabilized household purchasing power during economic contraction.",
+   "affected_groups": [
+    "production workers",
+    "plant management",
+    "unions",
+    "local community"
+   ],
+   "impacts": [
+    {
+     "group": "production workers",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "Workers receive eight hours of pay for six hours of work, reducing physical fatigue while maintaining household income.",
+     "benefits": [
+      "Shorter hours, lower fatigue, preserved income."
+     ],
+     "disadvantages": [
+      "Potential intensification of work pace during the six hours."
+     ],
+     "direct": [
+      "Reduction in daily hours worked with no loss in daily pay."
+     ],
+     "indirect": [
+      "Improved physical well-being and higher morale."
+     ],
+     "short_term": [
+      "Immediate relief from fatigue and secure earnings."
+     ],
+     "long_term": [
+      "Sustained employment and better long-term health outcomes."
+     ],
+     "behavioural_responses": [
+      "Higher engagement and care during shifts."
+     ],
+     "adaptation_possibilities": [
+      "Utilizing extra off-work hours for personal or domestic tasks."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "plant management",
+     "level": "organization",
+     "net_direction": "net_negative",
+     "net_reason": "Operating costs increase because more shifts must be added and paid at the eight-hour rate for fewer total hours of output per shift.",
+     "benefits": [
+      "Maintained continuous plant operation and high workforce retention."
+     ],
+     "disadvantages": [
+      "Significantly higher labor costs per unit of production."
+     ],
+     "direct": [
+      "Increased administrative and scheduling complexity to cover added shifts."
+     ],
+     "indirect": [
+      "Pressure on profit margins during an economic depression."
+     ],
+     "short_term": [
+      "Immediate spike in scheduling friction and payroll overhead."
+     ],
+     "long_term": [
+      "Financial strain if product demand drops or prices fall."
+     ],
+     "behavioural_responses": [
+      "Stricter monitoring of output and efficiency."
+     ],
+     "adaptation_possibilities": [
+      "Process redesign to speed up throughput per shift."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "unions",
+     "level": "organization",
+     "net_direction": "net_positive",
+     "net_reason": "The policy secures shorter hours without cutting pay, representing a major labor victory during a severe economic downturn.",
+     "benefits": [
+      "Expanded employment numbers within the plant and protected wages."
+     ],
+     "disadvantages": [
+      "None identified within the provided context."
+     ],
+     "direct": [
+      "Agreement to terms preserving worker compensation."
+     ],
+     "indirect": [
+      "Strengthened bargaining position and member loyalty."
+     ],
+     "short_term": [
+      "High member satisfaction and cohesion."
+     ],
+     "long_term": [
+      "Precedent set for reduced work hours without wage penalties."
+     ],
+     "behavioural_responses": [
+      "Cooperation with management on shift transition."
+     ],
+     "adaptation_possibilities": [
+      "Pushing for similar structures in other industrial plants."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "local community",
+     "level": "society",
+     "net_direction": "net_positive",
+     "net_reason": "Maintained wage levels prevent local spending power from collapsing during the Depression.",
+     "benefits": [
+      "Stabilized retail spending and local economic activity."
+     ],
+     "disadvantages": [
+      "None identified within the provided context."
+     ],
+     "direct": [
+      "Steady flow of worker wages into local commerce."
+     ],
+     "indirect": [
+      "Reduced risk of local business closures."
+     ],
+     "short_term": [
+      "Maintained baseline economic turnover."
+     ],
+     "long_term": [
+      "Community resilience against broader economic depression effects."
+     ],
+     "behavioural_responses": [
+      "Consistent consumer spending patterns."
+     ],
+     "adaptation_possibilities": [
+      "Local merchants adapting to altered shift change times for commerce."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "proposed",
+     "description": "Plant adopts six-hour shifts at eight-hour pay with added shifts, successfully maintaining production and morale.",
+     "conditions": [
+      "Management absorbs the increased labor cost without cutting other essentials.",
+      "Workers maintain higher hourly output to offset fatigue losses."
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "optimistic",
+     "description": "Process redesign significantly boosts hourly productivity, neutralizing the higher labor cost per hour.",
+     "conditions": [
+      "Workers fully leverage reduced fatigue to increase throughput.",
+      "Market demand for cereal remains stable or grows."
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "adverse",
+     "description": "Increased labor costs bankrupt the plant or force management to retract the policy, causing severe labor unrest.",
+     "conditions": [
+      "Product demand drops sharply during the Depression.",
+      "Management attempts to roll back the pay guarantee."
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "adapted",
+     "description": "The decision as modified by the adaptations above.",
+     "conditions": [
+      "Model the exact payroll cost increase of adding shifts at eight-hour pay before implementation, as trial cases showed unoffset extra headcount costs fail economically (verified source: se-six-hour-day-2015).",
+      "Incorporate plant-level process redesign alongside any hour reductions to capture productivity offsets for the higher wage rate (inference based on isl-shorter-week-2015)."
+     ],
+     "likelihood": "moderate",
+     "key_risks": [
+      ""
+     ]
+    }
+   ],
+   "confidence": 0.4,
+   "confidence_note": "Computed from: 0 of 10 claims verified against a cited source, 6 inference, 4 unverified (user claim or hypothetical); case support 0.60, dimension coverage 1.00, case-vs-current balance 0.50, unresolved items 1.00, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.40 against a 0.33 baseline for the same decision with no comparable case. Model's own reading: Based on historical accounts of similar industrial experiments during the Great Depression, but bounded by the lack of specific plant financial data.",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.4,
+    "inference_claims": 0.6,
+    "case_support": 0.6,
+    "dimension_coverage": 1.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 1.0,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.33,
+   "uncertainty_notes": [
+    "The exact financial elasticity and profit margins of the cereal plant are unknown.",
+    "Worker productivity gains from reduced fatigue cannot be precisely quantified beforehand."
+   ],
+   "what_would_change": [
+    "Definitive proof that hourly output increases proportionally to the wage-to-hour ratio.",
+    "Data showing the plant's profit margins can absorb the increased shift overhead."
+   ]
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "Shorter shifts reduce fatigue enough to offset hourly output losses.",
+   "The company's financial reserves can temporarily absorb increased unit labor costs."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 4,
+   "hypothetical": 0,
+   "hypothesis": 0,
+   "inference": 6
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 42525,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "ok",
+    "latency_ms": 15388,
+    "retries": 1,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 3,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 12314,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "ok",
+    "latency_ms": 14771,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   }
+  ]
+ }
+}
