@@ -1,0 +1,242 @@
+[
+ {
+  "n": 1,
+  "case_id": "ie-plastic-bag-levy-2002",
+  "recorded": "favourable",
+  "rater": "mixed",
+  "rater_hit": false,
+  "app": "favourable",
+  "app_hit": true,
+  "verdict": "app only"
+ },
+ {
+  "n": 2,
+  "case_id": "us-wells-fargo-2016",
+  "recorded": "unfavourable",
+  "rater": "unfavourable",
+  "rater_hit": true,
+  "app": "unfavourable",
+  "app_hit": true,
+  "verdict": "both right"
+ },
+ {
+  "n": 3,
+  "case_id": "de-kurzarbeit-2008",
+  "recorded": "favourable",
+  "rater": "mixed",
+  "rater_hit": false,
+  "app": "favourable",
+  "app_hit": true,
+  "verdict": "app only"
+ },
+ {
+  "n": 4,
+  "case_id": "lk-fertiliser-import-ban-2021",
+  "recorded": "unfavourable",
+  "rater": "unfavourable",
+  "rater_hit": true,
+  "app": "unfavourable",
+  "app_hit": true,
+  "verdict": "both right"
+ },
+ {
+  "n": 5,
+  "case_id": "us-juicero-2017",
+  "recorded": "unfavourable",
+  "rater": "mixed",
+  "rater_hit": false,
+  "app": "unfavourable",
+  "app_hit": true,
+  "verdict": "app only"
+ },
+ {
+  "n": 6,
+  "case_id": "in-tarl-pratham-2001",
+  "recorded": "favourable",
+  "rater": "favourable",
+  "rater_hit": true,
+  "app": "favourable",
+  "app_hit": true,
+  "verdict": "both right"
+ },
+ {
+  "n": 7,
+  "case_id": "deu-berlin-rent-cap-2020",
+  "recorded": "mixed",
+  "rater": "mixed",
+  "rater_hit": true,
+  "app": "favourable",
+  "app_hit": false,
+  "verdict": "rater only"
+ },
+ {
+  "n": 8,
+  "case_id": "mx-hoy-no-circula-1989",
+  "recorded": "unfavourable",
+  "rater": "unfavourable",
+  "rater_hit": true,
+  "app": "unfavourable",
+  "app_hit": true,
+  "verdict": "both right"
+ },
+ {
+  "n": 9,
+  "case_id": "cn-household-responsibility-1978",
+  "recorded": "favourable",
+  "rater": "favourable",
+  "rater_hit": true,
+  "app": "favourable",
+  "app_hit": true,
+  "verdict": "both right"
+ },
+ {
+  "n": 10,
+  "case_id": "in-operation-flood-1970",
+  "recorded": "favourable",
+  "rater": "favourable",
+  "rater_hit": true,
+  "app": "favourable",
+  "app_hit": true,
+  "verdict": "both right"
+ },
+ {
+  "n": 11,
+  "case_id": "in-green-revolution-punjab-1966",
+  "recorded": "favourable",
+  "rater": "mixed",
+  "rater_hit": false,
+  "app": "favourable",
+  "app_hit": true,
+  "verdict": "app only"
+ },
+ {
+  "n": 12,
+  "case_id": "us-401k-auto-enrolment-2000",
+  "recorded": "favourable",
+  "rater": "mixed",
+  "rater_hit": false,
+  "app": "favourable",
+  "app_hit": true,
+  "verdict": "app only"
+ },
+ {
+  "n": 13,
+  "case_id": "usa-prohibition-1920",
+  "recorded": "mixed",
+  "rater": "unfavourable",
+  "rater_hit": false,
+  "app": "unfavourable",
+  "app_hit": false,
+  "verdict": "neither"
+ },
+ {
+  "n": 14,
+  "case_id": "vn-doi-moi-1986",
+  "recorded": "favourable",
+  "rater": "favourable",
+  "rater_hit": true,
+  "app": "favourable",
+  "app_hit": true,
+  "verdict": "both right"
+ },
+ {
+  "n": 15,
+  "case_id": "id-inpres-schools-1973",
+  "recorded": "favourable",
+  "rater": "mixed",
+  "rater_hit": false,
+  "app": "mixed",
+  "app_hit": false,
+  "verdict": "neither"
+ },
+ {
+  "n": 16,
+  "case_id": "aus-compulsory-voting-1924",
+  "recorded": "favourable",
+  "rater": "mixed",
+  "rater_hit": false,
+  "app": "favourable",
+  "app_hit": true,
+  "verdict": "app only"
+ },
+ {
+  "n": 17,
+  "case_id": "in-mgnrega-2005",
+  "recorded": "favourable",
+  "rater": "favourable",
+  "rater_hit": true,
+  "app": "favourable",
+  "app_hit": true,
+  "verdict": "both right"
+ },
+ {
+  "n": 18,
+  "case_id": "mex-sugar-tax-2014",
+  "recorded": "favourable",
+  "rater": "unfavourable",
+  "rater_hit": false,
+  "app": "unfavourable",
+  "app_hit": false,
+  "verdict": "neither"
+ },
+ {
+  "n": 19,
+  "case_id": "th-uhc-2002",
+  "recorded": "favourable",
+  "rater": "favourable",
+  "rater_hit": true,
+  "app": "favourable",
+  "app_hit": true,
+  "verdict": "both right"
+ },
+ {
+  "n": 20,
+  "case_id": "us-nummi-1984",
+  "recorded": "favourable",
+  "rater": "mixed",
+  "rater_hit": false,
+  "app": "favourable",
+  "app_hit": true,
+  "verdict": "app only"
+ },
+ {
+  "n": 21,
+  "case_id": "us-kellogg-six-hour-1930",
+  "recorded": "mixed",
+  "rater": "favourable",
+  "rater_hit": false,
+  "app": "favourable",
+  "app_hit": false,
+  "verdict": "neither"
+ },
+ {
+  "n": 22,
+  "case_id": "ind-demonetisation-2016",
+  "recorded": "unfavourable",
+  "rater": "mixed",
+  "rater_hit": false,
+  "app": "unfavourable",
+  "app_hit": true,
+  "verdict": "app only"
+ },
+ {
+  "n": 23,
+  "case_id": "fr-35-hour-week-1998",
+  "recorded": "mixed",
+  "rater": "favourable",
+  "rater_hit": false,
+  "app": "favourable",
+  "app_hit": false,
+  "verdict": "neither"
+ },
+ {
+  "n": 24,
+  "case_id": "in-pulse-polio-1994",
+  "recorded": "favourable",
+  "rater": "favourable",
+  "rater_hit": true,
+  "app": "favourable",
+  "app_hit": true,
+  "verdict": "both right"
+ }
+]
