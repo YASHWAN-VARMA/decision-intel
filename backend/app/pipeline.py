@@ -297,7 +297,9 @@ class Pipeline:
         # reflections recorded by this store as well; either source is the same reflection text.
         # Only reflections that bear on this decision: this scenario's own, or one learned from the same
         # domain. The newest rows globally are not an instruction for an unrelated decision.
-        stored = self.store.latest_guidance(
+        # An ablation is meant to have no memory at all, and a reflection is memory: reading it here
+        # would leave the memory-off run holding the one thing it is supposed to be without.
+        stored = [] if memory_off else self.store.latest_guidance(
             2, scenario_id=scenario.scenario_id, domain=(matches[0].domain if matches else ""))
         pieces = [((r.text or "").split(GUIDANCE_PREFIX, 1)[-1]).strip() for r in guidance_refs]
         pieces += [row["text"].strip() for row in stored]

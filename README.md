@@ -107,13 +107,14 @@ notes banks emptied, so the first prediction had no lessons of its own to draw o
 into the zone down 21 percent, bus journey times down 12 percent, retail sales unchanged, from the Transport for
 London congestion charging monitoring report, 2004) wrote its memories and a 756-character reflection. The same
 scenario analysed again came back at 0.65 against a 0.35 baseline, six memories cited, that reflection carried in.
-The memory-off run, on the same scenario and the same constraint with every bank switched off, scored 0.36, which
-is exactly its own baseline of 0.36. That equality is the point worth quoting: a run with no comparable case and no
+The memory-off run, on the same scenario and the same constraint with every bank switched off and the stored
+reflection withheld as well, scored 0.36, which is exactly its own baseline of 0.36. That equality is the point worth quoting: a run with no comparable case and no
 lesson to consult falls back to the prior, so the gap between the two numbers is the memory layer's own
 contribution rather than a difference in how the model was asked.
 
-An ablation run is never written to the scenario bank, so a prediction made without memory can never be recalled by
-a later run that has it (the analysis is still stored for display and carries `ablation: "memory-off"`). The
+A reflection is memory, so the ablation does not receive it either: without that condition the memory-off run still
+carried the guidance block, which is the one thing it is meant to be without. An ablation run is never written to the
+scenario bank, so a prediction made without memory can never be recalled by a later run that has it (the analysis is still stored for display and carries `ablation: "memory-off"`). The
 memory-off figure does move between runs, because it is the model's own claim about a situation it has no precedent
 for; runs on an earlier, warm bank produced 0.15, 0.32 and 0.36 as well as this one. The direction and the counts
 have held every time: memory on cites memories and cases, memory off cites none of either, and memory on scores
