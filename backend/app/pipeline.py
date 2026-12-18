@@ -181,6 +181,44 @@ class Pipeline:
         self.bank_scenarios = f"{prefix}-scenarios"
 
     # ---------- public ----------
+    async def _verified_lessons(self, query: str) -> list[MemoryRef]:
+        """The verified outcome lessons themselves, read from the lessons bank, not from a ranking.
+
+        Recall ranks everything in the bank against the question, and a reflection written from a lesson
+        can outrank the lesson itself. A verified outcome is the only feedback signal this system has, so
+        it is fetched directly: the documents whose text begins "Verified outcome for the decision", the
+        ones whose words overlap this decision most, and never more than two.
+        """
+        list_memories = getattr(self.memory, "amemories", None)
+        if list_memories is None:
+            return []
+        try:
+            items = await list_memories(bank_id=self.bank_lessons, limit=100)
+        except Exception as exc:  # noqa: BLE001 - the lesson fetch is additive, like recall
+            logger.warning("could not read the lessons bank directly: %s", str(exc)[:200])
+            return []
+        wanted = set(tokens(query))
+        scored = []
+        for item in items:
+            text = str(item.get("text") or "")
+            if not text.startswith("Verified outcome for the decision:"):
+                continue
+            scored.append((len(wanted & set(tokens(text))), str(item.get("id") or ""), text))
+        scored.sort(key=lambda row: row[0], reverse=True)
+        refs: list[MemoryRef] = []
+        for overlap, memory_id, text in scored[:2]:
+            if overlap < 3:
+                continue
+            source = ""
+            for line in text.splitlines():
+                if line.startswith("Source: "):
+                    source = line[len("Source: "):].strip()
+                    break
+            refs.append(MemoryRef(memory_id=memory_id, backend="hindsight", kind="verified-outcome",
+                                  text=text, source=source,
+                                  metadata={"verified": "true", "document_id": "outcome:direct"}))
+        return refs
+
     async def analyse(self, scenario, new_info: list[NewInformation] | None = None,
                       prior: Analysis | None = None, memory_off: bool = False) -> Analysis:
         """Three model calls: read, transfer, predict. One more for a revision."""
@@ -290,6 +328,11 @@ class Pipeline:
         # Hindsight reflection writes its answer as a guidance document. That is an instruction drawn
         # from recorded outcomes, not evidence, so it is kept out of the evidence list and handed to
         # the model as its own labelled block instead of arriving as another recalled passage.
+        if not memory_off:
+            direct_lessons = await self._verified_lessons(query)
+            seen_text = {(r.text or "")[:120] for r in memory_refs}
+            memory_refs = [r for r in direct_lessons if (r.text or "")[:120] not in seen_text] + memory_refs
+
         guidance_refs = [r for r in memory_refs if GUIDANCE_PREFIX in (r.text or "")]
         if guidance_refs:
             memory_refs = [r for r in memory_refs if r not in guidance_refs]
@@ -652,8 +695,9 @@ class Pipeline:
                                    f"A verified outcome was just recorded: {lesson[:400]}. "
                                    f"Source of that outcome: {source or 'not recorded'}. "
                                    f"Open with one sentence that names where the lesson comes from: the decision "
-                                   f"it was learned from, the jurisdiction, and the report or authority, using "
-                                   f"the source given above. After that sentence, say what the next decision "
+                                   f"it was learned from, the jurisdiction or country it happened in named "
+                                   f"separately from the authority, and the report or authority, using the source "
+                                   f"given above. After that sentence, say what the next decision "
                                    f"about this kind of choice should take from the lessons in this bank."),
                         ),
                         timeout=REFLECT_TIMEOUT_S,
