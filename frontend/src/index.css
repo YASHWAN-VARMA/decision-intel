@@ -381,3 +381,13 @@ p, li, td, .meta, .summary, .status { overflow-wrap: anywhere; }
 /* the collapsed scenario line keeps the primary action, so re-running never needs the form reopened */
 .scenarioLine button { margin-right: 8px; }
 .scenarioLine p.meta { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+
+/* which way the effect on this group leans, said out loud rather than left to two lists */
+.netChip {
+  display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 999px;
+  font-size: 12px; letter-spacing: 0.02em; border: 1px solid var(--line-2); color: var(--muted);
+}
+.netChip.net_positive { color: var(--good); border-color: rgba(110, 231, 183, 0.4); }
+.netChip.net_negative { color: var(--bad); border-color: rgba(251, 113, 133, 0.4); }
+.netChip.mixed { color: var(--warn); border-color: rgba(251, 191, 36, 0.4); }
+.netReason { font-size: 14px; color: var(--muted); margin: 4px 0 8px; }

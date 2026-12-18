@@ -569,13 +569,19 @@ export default function App() {
             })}
 
             {latest.prediction.impacts.length > 0 && <h3>Impacts</h3>}
-            {latest.prediction.impacts.map((i) => (
+            {latest.prediction.impacts.map((i) => {
+              const dir = (i as any).net_direction as string | undefined;
+              const dirLabel = dir === "net_positive" ? "net positive" : dir === "net_negative" ? "net negative" : dir ? "genuinely mixed" : "";
+              return (
               <div key={i.group} className="impact">
                 <strong>{i.group}</strong> <span className="meta">{i.level} · {i.likelihood}</span>
+                {dirLabel && <span className={`netChip ${dir}`}>{dirLabel}</span>}
+                {(i as any).net_reason && <p className="netReason">{(i as any).net_reason}</p>}
                 <p><em>Benefits:</em> {i.benefits.join("; ") || "—"}</p>
                 <p><em>Disadvantages:</em> {i.disadvantages.join("; ") || "—"}</p>
               </div>
-            ))}
+              );
+            })}
 
             {latest.prediction.confidence_components && (
               <>

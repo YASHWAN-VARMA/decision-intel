@@ -158,6 +158,15 @@ class Loose(BaseModel):
                 data[name] = _coerce_dimension(value)
             elif isinstance(value, str) and name == "likelihood":
                 data[name] = _coerce_likelihood(value)
+            elif isinstance(value, str) and name == "net_direction":
+                # models answer "net negative", "Net Negative", "negative" and "leaning positive"
+                cleaned = value.strip().lower().replace("-", " ").replace("_", " ").split()
+                if "positive" in cleaned:
+                    data[name] = "net_positive"
+                elif "negative" in cleaned:
+                    data[name] = "net_negative"
+                else:
+                    data[name] = "mixed"
         # Literal fields (direction, branch name) have no enum class to default from, and a model that
         # omits or paraphrases them would fail validation outright. Coerce them here.
         for name, field in cls.model_fields.items():
@@ -207,6 +216,8 @@ def _enum_default(name: str, data: dict) -> str:
         return "neutral"
     if name == "label":
         return "inference"
+    if name == "net_direction":
+        return "mixed"
     return "inference"
 
 
@@ -234,6 +245,13 @@ class Level(str, Enum):
     ORGANIZATION = "organization"
     INSTITUTION = "institution"
     SOCIETY = "society"
+
+
+class NetDirection(str, Enum):
+    """Which way the effect on this group leans, said out loud instead of hedged in two lists."""
+    NET_POSITIVE = "net_positive"
+    NET_NEGATIVE = "net_negative"
+    MIXED = "mixed"
 
 
 class Likelihood(str, Enum):
@@ -362,6 +380,10 @@ class Adaptation(Loose):
 class ImpactItem(Loose):
     group: str
     level: Level
+    # a benefit list and a disadvantage list with no verdict is a hedge: the reader cannot tell which way
+    # the group is expected to end up, and a mechanical scorer cannot either
+    net_direction: NetDirection = NetDirection.MIXED
+    net_reason: str = ""
     benefits: list[str] = Field(default_factory=list)
     disadvantages: list[str] = Field(default_factory=list)
     direct: list[str] = Field(default_factory=list)

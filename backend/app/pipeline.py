@@ -329,6 +329,10 @@ class Pipeline:
                 "Return: behavioural_response (2 sentences). impacts: one entry per actor above (3 to 5 entries), each with "
                 "group = that actor's own name and level = that actor's level, plus one short bullet each for benefits, "
                 "disadvantages, direct, indirect, short_term, long_term, behavioural_responses, adaptation_possibilities. "
+                "Every entry must also carry net_direction, one of net_positive, net_negative or mixed, and net_reason, one "
+                "sentence saying why it leans that way. Do not leave net_direction mixed unless the effects genuinely pull "
+                "in both directions, and then say in net_reason which way it would tip and on what. Every actor above must "
+                "appear: the group the decision actually lands on is often the one that is easiest to forget. "
                 "branches: exactly 3 with names proposed, optimistic, adverse, each with description, 2 conditions, likelihood, "
                 "1 key_risk. confidence 0-1, confidence_note, 2 uncertainty_notes, 2 what_would_change. JSON only, no reasoning.")),
             fallback=ImpactOut(
@@ -354,6 +358,21 @@ class Pipeline:
         if not impacts and understand.situation.actors:
             impacts = [ImpactItem(group=a.name, level=a.level,
                                   benefits=[], disadvantages=[]) for a in understand.situation.actors[:5]]
+        # The understand stage names the actors; the impact stage is asked for one entry each and can
+        # quietly return fewer, which is how the group the recorded outcome is about (customers in a
+        # mis-selling case, investors in a collapse) disappeared from the panel before the forecast was
+        # written. Fill any gap here, flagged as an inference with no forecast, so the omission is visible
+        # rather than invisible.
+        if understand.situation.actors:
+            have = {(i.group or "").strip().lower() for i in impacts}
+            for actor in understand.situation.actors[:5]:
+                if (actor.name or "").strip().lower() in have:
+                    continue
+                impacts.append(ImpactItem(
+                    group=actor.name, level=actor.level, benefits=[], disadvantages=[],
+                    net_direction="mixed",
+                    net_reason="no forecast was produced for this group in this run: it was named as affected but the impact stage did not cover it"))
+                logger.warning("impact stage returned no entry for actor %r; added a flagged placeholder", actor.name)
         branches = _valid(impact.branches, ScenarioBranch)
         if transfer.adaptations:
             branches.append(ScenarioBranch(
