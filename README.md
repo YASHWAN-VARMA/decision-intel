@@ -662,39 +662,68 @@ a measurement rather than as a result.
 
 ## Held-out evaluation
 
-The eight cases were drawn once from the curated set by a rule written before any run, and every run uses a
-corpus of 63 cases — the full set at freeze time, 71, minus those eight — so no run can retrieve its own answer.
-The live case base has since merged three duplicate records (68 cases); the frozen corpus is untouched, so every
-run stays comparable to the ones before it. One analysis per
-case, from the situation as it looked before the decision, and a blind rater scores the prediction against
-what the case record says happened. The rule, the scenarios, the corpus and the rater prompt are frozen in
-`eval/PREREGISTRATION.md` and are not changed after a result is seen.
+Twenty-four cases were drawn from the curated set and rewritten as decisions as they looked before the
+choice was made, each analysed once and scored against what the case record says happened. The rule was
+fixed before any outcome was read: the direction of the net effect on the case's main affected group, read
+by a blind rater that sees one predicted group entry at a time and never the outcome.
+
+**The direction call landed on 11 of 24. That is not better than chance.** Eleven of twenty-four is what a
+coin produces (one-sided p = 0.42 for eleven or fewer), and the sixteen cases added after the first eight
+scored worse than the first eight: 6 of 16 against 5 of 8. The earlier 5 of 8 was very likely luck, and it
+is not the result of this project. This section replaces it.
+
+| | value |
+|---|---|
+| Direction of the main affected group, 24 cases | 11 of 24 (46 per cent) |
+| First eight cases, runs 1 to 3 | 5 of 8 |
+| Sixteen added later | 6 of 16 |
+| Without the one case flagged below | 10 of 23 |
+| Recorded losers named among the predicted losers | 14 of 15 |
+| The app's own stated net direction | 18 of 24 |
+
+**What does hold up is who loses.** The app named a recorded loser in 14 of the 15 cases that have one,
+across both halves of the set. Fifteen cases carry a recorded loser and nine carry none, so that denominator
+is 15, not 24.
+
+**The app's own direction agrees with the record in 18 of 24, and that number is not a result.** The
+pre-registered instrument is the blind rater, and it was written before the app had a `net_direction` field
+at all. The app's own claim is post hoc: the field was added after runs 1 to 3, no rule was pre-registered
+against it, and it is the app grading itself. The gap between 11 and 18 is better read as an instrument
+problem than as a second forecast: a group entry that states one benefit and one disadvantage reads as
+"mixed" to the rater even when the app has a clear net direction. Until a run pre-registers the app's own
+stated direction as the headline and keeps the rater as the cross-check, neither 11 nor 18 is the accuracy of
+the app.
+
+**What the number does not show.** All twenty-four cases are historical and well documented, so the model
+may know them from training; what is measured is retrieval, reasoning and formatting on familiar episodes,
+not forecasting novel ones. One case is not a blind test at all: `in-mgnrega-2005` is the same decision as
+`ind-mngrega-2005`, which stayed in the 47-case retrieval corpus and was retrieved as its closest
+comparable. It is kept in the set and flagged rather than dropped after its result was seen, and the numbers
+are given with and without it, 11 of 24 and 10 of 23. A mechanical cross-check also scores 1 of 8 on the
+first eight, because 21 of the 24 group entries carry exactly one benefit and one disadvantage: the app
+states both sides for almost every group, so the rater's headline reads emphasis as much as forecast.
+
+The three earlier runs on the original eight cases are kept here as history, not as the result:
 
 | run | commit | pipeline | direction hits | loser coverage | entries hedged |
 |---|---|---|---|---|---|
 | 1 | c568686 | as first scored | 5 of 8 | 5 of 7 | 21 of 24 |
 | 2 | 37bf099 | after the group-fill and net-direction fixes | 5 of 8 | 6 of 7 | 19 of 24 |
 | 3 | b22469e | after actors are enumerated by role | 5 of 8 | 7 of 7 | 25 of 39 (64%) |
-| 4 | — | same rule, widened to 24 cases | pending | pending | pending |
+| 4 | 6fceb03 | same rule, widened to 24 cases | 11 of 24 | 14 of 15 | not scored for this set |
 
-All three runs were scored with the same rule, and every run's analyses, ratings and score table are committed
-under `eval/` (`score_table.json`, `-run2.json`, `-run3.json`), so each number above can be re-derived from the
-files rather than taken on trust. Run 2's movement is not fully attributable: that commit
-also changed retrieval, and Juicero retrieved nothing in run 1 and three cases in run 2, so part of the gain is
-the retrieval fix rather than the group fix. Run 3 changed only which actors are named and whether the impact
-stage may add one, which is the change it can be credited with.
+The eight cases were drawn once by a rule written before any run, and every run retrieves from a corpus of
+63 cases, the full set at freeze time minus those eight, so no run can retrieve its own answer. The live case
+base has since merged three duplicate records, from 71 to 68, and the frozen corpus is deliberately not
+updated, so every run stays comparable to the ones before it. The extension draws its 24 cases from that same
+frozen snapshot and a 47-case corpus derived from it; its preregistration amendments are in
+`eval/PREREGISTRATION-EXTENSION.md` and `eval/PREREGISTRATION-EXTENSION-AMENDMENT-2.md`, including the
+MGNREGA flag above, which was written before the extension was scored.
 
-From run 3 the app also states its own `net_direction` per group, which matched the recorded direction in 7 of
-8 cases; the blind rater was written before that field existed and does not read it, so the headline stays on the
-rater rather than on the app's own claim about itself.
-
-What the numbers say plainly: direction accuracy has not moved at all in three runs. The two things that did
-move are the ones the fixes aimed at — the group that carries the outcome is now always covered, and the panel
-hedges far less. The widened run is the one that will say whether the direction number is a real ceiling of
-this approach or an artefact of eight cases.
-
-`eval/` holds the preregistration, the scenarios, the held-out corpus, the runner, the rater, the scorer and the
-run outputs. Nothing in it is tuned against the results.
+`eval/` holds the preregistration, the scenarios, the held-out corpora, the runner, the rater, the scorer,
+the second instrument's rule (`SECOND-INSTRUMENT.md`) and every run's analyses and score table
+(`score_table.json`, `-run2.json`, `-run3.json`, `-ext.json`), so each number above can be re-derived from the
+files rather than taken on trust. Nothing in it is tuned against the results.
 
 ## Honest status
 
