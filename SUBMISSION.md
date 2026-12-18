@@ -23,8 +23,9 @@ command that produces it is named.
 - **The learning loop, wired and measured**: recording a verified outcome retains the lesson, then Hindsight
   reflects over the lessons bank (bounded at 45 s, `REFLECT_TIMEOUT_S`) and returns guidance. That guidance
   is stored, carried into the next analysis as its own labelled prompt block, and rendered on screen as a
-  GUIDANCE card, separate from any cited case. Measured live: 1,188 characters of guidance, returned on the
-  next analysis, cited nowhere as a source.
+  GUIDANCE card, separate from any cited case. Measured live on the 71-case build of 17 December 2026: 1,188
+  characters of guidance, returned on the next analysis, cited nowhere as a source. On the current 68-case
+  build the card runs 872 characters on the demo scenario (18 December 2026, commit `168848a`).
 - **Offline regression suite**: `cd backend && python -m unittest discover -s tests`, 58 tests, no network,
   no keys, no memory service. CI runs it on every push to main and on pull requests.
 - **Recorded run for the fallback path**: `backend/app/dataset/recorded_run.json`, inserted by
