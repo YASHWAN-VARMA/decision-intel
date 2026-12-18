@@ -101,14 +101,15 @@ comparison below is the same scenario and the same constraint run twice, with on
 | Confidence | 65% | 36% |
 | The baseline it is scored against | 35% | 36% |
 
-Measured on 17 December 2026 against a cold bank: the curated cases retained, and the lesson, scenario and
+Measured on 18 December 2026 against a cold bank: the curated cases retained, and the lesson, scenario and
 notes banks emptied, so the first prediction had no lessons of its own to draw on. The first analysis came back at
-0.51 against a 0.34 baseline, with four memories cited and no guidance. Recording the verified outcome (traffic
+0.53 against a 0.37 baseline, with four memories cited and no guidance. Recording the verified outcome (traffic
 into the zone down 21 percent, bus journey times down 12 percent, retail sales unchanged, from the Transport for
-London congestion charging monitoring report, 2004) wrote its memories and a 756-character reflection. The same
-scenario analysed again came back at 0.65 against a 0.35 baseline, six memories cited, that reflection carried in.
-The memory-off run, on the same scenario and the same constraint with every bank switched off and the stored
-reflection withheld as well, scored 0.36, which is exactly its own baseline of 0.36. That equality is the point worth quoting: a run with no comparable case and no
+London congestion charging monitoring report, 2004) wrote its memories and an 872-character reflection. The same
+scenario analysed again came back at 0.64 against a 0.33 baseline, seven memories cited, the verified-lessons
+component at 0.75, that reflection carried in. The memory-off run, on the same scenario and the same constraint
+with every bank switched off and the stored reflection withheld as well, scored 0.28, which is exactly its own
+baseline of 0.28, with no memories, no cases and no guidance. That equality is the point worth quoting: a run with no comparable case and no
 lesson to consult falls back to the prior, so the gap between the two numbers is the memory layer's own
 contribution rather than a difference in how the model was asked.
 
@@ -116,7 +117,7 @@ A reflection is memory, so the ablation does not receive it either: without that
 carried the guidance block, which is the one thing it is meant to be without. An ablation run is never written to the
 scenario bank, so a prediction made without memory can never be recalled by a later run that has it (the analysis is still stored for display and carries `ablation: "memory-off"`). The
 memory-off figure does move between runs, because it is the model's own claim about a situation it has no precedent
-for; runs on an earlier, warm bank produced 0.15, 0.32 and 0.36 as well as this one. The direction and the counts
+for; runs on an earlier, warm bank produced 0.15, 0.24, 0.32 and 0.36 as well as this one. The direction and the counts
 have held every time: memory on cites memories and cases, memory off cites none of either, and memory on scores
 above it. Quote the pair as a direction, and take the numbers off the screen you are showing.
 
