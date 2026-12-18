@@ -4,8 +4,18 @@ Does Delphic predict what actually happened? Eight cases from the case base were
 as decisions as they looked before the choice was made, analysed once each, and scored against the
 recorded outcome by a rule fixed before the first model call.
 
-**Run 1 (18 Dec 2026, main at c568686): direction of the main affected group matched the record on
-5 of 8 cases; predicted losers overlapped the recorded losers on 5 of 7 cases that name a loser.**
+| Run | Commit | Direction | Loser overlap | One benefit and one disadvantage |
+| --- | --- | --- | --- | --- |
+| 1 | c568686 | 5 of 8 | 5 of 7 | 21 of 24 |
+| 2 | 37bf099 | 5 of 8 | 6 of 7 | 19 of 24 |
+| 3 | b22469e | 5 of 8 | 7 of 7 | 25 of 39 |
+
+Direction is the pre-registered headline: does the forecast's net effect on the case's main affected
+group match the recorded outcome. It did not move across the three runs; the composition of the five
+did (run 3 gains the bank's customers and loses Kurzarbeit's skilled workers). Loser overlap and the
+hedging count both improved. From run 3 the app also states its own `net_direction` per group, which
+matched the record in 7 of 8 cases; the blind rater was written before that field existed and does not
+see it, so the headline stays on the rater.
 
 A mechanical cross-check scores 1 of 8, because 21 of the 24 group entries carry exactly one benefit
 and one disadvantage: the app states both sides for almost every group, so the headline number reads
@@ -23,7 +33,7 @@ forecast.
 | `run_eval.py` | Runs the app's own pipeline on the eight scenarios and writes the analyses. |
 | `rate.py` | The blind direction rater: one call per group entry, seeing only that entry, never the outcome. |
 | `score.py` | Applies the pre-registered rule to a run and writes `score_table*.json`. |
-| `runs/`, `ratings.json`, `score_table.json` | Run 1's analyses, ratings and score. A second run writes `runs-run2/`, `ratings-run2.json`, `score_table-run2.json`. |
+| `runs/`, `ratings.json`, `score_table.json` | Run 1's analyses, ratings and score. Each later run writes `runs-<label>/`, `ratings-<label>.json`, `score_table-<label>.json` and, where actor names moved, `matching-<label>.json`. |
 
 ## Reproduce
 

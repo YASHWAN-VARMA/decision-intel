@@ -1,0 +1,620 @@
+{
+ "case_id": "lk-fertiliser-import-ban-2021",
+ "label": "run3",
+ "scenario_id": "sc-72d9299adf",
+ "scenario": {
+  "title": "An immediate ban on chemical fertiliser imports",
+  "decision": "Ban imports of chemical fertiliser and pesticides outright from next month and convert the farm sector to organic production.",
+  "context": "A country whose foreign reserves are near depletion after large tax cuts and the collapse of tourism. Chemical fertiliser has been subsidised and supplied for decades; tea, paddy and maize yields depend on imported nitrogen, phosphorus and potassium, and domestic organic input supply is negligible. The decision is being taken centrally by the executive, without consultation with farmer organisations or the agriculture ministry's extension services, and with no transition period, training or staged rollout planned. Organic farming advocates support the goal but not the manner. Affected groups: smallholder paddy farmers, tea smallholders and estate workers, agricultural wage labourers, urban food consumers, agricultural exporters, the treasury. The open question is what happens to yields, farm incomes and food prices when the input is removed."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-9c2b2af884",
+  "scenario_id": "sc-72d9299adf",
+  "version": 1,
+  "created_at": "2026-12-18T04:10:14.760983Z",
+  "recorded": false,
+  "situation": {
+   "summary": "An executive decision bans chemical fertiliser and pesticide imports outright from next month to convert the farm sector to organic production, amidst depleted foreign reserves and heavily subsidized historical usage. Without consultation, transition periods, or domestic organic supply, the policy threatens crop yields for tea, paddy, and maize, directly impacting farmers, workers, and consumers.",
+   "main_effect_bearer": "smallholder paddy farmers",
+   "actors": [
+    {
+     "name": "smallholder paddy farmers",
+     "level": "group",
+     "interests": [
+      "crop yields",
+      "farm incomes",
+      "food security"
+     ],
+     "resources": [
+      "land",
+      "farming experience"
+     ],
+     "constraints": [
+      "dependence on imported nitrogen, phosphorus, potassium",
+      "negligible domestic organic input supply",
+      "no transition period or training"
+     ]
+    },
+    {
+     "name": "tea smallholders and estate workers",
+     "level": "group",
+     "interests": [
+      "export crop revenue",
+      "wages",
+      "employment stability"
+     ],
+     "resources": [
+      "plantation labor",
+      "tea bushes"
+     ],
+     "constraints": [
+      "yield sensitivity to chemical inputs",
+      "fixed-cost labor reliance"
+     ]
+    },
+    {
+     "name": "urban food consumers",
+     "level": "group",
+     "interests": [
+      "affordable food prices",
+      "food availability"
+     ],
+     "resources": [
+      "disposable income"
+     ],
+     "constraints": [
+      "vulnerability to domestic food price inflation driven by yield drops"
+     ]
+    },
+    {
+     "name": "the treasury",
+     "level": "institution",
+     "interests": [
+      "foreign reserve preservation",
+      "fiscal stability"
+     ],
+     "resources": [
+      "executive authority over import policies"
+     ],
+     "constraints": [
+      "foreign reserves near depletion after large tax cuts and tourism collapse"
+     ]
+    },
+    {
+     "name": "agricultural exporters",
+     "level": "group",
+     "interests": [
+      "export volume",
+      "global market access"
+     ],
+     "resources": [
+      "supply chain infrastructure"
+     ],
+     "constraints": [
+      "reliance on chemical-dependent tea and other crop yields"
+     ]
+    }
+   ],
+   "circumstances": [
+    {
+     "dimension": "psychological",
+     "statement": "Organic farming advocates support the goal but not the manner of the implementation.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "cultural",
+     "statement": "Chemical fertiliser has been subsidised and supplied for decades.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "economic",
+     "statement": "Foreign reserves are near depletion after large tax cuts and the collapse of tourism.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "material_geographic",
+     "statement": "Tea, paddy, and maize yields depend on imported nitrogen, phosphorus, and potassium, and domestic organic input supply is negligible.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "political_institutional",
+     "statement": "The decision is being taken centrally by the executive, without consultation with farmer organisations or the agriculture ministry's extension services.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "historical",
+     "statement": "Chemical fertiliser has been supplied for decades under a subsidised regime.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    }
+   ],
+   "missing_information": [
+    "Exact level of remaining foreign reserves and current debt obligations.",
+    "Available timeline or capacity for emergency procurement of organic inputs from external sources."
+   ]
+  },
+  "decision": {
+   "title": "Immediate Chemical Fertiliser and Pesticide Import Ban",
+   "description": "Ban imports of chemical fertiliser and pesticides outright from next month and convert the farm sector to organic production.",
+   "objective": "Preserve depleted foreign reserves by halting chemical input imports while shifting the agricultural sector to organic production.",
+   "decision_maker": "The Executive",
+   "alternatives_considered": [],
+   "constraints": [
+    "foreign reserves near depletion",
+    "negligible domestic organic input supply"
+   ]
+  },
+  "mechanisms": [
+   {
+    "name": "input-complementarity",
+    "description": "Crops like tea, paddy, and maize rely directly on imported nitrogen, phosphorus, and potassium inputs for baseline productivity.",
+    "domain": "agriculture",
+    "why_it_matters": "Removing these inputs without an immediate, equivalent substitute causes severe yield collapses."
+   },
+   {
+    "name": "prohibition-backfire",
+    "description": "An abrupt, unconsulted ban enacted without transition periods, training, or staged rollouts provokes widespread operational failure rather than smooth adoption.",
+    "domain": "policy implementation",
+    "why_it_matters": "Forces compliance without capacity, leading to severe agricultural and economic disruption."
+   },
+   {
+    "name": "supply-constraint",
+    "description": "Domestic organic input supply is negligible relative to the total farming sector's requirements.",
+    "domain": "supply chain",
+    "why_it_matters": "Prevents farmers from substituting banned chemical inputs with organic alternatives at scale within the mandated timeframe."
+   }
+  ],
+  "cases": [
+   {
+    "case_id": "ind-telangana-rythu-bandhu-2018",
+    "title": "Telangana's farm investment support scheme",
+    "domain": "agricultural support policy",
+    "score": 0.7,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.467,
+     "embedding": "unavailable",
+     "fused": 0.0325,
+     "title": 0.333,
+     "dimensions": 0.833,
+     "fused_rrf": 0.0492
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.47 cosine)",
+     "Title or tags use the decision's own words (farm)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "medium"
+   },
+   {
+    "case_id": "in-green-revolution-punjab-1966",
+    "title": "India's wheat yield revolution and its Punjab bill",
+    "domain": "agricultural technology policy",
+    "score": 0.5141,
+    "score_breakdown": {
+     "mechanism": 1.0,
+     "lexical": 0.197,
+     "embedding": "unavailable",
+     "fused": 0.0325,
+     "title": 0.0,
+     "dimensions": 0.833,
+     "fused_rrf": 0.0484
+    },
+    "retrieval_reasons": [
+     "Shares the mechanism: input-complementarity",
+     "Overlapping wording with the proposal (0.20 cosine)"
+    ],
+    "shared_mechanisms": [
+     "input-complementarity"
+    ],
+    "transferability": "high",
+    "transferability_note": "Mechanism overlap is real but conditions differ: Required assured irrigation; without it the semi-dwarf package fails; The support price and procurement system that made it profitable is a fiscal commitment, not a technology",
+    "evidence_quality": "high"
+   }
+  ],
+  "case_analyses": [
+   {
+    "case_id": "ind-telangana-rythu-bandhu-2018",
+    "why_succeeded": [
+     "Digitised land records enabled direct payment.",
+     "Payments reached farmers on schedule with low leakage."
+    ],
+    "why_failed": [
+     "Excludes tenant farmers who till a large share of land."
+    ],
+    "essential_conditions": [
+     "Digitised land registries for targeting.",
+     "Sufficient state fiscal capacity."
+    ],
+    "incidental_conditions": [
+     "Payment delivered twice a year."
+    ],
+    "transferable_lessons": [
+     "Administrative readiness is required before executing broad agricultural policy changes."
+    ],
+    "non_transferable": [
+     "Cash transfer mechanics do not apply to an outright import ban."
+    ]
+   },
+   {
+    "case_id": "in-green-revolution-punjab-1966",
+    "why_succeeded": [
+     "Introduced a technology change in plant architecture instead of a punitive management campaign.",
+     "Guaranteed uniform support prices to remove market risks of switching."
+    ],
+    "why_failed": [
+     "The package was input-intensive, leading to mined water tables over time."
+    ],
+    "essential_conditions": [
+     "Assured irrigation for fertiliser-responsive varieties.",
+     "Support price guarantees to offset adoption risks."
+    ],
+    "incidental_conditions": [
+     "Focus specifically on wheat and rice varieties."
+    ],
+    "transferable_lessons": [
+     "Agricultural transitions require risk mitigation and adequate physical inputs, not sudden prohibitions."
+    ],
+    "non_transferable": [
+     "Adopting high-input green revolution technology differs entirely from a sudden organic conversion ban."
+    ]
+   }
+  ],
+  "context_differences": [
+   {
+    "dimension": "economic",
+    "case_condition": "Provided cash support or introduced high-yield technology packages with price guarantees.",
+    "current_condition": "Imposes an outright import ban on chemical fertilisers and pesticides with zero transition period.",
+    "direction": "neutral",
+    "note": "Prohibitions without substitutes or support destroy yields rather than incentivize adoption.",
+    "affects": []
+   },
+   {
+    "dimension": "economic",
+    "case_condition": "Relied on digitized registries or demonstrated technologies on fields before scaling.",
+    "current_condition": "Implemented without stakeholder consultation, transition periods, or domestic organic supply.",
+    "direction": "neutral",
+    "note": "Sudden shocks induce immediate supply chain collapse.",
+    "affects": []
+   }
+  ],
+  "adaptations": [
+   {
+    "change": "Introduce multi-year transition phases with subsidized domestic organic inputs rather than an immediate import ban.",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "Establish guaranteed floor prices for crops transitioning to organic methods to offset short-term yield losses.",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "Consult farmer cooperatives and ensure domestic supply chains for organic substitutes exist prior to restricting chemical imports.",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   }
+  ],
+  "prediction": {
+   "behavioural_response": "Farmers will likely reduce cultivation scale or resort to illicit acquisition of chemical inputs due to the sudden absence of transition support and domestic organic alternatives. Consumers and workers will face immediate food availability risks and income loss, driving protests and informal market activity.",
+   "affected_groups": [
+    "smallholder paddy farmers",
+    "tea smallholders and estate workers",
+    "urban food consumers",
+    "the treasury",
+    "agricultural exporters"
+   ],
+   "impacts": [
+    {
+     "group": "smallholder paddy farmers",
+     "level": "household",
+     "net_direction": "net_negative",
+     "net_reason": "The sudden removal of chemical inputs without domestic organic supply guarantees an immediate and severe drop in yield and income.",
+     "benefits": [
+      "None identified under immediate implementation."
+     ],
+     "disadvantages": [
+      "Severe crop yield collapse, loss of household food security, and income destruction."
+     ],
+     "direct": [
+      "Immediate loss of access to chemical fertilisers and pesticides."
+     ],
+     "indirect": [
+      "Credit default due to failed harvests and inability to purchase costlier organic substitutes."
+     ],
+     "short_term": [
+      "Catastrophic crop failure and immediate liquidity crisis."
+     ],
+     "long_term": [
+      "Potential soil recovery offset by sustained multi-year yield depression."
+     ],
+     "behavioural_responses": [
+      "Protests, abandonment of paddy cultivation, or smuggling of chemical inputs."
+     ],
+     "adaptation_possibilities": [
+      "Attempting panic adoption of unvetted organic practices without training."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "tea smallholders and estate workers",
+     "level": "group",
+     "net_direction": "net_negative",
+     "net_reason": "Tea is highly sensitive to abrupt nutrient withdrawal, making yield collapse and subsequent employment loss almost certain.",
+     "benefits": [
+      "None under current conditions."
+     ],
+     "disadvantages": [
+      "Sharp drop in export-grade tea yields, triggering wage cuts and estate job losses."
+     ],
+     "direct": [
+      "Loss of permitted agrochemicals necessary for high-value tea production."
+     ],
+     "indirect": [
+      "Loss of foreign exchange earnings reducing national import capacity further."
+     ],
+     "short_term": [
+      "Immediate defoliation and severe yield contraction in tea bushes."
+     ],
+     "long_term": [
+      "Permanent loss of global market share to competing origins."
+     ],
+     "behavioural_responses": [
+      "Estate strikes, migration out of rural sectors."
+     ],
+     "adaptation_possibilities": [
+      "Gradual pruning back of managed acreage."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "urban food consumers",
+     "level": "group",
+     "net_direction": "net_negative",
+     "net_reason": "Domestic staple production shortfalls combined with depleted foreign reserves will directly cause severe food scarcity and inflation.",
+     "benefits": [
+      "None in the short to medium term."
+     ],
+     "disadvantages": [
+      "Hyperinflation of staple food prices and acute food shortages."
+     ],
+     "direct": [
+      "Soaring retail prices for paddy, maize, and basic foodstuffs."
+     ],
+     "indirect": [
+      "Widespread nutritional deficits and civil unrest."
+     ],
+     "short_term": [
+      "Panic buying and severe affordability crises."
+     ],
+     "long_term": [
+      "Chronic reliance on expensive food imports if foreign reserves allow."
+     ],
+     "behavioural_responses": [
+      "Consumer protests, black market hoarding."
+     ],
+     "adaptation_possibilities": [
+      "Dietary downshifting and reduction in caloric intake."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "the treasury",
+     "level": "group",
+     "net_direction": "net_negative",
+     "net_reason": "Short-term import savings will be vastly outweighed by the cost of lost tax revenues, emergency food relief, and foreign exchange depletion.",
+     "benefits": [
+      "Immediate cessation of chemical fertiliser import subsidies."
+     ],
+     "disadvantages": [
+      "Collapse in tax revenues from agriculture, massive emergency food import bills, and bailout costs."
+     ],
+     "direct": [
+      "Saved foreign exchange formerly allocated to chemical input imports."
+     ],
+     "indirect": [
+      "Escalating social support expenditures and sovereign debt distress."
+     ],
+     "short_term": [
+      "Temporary conservation of specific import reserves."
+     ],
+     "long_term": [
+      "Insolvency risk driven by economic contraction across the farm sector."
+     ],
+     "behavioural_responses": [
+      "Emergency rationing and retroactive policy exemptions."
+     ],
+     "adaptation_possibilities": [
+      "Seeking emergency foreign loans or bilateral food aid."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "agricultural exporters",
+     "level": "group",
+     "net_direction": "net_negative",
+     "net_reason": "The complete cutoff of inputs guarantees an immediate, unrecoverable shock to export volume and export-market viability.",
+     "benefits": [
+      "Marketing potential for certified organic produce eventually, though unviable next month."
+     ],
+     "disadvantages": [
+      "Inability to fulfill international contracts due to plummeting export volumes."
+     ],
+     "direct": [
+      "Immediate supply chain fracture for tea and other cash crops."
+     ],
+     "indirect": [
+      "Permanent loss of buyer trust and international market share."
+     ],
+     "short_term": [
+      "Default on existing forward contracts and logistical chaos."
+     ],
+     "long_term": [
+      "Liquidation of export processing infrastructure."
+     ],
+     "behavioural_responses": [
+      "Lobbying for immediate policy reversal."
+     ],
+     "adaptation_possibilities": [
+      "Pivoting to domestic sales if purchasing power existed."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "proposed",
+     "description": "The outright ban is enforced rigidly next month without modifications, leading to catastrophic agricultural contraction.",
+     "conditions": [
+      "No import waivers granted for chemical inputs.",
+      "Domestic organic supply remains nonexistent at scale."
+     ],
+     "likelihood": "high",
+     "key_risks": []
+    },
+    {
+     "name": "optimistic",
+     "description": "Government reverses the outright ban before implementation or secures massive foreign organic input aid.",
+     "conditions": [
+      "Emergency policy reversal or phased timeline introduced.",
+      "Rapid influx of foreign organic soil amendments."
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "adverse",
+     "description": "Yields collapse by over fifty percent, triggering violent urban protests, government fall, and black-market dominance.",
+     "conditions": [
+      "Staple crop failure coincides with global food price spikes.",
+      "Complete exhaustion of state reserves for emergency food imports."
+     ],
+     "likelihood": "high",
+     "key_risks": []
+    },
+    {
+     "name": "adapted",
+     "description": "The decision as modified by the adaptations above.",
+     "conditions": [
+      "Introduce multi-year transition phases with subsidized domestic organic inputs rather than an immediate import ban.",
+      "Establish guaranteed floor prices for crops transitioning to organic methods to offset short-term yield losses."
+     ],
+     "likelihood": "high",
+     "key_risks": [
+      ""
+     ]
+    }
+   ],
+   "confidence": 0.39,
+   "confidence_note": "Computed from: 0 of 11 claims verified against a cited source, 5 inference, 6 unverified (user claim or hypothetical); case support 0.50, dimension coverage 1.00, case-vs-current balance 0.50, unresolved items 1.00, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.39 against a 0.35 baseline for the same decision with no comparable case. Model's own reading: Based on fundamental agronomic principles, historical precedents of sudden input bans, and the absence of transition infrastructure.",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.545,
+    "inference_claims": 0.455,
+    "case_support": 0.5,
+    "dimension_coverage": 1.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 1.0,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.35,
+   "uncertainty_notes": [
+    "Exact resilience of native soils to sudden nutrient withdrawal without transitional cover cropping.",
+    "Willingness of international actors to provide emergency food aid or chemical import loans."
+   ],
+   "what_would_change": [
+    "A phased transition timeline spanning multiple years backed by domestic organic production buildout.",
+    "Secured long-term financing and supply chains for organic substitutes prior to any ban."
+   ]
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "Yields for tea, paddy, and maize will drop significantly in the absence of chemical nitrogen, phosphorus, and potassium.",
+   "Food prices will rise and farm incomes will fall due to the combination of lower yields and the lack of immediate organic substitutes."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 6,
+   "hypothetical": 0,
+   "hypothesis": 0,
+   "inference": 5
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 35253,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "ok",
+    "latency_ms": 3443,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 4,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 13290,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "ok",
+    "latency_ms": 18450,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   }
+  ]
+ }
+}

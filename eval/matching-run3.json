@@ -1,0 +1,56 @@
+{
+ "ie-plastic-bag-levy-2002": {
+  "main_entry": "Shoppers",
+  "loser_map": {
+   "bag manufacturers": "Bag manufacturers",
+   "retailers": "Retailers"
+  }
+ },
+ "us-wells-fargo-2016": {
+  "main_entry": "customers",
+  "loser_map": {
+   "customers": "customers",
+   "branch employees": "branch employees"
+  }
+ },
+ "de-kurzarbeit-2008": {
+  "main_entry": "skilled workers",
+  "loser_map": {
+   "young workers": "young workers entering the labour market"
+  }
+ },
+ "lk-fertiliser-import-ban-2021": {
+  "main_entry": "smallholder paddy farmers",
+  "loser_map": {
+   "smallholder paddy farmers": "smallholder paddy farmers",
+   "tea smallholders and estate workers": "tea smallholders and estate workers",
+   "agricultural wage labourers": null,
+   "urban food consumers": "urban food consumers",
+   "agricultural exporters": "agricultural exporters"
+  }
+ },
+ "us-juicero-2017": {
+  "main_entry": "investors",
+  "loser_map": {
+   "investors": "investors",
+   "subscribers": "subscribers"
+  }
+ },
+ "in-tarl-pratham-2001": {
+  "main_entry": "children in government primary schools",
+  "loser_map": {}
+ },
+ "deu-berlin-rent-cap-2020": {
+  "main_entry": "existing tenants",
+  "loser_map": {
+   "prospective tenants": "prospective tenants"
+  }
+ },
+ "mx-hoy-no-circula-1989": {
+  "main_entry": "Vulnerable residents",
+  "loser_map": {
+   "children and elderly residents exposed to pollution": "Vulnerable residents",
+   "used-car buyers and sellers": "Used-car buyers and sellers"
+  }
+ }
+}

@@ -1,0 +1,567 @@
+{
+ "case_id": "us-wells-fargo-2016",
+ "label": "run3",
+ "scenario_id": "sc-61bb0eef1a",
+ "scenario": {
+  "title": "High cross-selling quotas in a retail bank",
+  "decision": "Sustain high cross-selling quotas in the retail bank (eight products per customer) with sales-linked performance management, branch rankings and dismissal for staff who miss targets.",
+  "context": "A large retail bank with thin margins and pressure to show growth in revenue per customer. Branch staff can open accounts, issue cards and enrol customers in products at the desk, and their pay and continued employment depend on hitting products-per-customer targets; branches are ranked against each other. Internal audit and risk report up through the same management chain as sales. Regulators have not examined retail sales practice in detail for years. Affected groups: branch employees, customers, senior management, regulators, shareholders. The open question is what this target regime produces over the next few years, and for whom."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-236f4f3957",
+  "scenario_id": "sc-61bb0eef1a",
+  "version": 1,
+  "created_at": "2026-12-18T04:07:34.675284Z",
+  "recorded": false,
+  "situation": {
+   "summary": "A large retail bank maintains aggressive cross-selling quotas and dismissal-linked targets under unified management and inactive regulatory oversight. The regime creates intense pressure on branch employees while exposing customers to forced product adoption.",
+   "main_effect_bearer": "branch employees",
+   "actors": [
+    {
+     "name": "branch employees",
+     "level": "individual",
+     "interests": [
+      "job retention",
+      "commission",
+      "stable pay"
+     ],
+     "resources": [
+      "direct desk access to customers",
+      "product enrollment capability"
+     ],
+     "constraints": [
+      "eight products per customer quota",
+      "dismissal for missing targets",
+      "unified sales and audit chain"
+     ]
+    },
+    {
+     "name": "customers",
+     "level": "household",
+     "interests": [
+      "financial utility",
+      "fair pricing",
+      "trust"
+     ],
+     "resources": [
+      "discretionary funds"
+     ],
+     "constraints": [
+      "branch desk interactions"
+     ]
+    },
+    {
+     "name": "senior management",
+     "level": "organization",
+     "interests": [
+      "revenue growth per customer",
+      "thin margin mitigation"
+     ],
+     "resources": [
+      "performance management systems",
+      "branch ranking authority"
+     ],
+     "constraints": [
+      "thin margins"
+     ]
+    },
+    {
+     "name": "regulators",
+     "level": "institution",
+     "interests": [
+      "market stability",
+      "consumer protection"
+     ],
+     "resources": [
+      "regulatory enforcement powers"
+     ],
+     "constraints": [
+      "lack of detailed examination for years"
+     ]
+    },
+    {
+     "name": "shareholders",
+     "level": "group",
+     "interests": [
+      "financial returns",
+      "revenue growth"
+     ],
+     "resources": [
+      "capital"
+     ],
+     "constraints": [
+      "thin margin environment"
+     ]
+    }
+   ],
+   "circumstances": [
+    {
+     "dimension": "psychological",
+     "statement": "Staff experience severe job insecurity and fear of dismissal due to strict performance targets.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "cultural",
+     "statement": "Branch culture prioritizes raw volume of product enrollment over customer appropriateness.",
+     "label": "inference",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "economic",
+     "statement": "The bank operates with thin margins and needs higher revenue per customer.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "material_geographic",
+     "statement": "Branch staff interact with customers physically at the desk to open accounts and issue cards.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "political_institutional",
+     "statement": "Internal audit, risk, and sales report up through the same management chain, and regulators have not examined sales practices in years.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "historical",
+     "statement": "The bank has maintained these high cross-selling quotas without recent regulatory intervention.",
+     "label": "inference",
+     "confidence": 0.5,
+     "source": null
+    }
+   ],
+   "missing_information": [
+    "Exact baseline penetration of products per customer prior to the quota.",
+    "Specific mechanisms or channels through which customers can contest unauthorized product enrollments."
+   ]
+  },
+  "decision": {
+   "title": "Sustain high cross-selling quotas",
+   "description": "Maintain sales-linked performance management, branch rankings, and dismissal for staff who miss targets of eight products per customer.",
+   "objective": "Show growth in revenue per customer in a thin-margin environment.",
+   "decision_maker": "senior management",
+   "alternatives_considered": [],
+   "constraints": [
+    "thin margins",
+    "sales-linked performance management structure"
+   ]
+  },
+  "mechanisms": [
+   {
+    "name": "incentive-misalignment",
+    "description": "Tied pay and job retention to aggressive sales volume targets, driving staff to prioritize quota completion over customer needs.",
+    "domain": "organizational behavior",
+    "why_it_matters": "Directly causes staff to pursue volume through any available means to avoid termination."
+   },
+   {
+    "name": "measurement-gaming",
+    "description": "Branch rankings and strict thresholds encourage employees to exploit desk access to meet targets artificially.",
+    "domain": "operations",
+    "why_it_matters": "Distorts reported growth metrics while degrading service quality."
+   },
+   {
+    "name": "principal-agent",
+    "description": "Management incentivizes short-term revenue growth while agents bear dismissal risks, lacking internal risk oversight due to unified reporting chains.",
+    "domain": "governance",
+    "why_it_matters": "Blinds leadership to accumulated systemic misconduct until external shocks occur."
+   }
+  ],
+  "cases": [
+   {
+    "case_id": "hk-icac-1974",
+    "title": "Hong Kong's Independent Commission Against Corruption",
+    "domain": "institutional reform and anti-corruption",
+    "score": 0.4078,
+    "score_breakdown": {
+     "mechanism": 1.0,
+     "lexical": 0.014,
+     "embedding": "unavailable",
+     "fused": 0.0328,
+     "title": 0.0,
+     "dimensions": 0.5,
+     "fused_rrf": 0.0492
+    },
+    "retrieval_reasons": [
+     "Shares the mechanisms: incentive-misalignment, principal-agent"
+    ],
+    "shared_mechanisms": [
+     "incentive-misalignment",
+     "principal-agent"
+    ],
+    "transferability": "medium",
+    "transferability_note": "Mechanism overlap is real but conditions differ: Hong Kong in the 1970s was a small, dense city-territory under a colonial administration that could legislate without electoral constraint; Rapid income growth raised the returns to clean administration at the same time",
+    "evidence_quality": "medium"
+   }
+  ],
+  "case_analyses": [
+   {
+    "case_id": "hk-icac-1974",
+    "why_succeeded": [
+     "Verified (hk-icac-1974): Independence from the body being policed enabled credible investigation and enforcement.",
+     "Verified (hk-icac-1974): Combining enforcement, prevention, and community education created a robust three-pronged mandate."
+    ],
+    "why_failed": [
+     "Verified (hk-icac-1974): The agency's authority depends on continuing political backing."
+    ],
+    "essential_conditions": [
+     "External and independent oversight authority.",
+     "Direct accountability to supreme executive power."
+    ],
+    "incidental_conditions": [
+     "Colonial administration structure without electoral constraints.",
+     "Specific focus on colonial-era Hong Kong police corruption."
+    ],
+    "transferable_lessons": [
+     "Enforcement mechanisms fail without structural independence from the actors being regulated."
+    ],
+    "non_transferable": [
+     "Colonial governance models and lack of electoral constraints do not apply to modern corporate banking regulation."
+    ]
+   }
+  ],
+  "context_differences": [
+   {
+    "dimension": "economic",
+    "case_condition": "Active, aggressive independent anti-corruption enforcement (ICAC)",
+    "current_condition": "Inactive regulatory oversight",
+    "direction": "neutral",
+    "note": "Lack of regulatory checks amplifies internal compliance risks under aggressive quotas.",
+    "affects": []
+   },
+   {
+    "dimension": "political_institutional",
+    "case_condition": "Eradicating systemic public sector corruption",
+    "current_condition": "Maximizing commercial cross-selling quotas",
+    "direction": "neutral",
+    "note": "Commercial sales pressure incentivizes harmful customer behavior rather than curbing illicit acts.",
+    "affects": []
+   }
+  ],
+  "adaptations": [
+   {
+    "change": "",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   }
+  ],
+  "prediction": {
+   "behavioural_response": "Branch employees respond to aggressive quotas and dismissal threats by prioritizing metric compliance over customer suitability, leading to unauthorized account openings and product padding. Customers react to forced product adoption by experiencing financial friction, distrust, and switching to competing financial institutions.",
+   "affected_groups": [
+    "branch employees",
+    "customers",
+    "senior management",
+    "regulators",
+    "shareholders"
+   ],
+   "impacts": [
+    {
+     "group": "branch employees",
+     "level": "individual",
+     "net_direction": "net_negative",
+     "net_reason": "Intense pressure and threat of dismissal create extreme stress and incentivize unethical sales practices.",
+     "benefits": [
+      "Potential for short-term financial bonuses for meeting targets."
+     ],
+     "disadvantages": [
+      "High stress, burnout, and constant fear of dismissal."
+     ],
+     "direct": [
+      "Direct subjection to strict quotas and performance ranking pressure."
+     ],
+     "indirect": [
+      "Erosion of personal ethical standards due to systemic coercion."
+     ],
+     "short_term": [
+      "Immediate scramble to meet eight-product quotas to avoid firing."
+     ],
+     "long_term": [
+      "Career damage or exit from the banking sector under distress."
+     ],
+     "behavioural_responses": [
+      "Engaging in unauthorized cross-selling and hiding quota shortfalls."
+     ],
+     "adaptation_possibilities": [
+      "Resign from the bank or participate in unethical workarounds."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "customers",
+     "level": "household",
+     "net_direction": "net_negative",
+     "net_reason": "Forced product adoption exposes households to unwanted fees and inappropriate financial products.",
+     "benefits": [
+      "Access to a wider bundled range of banking products, if genuinely needed."
+     ],
+     "disadvantages": [
+      "Unwanted fees, inappropriate credit, and compromised privacy."
+     ],
+     "direct": [
+      "Targeted by aggressive sales tactics and forced to acquire unneeded products."
+     ],
+     "indirect": [
+      "Loss of trust in retail banking institutions."
+     ],
+     "short_term": [
+      "Confusion and unexpected charges from bundled services."
+     ],
+     "long_term": [
+      "Financial harm and migration to alternative financial providers."
+     ],
+     "behavioural_responses": [
+      "Closing accounts, filing complaints, and avoiding the bank."
+     ],
+     "adaptation_possibilities": [
+      "Switch to competing banks with transparent product offerings."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "senior management",
+     "level": "organization",
+     "net_direction": "net_negative",
+     "net_reason": "Short-term revenue gains are outweighed by long-term reputational ruin and regulatory penalties.",
+     "benefits": [
+      "Short-term boost in reported sales volumes and cross-sell metrics."
+     ],
+     "disadvantages": [
+      "Severe reputational damage, legal liabilities, and regulatory enforcement."
+     ],
+     "direct": [
+      "Establishment and enforcement of aggressive sales quotas."
+     ],
+     "indirect": [
+      "Distorted internal reporting masking systemic fraud."
+     ],
+     "short_term": [
+      "Meeting performance targets communicated to shareholders."
+     ],
+     "long_term": [
+      "Scandal, loss of market trust, and potential removal from office."
+     ],
+     "behavioural_responses": [
+      "Double down on enforcement or maintain plausible deniability."
+     ],
+     "adaptation_possibilities": [
+      "Restructure incentive systems following a public scandal."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "regulators",
+     "level": "institution",
+     "net_direction": "net_negative",
+     "net_reason": "Inactive oversight allows widespread consumer harm to accumulate unchecked.",
+     "benefits": [
+      "Minimal immediate expenditure on resource-intensive enforcement."
+     ],
+     "disadvantages": [
+      "Institutional failure and loss of public credibility for missing systemic abuse."
+     ],
+     "direct": [
+      "Absence of active monitoring regarding cross-selling practices."
+     ],
+     "indirect": [
+      "Compelled to launch reactive, high-profile investigations post-scandal."
+     ],
+     "short_term": [
+      "Maintenance of low oversight overhead."
+     ],
+     "long_term": [
+      "Mandated overhaul of regulatory mandates and loss of autonomy."
+     ],
+     "behavioural_responses": [
+      "Remaining passive until public exposure forces action."
+     ],
+     "adaptation_possibilities": [
+      "Adopt aggressive independent investigative protocols."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "shareholders",
+     "level": "group",
+     "net_direction": "net_negative",
+     "net_reason": "Initial artificial growth paves the way for catastrophic drops in enterprise value when misconduct is exposed.",
+     "benefits": [
+      "Short-term artificial inflation of cross-sell metrics and stock performance."
+     ],
+     "disadvantages": [
+      "Sudden stock devaluation, litigation costs, and dividend cuts following scandals."
+     ],
+     "direct": [
+      "Reception of financial reports driven by forced product metrics."
+     ],
+     "indirect": [
+      "Exposure to systemic risk hidden within retail operations."
+     ],
+     "short_term": [
+      "Higher quarterly returns driven by aggressive sales."
+     ],
+     "long_term": [
+      "Destruction of long-term enterprise value."
+     ],
+     "behavioural_responses": [
+      "Selling shares upon scandal disclosure and filing class-action suits."
+     ],
+     "adaptation_possibilities": [
+      "Demand corporate governance reforms and executive replacement."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "proposed",
+     "description": "The bank maintains aggressive cross-selling quotas, unified management, and inactive regulatory oversight under the current regime.",
+     "conditions": [
+      "Quotas remain set at eight products per customer.",
+      "Regulatory oversight remains inactive."
+     ],
+     "likelihood": "high",
+     "key_risks": []
+    },
+    {
+     "name": "optimistic",
+     "description": "Branch employees adapt through high-efficiency legitimate selling without widespread fraud, maintaining strong revenue growth.",
+     "conditions": [
+      "Customer base has exceptionally high unfulfilled product demand.",
+      "Management provides robust ethical guardrails alongside quotas."
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "adverse",
+     "description": "Intense pressure triggers massive fraudulent account creation, subsequent public scandal, regulatory sanction, and shareholder value collapse.",
+     "conditions": [
+      "Dismissal threats remain strictly tied to unachievable product targets.",
+      "External media or whistleblowers expose the sales practices."
+     ],
+     "likelihood": "high",
+     "key_risks": []
+    },
+    {
+     "name": "adapted",
+     "description": "The decision as modified by the adaptations above.",
+     "conditions": [
+      "",
+      ""
+     ],
+     "likelihood": "high",
+     "key_risks": [
+      ""
+     ]
+    }
+   ],
+   "confidence": 0.32,
+   "confidence_note": "Computed from: 0 of 11 claims verified against a cited source, 7 inference, 4 unverified (user claim or hypothetical); case support 0.30, dimension coverage 1.00, case-vs-current balance 0.50, unresolved items 1.00, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.32 against a 0.33 baseline for the same decision with no comparable case. Model's own reading: Historical retail banking precedents under identical incentive structures reliably produce widespread sales misconduct.",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.364,
+    "inference_claims": 0.636,
+    "case_support": 0.3,
+    "dimension_coverage": 1.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 1.0,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.33,
+   "uncertainty_notes": [
+    "Exact threshold at which employee churn destabilizes branch operations.",
+    "Speed and aggressiveness of regulatory intervention if public exposure occurs."
+   ],
+   "what_would_change": [
+    "Activation of stringent independent regulatory oversight enforcing consumer protection laws.",
+    "Replacement of sales-linked quotas with customer satisfaction and retention metrics."
+   ]
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "Staff will prioritize employment retention over customer consent when faced with dismissal threats.",
+   "Unified management of sales, risk, and audit suppresses internal whistleblowing."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 4,
+   "hypothetical": 0,
+   "hypothesis": 0,
+   "inference": 7
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 41108,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "ok",
+    "latency_ms": 15671,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 4,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 10033,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "ok",
+    "latency_ms": 15319,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   }
+  ]
+ }
+}

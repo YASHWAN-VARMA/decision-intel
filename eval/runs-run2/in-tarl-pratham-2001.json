@@ -1,0 +1,562 @@
+{
+ "case_id": "in-tarl-pratham-2001",
+ "label": "run2",
+ "scenario_id": "sc-af9b6823a9",
+ "scenario": {
+  "title": "Teaching children by measured learning level instead of by grade",
+  "decision": "For one to two hours a day, group children in grades 3 to 5 by measured learning level rather than by age or grade, teach foundational reading and arithmetic from where each child actually is, and regroup them as they progress.",
+  "context": "A large rural school system where enrolment is above 96% but about half of grade 5 children cannot read a grade 2 text. State budgets can pay teachers but not remedial specialists; curricula and inspection are oriented to syllabus completion, and many children are the first generation in their family to attend school. Classrooms are multi-grade and teacher presence is uneven. The model would be delivered first through an NGO's own learning camps, then through government teachers supported by on-site mentors, with a simple oral assessment whose results are used in review meetings. Affected groups: children in government primary schools, government primary teachers, teacher mentors and practice leaders, state education departments, NGO instructors, parents. The open question is whether regrouping by level raises foundational reading and arithmetic at a cost states can sustain."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-d65a7c07ea",
+  "scenario_id": "sc-af9b6823a9",
+  "version": 1,
+  "created_at": "2026-12-18T03:55:59.270463Z",
+  "recorded": false,
+  "situation": {
+   "summary": "A large rural school system with high enrollment faces severe foundational learning deficits where about half of grade 5 students cannot read a grade 2 text. Instruction shifts to level-based grouping for one to two hours daily, starting via NGO learning camps before transitioning to government teachers.",
+   "actors": [
+    {
+     "name": "government primary teachers",
+     "level": "individual",
+     "interests": [
+      "syllabus completion"
+     ],
+     "resources": [
+      "state-paid salaries"
+     ],
+     "constraints": [
+      "uneven presence",
+      "curriculum orientation"
+     ]
+    },
+    {
+     "name": "state education departments",
+     "level": "institution",
+     "interests": [
+      "state budget sustainability"
+     ],
+     "resources": [
+      "budget for teachers"
+     ],
+     "constraints": [
+      "no remedial specialists"
+     ]
+    },
+    {
+     "name": "children in government primary schools",
+     "level": "group",
+     "interests": [
+      "foundational reading and arithmetic"
+     ],
+     "resources": [
+      "enrollment in school"
+     ],
+     "constraints": [
+      "first generation to attend school"
+     ]
+    }
+   ],
+   "circumstances": [
+    {
+     "dimension": "psychological",
+     "statement": "unknown",
+     "label": "hypothetical",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "cultural",
+     "statement": "many children are the first generation in their family to attend school",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "economic",
+     "statement": "state budgets can pay teachers but not remedial specialists",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "material_geographic",
+     "statement": "classrooms are multi-grade and teacher presence is uneven",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "political_institutional",
+     "statement": "curricula and inspection are oriented to syllabus completion",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "historical",
+     "statement": "unknown",
+     "label": "hypothetical",
+     "confidence": 0.5,
+     "source": null
+    }
+   ],
+   "missing_information": [
+    "baseline cost figures for NGO learning camps",
+    "specific teacher attendance rates"
+   ]
+  },
+  "decision": {
+   "title": "Level-based foundational learning grouping",
+   "description": "Group children in grades 3 to 5 by measured learning level for one to two hours daily, teaching reading and arithmetic from their current level and regrouping as they progress.",
+   "objective": "Raise foundational reading and arithmetic at a cost states can sustain.",
+   "decision_maker": "state education departments and NGO partners",
+   "alternatives_considered": [],
+   "constraints": [
+    "state budgets cannot pay remedial specialists",
+    "curricula and inspection oriented to syllabus completion"
+   ]
+  },
+  "mechanisms": [
+   {
+    "name": "bottom-up-experimentation",
+    "description": "Delivering the model first through an NGO's own learning camps before scaling to government teachers.",
+    "domain": "delivery",
+    "why_it_matters": "tests feasibility before government-wide adoption"
+   },
+   {
+    "name": "evaluation-by-design",
+    "description": "Using a simple oral assessment whose results are reviewed in meetings.",
+    "domain": "measurement",
+    "why_it_matters": "allows accurate regrouping as children progress"
+   },
+   {
+    "name": "supply-constraint",
+    "description": "Operating without remedial specialists due to budget limits.",
+    "domain": "resources",
+    "why_it_matters": "forces reliance on existing government teachers and mentors"
+   }
+  ],
+  "cases": [
+   {
+    "case_id": "id-inpres-schools-1973",
+    "title": "Indonesia's Sekolah Dasar INPRES school construction programme",
+    "domain": "education infrastructure",
+    "score": 0.74,
+    "score_breakdown": {
+     "mechanism": 1.0,
+     "lexical": 0.783,
+     "embedding": "unavailable",
+     "fused": 0.0328,
+     "title": 0.667,
+     "dimensions": 0.5,
+     "fused_rrf": 0.0492
+    },
+    "retrieval_reasons": [
+     "Shares the mechanism: supply-constraint",
+     "Overlapping wording with the proposal (0.78 cosine)",
+     "Title or tags use the decision's own words (education, school)"
+    ],
+    "shared_mechanisms": [
+     "supply-constraint"
+    ],
+    "transferability": "high",
+    "transferability_note": "Mechanism overlap is real but conditions differ: Indonesia in the 1973-78 period had very low enrolment, so building schools could raise it; where nearly all children are already enrolled the same investment buys much less; Wage returns were measured in a formal sector that has since changed shape",
+    "evidence_quality": "high"
+   },
+   {
+    "case_id": "mx-progresa-1997",
+    "title": "Mexico's PROGRESA conditional cash transfer programme",
+    "domain": "social policy and cash transfers",
+    "score": 0.6578,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.394,
+     "embedding": "unavailable",
+     "fused": 0.032,
+     "title": 0.333,
+     "dimensions": 0.667,
+     "fused_rrf": 0.0484
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.39 cosine)",
+     "Title or tags use the decision's own words (evaluation)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "high"
+   },
+   {
+    "case_id": "hk-icac-1974",
+    "title": "Hong Kong's Independent Commission Against Corruption",
+    "domain": "institutional reform and anti-corruption",
+    "score": 0.5545,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.284,
+     "embedding": "unavailable",
+     "fused": 0.032,
+     "title": 0.0,
+     "dimensions": 0.5,
+     "fused_rrf": 0.0474
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.28 cosine)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "medium"
+   }
+  ],
+  "case_analyses": [
+   {
+    "case_id": "id-inpres-schools-1973",
+    "why_succeeded": [
+     "A fixed allocation formula bypassed local lobbying and directed infrastructure to underserved regions."
+    ],
+    "why_failed": [
+     "School quality was not measured, and increased enrolment did not guarantee learning gains."
+    ],
+    "essential_conditions": [
+     "Fixed allocation formula resistant to lobbying",
+     "Severe supply constraints where capacity was absent"
+    ],
+    "incidental_conditions": [
+     "Nationwide school construction push",
+     "Five-year implementation timeframe"
+    ],
+    "transferable_lessons": [
+     "Targeted interventions must measure learning outcomes rather than relying solely on access or attendance."
+    ],
+    "non_transferable": [
+     "Infrastructure supply pushes do not address pedagogical deficits when children are already enrolled."
+    ]
+   },
+   {
+    "case_id": "mx-progresa-1997",
+    "why_succeeded": [
+     "Targeted delivery through mothers and randomised evaluation before national rollout."
+    ],
+    "why_failed": [
+     "Conditional incentives fail when functioning institutional capacity (schools or clinics) is absent."
+    ],
+    "essential_conditions": [
+     "Functioning foundational infrastructure where conditions can be satisfied",
+     "Rigorous targeting mechanism"
+    ],
+    "incidental_conditions": [
+     "Conditional cash transfers to mothers",
+     "Rural Mexico setting"
+    ],
+    "transferable_lessons": [
+     "Interventions require functional institutional and pedagogical capacity to succeed."
+    ],
+    "non_transferable": [
+     "Cash transfer incentives do not directly solve severe foundational pedagogical deficits."
+    ]
+   },
+   {
+    "case_id": "hk-icac-1974",
+    "why_succeeded": [
+     "Creation of an independent agency combining enforcement, prevention, and education with high-level backing."
+    ],
+    "why_failed": [
+     "Agency authority remains dependent on continuous political support."
+    ],
+    "essential_conditions": [
+     "High-level political backing",
+     "Clear structural mandate separate from compromised bodies"
+    ],
+    "incidental_conditions": [
+     "Colonial administration governance structure",
+     "Small dense city-territory"
+    ],
+    "transferable_lessons": [
+     "Initial implementation via an external entity (like NGO camps) can establish functioning models before government transition."
+    ],
+    "non_transferable": [
+     "Anti-corruption enforcement mechanisms do not translate to classroom pedagogical reform."
+    ]
+   }
+  ],
+  "context_differences": [
+   {
+    "dimension": "economic",
+    "case_condition": "Infrastructure construction and cash transfers focused on access and attendance.",
+    "current_condition": "Instructional shift targets foundational reading and arithmetic deficits based on measured learning level.",
+    "direction": "neutral",
+    "note": "Directly addresses the learning deficit rather than just attendance.",
+    "affects": []
+   },
+   {
+    "dimension": "economic",
+    "case_condition": "Government infrastructure and cash transfer programs executed through established bureaucratic or conditional frameworks.",
+    "current_condition": "Initiated via NGO learning camps before transitioning to government teachers.",
+    "direction": "neutral",
+    "note": "NGO-led camps provide an external testing ground before state integration.",
+    "affects": []
+   }
+  ],
+  "adaptations": [
+   {
+    "change": "Establish baseline learning assessments prior to grouping children, ensuring instruction targets actual deficits as identified in the current circumstances (where about half of grade 5 students cannot read a grade 2 text).",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "Utilize initial NGO learning camps to pilot and refine the level-based grouping mechanics before transitioning the responsibility to government teachers.",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "Implement a continuous assessment and regrouping mechanism to track student progression rather than maintaining static cohorts.",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   }
+  ],
+  "prediction": {
+   "behavioural_response": "Government primary teachers will adjust lesson planning to multi-grade, level-specific groupings during the designated daily hours, though initially facing logistical friction. Children will experience instruction targeted to their actual proficiency, altering classroom engagement and potentially reducing stigma associated with grade-level failure.",
+   "affected_groups": [
+    "government primary teachers",
+    "state education departments",
+    "children in government primary schools"
+   ],
+   "impacts": [
+    {
+     "group": "government primary teachers",
+     "level": "individual",
+     "net_direction": "net_positive",
+     "net_reason": "While workload increases initially, teachers gain effective tools to manage severe foundational deficits.",
+     "benefits": [
+      "Provides structured, actionable pedagogical methods to address wide learning gaps in the classroom."
+     ],
+     "disadvantages": [
+      "Increases daily coordination and lesson preparation complexity for mixed-level classrooms."
+     ],
+     "direct": [
+      "Teachers must conduct baseline assessments and execute differentiated instruction for one to two hours daily."
+     ],
+     "indirect": [
+      "Shift in accountability from syllabus completion to demonstrated foundational skill acquisition."
+     ],
+     "short_term": [
+      "Initial increase in workload and confusion during transition from NGO to government-led execution."
+     ],
+     "long_term": [
+      "Streamlined daily routines and improved responsiveness to student learning trajectories."
+     ],
+     "behavioural_responses": [
+      "Adopting diagnostic tools and flexible grouping protocols during designated instructional blocks."
+     ],
+     "adaptation_possibilities": [
+      "Integrating level-based grouping principles into the remainder of the school day if initial results are favorable."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "state education departments",
+     "level": "institution",
+     "net_direction": "net_positive",
+     "net_reason": "The intervention directly targets the core failure of the system—widespread foundational deficits.",
+     "benefits": [
+      "Addresses severe foundational deficits documented in grade 5 cohorts via a scalable pedagogical shift."
+     ],
+     "disadvantages": [
+      "Requires sustained political will and administrative oversight during the transition from NGO camps to state teachers."
+     ],
+     "direct": [
+      "Policy mandate issued to shift instructional time to level-based grouping in grades 3 to 5."
+     ],
+     "indirect": [
+      "Potential friction with existing grade-level curriculum timelines and standard testing pressures."
+     ],
+     "short_term": [
+      "Logistical burden of coordinating teacher training and baseline assessments across rural schools."
+     ],
+     "long_term": [
+      "Measurable reduction in foundational learning deficits across the rural school system."
+     ],
+     "behavioural_responses": [
+      "Reallocating supervisory resources to monitor level-based instruction fidelity."
+     ],
+     "adaptation_possibilities": [
+      "Expanding the intervention to additional grades if primary phase outcomes succeed."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "children in government primary schools",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "Direct academic gains outweigh transitional social friction for children currently failing to read grade 2 texts.",
+     "benefits": [
+      "Instruction tailored to actual proficiency levels, enabling mastery of foundational reading and arithmetic."
+     ],
+     "disadvantages": [
+      "Potential social friction or stigma if grouping publicly highlights lower performance."
+     ],
+     "direct": [
+      "Participation in daily level-specific learning groups for grades 3 to 5."
+     ],
+     "indirect": [
+      "Improved capacity to engage with standard grade-level texts and problem sets over time."
+     ],
+     "short_term": [
+      "Disruption of traditional classroom groupings and adaptation to new peers and instructors."
+     ],
+     "long_term": [
+      "Accelerated foundational literacy and numeracy gains, reducing the grade 5 learning deficit."
+     ],
+     "behavioural_responses": [
+      "Adapting to fluid peer groups and engaging with targeted remedial content."
+     ],
+     "adaptation_possibilities": [
+      "Faster progression through foundational modules leading to earlier reintegration into age-appropriate tracks."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "proposed",
+     "description": "NGO camps successfully transition execution to government teachers, resulting in steady foundational gains.",
+     "conditions": [
+      "Government teachers receive adequate training and continuous pedagogical support.",
+      "Administrative leadership maintains focus on learning levels over rigid syllabus completion."
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "optimistic",
+     "description": "Rapid acceleration in foundational skills leads to widespread literacy and numeracy by grade 5, with institutionalization across the state.",
+     "conditions": [
+      "High fidelity in daily assessment and flexible regrouping.",
+      "Strong community buy-in and active monitoring by state education departments."
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "adverse",
+     "description": "Government teachers fail to adopt the method after NGO withdrawal, causing the intervention to collapse back to status quo.",
+     "conditions": [
+      "Lack of sustained monitoring and support from state education departments.",
+      "High teacher absenteeism or resistance to grouping logistics."
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "adapted",
+     "description": "The decision as modified by the adaptations above.",
+     "conditions": [
+      "Establish baseline learning assessments prior to grouping children, ensuring instruction targets actual deficits as identified in the current circumstances (where about half of grade 5 students cannot read a grade 2 text).",
+      "Utilize initial NGO learning camps to pilot and refine the level-based grouping mechanics before transitioning the responsibility to government teachers."
+     ],
+     "likelihood": "moderate",
+     "key_risks": [
+      ""
+     ]
+    }
+   ],
+   "confidence": 0.4,
+   "confidence_note": "Computed from: 0 of 9 claims verified against a cited source, 3 inference, 6 unverified (user claim or hypothetical); case support 0.50, dimension coverage 1.00, case-vs-current balance 0.50, unresolved items 1.00, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.40 against a 0.37 baseline for the same decision with no comparable case. Model's own reading: Based on documented efficacy of targeted instruction models, tempered by known challenges in government-led scale-up from NGO pilots.",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.667,
+    "inference_claims": 0.333,
+    "case_support": 0.5,
+    "dimension_coverage": 1.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 1.0,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.37,
+   "uncertainty_notes": [
+    "The capacity of government primary teachers to maintain fidelity of level-based grouping without NGO supervision is unknown.",
+    "The exact timeline and political feasibility of transitioning from NGO learning camps to state-managed execution are unknown."
+   ],
+   "what_would_change": [
+    "Evidence of active resistance or refusal by government teachers to implement level-based grouping would shift projections toward the adverse branch.",
+    "A formal state-level commitment with dedicated monitoring resources would increase confidence in the proposed branch."
+   ]
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "Government teachers can effectively execute level-based grouping when supported by on-site mentors.",
+   "Oral assessments provide sufficient data for accurate student regrouping."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 4,
+   "hypothetical": 2,
+   "hypothesis": 0,
+   "inference": 3
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 42621,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "ok",
+    "latency_ms": 15409,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 3,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 13393,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "ok",
+    "latency_ms": 13743,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   }
+  ]
+ }
+}

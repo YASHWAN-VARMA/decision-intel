@@ -1,0 +1,561 @@
+{
+ "case_id": "us-juicero-2017",
+ "label": "run2",
+ "scenario_id": "sc-b5dea86069",
+ "scenario": {
+  "title": "A connected juice press with a produce subscription",
+  "decision": "Launch a $699 internet-connected countertop press that squeezes single-serve produce packs bought on subscription, with the packs shipped through a cold chain.",
+  "context": "A venture-funded startup with about $120m raised, positioned as a technology company rather than a juice company, selling to affluent wellness buyers who already pay a premium for cold-pressed juice delivered to the door. The model is a premium device plus recurring consumables, so revenue depends on both hardware sales and pack subscriptions; the packs are fresh produce that has to move through a cold chain to homes. Retail partners are being signed for the device. Affected groups: subscribers, investors, produce suppliers, retail partners. The open question is whether households pay a device premium and then keep buying packs, and what happens to the business if they do not."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-4dd0e9054a",
+  "scenario_id": "sc-b5dea86069",
+  "version": 1,
+  "created_at": "2026-12-18T03:55:08.640472Z",
+  "recorded": false,
+  "situation": {
+   "summary": "A venture-funded startup with $120m raised plans to launch a $699 internet-connected countertop juice press paired with a produce subscription model. The business model relies on hardware sales combined with recurring subscription revenue for fresh produce packs shipped via cold chain to affluent wellness buyers.",
+   "actors": [
+    {
+     "name": "Venture-Funded Startup",
+     "level": "organization",
+     "interests": [
+      "Hardware sales",
+      "Recurring subscription revenue",
+      "Technology company valuation"
+     ],
+     "resources": [
+      "$120m raised capital",
+      "Internet-connected press hardware",
+      "Cold chain distribution network"
+     ],
+     "constraints": [
+      "Must maintain cold chain for perishable packs",
+      "Relies on ongoing consumer subscription retention"
+     ]
+    },
+    {
+     "name": "Affluent Wellness Buyers",
+     "level": "household",
+     "interests": [
+      "Convenient cold-pressed juice",
+      "Health and wellness products"
+     ],
+     "resources": [
+      "Disposable income",
+      "Willingness to pay premium prices"
+     ],
+     "constraints": [
+      "Uncertain long-term willingness to pay device premium and keep buying packs"
+     ]
+    },
+    {
+     "name": "Retail Partners",
+     "level": "organization",
+     "interests": [
+      "Device distribution",
+      "Sales commissions or retail margins"
+     ],
+     "resources": [
+      "Retail shelf space",
+      "Customer reach"
+     ],
+     "constraints": [
+      "Dependent on device market demand"
+     ]
+    }
+   ],
+   "circumstances": [
+    {
+     "dimension": "psychological",
+     "statement": "Target buyers are affluent wellness consumers who already pay a premium for delivered cold-pressed juice.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "cultural",
+     "statement": "The market values premium wellness and convenient health-oriented consumer technology.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "economic",
+     "statement": "The business model depends on both high upfront hardware pricing and recurring consumable pack purchases.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "material_geographic",
+     "statement": "Fresh produce packs require a functional cold chain network to reach households.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "political_institutional",
+     "statement": "Retail partners are being signed to distribute the connected device.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "historical",
+     "statement": "The startup has raised about $120m and positioned itself as a technology company rather than a juice company.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    }
+   ],
+   "missing_information": [
+    "Exact unit economics and gross margins for both the $699 device and the recurring produce packs.",
+    "Consumer churn rates and subscription retention metrics following initial hardware purchase."
+   ]
+  },
+  "decision": {
+   "title": "Launch connected countertop juice press and produce subscription",
+   "description": "Sell a $699 internet-connected countertop press requiring single-serve produce packs bought via subscription and shipped via cold chain.",
+   "objective": "Capture hardware revenue and secure recurring subscription revenue streams from affluent wellness buyers.",
+   "decision_maker": "Startup Management",
+   "alternatives_considered": [],
+   "constraints": [
+    "Cold chain logistics requirements",
+    "Consumer willingness to maintain subscription packs"
+   ]
+  },
+  "mechanisms": [
+   {
+    "name": "pricing",
+    "description": "Setting a $699 upfront price for the device alongside a recurring subscription cost for consumable produce packs.",
+    "domain": "economic",
+    "why_it_matters": "Determines initial adoption barriers and lifetime customer value."
+   },
+   {
+    "name": "habit-formation",
+    "description": "Encouraging households to routinely use the countertop press and maintain their produce pack subscription.",
+    "domain": "psychological",
+    "why_it_matters": "Sustains recurring subscription revenue, which is critical to the business model."
+   },
+   {
+    "name": "fixed-cost-leverage",
+    "description": "Leveraging raised capital ($120m) to build technology, scale cold chain distribution, and secure retail partnerships.",
+    "domain": "economic",
+    "why_it_matters": "Enables market entry but increases financial exposure if subscription retention fails."
+   }
+  ],
+  "cases": [
+   {
+    "case_id": "us-quibi-pricing-lesson-2021",
+    "title": "Post-mortems of the 2020 subscription shutdowns",
+    "domain": "startup strategy",
+    "score": 0.6044,
+    "score_breakdown": {
+     "mechanism": 1.0,
+     "lexical": 0.215,
+     "embedding": "unavailable",
+     "fused": 0.0323,
+     "title": 0.667,
+     "dimensions": 0.833,
+     "fused_rrf": 0.0489
+    },
+    "retrieval_reasons": [
+     "Shares the mechanism: pricing",
+     "Overlapping wording with the proposal (0.22 cosine)",
+     "Title or tags use the decision's own words (startup, subscription)"
+    ],
+    "shared_mechanisms": [
+     "pricing"
+    ],
+    "transferability": "medium",
+    "transferability_note": "Mechanism overlap is real but conditions differ: US venture market; Post-2020 capital conditions",
+    "evidence_quality": "medium"
+   },
+   {
+    "case_id": "us-classpass-2018",
+    "title": "ClassPass's pricing change",
+    "domain": "startup strategy",
+    "score": 0.6058,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.218,
+     "embedding": "unavailable",
+     "fused": 0.0323,
+     "title": 0.667,
+     "dimensions": 0.833,
+     "fused_rrf": 0.0487
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.22 cosine)",
+     "Title or tags use the decision's own words (pricing, startup)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "medium"
+   },
+   {
+    "case_id": "us-quibi-2020",
+    "title": "Quibi's short-form subscription launch",
+    "domain": "startup strategy",
+    "score": 0.5853,
+    "score_breakdown": {
+     "mechanism": 1.0,
+     "lexical": 0.118,
+     "embedding": "unavailable",
+     "fused": 0.032,
+     "title": 1.0,
+     "dimensions": 0.833,
+     "fused_rrf": 0.0476
+    },
+    "retrieval_reasons": [
+     "Shares the mechanism: habit-formation",
+     "Title or tags use the decision's own words (consumer, launch, startup, subscription)"
+    ],
+    "shared_mechanisms": [
+     "habit-formation"
+    ],
+    "transferability": "high",
+    "transferability_note": "Mechanism overlap is real but conditions differ: Very large capital base; Premium licensed content",
+    "evidence_quality": "high"
+   }
+  ],
+  "case_analyses": [
+   {
+    "case_id": "us-quibi-pricing-lesson-2021",
+    "why_succeeded": [
+     "Identified structural failure modes across multiple defunct subscription models."
+    ],
+    "why_failed": [
+     "Retrospective analyses suffer from selection bias and miss unique operational variables."
+    ],
+    "essential_conditions": [
+     "Pricing below marginal cost.",
+     "Presence of free substitutes."
+    ],
+    "incidental_conditions": [
+     "Specific year of failure."
+    ],
+    "transferable_lessons": [
+     "Ensure unit economics cover full delivery and marginal costs."
+    ],
+    "non_transferable": [
+     "General video streaming dynamics do not map to physical supply chains."
+    ]
+   },
+   {
+    "case_id": "us-classpass-2018",
+    "why_succeeded": [
+     "Willingness to publicly adapt pricing structures to balance marketplace supply and demand."
+    ],
+    "why_failed": [
+     "Frequent pricing changes eroded member trust and caused supply-side friction."
+    ],
+    "essential_conditions": [
+     "Multi-sided marketplace with interdependent supply and demand sides."
+    ],
+    "incidental_conditions": [
+     "Urban fitness industry setting."
+    ],
+    "transferable_lessons": [
+     "Subscription pricing models require careful management of member expectations."
+    ],
+    "non_transferable": [
+     "Fitness studio capacity constraints differ from physical produce supply chains."
+    ]
+   },
+   {
+    "case_id": "us-quibi-2020",
+    "why_succeeded": [
+     "Secured major carrier partnerships and funded premium initial content."
+    ],
+    "why_failed": [
+     "Enforced a paid-only entry model while competing directly against free incumbents."
+    ],
+    "essential_conditions": [
+     "Offering a paid subscription service in a market dominated by free alternatives."
+    ],
+    "incidental_conditions": [
+     "Mobile video format and entertainment sector context."
+    ],
+    "transferable_lessons": [
+     "A rigid paywall fails if consumers have easy free access to the core utility."
+    ],
+    "non_transferable": [
+     "Digital video distribution costs do not resemble cold-chain logistics."
+    ]
+   }
+  ],
+  "context_differences": [
+   {
+    "dimension": "economic",
+    "case_condition": "Digital video and service marketplaces",
+    "current_condition": "Physical hardware and cold-chain perishable produce packs",
+    "direction": "neutral",
+    "note": "Physical supply chains and cold storage introduce high marginal shipping costs and spoilage risks absent in digital cases.",
+    "affects": []
+   },
+   {
+    "dimension": "economic",
+    "case_condition": "Abundant free digital substitutes (YouTube, free tier video)",
+    "current_condition": "Existing kitchen alternatives (knives, standard blenders, manual juicers)",
+    "direction": "neutral",
+    "note": "Consumers can bypass proprietary produce packs entirely by buying whole fruit and using a standard blender.",
+    "affects": []
+   }
+  ],
+  "adaptations": [
+   {
+    "change": "Verify that unit economics for perishable cold-chain produce packs fully account for shipping and spoilage before launch.",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "Design the hardware to accept alternative or third-party ingredients to mitigate the risk of consumers abandoning proprietary subscriptions.",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   }
+  ],
+  "prediction": {
+   "behavioural_response": "Affluent wellness buyers will evaluate the $699 hardware cost against the convenience and quality of the subscription produce packs. Retail partners will assess shelf-space allocation and cold-chain logistics requirements before committing inventory.",
+   "affected_groups": [
+    "Venture-Funded Startup",
+    "Affluent Wellness Buyers",
+    "Retail Partners"
+   ],
+   "impacts": [
+    {
+     "group": "Venture-Funded Startup",
+     "level": "organization",
+     "net_direction": "net_negative",
+     "net_reason": "High fixed infrastructure costs and complex cold-chain logistics outweigh the recurring revenue potential.",
+     "benefits": [
+      "High-margin recurring subscription revenue stream from captive hardware users."
+     ],
+     "disadvantages": [
+      "Extreme cash burn from managing a capital-intensive cold chain and hardware manufacturing."
+     ],
+     "direct": [
+      "Capital depletion from subsidizing hardware and cold-chain logistics operations."
+     ],
+     "indirect": [
+      "Potential brand erosion if subscription packs spoil or fail to meet freshness standards."
+     ],
+     "short_term": [
+      "Rapid initial customer acquisition among early adopters."
+     ],
+     "long_term": [
+      "Existential threat if unit economics fail to cover cold-chain fulfillment costs."
+     ],
+     "behavioural_responses": [
+      "Will attempt to optimize logistics and market luxury positioning."
+     ],
+     "adaptation_possibilities": [
+      "Pivot to ambient-stable packs or sell hardware through third-party retail partners."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "Affluent Wellness Buyers",
+     "level": "household",
+     "net_direction": "mixed",
+     "net_reason": "The convenience of fresh juice competes directly with the high financial lock-in and dependency on proprietary packs.",
+     "benefits": [
+      "Access to fresh, premium, single-serve juice preparation at home."
+     ],
+     "disadvantages": [
+      "High upfront hardware investment paired with ongoing subscription lock-in."
+     ],
+     "direct": [
+      "Expenditure of $699 for the press plus recurring monthly subscription fees."
+     ],
+     "indirect": [
+      "Reliance on a single vendor for proprietary produce pack shapes or sizes."
+     ],
+     "short_term": [
+      "Novelty usage and integration into daily wellness routines."
+     ],
+     "long_term": [
+      "Potential churn if subscription fatigue sets in or hardware requires maintenance."
+     ],
+     "behavioural_responses": [
+      "Evaluate ongoing utility against recurring costs and cancel if usage drops."
+     ],
+     "adaptation_possibilities": [
+      "Discontinue subscription and utilize alternative kitchen appliances."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "Retail Partners",
+     "level": "organization",
+     "net_direction": "net_negative",
+     "net_reason": "Low velocity of high-end countertop appliances combined with cold-chain retail constraints yields poor space productivity.",
+     "benefits": [
+      "Incremental revenue from hardware sales and foot traffic from premium buyers."
+     ],
+     "disadvantages": [
+      "Capital tied up in bulky inventory and dedicated refrigerated display space."
+     ],
+     "direct": [
+      "Negotiation of shelf placement and margin splits for hardware units."
+     ],
+     "indirect": [
+      "Customer service friction if hardware units fail post-purchase."
+     ],
+     "short_term": [
+      "Stocking initial inventory for launch campaigns."
+     ],
+     "long_term": [
+      "Delisting products if turnover velocity does not justify shelf space."
+     ],
+     "behavioural_responses": [
+      "Demand guaranteed sale terms or vendor-managed inventory."
+     ],
+     "adaptation_possibilities": [
+      "Relegate units to online-only distribution or drop the product line entirely."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "proposed",
+     "description": "The startup launches the $699 press and cold-chain subscription as planned, targeting affluent consumers.",
+     "conditions": [
+      "Cold-chain logistics maintain pack freshness at scale.",
+      "Affluent buyers sustain high subscription renewal rates."
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "optimistic",
+     "description": "High brand resonance drives viral adoption among wellness influencers, offsetting logistics costs through scale.",
+     "conditions": [
+      "Massive viral marketing success in the target demographic.",
+      "Logistics partners achieve unprecedented cold-chain efficiencies."
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "adverse",
+     "description": "Hardware sales stall due to price resistance, and cold-chain spoilage triggers high churn and cash depletion.",
+     "conditions": [
+      "Consumers reject proprietary single-serve pack restrictions.",
+      "Cold-chain delivery failures lead to widespread customer returns."
+     ],
+     "likelihood": "high",
+     "key_risks": []
+    },
+    {
+     "name": "adapted",
+     "description": "The decision as modified by the adaptations above.",
+     "conditions": [
+      "Verify that unit economics for perishable cold-chain produce packs fully account for shipping and spoilage before launch.",
+      "Design the hardware to accept alternative or third-party ingredients to mitigate the risk of consumers abandoning proprietary subscriptions."
+     ],
+     "likelihood": "low",
+     "key_risks": [
+      ""
+     ]
+    }
+   ],
+   "confidence": 0.48,
+   "confidence_note": "Computed from: 0 of 9 claims verified against a cited source, 3 inference, 6 unverified (user claim or hypothetical); case support 0.80, dimension coverage 1.00, case-vs-current balance 0.50, unresolved items 1.00, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.48 against a 0.37 baseline for the same decision with no comparable case. Model's own reading: Based on verified structural failure modes of capital-intensive hardware and subscription models.",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.667,
+    "inference_claims": 0.333,
+    "case_support": 0.8,
+    "dimension_coverage": 1.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 1.0,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.37,
+   "uncertainty_notes": [
+    "Exact cold-chain fulfillment costs per subscriber are unknown from the provided text.",
+    "Consumer price elasticity for $699 countertop presses in the current market is unknown."
+   ],
+   "what_would_change": [
+    "If the hardware could be manufactured and sold at a verified gross profit margin exceeding 40%.",
+    "If subscription packs could be distributed via ambient supply chains without losing nutritional value."
+   ]
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "Affluent wellness buyers will continue purchasing single-serve produce packs after paying the $699 device premium.",
+   "The cold chain distribution network can reliably deliver fresh produce packs to households without spoilage."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 6,
+   "hypothetical": 0,
+   "hypothesis": 0,
+   "inference": 3
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 40045,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "ok",
+    "latency_ms": 6472,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 3,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 22033,
+    "retries": 1,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "ok",
+    "latency_ms": 11469,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   }
+  ]
+ }
+}

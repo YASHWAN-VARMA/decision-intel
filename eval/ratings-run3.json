@@ -1,0 +1,174 @@
+{
+ "de-kurzarbeit-2008": {
+  "manufacturing firms": {
+   "direction": "mixed",
+   "reason": "The entry outlines significant benefits in retaining core skilled labor and production readiness, but balances these against immediate cash-flow pressures and administrative burdens from co-financing wage subsidies."
+  },
+  "skilled workers": {
+   "direction": "mixed",
+   "reason": "The entry highlights significant benefits such as avoiding unemployment and preserving career trajectories, alongside notable disadvantages including reduced take-home pay and financial uncertainty."
+  },
+  "unions": {
+   "direction": "favourable",
+   "reason": "Despite accepting nominal wage cuts, unions achieve a net favorable outcome by avoiding mass layoffs, preserving collective bargaining relevance, and sustaining union density."
+  },
+  "federal budget": {
+   "direction": "mixed",
+   "reason": "The entry details significant immediate fiscal expenditure and risks of prolonged drain, balanced against long-term protection of tax receipts and stability for consumer demand."
+  },
+  "young workers entering the labour market": {
+   "direction": "unfavourable",
+   "reason": "The entry identifies severe disadvantages such as prolonged entry barriers, frozen hiring, and potential long-term scarring effects with no identified benefits."
+  }
+ },
+ "deu-berlin-rent-cap-2020": {
+  "existing tenants": {
+   "direction": "mixed",
+   "reason": "The entry highlights immediate financial relief and housing cost certainty, offset by reduced mobility, fierce competition to hold leases, and potential long-term deterioration in maintenance."
+  },
+  "prospective tenants": {
+   "direction": "unfavourable",
+   "reason": "The severe shortage of available properties, intense competition, and long-term risk of housing exclusion far outweigh the minor benefit of capped initial costs for rare units."
+  },
+  "small landlords": {
+   "direction": "unfavourable",
+   "reason": "Despite guaranteed baseline income, frozen revenues combined with rising maintenance costs, asset devaluation, and long-term divestment pressures create a dominantly negative outcome for small landlords."
+  },
+  "institutional landlords": {
+   "direction": "unfavourable",
+   "reason": "The entry highlights severe asset impairment, revenue restrictions, and capital flight that outweigh the benefits of tenant retention."
+  },
+  "city government": {
+   "direction": "unfavourable",
+   "reason": "The long-term costs of protracted litigation, liability, and degraded housing supply outweigh the short-term political benefits."
+  }
+ },
+ "ie-plastic-bag-levy-2002": {
+  "Shoppers": {
+   "direction": "mixed",
+   "reason": "The entry describes a genuine two-sided effect involving initial inconvenience and financial cost offset by permanent habit formation and a cleaner local environment."
+  },
+  "Retailers": {
+   "direction": "mixed",
+   "reason": "The entry outlines both potential cost savings and operational benefits alongside checkout friction, system adjustments, and regulatory compliance burdens."
+  },
+  "Bag manufacturers": {
+   "direction": "unfavourable",
+   "reason": "The entry describes a sharp contraction in demand, revenue loss, structural downsizing, and forced capital expenditure with no identified benefits."
+  },
+  "Local government": {
+   "direction": "favourable",
+   "reason": "The entry describes long-term cost savings and environmental revenue that outweigh the short-term administrative burden of new inspection duties."
+  },
+  "Finance Ministry": {
+   "direction": "mixed",
+   "reason": "The ministry gains a new revenue stream but faces ongoing administrative overhead and long-term declining yields as bag use decreases."
+  }
+ },
+ "in-tarl-pratham-2001": {
+  "children in government primary schools": {
+   "direction": "favourable",
+   "reason": "The entry highlights immediate foundational skill gains and long-term learning trajectory improvements that outweigh the potential for social disruption or stigma."
+  },
+  "government primary teachers": {
+   "direction": "mixed",
+   "reason": "The entry highlights short-term friction and increased workloads from managing multi-level regrouping alongside long-term enhancements in pedagogical skills and student proficiencies."
+  },
+  "state education departments": {
+   "direction": "favourable",
+   "reason": "The entry highlights a sustainable systemic improvement in learning outcomes and an institutionalized model as the primary benefit, which outweighs the acknowledged administrative overhead and logistical challenges."
+  },
+  "NGO instructors": {
+   "direction": "mixed",
+   "reason": "The entry highlights a favorable validation and scaling of the NGO's pedagogical model alongside an unfavorable loss of direct operational control and a forced shift in mission."
+  },
+  "parents": {
+   "direction": "mixed",
+   "reason": "The entry lists both the benefit of children acquiring foundational skills more effectively and the disadvantage of potential confusion regarding non-traditional practices."
+  }
+ },
+ "lk-fertiliser-import-ban-2021": {
+  "smallholder paddy farmers": {
+   "direction": "unfavourable",
+   "reason": "The entry describes severe crop yield collapse, income destruction, and catastrophic crop failure with no identified benefits."
+  },
+  "tea smallholders and estate workers": {
+   "direction": "unfavourable",
+   "reason": "The entry describes severe disadvantages, including sharp yield drops, wage cuts, job losses, and permanent loss of market share without mentioning any benefits."
+  },
+  "urban food consumers": {
+   "direction": "unfavourable",
+   "reason": "The entry describes severe disadvantages, including hyperinflation of food prices, acute shortages, widespread nutritional deficits, and civil unrest, with no stated benefits."
+  },
+  "the treasury": {
+   "direction": "unfavourable",
+   "reason": "The entry describes severe long-term insolvency risks, a collapse in tax revenues, massive emergency import bills, and escalating debt distress that clearly outweigh the temporary conservation of import reserves."
+  },
+  "agricultural exporters": {
+   "direction": "unfavourable",
+   "reason": "The entry describes severe, long-term consequences including international contract defaults, permanent loss of market share, and infrastructure liquidation, which heavily outweigh any delayed future marketing potential."
+  }
+ },
+ "mx-hoy-no-circula-1989": {
+  "Car-owning households": {
+   "direction": "unfavourable",
+   "reason": "The entry outlines significant daily inconveniences, loss of mobility, increased friction, and the financial burden of acquiring secondary vehicles, which outweigh the minor benefit of reduced traffic congestion."
+  },
+  "Public transport users": {
+   "direction": "unfavourable",
+   "reason": "The entry describes severe overcrowding, degraded service reliability, and accelerated infrastructure wear without identifying any benefits for public transport users."
+  },
+  "Used-car buyers and sellers": {
+   "direction": "mixed",
+   "reason": "The entry highlights short-term financial gains for sellers from price appreciation alongside disadvantages like distorted market values and the need to acquire secondary vehicles."
+  },
+  "Vulnerable residents": {
+   "direction": "unfavourable",
+   "reason": "The entry describes persistent health risks, poor air quality, and burdened transit with no offsetting short-term benefits."
+  },
+  "City government": {
+   "direction": "mixed",
+   "reason": "The entry outlines immediate administrative and enforcement burdens alongside long-term fleet degradation and risks of public backlash, balanced against the political benefit of demonstrating decisive policy action."
+  }
+ },
+ "us-juicero-2017": {
+  "subscribers": {
+   "direction": "mixed",
+   "reason": "The entry highlights clear benefits of convenience alongside significant drawbacks including high costs, proprietary lock-in, and eventual subscriber fatigue or abandonment."
+  },
+  "investors": {
+   "direction": "mixed",
+   "reason": "The entry highlights potential recurring revenue streams as benefits, but balances this with high capital requirements, risks of rapid customer churn, and significant investor scrutiny over burn rates and logistics costs."
+  },
+  "produce suppliers": {
+   "direction": "mixed",
+   "reason": "The entry highlights both the benefit of bulk sales contracts and significant disadvantages such as strict compliance demands and volume volatility."
+  },
+  "retail partners": {
+   "direction": "mixed",
+   "reason": "The entry highlights traffic generation benefits alongside significant disadvantages including shelf-space opportunity costs and cold chain storage requirements."
+  }
+ },
+ "us-wells-fargo-2016": {
+  "branch employees": {
+   "direction": "unfavourable",
+   "reason": "The entry describes severe long-term consequences such as career damage, high stress, burnout, and ethical erosion that heavily outweigh short-term financial bonuses."
+  },
+  "customers": {
+   "direction": "unfavourable",
+   "reason": "The entry describes severe negative impacts such as financial harm, compromised privacy, and loss of trust, which outweigh any conditional benefits of a wider product range."
+  },
+  "senior management": {
+   "direction": "unfavourable",
+   "reason": "The severe long-term consequences of scandal, legal liability, and removal from office outweigh the temporary boost in short-term metrics."
+  },
+  "regulators": {
+   "direction": "unfavourable",
+   "reason": "The severe long-term consequences of institutional failure, loss of credibility, and mandated overhaul heavily outweigh the short-term benefit of low oversight overhead."
+  },
+  "shareholders": {
+   "direction": "unfavourable",
+   "reason": "The long-term destruction of enterprise value, sudden stock devaluation, litigation costs, and dividend cuts heavily outweigh the short-term artificial inflation of stock performance."
+  }
+ }
+}

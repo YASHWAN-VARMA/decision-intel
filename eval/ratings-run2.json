@@ -1,0 +1,114 @@
+{
+ "de-kurzarbeit-2008": {
+  "Manufacturing firms": {
+   "direction": "favourable",
+   "reason": "The entry highlights significant long-term and short-term advantages like retaining core talent and avoiding rehiring costs, which heavily outweigh the minor administrative burden."
+  },
+  "Skilled workers": {
+   "direction": "favourable",
+   "reason": "The entry highlights significant benefits such as avoiding full unemployment, preserving career continuity, and maintaining job security, which outweigh the disadvantage of a temporary reduction in take-home pay."
+  },
+  "Federal budget": {
+   "direction": "favourable",
+   "reason": "The entry describes the direct fiscal drain as outweighed by long-term savings from averted structural unemployment benefits and a stabilized tax base."
+  }
+ },
+ "deu-berlin-rent-cap-2020": {
+  "Existing and Prospective Tenants": {
+   "direction": "mixed",
+   "reason": "The entry describes immediate financial relief on rents alongside severe, long-term housing scarcity and heightened competition that creates opposing, balanced outcomes for tenants."
+  },
+  "Small and Institutional Landlords": {
+   "direction": "unfavourable",
+   "reason": "The entry explicitly states there are no benefits identified, while listing severe disadvantages including compressed revenues, impaired asset values, and divestment."
+  },
+  "City Government": {
+   "direction": "mixed",
+   "reason": "The entry highlights short-term political gains from appeasing voters alongside long-term risks of institutional erosion, costly litigation, and worsening housing scarcity."
+  }
+ },
+ "ie-plastic-bag-levy-2002": {
+  "Shoppers": {
+   "direction": "mixed",
+   "reason": "The entry describes both ongoing inconveniences and financial costs alongside long-term benefits like habit formation and cleaner environments, representing a balanced two-sided effect."
+  },
+  "Retailers": {
+   "direction": "mixed",
+   "reason": "The entry outlines both financial and operational disadvantages like administrative burdens and customer friction alongside potential cost reductions and streamlined long-term processes, resulting in a balanced two-sided impact."
+  },
+  "Bag Manufacturers": {
+   "direction": "unfavourable",
+   "reason": "The entry describes a decline in orders, drop in sales volume, revenue reduction, and structural contraction due to reduced demand."
+  }
+ },
+ "in-tarl-pratham-2001": {
+  "government primary teachers": {
+   "direction": "mixed",
+   "reason": "The entry details significant short-term increases in workload and logistical friction alongside long-term benefits of streamlined routines and improved instructional responsiveness."
+  },
+  "state education departments": {
+   "direction": "mixed",
+   "reason": "The entry highlights significant long-term improvements in foundational learning balanced against substantial short-term logistical burdens, administrative friction, and curriculum pressures."
+  },
+  "children in government primary schools": {
+   "direction": "favourable",
+   "reason": "The long-term benefits of accelerated literacy and numeracy gains outweigh the short-term disruptions and potential social friction."
+  }
+ },
+ "lk-fertiliser-import-ban-2021": {
+  "Smallholder paddy and tea farmers": {
+   "direction": "unfavourable",
+   "reason": "The entry describes severe crop yield collapse, acute income loss, food insecurity, and potential permanent abandonment of farming, which overwhelmingly outweigh potential long-term soil restabilisation."
+  },
+  "The Executive": {
+   "direction": "unfavourable",
+   "reason": "Despite the short-term preservation of foreign exchange reserves, the executive faces severe political instability, loss of tax revenue, agricultural collapse, and a structural economic crisis."
+  },
+  "Agricultural wage labourers": {
+   "direction": "unfavourable",
+   "reason": "The entry describes severe negative impacts including sudden loss of employment, immediate destitution, increased rural poverty, and forced migration."
+  }
+ },
+ "mx-hoy-no-circula-1989": {
+  "City Government": {
+   "direction": "unfavourable",
+   "reason": "The entry highlights high enforcement costs, public backlash, strain on public transit, and fleet aging as significant negative outcomes outweighing the temporary demonstration of decisive action."
+  },
+  "Car-Owning Households": {
+   "direction": "unfavourable",
+   "reason": "The entry outlines significant disadvantages including loss of convenience, increased capital expenditure for second cars, and debt, which outweigh the maintenance of private mobility."
+  },
+  "Exposed Residents": {
+   "direction": "unfavourable",
+   "reason": "The entry describes only minor, temporary benefits compared to persistent and worsening long-term pollution, making the group net worse off."
+  }
+ },
+ "us-juicero-2017": {
+  "Venture-Funded Startup": {
+   "direction": "mixed",
+   "reason": "The entry highlights high-margin recurring revenue and rapid early customer acquisition alongside extreme cash burn and an existential threat from failing cold-chain unit economics."
+  },
+  "Affluent Wellness Buyers": {
+   "direction": "mixed",
+   "reason": "The entry outlines clear benefits of fresh at-home juice preparation alongside significant disadvantages, including high upfront costs, subscription lock-in, and potential long-term churn from subscription fatigue."
+  },
+  "Retail Partners": {
+   "direction": "mixed",
+   "reason": "The entry outlines significant benefits from incremental revenue and premium foot traffic alongside major disadvantages like tied-up capital, dedicated refrigeration needs, and the risk of product delisting."
+  }
+ },
+ "us-wells-fargo-2016": {
+  "Branch employees": {
+   "direction": "unfavourable",
+   "reason": "The entry describes severe disadvantages, including high job insecurity, extreme stress, risk of termination, and potential legal liability, which outweigh the limited potential for higher pay."
+  },
+  "Senior management": {
+   "direction": "unfavourable",
+   "reason": "While there are short-term gains in meeting sales targets, the long-term exposure to severe regulatory penalties, lawsuits, and loss of credibility outweighs these temporary benefits."
+  },
+  "Regulators": {
+   "direction": "unfavourable",
+   "reason": "The entry describes a degradation of regulatory oversight, the development of blind spots regarding consumer harm, and the inevitability of being forced into reactive crisis intervention."
+  }
+ }
+}

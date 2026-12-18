@@ -27,7 +27,8 @@ OUT = HERE / ("score_table.json" if label == "run1" else f"score_table-{label}.j
 
 def main() -> None:
     scenarios = {c["case_id"]: c for c in json.load(open(HERE / "scenarios.json"))}
-    matching = json.load(open(HERE / "matching.json"))
+    match_file = HERE / ("matching.json" if label == "run1" else f"matching-{label}.json")
+    matching = json.load(open(match_file))
     ratings = json.load(open(RATINGS))
     rows, hits, loser_cases, loser_hits = [], 0, 0, 0
     for cid, s in scenarios.items():

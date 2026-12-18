@@ -1,0 +1,563 @@
+{
+ "case_id": "de-kurzarbeit-2008",
+ "label": "run2",
+ "scenario_id": "sc-008b2f4f77",
+ "scenario": {
+  "title": "Subsidising short-time work through a demand collapse",
+  "decision": "Subsidise short-time work: the state tops up the wages of workers whose hours firms cut, so firms keep skilled workers on reduced hours instead of laying them off.",
+  "context": "An export-dependent manufacturing economy hit by a sudden collapse in orders. Firms hold skills that are expensive to rebuild and have a long history of cooperation with unions through works councils and industry bargaining. A short-time work instrument already exists, with administrative machinery and a working relationship between firms, unions and the labour agency. The federal budget can carry a large temporary transfer. Affected groups: manufacturing firms, skilled workers, unions, the federal budget, young workers entering the labour market. The open question is whether subsidising hours rather than jobs holds employment and skills through the trough, and who carries the cost."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-24e766969f",
+  "scenario_id": "sc-008b2f4f77",
+  "version": 1,
+  "created_at": "2026-12-18T03:53:30.776705Z",
+  "recorded": false,
+  "situation": {
+   "summary": "An export-dependent manufacturing economy experiences a sudden collapse in orders, threatening skilled labor retention and employment. The state considers subsidizing short-time work using existing administrative machinery and a federal budget transfer.",
+   "actors": [
+    {
+     "name": "Manufacturing firms",
+     "level": "organization",
+     "interests": [
+      "retain skilled workers",
+      "survive demand collapse",
+      "minimize labor costs"
+     ],
+     "resources": [
+      "held skills",
+      "fixed assets"
+     ],
+     "constraints": [
+      "sudden collapse in orders",
+      "expensive skill rebuilding"
+     ]
+    },
+    {
+     "name": "Skilled workers",
+     "level": "group",
+     "interests": [
+      "job security",
+      "wage stability"
+     ],
+     "resources": [
+      "specialized manufacturing skills"
+     ],
+     "constraints": [
+      "reduced hours",
+      "threat of layoff"
+     ]
+    },
+    {
+     "name": "Federal budget",
+     "level": "institution",
+     "interests": [
+      "economic stability",
+      "manage public funds"
+     ],
+     "resources": [
+      "large temporary transfer capacity",
+      "administrative machinery"
+     ],
+     "constraints": [
+      "temporary transfer limits"
+     ]
+    }
+   ],
+   "circumstances": [
+    {
+     "dimension": "psychological",
+     "statement": "unknown",
+     "label": "hypothetical",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "cultural",
+     "statement": "unknown",
+     "label": "hypothetical",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "economic",
+     "statement": "An export-dependent manufacturing economy is hit by a sudden collapse in orders where firms hold expensive-to-rebuild skills.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "material_geographic",
+     "statement": "The federal budget can carry a large temporary transfer.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "political_institutional",
+     "statement": "A short-time work instrument already exists, with administrative machinery and a working relationship between firms, unions, and the labour agency.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "historical",
+     "statement": "Firms have a long history of cooperation with unions through works councils and industry bargaining.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    }
+   ],
+   "missing_information": [
+    "The exact magnitude and expected duration of the demand collapse.",
+    "The specific proportion of wage top-ups covered by the state versus firms."
+   ]
+  },
+  "decision": {
+   "title": "Subsidise short-time work",
+   "description": "The state tops up the wages of workers whose hours firms cut, so firms keep skilled workers on reduced hours instead of laying them off.",
+   "objective": "Hold employment and skills through the trough.",
+   "decision_maker": "Federal government / labour agency",
+   "alternatives_considered": [
+    "Lay off workers and allow skills to dissipate",
+    "Unsubsidized job cuts"
+   ],
+   "constraints": [
+    "Federal budget capacity for temporary transfers",
+    "Existence of short-time work administration"
+   ]
+  },
+  "mechanisms": [
+   {
+    "name": "skill-retention",
+    "description": "Subsidizing reduced hours prevents firms from shedding specialized labor, avoiding the high costs of rebuilding skills post-trough.",
+    "domain": "labor economics",
+    "why_it_matters": "Directly addresses the core objective of holding skills through the trough."
+   },
+   {
+    "name": "fiscal-commitment",
+    "description": "Deployment of large temporary transfers from the federal budget to finance wage top-ups.",
+    "domain": "public finance",
+    "why_it_matters": "Determines who carries the cost of the downturn between the state, firms, and workers."
+   },
+   {
+    "name": "governance",
+    "description": "Utilization of existing administrative machinery and cooperative relationships between firms, unions, works councils, and the labour agency.",
+    "domain": "institutional economics",
+    "why_it_matters": "Enables rapid execution of the short-time work instrument without establishing new delivery mechanisms."
+   }
+  ],
+  "cases": [
+   {
+    "case_id": "isl-shorter-week-2015",
+    "title": "Reykjavik and national shorter-working-week trials",
+    "domain": "public-sector work organisation",
+    "score": 0.6235,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.318,
+     "embedding": "unavailable",
+     "fused": 0.0323,
+     "title": 0.333,
+     "dimensions": 0.833,
+     "fused_rrf": 0.0492
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.32 cosine)",
+     "Title or tags use the decision's own words (time)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "medium"
+   },
+   {
+    "case_id": "dk-flexicurity-1990s",
+    "title": "Danish flexicurity labour-market model",
+    "domain": "labour-market policy",
+    "score": 0.5495,
+    "score_breakdown": {
+     "mechanism": 1.0,
+     "lexical": 0.189,
+     "embedding": "unavailable",
+     "fused": 0.0325,
+     "title": 0.333,
+     "dimensions": 0.667,
+     "fused_rrf": 0.0479
+    },
+    "retrieval_reasons": [
+     "Shares the mechanism: skill-retention",
+     "Overlapping wording with the proposal (0.19 cosine)",
+     "Title or tags use the decision's own words (labour)"
+    ],
+    "shared_mechanisms": [
+     "skill-retention"
+    ],
+    "transferability": "medium",
+    "transferability_note": "Mechanism overlap is real but conditions differ: Small open economy; High tax capacity",
+    "evidence_quality": "medium"
+   },
+   {
+    "case_id": "us-nummi-1984",
+    "title": "NUMMI: transferring the Toyota production system to a US plant",
+    "domain": "manufacturing management transfer",
+    "score": 0.5073,
+    "score_breakdown": {
+     "mechanism": 1.0,
+     "lexical": 0.127,
+     "embedding": "unavailable",
+     "fused": 0.0318,
+     "title": 0.333,
+     "dimensions": 0.667,
+     "fused_rrf": 0.0471
+    },
+    "retrieval_reasons": [
+     "Shares the mechanism: skill-retention",
+     "Overlapping wording with the proposal (0.13 cosine)",
+     "Title or tags use the decision's own words (transfer)"
+    ],
+    "shared_mechanisms": [
+     "skill-retention"
+    ],
+    "transferability": "high",
+    "transferability_note": "Mechanism overlap is real but conditions differ: Single plant; Strong parent-company sponsorship",
+    "evidence_quality": "high"
+   }
+  ],
+  "case_analyses": [
+   {
+    "case_id": "isl-shorter-week-2015",
+    "why_succeeded": [
+     "Workers reported lower stress and burnout due to union-negotiated terms with a no-pay-cut guarantee [verified: isl-shorter-week-2015]."
+    ],
+    "why_failed": [
+     "Some frontline services could not cut hours without extra staff [verified: isl-shorter-week-2015]."
+    ],
+    "essential_conditions": [
+     "Union-negotiated terms and workplace process redesign [verified: isl-shorter-week-2015]."
+    ],
+    "incidental_conditions": [
+     "Public-sector work organization context [verified: isl-shorter-week-2015]."
+    ],
+    "transferable_lessons": [
+     "Involving workers in hour adjustments helps maintain operations [inference]."
+    ],
+    "non_transferable": [
+     "Public-service work organization methods do not transfer to export manufacturing [inference]."
+    ]
+   },
+   {
+    "case_id": "dk-flexicurity-1990s",
+    "why_succeeded": [
+     "Unemployment fell substantially from 1994 onward when benefits and activation were funded together [verified: dk-flexicurity-1990s]."
+    ],
+    "why_failed": [
+     "High fiscal cost [verified: dk-flexicurity-1990s]."
+    ],
+    "essential_conditions": [
+     "Combined flexible hiring/firing with generous benefits and mandatory activation [verified: dk-flexicurity-1990s]."
+    ],
+    "incidental_conditions": [
+     "Small open economy setting [verified: dk-flexicurity-1990s]."
+    ],
+    "transferable_lessons": [
+     "State-backed financial support aids labor market stability [inference]."
+    ],
+    "non_transferable": [
+     "Broad flexicurity institutional reforms do not map directly to a sudden manufacturing order collapse [inference]."
+    ]
+   },
+   {
+    "case_id": "us-nummi-1984",
+    "why_succeeded": [
+     "Quality and productivity improved sharply against GM benchmarks due to Toyota management authority over operations [verified: us-nummi-1984]."
+    ],
+    "why_failed": [
+     "Transfer depended on Japanese managers being present [verified: us-nummi-1984]."
+    ],
+    "essential_conditions": [
+     "No-layoff-for-cause commitment paired with operational retraining [verified: us-nummi-1984]."
+    ],
+    "incidental_conditions": [
+     "Single plant automotive manufacturing setting [verified: us-nummi-1984]."
+    ],
+    "transferable_lessons": [
+     "Commitments against layoffs preserve skilled labor and facilitate operational continuity [inference]."
+    ],
+    "non_transferable": [
+     "Plant-level Toyota management systems do not transfer to macroeconomic wage subsidies [inference]."
+    ]
+   }
+  ],
+  "context_differences": [
+   {
+    "dimension": "economic",
+    "case_condition": "Structural labor-market reforms and micro-level organizational trials over years",
+    "current_condition": "Sudden collapse in export-dependent manufacturing orders",
+    "direction": "neutral",
+    "note": "Short-term demand shocks require immediate liquidity rather than long-term structural redesign",
+    "affects": []
+   },
+   {
+    "dimension": "economic",
+    "case_condition": "Danish flexicurity and public-sector trial administration",
+    "current_condition": "Existing administrative machinery utilizing a federal budget transfer",
+    "direction": "neutral",
+    "note": "Existing machinery lowers friction for implementing wage subsidies quickly",
+    "affects": []
+   }
+  ],
+  "adaptations": [
+   {
+    "change": "",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   }
+  ],
+  "prediction": {
+   "behavioural_response": "Manufacturing firms will leverage the wage subsidy to retain skilled labor on reduced hours, mitigating immediate layoffs. Skilled workers will accept reduced hours and topped-up wages, maintaining employment ties with their current employers [inference].",
+   "affected_groups": [
+    "Manufacturing firms",
+    "Skilled workers",
+    "Federal budget"
+   ],
+   "impacts": [
+    {
+     "group": "Manufacturing firms",
+     "level": "organization",
+     "net_direction": "net_positive",
+     "net_reason": "The direct financial relief and retention of essential skills outweigh the administrative friction.",
+     "benefits": [
+      "Retain skilled labor force during demand shock without full labor cost burden [verified: isl-shorter-week-2015] [inference]."
+     ],
+     "disadvantages": [
+      "Administrative burden of managing reduced hours and subsidy claims [inference]."
+     ],
+     "direct": [
+      "State tops up wages for workers with cut hours [verified: isl-shorter-week-2015] [inference]."
+     ],
+     "indirect": [
+      "Preserves operational readiness for when export demand recovers [inference]."
+     ],
+     "short_term": [
+      "Lower payroll expenditure while maintaining core talent [inference]."
+     ],
+     "long_term": [
+      "Avoids costly rehiring and retraining cycles post-crisis [inference]."
+     ],
+     "behavioural_responses": [
+      "Participate in the subsidy program to keep workers on reduced schedules [inference]."
+     ],
+     "adaptation_possibilities": [
+      "Redesign shift patterns and involve workers in hour adjustments [inference]."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "Skilled workers",
+     "level": "group",
+     "net_direction": "net_positive",
+     "net_reason": "Partial income with job security is strictly superior to sudden unemployment.",
+     "benefits": [
+      "Avoid full unemployment and income collapse during sudden order drops [inference]."
+     ],
+     "disadvantages": [
+      "Reduced total take-home pay compared to full-time work [inference]."
+     ],
+     "direct": [
+      "State wage top-ups on cut hours [verified: isl-shorter-week-2015] [inference]."
+     ],
+     "indirect": [
+      "Maintained job security and lower risk of chronic unemployment [inference]."
+     ],
+     "short_term": [
+      "Secured partial income stability during the manufacturing shock [inference]."
+     ],
+     "long_term": [
+      "Preserved career continuity and avoided skill degradation [inference]."
+     ],
+     "behavioural_responses": [
+      "Accept reduced hours and engage in workplace adjustments [verified: isl-shorter-week-2015] [inference]."
+     ],
+     "adaptation_possibilities": [
+      "Participate in workplace process redesign and upskilling during downtime [inference]."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "Federal budget",
+     "level": "institution",
+     "net_direction": "mixed",
+     "net_reason": "It tips net_positive if the export collapse is short-lived and prevents long-term structural unemployment, but turns net_negative if the shock is permanent and traps capital in unviable firms.",
+     "benefits": [
+      "Prevents broader macroeconomic collapse and cascading social welfare costs [inference]."
+     ],
+     "disadvantages": [
+      "Direct fiscal drain from wage subsidies [inference]."
+     ],
+     "direct": [
+      "Outflow of federal funds to top up reduced wages [verified: isl-shorter-week-2015] [inference]."
+     ],
+     "indirect": [
+      "Stabilized tax base through sustained employment [inference]."
+     ],
+     "short_term": [
+      "Immediate fiscal expenditure via existing machinery [inference]."
+     ],
+     "long_term": [
+      "Potential long-term savings by averting structural unemployment benefits [inference]."
+     ],
+     "behavioural_responses": [
+      "Disburse funds using existing administrative machinery [inference]."
+     ],
+     "adaptation_possibilities": [
+      "Adjust subsidy duration and tapering rules based on export recovery rates [inference]."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "proposed",
+     "description": "Firms utilize short-time work subsidies, retaining skilled workers while export demand temporarily contracts.",
+     "conditions": [
+      "Export slump is temporary.",
+      "Administrative machinery processes claims efficiently."
+     ],
+     "likelihood": "high",
+     "key_risks": []
+    },
+    {
+     "name": "optimistic",
+     "description": "Global demand rebounds rapidly; firms seamlessly transition skilled workers back to full-time hours with zero layoffs.",
+     "conditions": [
+      "V-shaped recovery in export markets.",
+      "Firms use downtime for effective process redesign."
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "adverse",
+     "description": "Export collapse becomes structural; subsidies merely delay inevitable mass layoffs while draining the federal budget.",
+     "conditions": [
+      "Permanent loss of export market share.",
+      "Firms fail to adapt business models during reduced hours."
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "adapted",
+     "description": "The decision as modified by the adaptations above.",
+     "conditions": [
+      "",
+      ""
+     ],
+     "likelihood": "high",
+     "key_risks": [
+      ""
+     ]
+    }
+   ],
+   "confidence": 0.48,
+   "confidence_note": "Computed from: 0 of 9 claims verified against a cited source, 3 inference, 6 unverified (user claim or hypothetical); case support 0.80, dimension coverage 1.00, case-vs-current balance 0.50, unresolved items 1.00, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.48 against a 0.37 baseline for the same decision with no comparable case. Model's own reading: Based on historical mechanics of short-time work schemes, but circumstances differ due to the export-dependent manufacturing shock.",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.667,
+    "inference_claims": 0.333,
+    "case_support": 0.8,
+    "dimension_coverage": 1.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 1.0,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.37,
+   "uncertainty_notes": [
+    "Unknown exact duration of the sudden collapse in export orders.",
+    "Unknown capacity of existing administrative machinery to handle peak subsidy volume."
+   ],
+   "what_would_change": [
+    "Evidence that export demand is permanently destroyed rather than cyclically depressed.",
+    "Data showing administrative machinery is incapable of timely disbursement."
+   ]
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "The demand collapse is temporary, making skill retention economically rational for the recovery phase.",
+   "Existing administrative machinery has the processing capacity to handle the surge in short-time work applications."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 4,
+   "hypothetical": 2,
+   "hypothesis": 0,
+   "inference": 3
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 29055,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "ok",
+    "latency_ms": 3870,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 4,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 12440,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "ok",
+    "latency_ms": 12675,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   }
+  ]
+ }
+}

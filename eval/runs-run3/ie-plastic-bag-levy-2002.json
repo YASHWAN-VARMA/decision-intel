@@ -1,0 +1,651 @@
+{
+ "case_id": "ie-plastic-bag-levy-2002",
+ "label": "run3",
+ "scenario_id": "sc-88aed28977",
+ "scenario": {
+  "title": "A point-of-sale levy on plastic shopping bags",
+  "decision": "Introduce a small per-bag levy on plastic shopping bags at the point of sale, with the revenue earmarked for environmental spending.",
+  "context": "A small open economy with rapid consumption growth. Plastic bags are handed out free at every supermarket till and are the most visible form of litter on roadsides, rivers and coasts; the problem is salient in the press and with voters. The finance ministry is willing to tax a visible everyday behaviour and to ring-fence the money in an environmental fund. Retailers would collect the charge at the till, which they already control, and enforcement would fall on them and on local government inspectors. Cheap reusable bags are widely available. Affected groups: shoppers, retailers, bag manufacturers, local government. The open question is what a charge of a few cents does to what shoppers do at the till, and what it does to the businesses that make the bags."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-0313a2ea29",
+  "scenario_id": "sc-88aed28977",
+  "version": 1,
+  "created_at": "2026-12-18T04:06:45.555243Z",
+  "recorded": false,
+  "situation": {
+   "summary": "A small open economy with rapid consumption growth introduces a small per-bag levy on plastic shopping bags at the point of sale, with revenue earmarked for environmental spending. The policy targets visible roadside and coastal litter by leveraging existing retail tills and local government inspection.",
+   "main_effect_bearer": "Bag manufacturers",
+   "actors": [
+    {
+     "name": "Shoppers",
+     "level": "household",
+     "interests": [
+      "minimize cost",
+      "convenience"
+     ],
+     "resources": [
+      "disposable income",
+      "reusable bags"
+     ],
+     "constraints": [
+      "budget",
+      "habit"
+     ]
+    },
+    {
+     "name": "Retailers",
+     "level": "organization",
+     "interests": [
+      "customer satisfaction",
+      "smooth till operations"
+     ],
+     "resources": [
+      "point-of-sale systems",
+      "shelf space"
+     ],
+     "constraints": [
+      "enforcement duties",
+      "till collection costs"
+     ]
+    },
+    {
+     "name": "Bag manufacturers",
+     "level": "group",
+     "interests": [
+      "revenue",
+      "sales volume"
+     ],
+     "resources": [
+      "production facilities"
+     ],
+     "constraints": [
+      "demand drop"
+     ]
+    },
+    {
+     "name": "Local government",
+     "level": "institution",
+     "interests": [
+      "clean streets",
+      "revenue allocation"
+     ],
+     "resources": [
+      "inspectors"
+     ],
+     "constraints": [
+      "inspection capacity"
+     ]
+    },
+    {
+     "name": "Finance Ministry",
+     "level": "institution",
+     "interests": [
+      "tax collection",
+      "environmental funding"
+     ],
+     "resources": [
+      "fiscal authority"
+     ],
+     "constraints": [
+      "political feasibility"
+     ]
+    }
+   ],
+   "circumstances": [
+    {
+     "dimension": "psychological",
+     "statement": "The litter problem is salient in the press and with voters.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "cultural",
+     "statement": "Plastic bags are handed out free at every supermarket till and are the most visible form of litter.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "economic",
+     "statement": "The economy is a small open economy with rapid consumption growth.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "material_geographic",
+     "statement": "Cheap reusable bags are widely available.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "political_institutional",
+     "statement": "The finance ministry is willing to tax a visible everyday behaviour and ring-fence the money.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "historical",
+     "statement": "Historical precedent for bag charges in this specific economy is unknown.",
+     "label": "inference",
+     "confidence": 0.5,
+     "source": null
+    }
+   ],
+   "missing_information": [
+    "Exact demand elasticity for single-use plastic bags in this market.",
+    "Administrative cost of local government inspection on retailers."
+   ]
+  },
+  "decision": {
+   "title": "Point-of-Sale Plastic Bag Levy",
+   "description": "Introduce a small per-bag levy on plastic shopping bags at the point of sale, with revenue earmarked for environmental spending.",
+   "objective": "Reduce plastic bag litter and fund environmental spending.",
+   "decision_maker": "Finance Ministry",
+   "alternatives_considered": [],
+   "constraints": [
+    "Retailers must collect the charge",
+    "Enforcement relies on local government inspectors"
+   ]
+  },
+  "mechanisms": [
+   {
+    "name": "price-signal",
+    "description": "A small fee applied at the till alters the perceived cost of free bags.",
+    "domain": "economic",
+    "why_it_matters": "Directly impacts shopper till behavior."
+   },
+   {
+    "name": "salience",
+    "description": "High visibility of litter and press attention increases awareness of the fee.",
+    "domain": "psychological",
+    "why_it_matters": "Accelerates behavioral change away from single-use bags."
+   },
+   {
+    "name": "enforcement-capacity",
+    "description": "Enforcement relies on existing retailers and local government inspectors.",
+    "domain": "administrative",
+    "why_it_matters": "Determines compliance rates and administrative overhead."
+   }
+  ],
+  "cases": [
+   {
+    "case_id": "ee-flat-tax-1994",
+    "title": "Estonia's flat income tax",
+    "domain": "taxation",
+    "score": 0.5996,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.292,
+     "embedding": "unavailable",
+     "fused": 0.0315,
+     "title": 0.333,
+     "dimensions": 0.5,
+     "fused_rrf": 0.0492
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.29 cosine)",
+     "Title or tags use the decision's own words (policy)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "high"
+   },
+   {
+    "case_id": "mex-sugar-tax-2014",
+    "title": "Mexico's sugar-sweetened beverage tax",
+    "domain": "fiscal public health policy",
+    "score": 0.5942,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.356,
+     "embedding": "unavailable",
+     "fused": 0.0313,
+     "title": 0.0,
+     "dimensions": 0.833,
+     "fused_rrf": 0.0481
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.36 cosine)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "high"
+   },
+   {
+    "case_id": "sg-erp-congestion-1975",
+    "title": "Singapore's congestion pricing (ALS then ERP)",
+    "domain": "urban transport pricing",
+    "score": 0.5752,
+    "score_breakdown": {
+     "mechanism": 1.0,
+     "lexical": 0.234,
+     "embedding": "unavailable",
+     "fused": 0.0323,
+     "title": 0.333,
+     "dimensions": 0.667,
+     "fused_rrf": 0.0479
+    },
+    "retrieval_reasons": [
+     "Shares the mechanisms: enforcement-capacity, price-elasticity",
+     "Overlapping wording with the proposal (0.23 cosine)",
+     "Title or tags use the decision's own words (enforcement)"
+    ],
+    "shared_mechanisms": [
+     "enforcement-capacity",
+     "price-elasticity"
+    ],
+    "transferability": "high",
+    "transferability_note": "Mechanism overlap is real but conditions differ: City-state with strong administrative capacity; Dense public transport alternatives",
+    "evidence_quality": "high"
+   }
+  ],
+  "case_analyses": [
+   {
+    "case_id": "ee-flat-tax-1994",
+    "why_succeeded": [
+     "Label: verified. Simplification was administrable by a new tax authority (Source: ee-flat-tax-1994)."
+    ],
+    "why_failed": [
+     "Label: verified. Income tax revenue fell as a share of GDP (Source: ee-flat-tax-1994)."
+    ],
+    "essential_conditions": [
+     "Label: verified. A new tax authority implementing a single rate and allowance (Source: ee-flat-tax-1994)."
+    ],
+    "incidental_conditions": [
+     "Label: verified. Corporation tax cut from 35% to 26% alongside personal tax reform (Source: ee-flat-tax-1994)."
+    ],
+    "transferable_lessons": [
+     "Label: inference. Administrative simplicity aids compliance if the collection mechanism is straightforward."
+    ],
+    "non_transferable": [
+     "Label: hypothesis. Building a tax system from post-1991 conditions does not apply to a retail-level bag levy."
+    ]
+   },
+   {
+    "case_id": "mex-sugar-tax-2014",
+    "why_succeeded": [
+     "Label: verified. Per-unit tax made the price signal legible, reducing purchases (Source: mex-sugar-tax-2014)."
+    ],
+    "why_failed": [
+     "Label: verified. Industry pushed substitution to untaxed products (Source: mex-sugar-tax-2014)."
+    ],
+    "essential_conditions": [
+     "Label: verified. Per-litre excise tax passed directly into retail prices (Source: mex-sugar-tax-2014)."
+    ],
+    "incidental_conditions": [
+     "Label: verified. Targeting sugar-sweetened beverages for public health (Source: mex-sugar-tax-2014)."
+    ],
+    "transferable_lessons": [
+     "Label: inference. Per-unit retail levies effectively transmit price signals to consumers."
+    ],
+    "non_transferable": [
+     "Label: hypothesis. Dietary health responses do not directly predict litter reduction behavior."
+    ]
+   },
+   {
+    "case_id": "sg-erp-congestion-1975",
+    "why_succeeded": [
+     "Label: verified. Traffic volumes fell because automated cameras enforced penalties (Source: sg-erp-congestion-1975)."
+    ],
+    "why_failed": [
+     "Label: verified. Imposed regressive incidence on lower-income drivers without offsets (Source: sg-erp-congestion-1975)."
+    ],
+    "essential_conditions": [
+     "Label: verified. High administrative capacity and automated enforcement (Source: sg-erp-congestion-1975)."
+    ],
+    "incidental_conditions": [
+     "Label: verified. Urban transport pricing in a city-state (Source: sg-erp-congestion-1975)."
+    ],
+    "transferable_lessons": [
+     "Label: inference. Levies require credible enforcement mechanisms to alter behavior."
+    ],
+    "non_transferable": [
+     "Label: hypothesis. City-state traffic management infrastructure differs from general retail environments."
+    ]
+   }
+  ],
+  "context_differences": [
+   {
+    "dimension": "economic",
+    "case_condition": "Singapore used automated camera enforcement for congestion pricing (Source: sg-erp-congestion-1975).",
+    "current_condition": "Leverages existing retail tills and local government inspection.",
+    "direction": "neutral",
+    "note": "Label: inference. Retail till collection relies on merchant compliance rather than dedicated automated surveillance.",
+    "affects": []
+   },
+   {
+    "dimension": "economic",
+    "case_condition": "Mexico taxed sugar-sweetened beverages, leading to substitution to untaxed drinks (Source: mex-sugar-tax-2014).",
+    "current_condition": "Levy targets plastic shopping bags in an economy with rapid consumption growth.",
+    "direction": "neutral",
+    "note": "Label: inference. Rapid consumption growth may increase total bag demand despite the levy if untaxed alternatives proliferate.",
+    "affects": []
+   }
+  ],
+  "adaptations": [
+   {
+    "change": "",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   }
+  ],
+  "prediction": {
+   "behavioural_response": "Shoppers will likely reduce single-use plastic bag consumption by substituting reusable bags, while retailers will absorb minor collection friction at checkout tills. Manufacturers face immediate demand contraction for thin-film plastic bags.",
+   "affected_groups": [
+    "Shoppers",
+    "Retailers",
+    "Bag manufacturers",
+    "Local government",
+    "Finance Ministry"
+   ],
+   "impacts": [
+    {
+     "group": "Shoppers",
+     "level": "household",
+     "net_direction": "net_positive",
+     "net_reason": "Label: inference. Minor financial costs are outweighed by negligible long-term friction and environmental improvements.",
+     "benefits": [
+      "Cleaner local environment and roadside amenities."
+     ],
+     "disadvantages": [
+      "Small financial cost per bag and inconvenience of remembering reusable alternatives."
+     ],
+     "direct": [
+      "Paying the levy on un-avoided bag purchases."
+     ],
+     "indirect": [
+      "Improved public spaces financed by revenue earmarks."
+     ],
+     "short_term": [
+      "Initial annoyance and added expense at checkout."
+     ],
+     "long_term": [
+      "Habit formation shifting permanently toward reusable carriers."
+     ],
+     "behavioural_responses": [
+      "Adoption of reusable shopping bags."
+     ],
+     "adaptation_possibilities": [
+      "Carrying folding bags or refusing bags at point of sale."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "Retailers",
+     "level": "organization",
+     "net_direction": "net_negative",
+     "net_reason": "Label: inference. Retailers bear administrative and compliance burdens without capturing the revenue.",
+     "benefits": [
+      "Potentially lower procurement costs for providing bags if consumption drops."
+     ],
+     "disadvantages": [
+      "Minor checkout system adjustments and potential customer friction."
+     ],
+     "direct": [
+      "Collection and remittance of the per-bag levy."
+     ],
+     "indirect": [
+      "Customer relations management regarding the added charge."
+     ],
+     "short_term": [
+      "Till software adjustments and staff training."
+     ],
+     "long_term": [
+      "Routine compliance integrated into standard POS operations."
+     ],
+     "behavioural_responses": [
+      "Prompting customers about bags at checkout."
+     ],
+     "adaptation_possibilities": [
+      "Selling branded reusable bags as an alternative revenue stream."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "Bag manufacturers",
+     "level": "group",
+     "net_direction": "net_negative",
+     "net_reason": "Label: inference. The policy directly targets their primary product, causing severe demand destruction.",
+     "benefits": [
+      "None identified in the material."
+     ],
+     "disadvantages": [
+      "Sharp contraction in demand for thin-film plastic shopping bags."
+     ],
+     "direct": [
+      "Reduced volume orders from domestic retailers."
+     ],
+     "indirect": [
+      "Pressure to pivot production lines toward thicker reusable alternatives."
+     ],
+     "short_term": [
+      "Revenue loss and inventory adjustments."
+     ],
+     "long_term": [
+      "Structural downsizing or forced capital expenditure to retool lines."
+     ],
+     "behavioural_responses": [
+      "Downsizing production or lobbying against levy expansion."
+     ],
+     "adaptation_possibilities": [
+      "Producing thicker reusable plastic bags or exporting to un-regulated markets."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "Local government",
+     "level": "institution",
+     "net_direction": "net_positive",
+     "net_reason": "Label: inference. Lower cleanup burdens and new environmental funds improve municipal outcomes.",
+     "benefits": [
+      "Earmarked revenue for environmental spending and reduced litter cleanup costs."
+     ],
+     "disadvantages": [
+      "New inspection and enforcement duties."
+     ],
+     "direct": [
+      "Conducting retail inspections for levy compliance."
+     ],
+     "indirect": [
+      "Enhanced aesthetic and sanitary conditions in public spaces."
+     ],
+     "short_term": [
+      "Deployment of inspection resources."
+     ],
+     "long_term": [
+      "Lower sustained street-cleaning expenditures due to reduced litter."
+     ],
+     "behavioural_responses": [
+      "Routine monitoring of retail establishments."
+     ],
+     "adaptation_possibilities": [
+      "Integrating bag levy checks into existing health and safety inspections."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "Finance Ministry",
+     "level": "institution",
+     "net_direction": "net_positive",
+     "net_reason": "Label: inference. The ministry gains dedicated environmental funds with minimal macroeconomic distortion.",
+     "benefits": [
+      "New earmarked revenue stream for environmental programs."
+     ],
+     "disadvantages": [
+      "Administrative overhead for tracking hypothecated funds."
+     ],
+     "direct": [
+      "Overseeing revenue collection and disbursement."
+     ],
+     "indirect": [
+      "Macroeconomic alignment with consumption dampening goals."
+     ],
+     "short_term": [
+      "Establishment of accounting mechanisms for the levy."
+     ],
+     "long_term": [
+      "Declining yields as consumer habits shift and bag use approaches zero."
+     ],
+     "behavioural_responses": [
+      "Monitoring compliance and revenue flows."
+     ],
+     "adaptation_possibilities": [
+      "Adjusting the levy rate if behavioral change plateaus."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "proposed",
+     "description": "Standard rollout where shoppers quickly adopt reusable bags and litter visibly decreases.",
+     "conditions": [
+      "Retailers successfully update POS systems.",
+      "Local government effectively inspects compliance."
+     ],
+     "likelihood": "high",
+     "key_risks": []
+    },
+    {
+     "name": "optimistic",
+     "description": "Rapid cultural shift eliminates single-use bags entirely, slashing municipal cleanup costs well beyond expectations.",
+     "conditions": [
+      "High public buy-in driven by rapid consumption growth concerns.",
+      "Readily available and cheap alternatives."
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "adverse",
+     "description": "High evasion by retailers and consumer backlash over perceived tax grabs undermine the policy.",
+     "conditions": [
+      "Local government fails to inspect or enforce.",
+      "Retailers absorb the cost informally instead of charging shoppers."
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "adapted",
+     "description": "The decision as modified by the adaptations above.",
+     "conditions": [
+      "",
+      ""
+     ],
+     "likelihood": "high",
+     "key_risks": [
+      ""
+     ]
+    }
+   ],
+   "confidence": 0.38,
+   "confidence_note": "Computed from: 0 of 11 claims verified against a cited source, 6 inference, 5 unverified (user claim or hypothetical); case support 0.50, dimension coverage 1.00, case-vs-current balance 0.50, unresolved items 1.00, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.38 against a 0.34 baseline for the same decision with no comparable case. Model's own reading: Label: inference. High confidence stems from predictable consumer responses observed in similar retail levy policies globally, though specific local elasticities remain unknown.",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.455,
+    "inference_claims": 0.545,
+    "case_support": 0.5,
+    "dimension_coverage": 1.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 1.0,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.34,
+   "uncertainty_notes": [
+    "Label: unknown. The exact price elasticity of plastic shopping bags in this specific small open economy.",
+    "Label: unknown. The administrative capacity of local government inspection units to enforce the levy."
+   ],
+   "what_would_change": [
+    "Label: hypothetical. If retailers refuse to collect the levy, enforcement costs for the Finance Ministry would rise sharply.",
+    "Label: hypothetical. If the economy experiences deflationary shocks, the real value of the small levy could become negligible."
+   ]
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "Retailers possess the technical capability to update point-of-sale systems to itemize the levy.",
+   "Consumers respond to a small per-bag fee by substituting single-use bags with widely available reusable alternatives."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 5,
+   "hypothetical": 0,
+   "hypothesis": 0,
+   "inference": 6
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 41226,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "ok",
+    "latency_ms": 22966,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 3,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 7087,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "ok",
+    "latency_ms": 11095,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   }
+  ]
+ }
+}
