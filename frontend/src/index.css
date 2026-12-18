@@ -394,3 +394,7 @@ p, li, td, .meta, .summary, .status { overflow-wrap: anywhere; }
 
 /* the party the decision lands on, named under the summary so it is not left to the actor list */
 .mainBearer { margin: 2px 0 10px; }
+
+/* starting a new scenario should never require knowing that the collapsed line can be reopened */
+.headRight { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
+.newScenario { width: auto; padding: 7px 14px; font-size: 14px; }

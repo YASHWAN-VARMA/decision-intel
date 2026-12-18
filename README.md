@@ -645,6 +645,35 @@ and a lower score regardless of phrasing; one such run was discarded rather than
 base, the weights and the fusion constant were not tuned against this pair, which is why the pair is reported as
 a measurement rather than as a result.
 
+## Held-out evaluation
+
+The eight cases were drawn once from the curated set by a rule written before any run, and every run uses a
+corpus of 63 cases — the full 71 minus those eight — so no run can retrieve its own answer. One analysis per
+case, from the situation as it looked before the decision, and a blind rater scores the prediction against
+what the case record says happened. The rule, the scenarios, the corpus and the rater prompt are frozen in
+`eval/PREREGISTRATION.md` and are not changed after a result is seen.
+
+| run | pipeline | direction hits | loser coverage | entries hedged |
+|---|---|---|---|---|
+| 1 | as first scored | 5 of 8 | 5 of 8 | 21 of 24 |
+| 2 | after the group-fill and net-direction fixes | 5 of 8 | 6 of 7 | 19 of 24 |
+| 3 | after actors are enumerated by role | 5 of 8 | 7 of 7 | 15 of 24 (64%) |
+| 4 | same rule, widened to 24 cases | pending | pending | pending |
+
+Runs 2 and 3 were scored with the same rule as run 1; their run outputs and ratings are committed with the next
+`eval/` patch, and only run 1's files are in the tree at this commit. Run 2's movement is not fully attributable: that commit
+also changed retrieval, and Juicero retrieved nothing in run 1 and three cases in run 2, so part of the gain is
+the retrieval fix rather than the group fix. Run 3 changed only which actors are named and whether the impact
+stage may add one, which is the change it can be credited with.
+
+What the numbers say plainly: direction accuracy has not moved at all in three runs. The two things that did
+move are the ones the fixes aimed at — the group that carries the outcome is now always covered, and the panel
+hedges far less. The widened run is the one that will say whether the direction number is a real ceiling of
+this approach or an artefact of eight cases.
+
+`eval/` holds the preregistration, the scenarios, the held-out corpus, the runner, the rater, the scorer and the
+run outputs. Nothing in it is tuned against the results.
+
 ## Honest status
 
 - Working: case base, hybrid retrieval, three-call pipeline, revisions with memory attribution, Hindsight

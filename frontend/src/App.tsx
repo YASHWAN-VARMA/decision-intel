@@ -472,13 +472,6 @@ export default function App() {
                 no network. The panels, the memory ids and the outcome are that run's own output.
               </p>
             )}
-            <p className="summary">{latest.situation.summary}</p>
-            {(latest.situation as any).main_effect_bearer && (
-              <p className="meta mainBearer">Main effect falls on: {(latest.situation as any).main_effect_bearer}</p>
-            )}
-            {reading && <p className="meta reading">Model's own reading: {reading}</p>}
-            {latest.guidance && <Guidance key={latest.analysis_id} text={latest.guidance} id={latest.guidance_id} />}
-
             {adaptCards.length > 0 && (
               <>
                 <h3>Suggested adaptations</h3>
@@ -504,6 +497,14 @@ export default function App() {
                 })}
               </>
             )}
+
+            <p className="summary">{latest.situation.summary}</p>
+            {(latest.situation as any).main_effect_bearer && (
+              <p className="meta mainBearer">Main effect falls on: {(latest.situation as any).main_effect_bearer}</p>
+            )}
+            {reading && <p className="meta reading">Model's own reading: {reading}</p>}
+            {latest.guidance && <Guidance key={latest.analysis_id} text={latest.guidance} id={latest.guidance_id} />}
+
 
             <h3>Comparable cases</h3>
             <p className="hint">Open a case to see why it was retrieved and what it scored on.</p>
@@ -688,6 +689,18 @@ export default function App() {
           <h1>Delphic</h1>
           <p className="sub">Which historical comparison transfers to this client's situation, and which does not. Every prediction is retrieved memory plus new evidence.</p>
         </div>
+        <div className="headRight">
+        <button
+          className="ghost newScenario"
+          onClick={() => {
+            setScenarioId(null); setVersions([]); setOutcomes([]); setError(null);
+            setTitle(""); setDecision(""); setContext(""); setNewInfo("");
+            setEditingScenario(true); setShowAllCases(false);
+            window.history.replaceState({}, "", window.location.pathname);
+          }}
+        >
+          New scenario
+        </button>
         <div className="status">
           {health ? (
             <>
@@ -695,6 +708,7 @@ export default function App() {
               memory: {health.memory.backend} · model: {health.llm.model || "unresolved"} · cases: {health.cases}
             </>
           ) : "connecting…"}
+        </div>
         </div>
       </header>
 
