@@ -1,0 +1,463 @@
+{
+ "case_id": "deu-berlin-rent-cap-2020",
+ "scenario_id": "sc-5b7cdd47c3",
+ "scenario": {
+  "title": "A five-year freeze on rents in a tight rental market",
+  "decision": "Freeze rents at their current level for five years and cap the rent on new lettings at a legal ceiling.",
+  "context": "A large city with a tight housing stock, strong population inflow and a high renter share, where rents have risen fast and relief is politically demanded. The city government has limited legal competence over tenancy law, which is federal, and its own lawyers are sceptical of the instrument. The measure would cover existing contracts and re-lets. Affected groups: existing tenants, prospective tenants, small landlords, institutional landlords, city government. The open question is what a freeze does to rents, to the flow of new lettings, and to the people trying to find a flat."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-d73147e9cf",
+  "scenario_id": "sc-5b7cdd47c3",
+  "version": 1,
+  "created_at": "2026-12-18T03:39:01.937576Z",
+  "recorded": false,
+  "situation": {
+   "summary": "A large city with a tight housing market, strong population inflow, and high renter share faces fast-rising rents and intense political demand for relief. The city government, despite lacking direct legal competence and facing skepticism from its own lawyers, considers a five-year rent freeze covering existing contracts and re-lets alongside a legal ceiling on new lettings.",
+   "actors": [
+    {
+     "name": "Existing Tenants",
+     "level": "group",
+     "interests": [
+      "Stable housing costs",
+      "Protection from eviction"
+     ],
+     "resources": [
+      "Current tenancy contracts",
+      "Political demand"
+     ],
+     "constraints": [
+      "Tight rental market"
+     ]
+    },
+    {
+     "name": "Small Landlords",
+     "level": "group",
+     "interests": [
+      "Rental income",
+      "Property value maintenance"
+     ],
+     "resources": [
+      "Housing units"
+     ],
+     "constraints": [
+      "Regulatory caps",
+      "Fixed costs"
+     ]
+    },
+    {
+     "name": "City Government",
+     "level": "organization",
+     "interests": [
+      "Political responsiveness",
+      "Voter satisfaction"
+     ],
+     "resources": [
+      "Municipal authority",
+      "Policy instruments"
+     ],
+     "constraints": [
+      "Limited legal competence over tenancy law",
+      "Skeptical legal counsel"
+     ]
+    }
+   ],
+   "circumstances": [
+    {
+     "dimension": "psychological",
+     "statement": "Relief is politically demanded by the populace due to fast-rising rents.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "cultural",
+     "statement": "Unknown",
+     "label": "hypothetical",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "economic",
+     "statement": "The city has a tight housing stock, strong population inflow, and a high renter share with fast-rising rents.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "material_geographic",
+     "statement": "The setting is a large city with a tight housing stock.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "political_institutional",
+     "statement": "City government has limited legal competence over tenancy law, which is federal, and its own lawyers are sceptical of the instrument.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "historical",
+     "statement": "Unknown",
+     "label": "hypothetical",
+     "confidence": 0.5,
+     "source": null
+    }
+   ],
+   "missing_information": [
+    "The specific legal penalties and enforcement mechanisms available to the city despite federal tenancy law jurisdiction.",
+    "The precise elasticity of supply and demand for housing within the city."
+   ]
+  },
+  "decision": {
+   "title": "Five-Year Municipal Rent Freeze and New Letting Cap",
+   "description": "Freeze rents at their current level for five years and cap the rent on new lettings at a legal ceiling, covering both existing contracts and re-lets.",
+   "objective": "Halt fast-rising rents and provide relief to tenants in a tight rental market.",
+   "decision_maker": "City Government",
+   "alternatives_considered": [],
+   "constraints": [
+    "Federal competence over tenancy law",
+    "Skeptical municipal legal counsel"
+   ]
+  },
+  "mechanisms": [
+   {
+    "name": "incentive-misalignment",
+    "description": "Capping rents on new lettings removes the financial return for landlords to invest in new housing supply or maintenance in a tight market.",
+    "domain": "economic",
+    "why_it_matters": "Drives down the flow of new lettings and exacerbates housing shortages."
+   },
+   {
+    "name": "jurisdiction-mismatch",
+    "description": "The city government attempts to enforce tenancy law restrictions where jurisdiction belongs to the federal level and municipal lawyers express skepticism.",
+    "domain": "political_institutional",
+    "why_it_matters": "Creates legal vulnerability and potential invalidation of the measure."
+   },
+   {
+    "name": "black-market-substitution",
+    "description": "Strict legal ceilings in a high-demand, supply-constrained market create incentives for informal transactions, under-the-table payments, or selective tenant screening.",
+    "domain": "economic",
+    "why_it_matters": "Undermines intended relief for prospective tenants trying to find a flat."
+   }
+  ],
+  "cases": [
+   {
+    "case_id": "fi-housing-first-2008",
+    "title": "Finland's Housing First programme for long-term homelessness",
+    "domain": "social policy",
+    "score": 0.5651,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.216,
+     "embedding": "unavailable",
+     "fused": 0.0328,
+     "title": 0.333,
+     "dimensions": 0.667,
+     "fused_rrf": 0.0164
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.22 cosine)",
+     "Title or tags use the decision's own words (housing)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "high"
+   }
+  ],
+  "case_analyses": [
+   {
+    "case_id": "fi-housing-first-2008",
+    "why_succeeded": [
+     "Provided unconditional permanent housing as a first step.",
+     "Combined housing provision with tailored support services."
+    ],
+    "why_failed": [
+     "Dependent on adequate housing supply.",
+     "Required landlords willing to participate."
+    ],
+    "essential_conditions": [
+     "Existence of housing supply.",
+     "Social housing sector capacity."
+    ],
+    "incidental_conditions": [
+     "Targeted long-term homelessness specifically.",
+     "Implemented within a strong welfare state."
+    ],
+    "transferable_lessons": [
+     "Unconditional structural interventions can alter baseline stability.",
+     "Interventions require underlying supply capacity to function."
+    ],
+    "non_transferable": [
+     "Welfare state integration and social housing stock do not match a tight housing market with private landlord dominance."
+    ]
+   }
+  ],
+  "context_differences": [
+   {
+    "dimension": "economic",
+    "case_condition": "Implemented via established welfare state mechanisms with legal backing [verified: fi-housing-first-2008].",
+    "current_condition": "City government lacks direct legal competence and faces internal legal skepticism [user_claim].",
+    "direction": "neutral",
+    "note": "Legal vulnerability threatens enforcement and stability.",
+    "affects": []
+   },
+   {
+    "dimension": "economic",
+    "case_condition": "Operated within a social housing sector with willing landlords [verified: fi-housing-first-2008].",
+    "current_condition": "Tight housing market with high renter share and strong population inflow [user_claim].",
+    "direction": "neutral",
+    "note": "Caps on new lettings in a tight market risk choking supply further.",
+    "affects": []
+   }
+  ],
+  "adaptations": [
+   {
+    "change": "",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   }
+  ],
+  "prediction": {
+   "behavioural_response": "Existing tenants will remain in their current units longer to preserve below-market rates, drastically reducing residential mobility. Small landlords will defer maintenance, explore conversion to short-term rentals or commercial use, and exit the market through sales.",
+   "affected_groups": [
+    "Existing Tenants",
+    "Small Landlords",
+    "City Government"
+   ],
+   "impacts": [
+    {
+     "group": "Existing Tenants",
+     "level": "group",
+     "benefits": [
+      "Immediate shelter cost stability and protection from fast-rising market rates."
+     ],
+     "disadvantages": [
+      "Inability to relocate due to a frozen, illiquid rental market and severe shortage of new lettings."
+     ],
+     "direct": [
+      "Protection of current nominal rent levels for five years."
+     ],
+     "indirect": [
+      "Deterioration of housing quality as landlords cut maintenance costs."
+     ],
+     "short_term": [
+      "Immediate financial relief and security against rising rents."
+     ],
+     "long_term": [
+      "Severe lock-in effect, matching difficulty, and deteriorating structural housing stock."
+     ],
+     "behavioural_responses": [
+      "Refusal to move, even when household size or employment changes."
+     ],
+     "adaptation_possibilities": [
+      "Subletting rooms illegally or entering informal private arrangements."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "Small Landlords",
+     "level": "group",
+     "benefits": [
+      "Protection from sudden cost shocks if their own mortgage structures remain fixed."
+     ],
+     "disadvantages": [
+      "Severe compression of rental income against rising inflation and maintenance costs, threatening solvency."
+     ],
+     "direct": [
+      "Mandated revenue caps on existing contracts and new lettings."
+     ],
+     "indirect": [
+      "Loss of property value and restricted access to credit backed by rental income."
+     ],
+     "short_term": [
+      "Immediate reduction in cash flow and return on investment."
+     ],
+     "long_term": [
+      "Forced sales, consolidation of rental stock by large corporate entities, or conversion to alternative uses."
+     ],
+     "behavioural_responses": [
+      "Deferred maintenance and withdrawal of units from the long-term rental pool."
+     ],
+     "adaptation_possibilities": [
+      "Selling properties to owner-occupiers or shifting to short-term tourist rentals where legally permissible."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "City Government",
+     "level": "group",
+     "benefits": [
+      "Immediate political appeasement of the intense public demand for relief."
+     ],
+     "disadvantages": [
+      "Costly legal challenges, invalidation risks due to lack of competence, and worsening long-term housing supply deficits."
+     ],
+     "direct": [
+      "Enactment and defense of an ultra vires rent control policy."
+     ],
+     "indirect": [
+      "Eradication of developer incentives to build new rental housing, worsening the tight market."
+     ],
+     "short_term": [
+      "Perceived responsiveness to voter pressure."
+     ],
+     "long_term": [
+      "Deepening structural housing shortage and potential fiscal liability from legal defeat."
+     ],
+     "behavioural_responses": [
+      "Establishment of enforcement mechanisms and defense against landlord litigation."
+     ],
+     "adaptation_possibilities": [
+      "Pivoting toward municipal housing construction or subsidy programs if regulation fails."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "proposed",
+     "description": "The city implements the five-year freeze and ceiling, leading to immediate political relief but progressive deterioration of the rental housing stock.",
+     "conditions": [
+      "City government successfully defends initial legal challenges.",
+      "Population inflow continues at current high rates."
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "optimistic",
+     "description": "The policy successfully anchors inflation expectations, stabilizes the renter share, and coexists with a parallel surge in municipal housing construction.",
+     "conditions": [
+      "State or national government grants retroactive legal competence to the city.",
+      "Massive public capital is injected into social housing supply."
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "adverse",
+     "description": "Courts strike down the freeze, landlords enact retaliatory evictions or mass sales, and the rental market collapses into acute scarcity and black markets.",
+     "conditions": [
+      "City lawyers' skepticism is validated by immediate judicial injunctions.",
+      "Small landlords rapidly exit the market via sales or conversions."
+     ],
+     "likelihood": "high",
+     "key_risks": []
+    },
+    {
+     "name": "adapted",
+     "description": "The decision as modified by the adaptations above.",
+     "conditions": [
+      "",
+      ""
+     ],
+     "likelihood": "moderate",
+     "key_risks": [
+      ""
+     ]
+    }
+   ],
+   "confidence": 0.27,
+   "confidence_note": "Computed from: 0 of 9 claims verified against a cited source, 3 inference, 6 unverified (user claim or hypothetical); case support 0.00, dimension coverage 1.00, case-vs-current balance 0.50, unresolved items 1.00, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.27 against a 0.37 baseline for the same decision with no comparable case. Model's own reading: Uncertainty is driven by unknown legal outcomes regarding city competence and unpredictable private landlord divestment rates.",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.667,
+    "inference_claims": 0.333,
+    "case_support": 0.0,
+    "dimension_coverage": 1.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 1.0,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.37,
+   "uncertainty_notes": [
+    "The exact legal jurisdiction and competence of the city government to enact price controls are unknown from the text.",
+    "The financial resilience of small landlords facing frozen revenues against inflation is unknown."
+   ],
+   "what_would_change": [
+    "Confirmation that higher levels of government have granted the city explicit statutory authority to freeze rents.",
+    "Evidence that the city possesses vast alternative social housing stock to absorb displaced demand."
+   ]
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "Landlords will reduce maintenance or withdraw units from the formal rental market in response to the five-year freeze and cap.",
+   "Prospective tenants will face increased difficulty finding flats due to reduced turnover and suppressed new supply."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 4,
+   "hypothetical": 2,
+   "hypothesis": 0,
+   "inference": 3
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 30048,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "ok",
+    "latency_ms": 5477,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 3,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 8707,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "ok",
+    "latency_ms": 15761,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   }
+  ]
+ }
+}

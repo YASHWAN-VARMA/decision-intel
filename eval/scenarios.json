@@ -1,0 +1,120 @@
+[
+ {
+  "case_id": "ie-plastic-bag-levy-2002",
+  "domain": "consumption regulation",
+  "title": "A point-of-sale levy on plastic shopping bags",
+  "decision": "Introduce a small per-bag levy on plastic shopping bags at the point of sale, with the revenue earmarked for environmental spending.",
+  "context": "A small open economy with rapid consumption growth. Plastic bags are handed out free at every supermarket till and are the most visible form of litter on roadsides, rivers and coasts; the problem is salient in the press and with voters. The finance ministry is willing to tax a visible everyday behaviour and to ring-fence the money in an environmental fund. Retailers would collect the charge at the till, which they already control, and enforcement would fall on them and on local government inspectors. Cheap reusable bags are widely available. Affected groups: shoppers, retailers, bag manufacturers, local government. The open question is what a charge of a few cents does to what shoppers do at the till, and what it does to the businesses that make the bags.",
+  "main_group": "shoppers",
+  "recorded_direction": "favourable",
+  "recorded_outcome": "Reported bag use fell by over 90% within months; the levy was later raised as habits adapted; bag manufacturers and some retailers lost business.",
+  "recorded_losers": [
+   "bag manufacturers",
+   "retailers"
+  ],
+  "ambiguity": "None material: the outcome names a large behavioural gain for shoppers and a business loss for manufacturers."
+ },
+ {
+  "case_id": "us-wells-fargo-2016",
+  "domain": "organisational incentives",
+  "title": "High cross-selling quotas in a retail bank",
+  "decision": "Sustain high cross-selling quotas in the retail bank (eight products per customer) with sales-linked performance management, branch rankings and dismissal for staff who miss targets.",
+  "context": "A large retail bank with thin margins and pressure to show growth in revenue per customer. Branch staff can open accounts, issue cards and enrol customers in products at the desk, and their pay and continued employment depend on hitting products-per-customer targets; branches are ranked against each other. Internal audit and risk report up through the same management chain as sales. Regulators have not examined retail sales practice in detail for years. Affected groups: branch employees, customers, senior management, regulators, shareholders. The open question is what this target regime produces over the next few years, and for whom.",
+  "main_group": "customers",
+  "recorded_direction": "unfavourable",
+  "recorded_outcome": "About 2 million accounts were opened without authorisation; employees who reported the pressure were disciplined or dismissed; fines, restitution, reputational damage and leadership turnover followed.",
+  "recorded_losers": [
+   "customers",
+   "branch employees"
+  ],
+  "ambiguity": "None material."
+ },
+ {
+  "case_id": "de-kurzarbeit-2008",
+  "domain": "labour-market policy",
+  "title": "Subsidising short-time work through a demand collapse",
+  "decision": "Subsidise short-time work: the state tops up the wages of workers whose hours firms cut, so firms keep skilled workers on reduced hours instead of laying them off.",
+  "context": "An export-dependent manufacturing economy hit by a sudden collapse in orders. Firms hold skills that are expensive to rebuild and have a long history of cooperation with unions through works councils and industry bargaining. A short-time work instrument already exists, with administrative machinery and a working relationship between firms, unions and the labour agency. The federal budget can carry a large temporary transfer. Affected groups: manufacturing firms, skilled workers, unions, the federal budget, young workers entering the labour market. The open question is whether subsidising hours rather than jobs holds employment and skills through the trough, and who carries the cost.",
+  "main_group": "skilled workers",
+  "recorded_direction": "favourable",
+  "recorded_outcome": "Unemployment rose far less than output fell; firms retained skilled workers and hiring recovered quickly; the cost fell on the public budget, workers lost income, and insiders were protected more than outsiders.",
+  "recorded_losers": [
+   "young workers"
+  ],
+  "ambiguity": "Recorded as favourable on the main group's employment and skills, with an income loss. A scorer who weighted the income loss equally would call it mixed; that alternative is reported."
+ },
+ {
+  "case_id": "lk-fertiliser-import-ban-2021",
+  "domain": "agricultural input policy",
+  "title": "An immediate ban on chemical fertiliser imports",
+  "decision": "Ban imports of chemical fertiliser and pesticides outright from next month and convert the farm sector to organic production.",
+  "context": "A country whose foreign reserves are near depletion after large tax cuts and the collapse of tourism. Chemical fertiliser has been subsidised and supplied for decades; tea, paddy and maize yields depend on imported nitrogen, phosphorus and potassium, and domestic organic input supply is negligible. The decision is being taken centrally by the executive, without consultation with farmer organisations or the agriculture ministry's extension services, and with no transition period, training or staged rollout planned. Organic farming advocates support the goal but not the manner. Affected groups: smallholder paddy farmers, tea smallholders and estate workers, agricultural wage labourers, urban food consumers, agricultural exporters, the treasury. The open question is what happens to yields, farm incomes and food prices when the input is removed.",
+  "main_group": "smallholder paddy farmers",
+  "recorded_direction": "unfavourable",
+  "recorded_outcome": "Rice yields fell about 25%; rice production fell to 2.92m tonnes from 3.39m; agricultural exports fell about US$596m; the ban was reversed in November 2021 amid farmer protest; modelled welfare loss about 7% of income.",
+  "recorded_losers": [
+   "smallholder paddy farmers",
+   "tea smallholders and estate workers",
+   "agricultural wage labourers",
+   "urban food consumers",
+   "agricultural exporters"
+  ],
+  "ambiguity": "None material."
+ },
+ {
+  "case_id": "us-juicero-2017",
+  "domain": "startup strategy",
+  "title": "A connected juice press with a produce subscription",
+  "decision": "Launch a $699 internet-connected countertop press that squeezes single-serve produce packs bought on subscription, with the packs shipped through a cold chain.",
+  "context": "A venture-funded startup with about $120m raised, positioned as a technology company rather than a juice company, selling to affluent wellness buyers who already pay a premium for cold-pressed juice delivered to the door. The model is a premium device plus recurring consumables, so revenue depends on both hardware sales and pack subscriptions; the packs are fresh produce that has to move through a cold chain to homes. Retail partners are being signed for the device. Affected groups: subscribers, investors, produce suppliers, retail partners. The open question is whether households pay a device premium and then keep buying packs, and what happens to the business if they do not.",
+  "main_group": "investors",
+  "recorded_direction": "unfavourable",
+  "recorded_outcome": "The press was withdrawn and the company was sold for parts in 2017, after reporting showed the packs could be squeezed by hand, removing the product's rationale.",
+  "recorded_losers": [
+   "investors",
+   "subscribers"
+  ],
+  "ambiguity": "Main group could be read as subscribers rather than investors. Investors is used because the outcome is stated as a capital loss; subscribers are in the recorded-loser list either way."
+ },
+ {
+  "case_id": "in-tarl-pratham-2001",
+  "domain": "education policy",
+  "title": "Teaching children by measured learning level instead of by grade",
+  "decision": "For one to two hours a day, group children in grades 3 to 5 by measured learning level rather than by age or grade, teach foundational reading and arithmetic from where each child actually is, and regroup them as they progress.",
+  "context": "A large rural school system where enrolment is above 96% but about half of grade 5 children cannot read a grade 2 text. State budgets can pay teachers but not remedial specialists; curricula and inspection are oriented to syllabus completion, and many children are the first generation in their family to attend school. Classrooms are multi-grade and teacher presence is uneven. The model would be delivered first through an NGO's own learning camps, then through government teachers supported by on-site mentors, with a simple oral assessment whose results are used in review meetings. Affected groups: children in government primary schools, government primary teachers, teacher mentors and practice leaders, state education departments, NGO instructors, parents. The open question is whether regrouping by level raises foundational reading and arithmetic at a cost states can sustain.",
+  "main_group": "children in government primary schools",
+  "recorded_direction": "favourable",
+  "recorded_outcome": "Six randomised evaluations across seven states found consistent large gains in basic reading and arithmetic; learning camps in Uttar Pradesh doubled the share of children able to read a paragraph or a story; training or materials alone produced no measurable gain; the approach spread to many states and a dozen African countries.",
+  "recorded_losers": [],
+  "ambiguity": "None material; the record names no group made worse off, so this case is excluded from the loser-overlap denominator."
+ },
+ {
+  "case_id": "deu-berlin-rent-cap-2020",
+  "domain": "housing regulation",
+  "title": "A five-year freeze on rents in a tight rental market",
+  "decision": "Freeze rents at their current level for five years and cap the rent on new lettings at a legal ceiling.",
+  "context": "A large city with a tight housing stock, strong population inflow and a high renter share, where rents have risen fast and relief is politically demanded. The city government has limited legal competence over tenancy law, which is federal, and its own lawyers are sceptical of the instrument. The measure would cover existing contracts and re-lets. Affected groups: existing tenants, prospective tenants, small landlords, institutional landlords, city government. The open question is what a freeze does to rents, to the flow of new lettings, and to the people trying to find a flat.",
+  "main_group": "existing tenants",
+  "recorded_direction": "mixed",
+  "recorded_outcome": "Rents on existing contracts held flat while the law stood; new letting activity fell and informal side payments were reported; the law was annulled on competence grounds and re-letting resumed.",
+  "recorded_losers": [
+   "prospective tenants"
+  ],
+  "ambiguity": "Recorded as mixed for existing tenants: the rent gain was real while the law stood, but the law was struck down and the market it depended on thinned. A scorer counting only the rent line would call it favourable; that alternative is reported."
+ },
+ {
+  "case_id": "mx-hoy-no-circula-1989",
+  "domain": "environmental regulation",
+  "title": "A weekday driving ban by licence plate digit",
+  "decision": "Ban each private car from the roads one weekday a week, by the last digit of its licence plate, across the metropolitan area in daytime hours.",
+  "context": "A high-altitude basin city where pollution is trapped by temperature inversions, with rapidly rising car ownership, long commutes, a large supply of cheap used cars, and a dominant city government able to impose a visible rule without consultation. The rule restricts a subset of vehicles on a given day rather than pricing road use or emissions. Public transport is limited and crowded. Affected groups: car-owning households, public transport users, used-car buyers and sellers, children and elderly residents exposed to pollution, the city government. The open question is whether rationing cars by plate digit cuts pollution, and how households respond.",
+  "main_group": "children and elderly residents exposed to pollution",
+  "recorded_direction": "unfavourable",
+  "recorded_outcome": "Across five pollutants and multiple specifications, high-frequency monitoring data show no evidence the restriction improved air quality; total vehicles in circulation increased and the fleet shifted toward older, higher-emission vehicles; a later Saturday extension also failed.",
+  "recorded_losers": [
+   "children and elderly residents exposed to pollution",
+   "used-car buyers and sellers"
+  ],
+  "ambiguity": "Recorded as unfavourable because the promised air-quality gain did not appear and the fleet shifted toward higher emissions. A scorer treating 'no change' as neutral would call it mixed; that alternative is reported."
+ }
+]

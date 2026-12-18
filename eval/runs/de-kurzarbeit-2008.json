@@ -1,0 +1,553 @@
+{
+ "case_id": "de-kurzarbeit-2008",
+ "scenario_id": "sc-54f2cc35d7",
+ "scenario": {
+  "title": "Subsidising short-time work through a demand collapse",
+  "decision": "Subsidise short-time work: the state tops up the wages of workers whose hours firms cut, so firms keep skilled workers on reduced hours instead of laying them off.",
+  "context": "An export-dependent manufacturing economy hit by a sudden collapse in orders. Firms hold skills that are expensive to rebuild and have a long history of cooperation with unions through works councils and industry bargaining. A short-time work instrument already exists, with administrative machinery and a working relationship between firms, unions and the labour agency. The federal budget can carry a large temporary transfer. Affected groups: manufacturing firms, skilled workers, unions, the federal budget, young workers entering the labour market. The open question is whether subsidising hours rather than jobs holds employment and skills through the trough, and who carries the cost."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-a5ef5dfcc4",
+  "scenario_id": "sc-54f2cc35d7",
+  "version": 1,
+  "created_at": "2026-12-18T03:35:48.315296Z",
+  "recorded": false,
+  "situation": {
+   "summary": "An export-dependent manufacturing economy faces a sudden demand collapse and considers subsidising short-time work to prevent layoffs. Existing administrative machinery and cooperative industrial relations support the intervention.",
+   "actors": [
+    {
+     "name": "manufacturing firms",
+     "level": "organization",
+     "interests": [
+      "retain skilled workers",
+      "survive demand collapse",
+      "minimize labor costs"
+     ],
+     "resources": [
+      "held skills",
+      "production infrastructure"
+     ],
+     "constraints": [
+      "sudden collapse in orders",
+      "expensive skill rebuilding costs"
+     ]
+    },
+    {
+     "name": "skilled workers",
+     "level": "group",
+     "interests": [
+      "maintain employment",
+      "secure income stability"
+     ],
+     "resources": [
+      "specialized manufacturing skills"
+     ],
+     "constraints": [
+      "reduced working hours"
+     ]
+    },
+    {
+     "name": "federal budget",
+     "level": "institution",
+     "interests": [
+      "stabilize employment",
+      "manage fiscal outlays"
+     ],
+     "resources": [
+      "large temporary transfer capacity"
+     ],
+     "constraints": [
+      "cost of wage top-ups"
+     ]
+    }
+   ],
+   "circumstances": [
+    {
+     "dimension": "psychological",
+     "statement": "unknown",
+     "label": "hypothetical",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "cultural",
+     "statement": "unknown",
+     "label": "hypothetical",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "economic",
+     "statement": "The economy is export-dependent with manufacturing firms holding skills that are expensive to rebuild and facing a sudden collapse in orders.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "material_geographic",
+     "statement": "unknown",
+     "label": "hypothetical",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "political_institutional",
+     "statement": "Firms have a long history of cooperation with unions through works councils and industry bargaining, and a short-time work instrument already exists with administrative machinery and a working relationship between firms, unions, and the labour agency.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "historical",
+     "statement": "unknown",
+     "label": "hypothetical",
+     "confidence": 0.5,
+     "source": null
+    }
+   ],
+   "missing_information": [
+    "Exact magnitude of the demand collapse and order reduction.",
+    "Specific proportion of wage top-ups covered by the federal budget."
+   ]
+  },
+  "decision": {
+   "title": "Subsidise short-time work",
+   "description": "The state tops up the wages of workers whose hours firms cut, so firms keep skilled workers on reduced hours instead of laying them off.",
+   "objective": "Hold employment and skills through the trough.",
+   "decision_maker": "Federal government / labour agency",
+   "alternatives_considered": [
+    "Unsubsidised mass layoffs",
+    "Direct job creation schemes"
+   ],
+   "constraints": [
+    "Federal budget capacity for temporary transfers"
+   ]
+  },
+  "mechanisms": [
+   {
+    "name": "skill-retention",
+    "description": "State subsidies enable firms to keep skilled workers on reduced hours rather than severing employment ties.",
+    "domain": "economic",
+    "why_it_matters": "Prevents the permanent loss of expensive-to-rebuild manufacturing capabilities during a temporary demand shock."
+   },
+   {
+    "name": "administrative-capacity",
+    "description": "Utilisation of existing short-time work instruments, administrative machinery, and labour agency networks.",
+    "domain": "institutional",
+    "why_it_matters": "Enables rapid delivery of the wage top-ups without building new delivery infrastructure."
+   },
+   {
+    "name": "fiscal-commitment",
+    "description": "Deployment of large temporary transfers from the federal budget to finance wage top-ups.",
+    "domain": "economic",
+    "why_it_matters": "Carries the cost of the trough to protect firms and workers from immediate financial collapse."
+   }
+  ],
+  "cases": [
+   {
+    "case_id": "kr-52-hour-week-2018",
+    "title": "South Korea's 52-hour maximum working week",
+    "domain": "national labour regulation",
+    "score": 0.7075,
+    "score_breakdown": {
+     "mechanism": 0.736,
+     "lexical": 0.394,
+     "embedding": "unavailable",
+     "fused": 0.0318,
+     "title": 0.667,
+     "dimensions": 0.667,
+     "fused_rrf": 0.0492
+    },
+    "retrieval_reasons": [
+     "Shares the mechanism: enforcement-capacity",
+     "Overlapping wording with the proposal (0.39 cosine)",
+     "Title or tags use the decision's own words (labour, time)"
+    ],
+    "shared_mechanisms": [
+     "enforcement-capacity"
+    ],
+    "transferability": "medium",
+    "transferability_note": "Mechanism overlap is real but conditions differ: Korean firm-size structure; Strong export manufacturing",
+    "evidence_quality": "medium"
+   },
+   {
+    "case_id": "in-mgnrega-2005",
+    "title": "India's rural employment guarantee (MGNREGA)",
+    "domain": "employment guarantee and rural wages",
+    "score": 0.7025,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.39,
+     "embedding": "unavailable",
+     "fused": 0.0313,
+     "title": 0.667,
+     "dimensions": 0.667,
+     "fused_rrf": 0.0484
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.39 cosine)",
+     "Title or tags use the decision's own words (employment, labour)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "high"
+   },
+   {
+    "case_id": "fr-35-hour-week-1998",
+    "title": "France's statutory 35-hour week",
+    "domain": "national labour regulation",
+    "score": 0.6613,
+    "score_breakdown": {
+     "mechanism": 0.736,
+     "lexical": 0.32,
+     "embedding": "unavailable",
+     "fused": 0.0315,
+     "title": 0.667,
+     "dimensions": 0.667,
+     "fused_rrf": 0.0476
+    },
+    "retrieval_reasons": [
+     "Shares the mechanism: enforcement-capacity",
+     "Overlapping wording with the proposal (0.32 cosine)",
+     "Title or tags use the decision's own words (labour, time)"
+    ],
+    "shared_mechanisms": [
+     "enforcement-capacity"
+    ],
+    "transferability": "high",
+    "transferability_note": "Mechanism overlap is real but conditions differ: French industrial-relations system; National statute rather than employer choice",
+    "evidence_quality": "high"
+   }
+  ],
+  "case_analyses": [
+   {
+    "case_id": "kr-52-hour-week-2018",
+    "why_succeeded": [
+     "Phased coverage by firm size allowed gradual adjustment [verified: kr-52-hour-week-2018]."
+    ],
+    "why_failed": [
+     "Exemptions created a two-tier labour market [verified: kr-52-hour-week-2018]."
+    ],
+    "essential_conditions": [
+     "Enforcement-capacity [verified: kr-52-hour-week-2018]."
+    ],
+    "incidental_conditions": [
+     "South Korean firm-size structure [verified: kr-52-hour-week-2018]."
+    ],
+    "transferable_lessons": [
+     "Phasing implementation manages systemic adjustment [inference]."
+    ],
+    "non_transferable": [
+     "South Korean firm-size specific thresholds do not apply directly [inference]."
+    ]
+   },
+   {
+    "case_id": "in-mgnrega-2005",
+    "why_succeeded": [
+     "Legal entitlement made payment a right rather than a scheme [verified: in-mgnrega-2005]."
+    ],
+    "why_failed": [
+     "Public works administration proved costly [verified: in-mgnrega-2005]."
+    ],
+    "essential_conditions": [
+     "Entitlement-enforcement and administrative-capacity [verified: in-mgnrega-2005]."
+    ],
+    "incidental_conditions": [
+     "Rural Indian district context [verified: in-mgnrega-2005]."
+    ],
+    "transferable_lessons": [
+     "Statutory clarity secures compliance [inference]."
+    ],
+    "non_transferable": [
+     "Rural public works mechanisms do not apply to manufacturing wage subsidies [inference]."
+    ]
+   },
+   {
+    "case_id": "fr-35-hour-week-1998",
+    "why_succeeded": [
+     "Sectoral negotiation accommodated diverse industrial needs [verified: fr-35-hour-week-1998]."
+    ],
+    "why_failed": [
+     "A single legal threshold invited complex exemptions and forfait-jours [verified: fr-35-hour-week-1998]."
+    ],
+    "essential_conditions": [
+     "Sectoral negotiation structures [verified: fr-35-hour-week-1998]."
+    ],
+    "incidental_conditions": [
+     "French industrial-relations system [verified: fr-35-hour-week-1998]."
+    ],
+    "transferable_lessons": [
+     "Engaging sectoral bargaining prevents rigid compliance failures [inference]."
+    ],
+    "non_transferable": [
+     "French 35-hour statutory workweek parameters [verified: fr-35-hour-week-1998]."
+    ]
+   }
+  ],
+  "context_differences": [
+   {
+    "dimension": "economic",
+    "case_condition": "Structural regulatory changes (France 35h, Korea 52h, India rural employment guarantee) [verified: fr-35-hour-week-1998, kr-52-hour-week-2018, in-mgnrega-2005].",
+    "current_condition": "Sudden demand collapse in an export-dependent manufacturing economy [user_claim].",
+    "direction": "neutral",
+    "note": "Temporary demand shocks require rapid liquidity support rather than permanent structural work-sharing limits [inference].",
+    "affects": []
+   },
+   {
+    "dimension": "economic",
+    "case_condition": "Mandatory caps or guaranteed public employment [verified: kr-52-hour-week-2018, in-mgnrega-2005].",
+    "current_condition": "State wage top-ups for reduced hours to prevent layoffs [user_claim].",
+    "direction": "neutral",
+    "note": "Direct wage subsidies act faster on cash flow during a demand collapse than hour caps [inference].",
+    "affects": []
+   }
+  ],
+  "adaptations": [
+   {
+    "change": "Utilise existing cooperative industrial relations to negotiate terms by sector, avoiding rigid single-template thresholds [inference].",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "Tie wage subsidies to explicit retention commitments to prevent deadweight loss where firms would have kept workers anyway [inference].",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   }
+  ],
+  "prediction": {
+   "behavioural_response": "Manufacturing firms will retain skilled workers on reduced schedules rather than executing layoffs, leveraging the state wage subsidy. Skilled workers will accept temporary wage reductions topped up by the state, maintaining employment continuity.",
+   "affected_groups": [
+    "manufacturing firms",
+    "skilled workers",
+    "federal budget"
+   ],
+   "impacts": [
+    {
+     "group": "manufacturing firms",
+     "level": "organization",
+     "benefits": [
+      "Preserve skilled labour pools for demand recovery [inference]."
+     ],
+     "disadvantages": [
+      "Administrative overhead in managing short-time claims [inference]."
+     ],
+     "direct": [
+      "Reduced payroll costs matched by state subsidies [verified]."
+     ],
+     "indirect": [
+      "Maintained operational readiness when exports resume [inference]."
+     ],
+     "short_term": [
+      "Immediate liquidity relief and workforce retention [inference]."
+     ],
+     "long_term": [
+      "Avoidance of rehiring and retraining frictions [inference]."
+     ],
+     "behavioural_responses": [
+      "Shift production scheduling to part-time rotations [inference]."
+     ],
+     "adaptation_possibilities": [
+      "Transition back to full-time hours as demand recovers [inference]."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "skilled workers",
+     "level": "group",
+     "benefits": [
+      "Avoidance of unemployment and retention of job attachment [verified]."
+     ],
+     "disadvantages": [
+      "Partial reduction in take-home pay compared to full-time hours [inference]."
+     ],
+     "direct": [
+      "State-backed wage top-ups for unworked hours [verified]."
+     ],
+     "indirect": [
+      "Preservation of job-specific skills and long-term career continuity [inference]."
+     ],
+     "short_term": [
+      "Income stabilization despite demand collapse [verified]."
+     ],
+     "long_term": [
+      "Protection against structural unemployment [inference]."
+     ],
+     "behavioural_responses": [
+      "Accept reduced hours without seeking alternative employment [inference]."
+     ],
+     "adaptation_possibilities": [
+      "Engage in training during down-time if facilitated [inference]."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "federal budget",
+     "level": "institution",
+     "benefits": [
+      "Prevention of mass unemployment and associated social costs [inference]."
+     ],
+     "disadvantages": [
+      "Substantial fiscal outlay to fund wage top-ups [verified]."
+     ],
+     "direct": [
+      "Direct expenditure on short-time work subsidies [verified]."
+     ],
+     "indirect": [
+      "Stabilization of consumer demand through sustained employment [inference]."
+     ],
+     "short_term": [
+      "Fiscal deficit expansion [inference]."
+     ],
+     "long_term": [
+      "Preserved tax base if manufacturing output recovers [inference]."
+     ],
+     "behavioural_responses": [
+      "Allocate administrative resources to audit claims and disburse funds [inference]."
+     ],
+     "adaptation_possibilities": [
+      "Phased withdrawal of subsidies as export demand returns [inference]."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "proposed",
+     "description": "Firms utilize the subsidy to retain workers on reduced hours until export demand stabilizes.",
+     "conditions": [
+      "Existing administrative machinery functions effectively [verified]",
+      "Cooperative industrial relations persist [verified]"
+     ],
+     "likelihood": "high",
+     "key_risks": []
+    },
+    {
+     "name": "optimistic",
+     "description": "Export demand rebounds rapidly, allowing a swift, seamless transition back to full-time manufacturing hours with minimal total fiscal drain.",
+     "conditions": [
+      "Global trade conditions normalize quickly [hypothesis]",
+      "Firms utilize down-time for efficiency upgrades [hypothesis]"
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "adverse",
+     "description": "Demand collapse becomes structural, trapping firms in perpetual short-time work and depleting the federal budget without preventing eventual layoffs.",
+     "conditions": [
+      "Export markets undergo permanent contraction [hypothesis]",
+      "Firms delay necessary structural downsizing [inference]"
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "adapted",
+     "description": "The decision as modified by the adaptations above.",
+     "conditions": [
+      "Utilise existing cooperative industrial relations to negotiate terms by sector, avoiding rigid single-template thresholds [inference].",
+      "Tie wage subsidies to explicit retention commitments to prevent deadweight loss where firms would have kept workers anyway [inference]."
+     ],
+     "likelihood": "high",
+     "key_risks": [
+      ""
+     ]
+    }
+   ],
+   "confidence": 0.48,
+   "confidence_note": "Computed from: 0 of 9 claims verified against a cited source, 3 inference, 6 unverified (user claim or hypothetical); case support 0.80, dimension coverage 1.00, case-vs-current balance 0.50, unresolved items 1.00, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.48 against a 0.37 baseline for the same decision with no comparable case. Model's own reading: High confidence regarding short-term behavioral responses due to existing administrative machinery and cooperative industrial relations, but conditional on the duration of the export shock.",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.667,
+    "inference_claims": 0.333,
+    "case_support": 0.8,
+    "dimension_coverage": 1.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 1.0,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.37,
+   "uncertainty_notes": [
+    "Duration and depth of the external demand collapse [inference].",
+    "Exact fiscal capacity of the federal budget under prolonged subsidy outlays [verified]."
+   ],
+   "what_would_change": [
+    "A breakdown in cooperative industrial relations would invalidate the smooth implementation of reduced-hour agreements [inference].",
+    "Exhaustion of the federal budget would force premature termination of the subsidy program [inference]."
+   ]
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "The demand collapse is temporary, making skill retention economically rational.",
+   "Existing administrative machinery can scale up to handle the volume of short-time work claims without delay."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 2,
+   "hypothetical": 4,
+   "hypothesis": 0,
+   "inference": 3
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 27694,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "ok",
+    "latency_ms": 4655,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 4,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 12968,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "ok",
+    "latency_ms": 9965,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   }
+  ]
+ }
+}

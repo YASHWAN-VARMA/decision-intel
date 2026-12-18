@@ -1,0 +1,308 @@
+[
+ {
+  "case": "ie-plastic-bag-levy-2002",
+  "domain": "consumption regulation",
+  "main_group": "shoppers",
+  "main_entry": "Shoppers",
+  "recorded": "favourable",
+  "predicted": "mixed",
+  "mechanical": "mixed",
+  "hit": false,
+  "confidence": 0.52,
+  "predicted_losers": [
+   "Shoppers",
+   "Retailers",
+   "Bag Manufacturers"
+  ],
+  "loser_overlap": true,
+  "retrieved": [
+   "ee-flat-tax-1994",
+   "sg-erp-congestion-1975",
+   "se-stockholm-congestion-2006"
+  ],
+  "stages": [
+   [
+    "understand",
+    "ok"
+   ],
+   [
+    "memory",
+    "ok"
+   ],
+   [
+    "transfer",
+    "ok"
+   ],
+   [
+    "impact",
+    "ok"
+   ]
+  ]
+ },
+ {
+  "case": "us-wells-fargo-2016",
+  "domain": "organisational incentives",
+  "main_group": "customers",
+  "main_entry": null,
+  "recorded": "unfavourable",
+  "predicted": null,
+  "mechanical": null,
+  "hit": false,
+  "confidence": 0.37,
+  "predicted_losers": [
+   "Branch Employees",
+   "Senior Management",
+   "Regulators"
+  ],
+  "loser_overlap": true,
+  "retrieved": [],
+  "stages": [
+   [
+    "understand",
+    "ok"
+   ],
+   [
+    "memory",
+    "ok"
+   ],
+   [
+    "transfer",
+    "ok"
+   ],
+   [
+    "impact",
+    "ok"
+   ]
+  ]
+ },
+ {
+  "case": "de-kurzarbeit-2008",
+  "domain": "labour-market policy",
+  "main_group": "skilled workers",
+  "main_entry": "skilled workers",
+  "recorded": "favourable",
+  "predicted": "favourable",
+  "mechanical": "mixed",
+  "hit": true,
+  "confidence": 0.48,
+  "predicted_losers": [
+   "federal budget"
+  ],
+  "loser_overlap": false,
+  "retrieved": [
+   "kr-52-hour-week-2018",
+   "in-mgnrega-2005",
+   "fr-35-hour-week-1998"
+  ],
+  "stages": [
+   [
+    "understand",
+    "ok"
+   ],
+   [
+    "memory",
+    "ok"
+   ],
+   [
+    "transfer",
+    "ok"
+   ],
+   [
+    "impact",
+    "ok"
+   ]
+  ]
+ },
+ {
+  "case": "lk-fertiliser-import-ban-2021",
+  "domain": "agricultural input policy",
+  "main_group": "smallholder paddy farmers",
+  "main_entry": "Smallholder Paddy and Tea Farmers",
+  "recorded": "unfavourable",
+  "predicted": "unfavourable",
+  "mechanical": "unfavourable",
+  "hit": true,
+  "confidence": 0.4,
+  "predicted_losers": [
+   "Smallholder Paddy and Tea Farmers",
+   "Executive Government",
+   "Agricultural Wage Labourers and Urban Food Consumers"
+  ],
+  "loser_overlap": true,
+  "retrieved": [
+   "ind-telangana-rythu-bandhu-2018",
+   "in-green-revolution-punjab-1966"
+  ],
+  "stages": [
+   [
+    "understand",
+    "ok"
+   ],
+   [
+    "memory",
+    "ok"
+   ],
+   [
+    "transfer",
+    "ok"
+   ],
+   [
+    "impact",
+    "ok"
+   ]
+  ]
+ },
+ {
+  "case": "us-juicero-2017",
+  "domain": "startup strategy",
+  "main_group": "investors",
+  "main_entry": null,
+  "recorded": "unfavourable",
+  "predicted": null,
+  "mechanical": null,
+  "hit": false,
+  "confidence": 0.37,
+  "predicted_losers": [
+   "Venture-Funded Startup",
+   "Affluent Wellness Buyers",
+   "Retail Partners"
+  ],
+  "loser_overlap": true,
+  "retrieved": [],
+  "stages": [
+   [
+    "understand",
+    "ok"
+   ],
+   [
+    "memory",
+    "ok"
+   ],
+   [
+    "transfer",
+    "ok"
+   ],
+   [
+    "impact",
+    "ok"
+   ]
+  ]
+ },
+ {
+  "case": "in-tarl-pratham-2001",
+  "domain": "education policy",
+  "main_group": "children in government primary schools",
+  "main_entry": "Children in government primary schools",
+  "recorded": "favourable",
+  "predicted": "favourable",
+  "mechanical": "mixed",
+  "hit": true,
+  "confidence": 0.27,
+  "predicted_losers": [
+   "Government primary teachers",
+   "State education departments"
+  ],
+  "loser_overlap": null,
+  "retrieved": [
+   "id-inpres-schools-1973",
+   "mx-progresa-1997",
+   "us-401k-auto-enrolment-2000"
+  ],
+  "stages": [
+   [
+    "understand",
+    "ok"
+   ],
+   [
+    "memory",
+    "ok"
+   ],
+   [
+    "transfer",
+    "ok"
+   ],
+   [
+    "impact",
+    "ok"
+   ]
+  ]
+ },
+ {
+  "case": "deu-berlin-rent-cap-2020",
+  "domain": "housing regulation",
+  "main_group": "existing tenants",
+  "main_entry": "Existing Tenants",
+  "recorded": "mixed",
+  "predicted": "mixed",
+  "mechanical": "mixed",
+  "hit": true,
+  "confidence": 0.27,
+  "predicted_losers": [
+   "Existing Tenants",
+   "Small Landlords",
+   "City Government"
+  ],
+  "loser_overlap": false,
+  "retrieved": [
+   "fi-housing-first-2008"
+  ],
+  "stages": [
+   [
+    "understand",
+    "ok"
+   ],
+   [
+    "memory",
+    "ok"
+   ],
+   [
+    "transfer",
+    "ok"
+   ],
+   [
+    "impact",
+    "ok"
+   ]
+  ]
+ },
+ {
+  "case": "mx-hoy-no-circula-1989",
+  "domain": "environmental regulation",
+  "main_group": "children and elderly residents exposed to pollution",
+  "main_entry": "Children and Elderly Residents",
+  "recorded": "unfavourable",
+  "predicted": "unfavourable",
+  "mechanical": "mixed",
+  "hit": true,
+  "confidence": 0.38,
+  "predicted_losers": [
+   "City Government",
+   "Car-Owning Households",
+   "Children and Elderly Residents"
+  ],
+  "loser_overlap": true,
+  "retrieved": [
+   "in-delhi-odd-even-2016",
+   "gbr-congestion-charge-2003",
+   "uk-clean-air-act-1956"
+  ],
+  "stages": [
+   [
+    "understand",
+    "ok"
+   ],
+   [
+    "memory",
+    "ok"
+   ],
+   [
+    "transfer",
+    "ok"
+   ],
+   [
+    "impact",
+    "ok"
+   ]
+  ]
+ }
+]

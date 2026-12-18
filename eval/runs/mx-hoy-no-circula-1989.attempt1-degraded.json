@@ -1,0 +1,447 @@
+{
+ "case_id": "mx-hoy-no-circula-1989",
+ "scenario_id": "sc-21efc8c7c6",
+ "scenario": {
+  "title": "A weekday driving ban by licence plate digit",
+  "decision": "Ban each private car from the roads one weekday a week, by the last digit of its licence plate, across the metropolitan area in daytime hours.",
+  "context": "A high-altitude basin city where pollution is trapped by temperature inversions, with rapidly rising car ownership, long commutes, a large supply of cheap used cars, and a dominant city government able to impose a visible rule without consultation. The rule restricts a subset of vehicles on a given day rather than pricing road use or emissions. Public transport is limited and crowded. Affected groups: car-owning households, public transport users, used-car buyers and sellers, children and elderly residents exposed to pollution, the city government. The open question is whether rationing cars by plate digit cuts pollution, and how households respond."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-3f2bcb752b",
+  "scenario_id": "sc-21efc8c7c6",
+  "version": 1,
+  "created_at": "2026-12-18T03:40:04.982601Z",
+  "recorded": false,
+  "situation": {
+   "summary": "Ban each private car from the roads one weekday a week, by the last digit of its licence plate, across the metropolitan area in daytime hours. A high-altitude basin city where pollution is trapped by temperature inversions, with rapidly rising car ownership, long commutes, a large supply of cheap used cars, and a dominant city government able to impose a visible rule without consultation. The rule restricts a subset of vehicles on a given day rather than pricing road use or emissions. Public transport is limited and crowded. Affected groups: car-owning households, public transport users, used-",
+   "actors": [],
+   "circumstances": [],
+   "missing_information": [
+    "Situation extraction was degraded; treat the summary as raw input."
+   ]
+  },
+  "decision": {
+   "title": "A weekday driving ban by licence plate digit",
+   "description": "Ban each private car from the roads one weekday a week, by the last digit of its licence plate, across the metropolitan area in daytime hours.",
+   "objective": "not extracted",
+   "decision_maker": "not extracted",
+   "alternatives_considered": [],
+   "constraints": []
+  },
+  "mechanisms": [],
+  "cases": [
+   {
+    "case_id": "uk-london-congestion-charge-2003",
+    "title": "London's central congestion charge",
+    "domain": "urban transport pricing",
+    "score": 0.7767,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.466,
+     "embedding": "unavailable",
+     "fused": 0.0318,
+     "title": 1.0,
+     "dimensions": 0.0,
+     "fused_rrf": 0.0492
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.47 cosine)",
+     "Title or tags use the decision's own words (pricing, road, transport)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "low",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "high"
+   },
+   {
+    "case_id": "gbr-congestion-charge-2003",
+    "title": "London congestion charge",
+    "domain": "urban transport pricing",
+    "score": 0.7315,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.387,
+     "embedding": "unavailable",
+     "fused": 0.031,
+     "title": 1.0,
+     "dimensions": 0.0,
+     "fused_rrf": 0.0484
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.39 cosine)",
+     "Title or tags use the decision's own words (city, pricing, transport)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "low",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "high"
+   },
+   {
+    "case_id": "sg-erp-congestion-1975",
+    "title": "Singapore's congestion pricing (ALS then ERP)",
+    "domain": "urban transport pricing",
+    "score": 0.6961,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.374,
+     "embedding": "unavailable",
+     "fused": 0.032,
+     "title": 0.667,
+     "dimensions": 0.0,
+     "fused_rrf": 0.0476
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.37 cosine)",
+     "Title or tags use the decision's own words (pricing, transport)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "low",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "high"
+   }
+  ],
+  "case_analyses": [
+   {
+    "case_id": "uk-london-congestion-charge-2003",
+    "why_succeeded": [
+     "A price rather than a prohibition allowed drivers to decide if a trip was worth the cost (verified)."
+    ],
+    "why_failed": [
+     "Reallocating road space to buses and cycles reduced general traffic capacity over time (verified)."
+    ],
+    "essential_conditions": [
+     "A dense substitute bus and rail network (verified)."
+    ],
+    "incidental_conditions": [
+     "A compact charged area and a mayor with an explicit mandate (verified)."
+    ],
+    "transferable_lessons": [
+     "Economic pricing mechanisms alter travel behavior more efficiently than crude bans (inference)."
+    ],
+    "non_transferable": [
+     "London's dense transit network and central-zone camera architecture (verified)."
+    ]
+   },
+   {
+    "case_id": "gbr-congestion-charge-2003",
+    "why_succeeded": [
+     "Revenue was visibly spent on an alternative transport mode (verified)."
+    ],
+    "why_failed": [
+     "Retail and small-business objections persisted (verified)."
+    ],
+    "essential_conditions": [
+     "Strong transit alternatives and visible revenue recycling (verified)."
+    ],
+    "incidental_conditions": [
+     "Capital city setting (verified)."
+    ],
+    "transferable_lessons": [
+     "Public acceptance requires visible reinvestment in alternatives (inference)."
+    ],
+    "non_transferable": [
+     "London's high-capacity rail and metro infrastructure (verified)."
+    ]
+   },
+   {
+    "case_id": "sg-erp-congestion-1975",
+    "why_succeeded": [
+     "Automated enforcement with reliable penalties maintained traffic speeds despite rising car ownership (verified)."
+    ],
+    "why_failed": [
+     "Regressive incidence on lower-income drivers created equity burdens (verified)."
+    ],
+    "essential_conditions": [
+     "High administrative capacity and strict automated enforcement (verified)."
+    ],
+    "incidental_conditions": [
+     "City-state governance structure (verified)."
+    ],
+    "transferable_lessons": [
+     "Strict enforcement mechanisms are required to secure compliance (inference)."
+    ],
+    "non_transferable": [
+     "Singapore's unique city-state administrative control and compact geography (verified)."
+    ]
+   }
+  ],
+  "context_differences": [
+   {
+    "dimension": "economic",
+    "case_condition": "Flat daily fee or dynamic congestion pricing to enter a zone",
+    "current_condition": "License-plate based weekday prohibition across the metropolitan area",
+    "direction": "neutral",
+    "note": "Plate bans encourage households to purchase a second, cheaper, highly polluting car to bypass the restriction, worsening long-term emissions.",
+    "affects": []
+   },
+   {
+    "dimension": "economic",
+    "case_condition": "Dense, high-capacity bus and rail networks available",
+    "current_condition": "Public transit state is unknown from the provided facts",
+    "direction": "neutral",
+    "note": "Without verified transit capacity, a ban traps commuters with no viable alternative.",
+    "affects": []
+   },
+   {
+    "dimension": "material_geographic",
+    "case_condition": "Targeted central urban zones",
+    "current_condition": "Entire metropolitan area",
+    "direction": "neutral",
+    "note": "Metropolitan-wide bans disrupt all daytime travel without targeting peak congestion corridors.",
+    "affects": []
+   }
+  ],
+  "adaptations": [
+   {
+    "change": "Pair the plate restriction with verified investments in public transit alternatives before implementation, drawing on the London model of substitute-capacity.",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "Replace the rigid plate-digit ban with a targeted peak-hour pricing or restricted-zone mechanism to utilize price-elasticity rather than static prohibition.",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "Implement robust camera-based enforcement and compliance tracking to prevent fleet adaptation strategies such as buying secondary high-polluting used vehicles.",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   }
+  ],
+  "prediction": {
+   "behavioural_response": "Car owners will likely acquire second, older vehicles with different plate digits to bypass the restriction, or shift commuting times outside daytime hours. Public transit ridership will surge on weekdays as restricted drivers seek alternative mobility.",
+   "affected_groups": [
+    "Private car owners",
+    "Public transport operators",
+    "City government"
+   ],
+   "impacts": [
+    {
+     "group": "Private car owners",
+     "level": "group",
+     "benefits": [
+      "None identified in material"
+     ],
+     "disadvantages": [
+      "Forced loss of vehicle utility one weekday per week during daytime hours"
+     ],
+     "direct": [
+      "Inability to drive restricted vehicles on designated days"
+     ],
+     "indirect": [
+      "Increased household expenditure if purchasing a second car"
+     ],
+     "short_term": [
+      "Disruption of daily commuting routines"
+     ],
+     "long_term": [
+      "Fleet bifurcation via acquisition of cheap used cars to evade bans"
+     ],
+     "behavioural_responses": [
+      "Purchasing secondary vehicles, altering departure times, shifting to transit"
+     ],
+     "adaptation_possibilities": [
+      "Buy a second cheap used car with a complementary plate digit"
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "Public transport operators",
+     "level": "group",
+     "benefits": [
+      "Increased passenger volume and fare revenue"
+     ],
+     "disadvantages": [
+      "Severe overcrowding during restricted daytime hours"
+     ],
+     "direct": [
+      "Surge in passenger demand on weekdays"
+     ],
+     "indirect": [
+      "Accelerated wear and tear on rolling stock"
+     ],
+     "short_term": [
+      "Capacity strain on existing bus and rail lines"
+     ],
+     "long_term": [
+      "Need for fleet expansion to handle sustained higher demand"
+     ],
+     "behavioural_responses": [
+      "Managing peak loads and adjusting schedules"
+     ],
+     "adaptation_possibilities": [
+      "Increase frequency of services during restricted hours"
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "City government",
+     "level": "group",
+     "benefits": [
+      "Visible imposition of a rule without consultation"
+     ],
+     "disadvantages": [
+      "Enforcement burden and potential public backlash"
+     ],
+     "direct": [
+      "Implementation of license plate restriction rules"
+     ],
+     "indirect": [
+      "Shifting pollution patterns if second cars increase total fleet size"
+     ],
+     "short_term": [
+      "Immediate reduction of active vehicles on roads"
+     ],
+     "long_term": [
+      "Possible negation of pollution reduction due to fleet adaptation"
+     ],
+     "behavioural_responses": [
+      "Monitoring compliance across the metropolitan area"
+     ],
+     "adaptation_possibilities": [
+      "Adjust enforcement mechanisms or expand ban hours"
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "proposed",
+     "description": "Drivers comply by shifting to transit or carpooling on their restricted day, leading to moderate pollution reduction.",
+     "conditions": [
+      "Adequate transit capacity exists",
+      "Households do not purchase secondary vehicles"
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "optimistic",
+     "description": "Temperature inversion pollution clears significantly as total vehicle kilometers traveled drop across the basin.",
+     "conditions": [
+      "Strict compliance with plate rules",
+      "No increase in total vehicle fleet size"
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "adverse",
+     "description": "Car ownership accelerates as households buy cheap used cars with different plate numbers, worsening long-term pollution.",
+     "conditions": [
+      "Abundant supply of cheap used cars",
+      "High desire to maintain daily driving habits"
+     ],
+     "likelihood": "high",
+     "key_risks": []
+    },
+    {
+     "name": "adapted",
+     "description": "The decision as modified by the adaptations above.",
+     "conditions": [
+      "Pair the plate restriction with verified investments in public transit alternatives before implementation, drawing on the London model of substitute-capacity.",
+      "Replace the rigid plate-digit ban with a targeted peak-hour pricing or restricted-zone mechanism to utilize price-elasticity rather than static prohibition."
+     ],
+     "likelihood": "moderate",
+     "key_risks": [
+      ""
+     ]
+    }
+   ],
+   "confidence": 0.16,
+   "confidence_note": "Computed from: 0 of 3 claims verified against a cited source, 3 inference, 0 unverified (user claim or hypothetical); case support 0.38 (no mechanisms extracted, scored from the cases retrieval returned), dimension coverage 0.00, case-vs-current balance 0.50, unresolved items 0.50, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.16 against a 0.15 baseline for the same decision with no comparable case. Model's own reading: Confidence is constrained by the lack of verified baseline data on transit capacity and the known presence of a cheap used car supply.",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.0,
+    "inference_claims": 1.0,
+    "case_support": 0.375,
+    "dimension_coverage": 0.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 0.5,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.15,
+   "uncertainty_notes": [
+    "Whether the existing public transit network can absorb displaced drivers.",
+    "The exact elasticity of demand given the large supply of cheap used cars."
+   ],
+   "what_would_change": [
+    "Evidence of a dense substitute transit network would raise the likelihood of success.",
+    "Data confirming households cannot afford second cars would alter adaptation patterns."
+   ]
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "Situation stage degraded to the raw scenario text."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 0,
+   "hypothetical": 0,
+   "hypothesis": 0,
+   "inference": 3
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 53590,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "degraded",
+    "latency_ms": 28872,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": "stage 'understand' failed schema validation three times: model returned unparseable JSON: Expecting property name enclosed in double quotes: line 80 column 7 (char 2962)"
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 3,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 12747,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "ok",
+    "latency_ms": 11866,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   }
+  ]
+ }
+}

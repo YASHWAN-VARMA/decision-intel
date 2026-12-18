@@ -1,0 +1,372 @@
+{
+ "case_id": "us-wells-fargo-2016",
+ "scenario_id": "sc-e1081f5d2c",
+ "scenario": {
+  "title": "High cross-selling quotas in a retail bank",
+  "decision": "Sustain high cross-selling quotas in the retail bank (eight products per customer) with sales-linked performance management, branch rankings and dismissal for staff who miss targets.",
+  "context": "A large retail bank with thin margins and pressure to show growth in revenue per customer. Branch staff can open accounts, issue cards and enrol customers in products at the desk, and their pay and continued employment depend on hitting products-per-customer targets; branches are ranked against each other. Internal audit and risk report up through the same management chain as sales. Regulators have not examined retail sales practice in detail for years. Affected groups: branch employees, customers, senior management, regulators, shareholders. The open question is what this target regime produces over the next few years, and for whom."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-0c229be2ca",
+  "scenario_id": "sc-e1081f5d2c",
+  "version": 1,
+  "created_at": "2026-12-18T03:35:12.610905Z",
+  "recorded": false,
+  "situation": {
+   "summary": "A large retail bank maintains aggressive cross-selling quotas and sales-linked performance management, tying staff pay and employment to hitting eight products per customer. Internal audit reports through the sales management chain while regulators have been inactive.",
+   "actors": [
+    {
+     "name": "Branch Employees",
+     "level": "group",
+     "interests": [
+      "job security",
+      "compensation",
+      "meeting targets"
+     ],
+     "resources": [
+      "direct desk access to open accounts and issue cards"
+     ],
+     "constraints": [
+      "dismissal for missing targets",
+      "pay dependent on product quotas"
+     ]
+    },
+    {
+     "name": "Senior Management",
+     "level": "group",
+     "interests": [
+      "revenue growth",
+      "revenue per customer growth"
+     ],
+     "resources": [
+      "branch rankings",
+      "performance management authority",
+      "control over audit and risk reporting lines"
+     ],
+     "constraints": [
+      "thin margins",
+      "pressure to show growth"
+     ]
+    },
+    {
+     "name": "Regulators",
+     "level": "institution",
+     "interests": [
+      "market integrity",
+      "consumer protection"
+     ],
+     "resources": [
+      "regulatory authority"
+     ],
+     "constraints": [
+      "have not examined retail sales practice in detail for years"
+     ]
+    }
+   ],
+   "circumstances": [
+    {
+     "dimension": "psychological",
+     "statement": "Staff face severe employment insecurity and pressure to meet high product quotas under threat of dismissal.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "cultural",
+     "statement": "Branch performance is driven by internal ranking competition and revenue maximization goals.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "economic",
+     "statement": "The bank operates with thin margins and intense pressure to increase revenue per customer.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "material_geographic",
+     "statement": "Branch staff have direct desk access to open accounts, issue cards, and enrol customers in products.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "political_institutional",
+     "statement": "Internal audit and risk report through the same management chain as sales, and regulators have not examined retail sales practice in detail for years.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "historical",
+     "statement": "The retail bank has maintained high cross-selling quotas over time.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    }
+   ],
+   "missing_information": [
+    "Customer awareness, consent, and fee burdens associated with the cross-sold products",
+    "Specific mechanisms or controls used by internal audit and risk"
+   ]
+  },
+  "decision": {
+   "title": "Sustain high cross-selling quotas in the retail bank",
+   "description": "Sustain high cross-selling quotas (eight products per customer) using sales-linked performance management, branch rankings, and dismissal for staff who miss targets.",
+   "objective": "Show growth in revenue per customer under thin margin conditions.",
+   "decision_maker": "Senior Management",
+   "alternatives_considered": [],
+   "constraints": [
+    "thin margins",
+    "pressure to show growth"
+   ]
+  },
+  "mechanisms": [
+   {
+    "name": "incentive-misalignment",
+    "description": "Tying continued employment and compensation directly to aggressive sales targets creates severe pressure to prioritize quota completion over customer suitability.",
+    "domain": "organizational behavior",
+    "why_it_matters": "Drives staff toward forced adoption or unauthorized product creation to preserve jobs."
+   },
+   {
+    "name": "measurement-gaming",
+    "description": "Branch rankings and dismissal threats incentivize staff to exploit desk access to log metrics that satisfy the eight-product quota regardless of actual customer need or use.",
+    "domain": "operations",
+    "why_it_matters": "Distorts revenue and product metrics while concealing underlying conduct risks."
+   },
+   {
+    "name": "governance",
+    "description": "Reporting lines where internal audit and risk answer to the same management chain as sales weaken independent oversight of aggressive sales practices.",
+    "domain": "corporate governance",
+    "why_it_matters": "Eliminates internal friction against harmful sales tactics, leaving detection dependent on external regulators."
+   }
+  ],
+  "cases": [],
+  "case_analyses": [],
+  "context_differences": [],
+  "adaptations": [],
+  "prediction": {
+   "behavioural_response": "Branch employees prioritize quota achievement over suitability, resulting in aggressive product bundling, unauthorized accounts, and defensive metric management. Senior management relies on distorted branch performance data, reinforcing aggressive targets while remaining insulated from frontline reality.",
+   "affected_groups": [
+    "Branch Employees",
+    "Senior Management",
+    "Regulators"
+   ],
+   "impacts": [
+    {
+     "group": "Branch Employees",
+     "level": "group",
+     "benefits": [
+      "Potential short-term financial incentives for top performers."
+     ],
+     "disadvantages": [
+      "High stress, burnout, and constant threat of dismissal."
+     ],
+     "direct": [
+      "Immediate pressure to upsell customers regardless of need."
+     ],
+     "indirect": [
+      "Peer surveillance and toxic branch competition."
+     ],
+     "short_term": [
+      "Increased product counts per customer through aggressive tactics."
+     ],
+     "long_term": [
+      "High employee turnover and systemic burnout."
+     ],
+     "behavioural_responses": [
+      "Forced product bundling",
+      "Opening unrequested accounts"
+     ],
+     "adaptation_possibilities": [
+      "Gaming reporting metrics",
+      "Targeting vulnerable customers"
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "Senior Management",
+     "level": "group",
+     "benefits": [
+      "Demonstrated short-term revenue growth and high productivity metrics."
+     ],
+     "disadvantages": [
+      "Compromised audit integrity and severe blind spots regarding risk."
+     ],
+     "direct": [
+      "Receipt of optimistic internal audit and sales reports."
+     ],
+     "indirect": [
+      "Escalating enterprise-wide operational and reputational risk."
+     ],
+     "short_term": [
+      "Achievement of aggressive retail growth targets."
+     ],
+     "long_term": [
+      "Catastrophic regulatory and legal exposure."
+     ],
+     "behavioural_responses": [
+      "Reinforcing high quotas",
+      "Dismissing low performers"
+     ],
+     "adaptation_possibilities": [
+      "Distancing leadership from frontline sales tactics"
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "Regulators",
+     "level": "group",
+     "benefits": [
+      "None identified in material."
+     ],
+     "disadvantages": [
+      "Lack of real-time visibility into branch-level misconduct due to inactive posture."
+     ],
+     "direct": [
+      "Absence of direct supervisory intervention."
+     ],
+     "indirect": [
+      "Delayed discovery of systemic retail banking failures."
+     ],
+     "short_term": [
+      "No current supervisory actions taken."
+     ],
+     "long_term": [
+      "Potential mandate for retroactive enforcement and penalties."
+     ],
+     "behavioural_responses": [
+      "Continued institutional inactivity"
+     ],
+     "adaptation_possibilities": [
+      "Initiating retroactive investigations upon public disclosure"
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "proposed",
+     "description": "Quotas are maintained indefinitely without regulatory intervention, driving severe frontline misconduct masked by compliant internal audits.",
+     "conditions": [
+      "Regulators remain inactive.",
+      "Internal audit reports continue through the sales management chain."
+     ],
+     "likelihood": "high",
+     "key_risks": []
+    },
+    {
+     "name": "optimistic",
+     "description": "Branch employees successfully adapt to quotas through legitimate efficiency and customer relationship management, hitting targets without misconduct.",
+     "conditions": [
+      "Customer demand naturally absorbs eight products per capita.",
+      "Frontline staff possess exceptional sales capabilities without resorting to coercion."
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "adverse",
+     "description": "Aggressive sales tactics trigger a whistleblower event or media exposure, leading to immediate regulatory enforcement, executive turnover, and legal liability.",
+     "conditions": [
+      "Frontline misconduct reaches a tipping point of customer complaints.",
+      "External actors or whistleblowers bypass internal reporting chains."
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    }
+   ],
+   "confidence": 0.37,
+   "confidence_note": "Computed from: 0 of 9 claims verified against a cited source, 3 inference, 6 unverified (user claim or hypothetical); case support 0.00, dimension coverage 1.00, case-vs-current balance 0.50, unresolved items 1.00, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.37 against a 0.37 baseline for the same decision with no comparable case. Model's own reading: High confidence derived directly from verified structural relationships in the prompt (internal audit reporting through sales management and inactive regulators).",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.667,
+    "inference_claims": 0.333,
+    "case_support": 0.0,
+    "dimension_coverage": 1.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 1.0,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.37,
+   "uncertainty_notes": [
+    "The exact threshold at which customer dissatisfaction or misconduct triggers external regulatory action is unknown.",
+    "The true baseline of voluntary customer product adoption versus coerced bundling is unknown."
+   ],
+   "what_would_change": [
+    "Regulators initiating active, independent branch audits.",
+    "Internal audit reporting lines being separated from the sales management chain."
+   ]
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "Staff will prioritize employment preservation over adherence to ethical sales standards when faced with dismissal for missing quotas.",
+   "Combined sales and audit management reporting lines will suppress internal reporting of sales practice violations."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 6,
+   "hypothetical": 0,
+   "hypothesis": 0,
+   "inference": 3
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 28299,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "ok",
+    "latency_ms": 3011,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 4,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 11588,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "ok",
+    "latency_ms": 13596,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   }
+  ]
+ }
+}

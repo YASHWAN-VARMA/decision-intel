@@ -1,0 +1,554 @@
+{
+ "case_id": "mx-hoy-no-circula-1989",
+ "scenario_id": "sc-9c3ca802ff",
+ "scenario": {
+  "title": "A weekday driving ban by licence plate digit",
+  "decision": "Ban each private car from the roads one weekday a week, by the last digit of its licence plate, across the metropolitan area in daytime hours.",
+  "context": "A high-altitude basin city where pollution is trapped by temperature inversions, with rapidly rising car ownership, long commutes, a large supply of cheap used cars, and a dominant city government able to impose a visible rule without consultation. The rule restricts a subset of vehicles on a given day rather than pricing road use or emissions. Public transport is limited and crowded. Affected groups: car-owning households, public transport users, used-car buyers and sellers, children and elderly residents exposed to pollution, the city government. The open question is whether rationing cars by plate digit cuts pollution, and how households respond."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-30677d3a4e",
+  "scenario_id": "sc-9c3ca802ff",
+  "version": 1,
+  "created_at": "2026-12-18T03:40:57.139848Z",
+  "recorded": false,
+  "situation": {
+   "summary": "A high-altitude basin city with trapped pollution and rising car ownership institutes a weekday driving ban based on licence plate digits. The dominant city government implements this rationing rule without public consultation, affecting commuters and vulnerable residents amid limited public transport.",
+   "actors": [
+    {
+     "name": "City Government",
+     "level": "organization",
+     "interests": [
+      "reduce visible pollution",
+      "exercise authority"
+     ],
+     "resources": [
+      "regulatory power",
+      "enforcement capability"
+     ],
+     "constraints": [
+      "temperature inversion trap",
+      "limited public transport infrastructure"
+     ]
+    },
+    {
+     "name": "Car-Owning Households",
+     "level": "household",
+     "interests": [
+      "maintain mobility",
+      "avoid commute disruption"
+     ],
+     "resources": [
+      "private vehicles",
+      "cheap used cars"
+     ],
+     "constraints": [
+      "plate-based driving restriction",
+      "crowded public transport"
+     ]
+    },
+    {
+     "name": "Children and Elderly Residents",
+     "level": "group",
+     "interests": [
+      "clean air",
+      "health protection"
+     ],
+     "resources": [],
+     "constraints": [
+      "high exposure to trapped pollution"
+     ]
+    }
+   ],
+   "circumstances": [
+    {
+     "dimension": "psychological",
+     "statement": "Households face disrupted commutes and uncertainty regarding daily vehicle access.",
+     "label": "inference",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "cultural",
+     "statement": "Car ownership serves as a key status and mobility driver within the population.",
+     "label": "inference",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "economic",
+     "statement": "There is a rapidly rising car ownership trend supported by a large supply of cheap used cars.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "material_geographic",
+     "statement": "The city is a high-altitude basin where pollution is trapped by temperature inversions.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "political_institutional",
+     "statement": "A dominant city government is able to impose a visible rule without consultation.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "historical",
+     "statement": "Public transport is limited and crowded prior to the intervention.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": null
+    }
+   ],
+   "missing_information": [
+    "Exact baseline pollutant concentration levels and specific source apportionment between private vehicles and other emission sources.",
+    "Quantitative capacity limits and crowding thresholds of the existing public transport network."
+   ]
+  },
+  "decision": {
+   "title": "Weekday Driving Ban by Licence Plate Digit",
+   "description": "Ban each private car from the roads one weekday a week, determined by the last digit of its licence plate, across the metropolitan area during daytime hours.",
+   "objective": "Cut pollution in a high-altitude basin city.",
+   "decision_maker": "City Government",
+   "alternatives_considered": [],
+   "constraints": [
+    "limited public transport supply",
+    "large supply of cheap used cars"
+   ]
+  },
+  "mechanisms": [
+   {
+    "name": "substitution-effect",
+    "description": "Households shift travel modes or acquire additional vehicles to bypass the restriction.",
+    "domain": "economic",
+    "why_it_matters": "Determines whether the ban reduces total vehicle kilometers or merely alters vehicle use patterns, such as purchasing a second cheap used car."
+   },
+   {
+    "name": "visible-enforcement",
+    "description": "The city government implements a readily observable rule to demonstrate active intervention.",
+    "domain": "political",
+    "why_it_matters": "Fulfills the government's objective of displaying decisive action regardless of underlying emissions impact."
+   },
+   {
+    "name": "proxy-outcome-gap",
+    "description": "Rationing vehicle use by plate digit fails to target high-polluting vehicles or total emissions accurately.",
+    "domain": "environmental",
+    "why_it_matters": "Explains why restricting a subset of cars may not successfully reduce pollution trapped by temperature inversions."
+   }
+  ],
+  "cases": [
+   {
+    "case_id": "in-delhi-odd-even-2016",
+    "title": "Delhi's odd-even vehicle rationing",
+    "domain": "urban air quality regulation",
+    "score": 0.78,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.57,
+     "embedding": "unavailable",
+     "fused": 0.0325,
+     "title": 1.0,
+     "dimensions": 0.667,
+     "fused_rrf": 0.0492
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.57 cosine)",
+     "Title or tags use the decision's own words (rationing, restriction, vehicle)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "high"
+   },
+   {
+    "case_id": "gbr-congestion-charge-2003",
+    "title": "London congestion charge",
+    "domain": "urban transport pricing",
+    "score": 0.5902,
+    "score_breakdown": {
+     "mechanism": 1.0,
+     "lexical": 0.191,
+     "embedding": "unavailable",
+     "fused": 0.0323,
+     "title": 0.667,
+     "dimensions": 0.833,
+     "fused_rrf": 0.0479
+    },
+    "retrieval_reasons": [
+     "Shares the mechanism: visible-enforcement",
+     "Overlapping wording with the proposal (0.19 cosine)",
+     "Title or tags use the decision's own words (city, transport)"
+    ],
+    "shared_mechanisms": [
+     "visible-enforcement"
+    ],
+    "transferability": "high",
+    "transferability_note": "Mechanism overlap is real but conditions differ: Capital city with a strong transit network; Legal power to hypothecate revenue",
+    "evidence_quality": "high"
+   },
+   {
+    "case_id": "uk-clean-air-act-1956",
+    "title": "Britain's Clean Air Act 1956 after the Great Smog",
+    "domain": "public health and environmental regulation",
+    "score": 0.6302,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.26,
+     "embedding": "unavailable",
+     "fused": 0.0323,
+     "title": 0.667,
+     "dimensions": 0.667,
+     "fused_rrf": 0.0323
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.26 cosine)",
+     "Title or tags use the decision's own words (pollution, public)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "medium"
+   }
+  ],
+  "case_analyses": [
+   {
+    "case_id": "in-delhi-odd-even-2016",
+    "why_succeeded": [
+     "Verified (source: [in-delhi-odd-even-2016]): Reduced private cars on the road."
+    ],
+    "why_failed": [
+     "Verified (source: [in-delhi-odd-even-2016]): Targeted source was a small emission share, failing to mitigate air pollution."
+    ],
+    "essential_conditions": [
+     "Vehicle rationing applied to a minor pollution source."
+    ],
+    "incidental_conditions": [
+     "Two-week trial period."
+    ],
+    "transferable_lessons": [
+     "Restricting a minor emission source yields negligible air quality improvement."
+    ],
+    "non_transferable": [
+     "Short-term emergency duration."
+    ]
+   },
+   {
+    "case_id": "gbr-congestion-charge-2003",
+    "why_succeeded": [
+     "Revenue visibly funded alternative transport."
+    ],
+    "why_failed": [
+     "Persistent objections from retail and small businesses."
+    ],
+    "essential_conditions": [
+     "Robust substitute transit capacity available."
+    ],
+    "incidental_conditions": [
+     "Central zone pricing mechanism."
+    ],
+    "transferable_lessons": [
+     "Pricing or restricting cars requires functional transit substitutes."
+    ],
+    "non_transferable": [
+     "Extensive capital city transit network."
+    ]
+   },
+   {
+    "case_id": "uk-clean-air-act-1956",
+    "why_succeeded": [
+     "Mass-casualty event created an unarguable mandate."
+    ],
+    "why_failed": [
+     "Decade-long implementation lag."
+    ],
+    "essential_conditions": [
+     "Targeted the specific source with grants for alternatives."
+    ],
+    "incidental_conditions": [
+     "Post-Great Smog public panic."
+    ],
+    "transferable_lessons": [
+     "Source-targeted regulation with substitute access works."
+    ],
+    "non_transferable": [
+     "Industrial closures occurring simultaneously."
+    ]
+   }
+  ],
+  "context_differences": [
+   {
+    "dimension": "economic",
+    "case_condition": "Varying historical consultation levels.",
+    "current_condition": "Implemented without public consultation.",
+    "direction": "neutral",
+    "note": "Lack of consultation increases public resistance and non-compliance among commuters.",
+    "affects": []
+   },
+   {
+    "dimension": "economic",
+    "case_condition": "Established alternative transit networks in successful cases.",
+    "current_condition": "Limited public transport.",
+    "direction": "neutral",
+    "note": "Without substitutes, bans inflict severe hardship without necessarily lowering emissions.",
+    "affects": []
+   }
+  ],
+  "adaptations": [
+   {
+    "change": "Pair the driving ban with immediate expansion of bus capacity to handle displaced commuters.",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "Target high-emitting vehicle classes rather than broad licence plate digits to improve emission impact.",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "Engage affected groups and local businesses prior to enforcement to mitigate compliance failure.",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   }
+  ],
+  "prediction": {
+   "behavioural_response": "Car-owning households will seek to bypass the restriction by purchasing secondary, older vehicles with different plate digits or by shifting travel times outside the regulated daytime hours. Vulnerable residents, including children and the elderly, will face mobility constraints and potential health risks if alternative transport remains overcrowded or inaccessible.",
+   "affected_groups": [
+    "City Government",
+    "Car-Owning Households",
+    "Children and Elderly Residents"
+   ],
+   "impacts": [
+    {
+     "group": "City Government",
+     "level": "group",
+     "benefits": [
+      "Visible, immediate action on air pollution."
+     ],
+     "disadvantages": [
+      "Severe public backlash due to lack of consultation and strained transport capacity."
+     ],
+     "direct": [
+      "Enforcement costs and monitoring requirements."
+     ],
+     "indirect": [
+      "Political pressure to expand public transit infrastructure."
+     ],
+     "short_term": [
+      "Reduction in daytime traffic volume on restricted days."
+     ],
+     "long_term": [
+      "Risk of increased total fleet size as households buy second cars."
+     ],
+     "behavioural_responses": [
+      "Deploying traffic enforcement units and managing public complaints."
+     ],
+     "adaptation_possibilities": [
+      "Adjusting hours or granting exemptions for essential workers."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "Car-Owning Households",
+     "level": "household",
+     "benefits": [
+      "Potentially less congested roads on days when permitted to drive."
+     ],
+     "disadvantages": [
+      "Loss of mobility one day per week and increased transport coordination costs."
+     ],
+     "direct": [
+      "Inability to use primary vehicle on the assigned weekday."
+     ],
+     "indirect": [
+      "Financial strain from purchasing secondary vehicles or relying on paid alternatives."
+     ],
+     "short_term": [
+      "Altered commuting schedules and reliance on limited public transit."
+     ],
+     "long_term": [
+      "Acquisition of high-polluting older secondary vehicles to circumvent the ban."
+     ],
+     "behavioural_responses": [
+      "Staggering work hours, carpooling, or acquiring secondary vehicles."
+     ],
+     "adaptation_possibilities": [
+      "Switching to motorcycles, public transit, or ridesharing."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "Children and Elderly Residents",
+     "level": "individual",
+     "benefits": [
+      "Unknown."
+     ],
+     "disadvantages": [
+      "Restricted access to healthcare and community services due to limited transport."
+     ],
+     "direct": [
+      "Difficulty reaching medical appointments on restricted days."
+     ],
+     "indirect": [
+      "Continued exposure to trapped basin pollution if private cars are a minor emission share."
+     ],
+     "short_term": [
+      "Increased physical strain from navigating overcrowded public transit."
+     ],
+     "long_term": [
+      "Potential negative health outcomes if air quality fails to improve."
+     ],
+     "behavioural_responses": [
+      "Postponing non-urgent trips or relying on family members for transport."
+     ],
+     "adaptation_possibilities": [
+      "Utilizing specialized medical transport services if available."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "proposed",
+     "description": "The city implements the ban as planned without complementary transit expansion, leading to minor pollution reduction and fleet adaptation.",
+     "conditions": [
+      "Private cars constitute a minor share of basin emissions.",
+      "Public transport capacity remains limited."
+     ],
+     "likelihood": "high",
+     "key_risks": []
+    },
+    {
+     "name": "optimistic",
+     "description": "The restriction catalyses a rapid shift to active transport and public transit, measurably improving air quality in the basin.",
+     "conditions": [
+      "Private cars are the dominant source of trapped basin emissions.",
+      "Emergency public transit scaling accompanies the ban."
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "adverse",
+     "description": "Severe public unrest erupts due to the lack of consultation and transport strain, forcing a suspension of the policy.",
+     "conditions": [
+      "Vulnerable groups face severe mobility cuts.",
+      "Enforcement creates widespread gridlock at transit hubs."
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "adapted",
+     "description": "The decision as modified by the adaptations above.",
+     "conditions": [
+      "Pair the driving ban with immediate expansion of bus capacity to handle displaced commuters.",
+      "Target high-emitting vehicle classes rather than broad licence plate digits to improve emission impact."
+     ],
+     "likelihood": "high",
+     "key_risks": [
+      ""
+     ]
+    }
+   ],
+   "confidence": 0.38,
+   "confidence_note": "Computed from: 0 of 9 claims verified against a cited source, 5 inference, 4 unverified (user claim or hypothetical); case support 0.50, dimension coverage 1.00, case-vs-current balance 0.50, unresolved items 1.00, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.38 against a 0.34 baseline for the same decision with no comparable case. Model's own reading: Based on historical precedents of vehicle rationing where secondary vehicle acquisition undermined emission goals, combined with known constraints of high-altitude basin air trapping.",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.444,
+    "inference_claims": 0.556,
+    "case_support": 0.5,
+    "dimension_coverage": 1.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 1.0,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.34,
+   "uncertainty_notes": [
+    "Exact percentage contribution of private cars to the specific basin's total air pollution is unknown.",
+    "The precise elasticity of public transport demand and overcrowding limits is unknown."
+   ],
+   "what_would_change": [
+    "If private cars represent the overwhelming majority of basin emissions, air quality improvement likelihood shifts from low to medium.",
+    "If the city simultaneously scales up public transit capacity prior to implementation, adverse public backlash risk decreases."
+   ]
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "Households with sufficient financial resources will acquire second vehicles (often cheap used cars) to circumvent single-day plate bans.",
+   "Public transport systems lack the excess capacity to absorb displaced drivers without severe crowding."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 4,
+   "hypothetical": 0,
+   "hypothesis": 0,
+   "inference": 5
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 39727,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "ok",
+    "latency_ms": 3500,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 4,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 22844,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "ok",
+    "latency_ms": 13279,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   }
+  ]
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "de-kurzarbeit-2008": {
+  "manufacturing firms": {
+   "direction": "favourable",
+   "reason": "The entry highlights immediate financial relief, operational readiness, and long-term savings that outweigh the minor administrative overhead."
+  },
+  "skilled workers": {
+   "direction": "favourable",
+   "reason": "The avoidance of structural unemployment and preservation of long-term career continuity outweigh the temporary and partial reduction in take-home pay."
+  },
+  "federal budget": {
+   "direction": "mixed",
+   "reason": "The entry highlights a substantial fiscal outlay and deficit expansion in the short term, balanced against the long-term preservation of the tax base and stabilization of consumer demand."
+  }
+ },
+ "deu-berlin-rent-cap-2020": {
+  "Existing Tenants": {
+   "direction": "mixed",
+   "reason": "The entry highlights immediate financial stability as a benefit, but contrasts this with severe long-term disadvantages such as reduced residential mobility, a frozen rental market, and deteriorating housing quality."
+  },
+  "Small Landlords": {
+   "direction": "unfavourable",
+   "reason": "The entry describes severe financial compression, solvency threats, property devaluation, and forced market exits as the primary long-term outcomes for small landlords."
+  },
+  "City Government": {
+   "direction": "unfavourable",
+   "reason": "The long-term structural housing shortages, fiscal liabilities, and costly legal challenges outweigh the short-term political appeasement."
+  }
+ },
+ "ie-plastic-bag-levy-2002": {
+  "Shoppers": {
+   "direction": "mixed",
+   "reason": "The entry highlights both the disadvantage of financial costs and inconvenience alongside the benefit of a cleaner environment, creating a two-sided effect without a clear dominant sign."
+  },
+  "Retailers": {
+   "direction": "mixed",
+   "reason": "The entry outlines a balance of new administrative burdens and system update costs alongside potential long-term compliance streamlining and reduced bag purchasing costs."
+  },
+  "Bag Manufacturers": {
+   "direction": "unfavourable",
+   "reason": "The entry describes decreased demand, lower volume orders, revenue contraction, and the pressure of a structural manufacturing shift without any stated benefits."
+  }
+ },
+ "in-tarl-pratham-2001": {
+  "Children in government primary schools": {
+   "direction": "favourable",
+   "reason": "Despite short-term social friction and anxiety, the long-term benefits of accelerated foundational skill acquisition and reduced dropout rates outweigh the transitional disadvantages."
+  },
+  "Government primary teachers": {
+   "direction": "mixed",
+   "reason": "The entry highlights both short-term stress and increased logistical burdens alongside long-term gains in pedagogical skills and manageability."
+  },
+  "State education departments": {
+   "direction": "mixed",
+   "reason": "The entry highlights significant short-term administrative strain and resistance alongside long-term systemic improvements in learning outcomes."
+  }
+ },
+ "lk-fertiliser-import-ban-2021": {
+  "Smallholder Paddy and Tea Farmers": {
+   "direction": "unfavourable",
+   "reason": "The entry describes catastrophic crop failure, severe revenue collapse, and potential permanent degradation of farming assets with no identified benefits."
+  },
+  "Executive Government": {
+   "direction": "unfavourable",
+   "reason": "The entry describes severe disadvantages such as a fiscal crisis, loss of political legitimacy, and long-term structural collapse that heavily outweigh the short-term conservation of foreign exchange."
+  },
+  "Agricultural Wage Labourers and Urban Food Consumers": {
+   "direction": "unfavourable",
+   "reason": "The entry describes severe disadvantages, including hyperinflation of food prices, acute loss of employment, and long-term chronic poverty without identifying any benefits."
+  }
+ },
+ "mx-hoy-no-circula-1989": {
+  "City Government": {
+   "direction": "mixed",
+   "reason": "The entry lists immediate visible action and traffic reduction as benefits, but balances them against severe public backlash, enforcement costs, and the long-term risk of increased fleet sizes."
+  },
+  "Car-Owning Households": {
+   "direction": "unfavourable",
+   "reason": "The entry describes significant disadvantages, financial strain, and mobility constraints that outweigh the potential benefit of less congested roads."
+  },
+  "Children and Elderly Residents": {
+   "direction": "unfavourable",
+   "reason": "The entry highlights restricted healthcare access, physical strain, potential negative health outcomes, and mobility constraints with no stated benefits."
+  }
+ },
+ "us-juicero-2017": {
+  "Venture-Funded Startup": {
+   "direction": "mixed",
+   "reason": "The startup gains recurring revenue and brand equity but faces high burn rates, distribution risks, and a heavy dependence on long-term subscription retention."
+  },
+  "Affluent Wellness Buyers": {
+   "direction": "mixed",
+   "reason": "The entry highlights both the benefit of a streamlined wellness routine and the significant disadvantage of subscription fatigue and locked-in proprietary costs."
+  },
+  "Retail Partners": {
+   "direction": "mixed",
+   "reason": "The entry highlights the benefit of driving high-value consumer traffic alongside the disadvantage of taking on shelf-space risk for specialized hardware."
+  }
+ },
+ "us-wells-fargo-2016": {
+  "Branch Employees": {
+   "direction": "unfavourable",
+   "reason": "The disadvantages of high stress, burnout, and constant threat of dismissal clearly outweigh the short-term financial incentives for top performers."
+  },
+  "Senior Management": {
+   "direction": "unfavourable",
+   "reason": "While there are short-term gains, the long-term consequences of catastrophic legal exposure and severe risk blind spots far outweigh the initial benefits."
+  },
+  "Regulators": {
+   "direction": "unfavourable",
+   "reason": "The entry highlights a lack of real-time visibility, delayed discovery of systemic failures, and potential long-term burdens of retroactive enforcement without identifying any benefits."
+  }
+ }
+}

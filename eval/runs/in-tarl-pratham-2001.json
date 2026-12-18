@@ -1,0 +1,538 @@
+{
+ "case_id": "in-tarl-pratham-2001",
+ "scenario_id": "sc-0f7a1f47ac",
+ "scenario": {
+  "title": "Teaching children by measured learning level instead of by grade",
+  "decision": "For one to two hours a day, group children in grades 3 to 5 by measured learning level rather than by age or grade, teach foundational reading and arithmetic from where each child actually is, and regroup them as they progress.",
+  "context": "A large rural school system where enrolment is above 96% but about half of grade 5 children cannot read a grade 2 text. State budgets can pay teachers but not remedial specialists; curricula and inspection are oriented to syllabus completion, and many children are the first generation in their family to attend school. Classrooms are multi-grade and teacher presence is uneven. The model would be delivered first through an NGO's own learning camps, then through government teachers supported by on-site mentors, with a simple oral assessment whose results are used in review meetings. Affected groups: children in government primary schools, government primary teachers, teacher mentors and practice leaders, state education departments, NGO instructors, parents. The open question is whether regrouping by level raises foundational reading and arithmetic at a cost states can sustain."
+ },
+ "analysis": {
+  "ablation": "",
+  "analysis_id": "an-470f894e20",
+  "scenario_id": "sc-0f7a1f47ac",
+  "version": 1,
+  "created_at": "2026-12-18T03:38:23.849750Z",
+  "recorded": false,
+  "situation": {
+   "summary": "A large rural school system with high enrollment struggles with low foundational literacy and numeracy among older primary students. The proposed intervention groups children by measured learning level rather than grade for a portion of the day.",
+   "actors": [
+    {
+     "name": "Children in government primary schools",
+     "level": "group",
+     "interests": [
+      "acquire reading and arithmetic skills"
+     ],
+     "resources": [
+      "school enrollment"
+     ],
+     "constraints": [
+      "first-generation learners",
+      "uneven foundational skills"
+     ]
+    },
+    {
+     "name": "Government primary teachers",
+     "level": "group",
+     "interests": [
+      "syllabus completion",
+      "manageable classrooms"
+     ],
+     "resources": [
+      "salaries paid by state budget"
+     ],
+     "constraints": [
+      "uneven presence",
+      "multi-grade classrooms",
+      "lack of remedial specialists"
+     ]
+    },
+    {
+     "name": "State education departments",
+     "level": "group",
+     "interests": [
+      "curriculum adherence",
+      "sustainable cost"
+     ],
+     "resources": [
+      "state budgets"
+     ],
+     "constraints": [
+      "inspection oriented to syllabus completion",
+      "no funds for remedial specialists"
+     ]
+    }
+   ],
+   "circumstances": [
+    {
+     "dimension": "psychological",
+     "statement": "Unknown.",
+     "label": "hypothetical",
+     "confidence": 0.5,
+     "source": null
+    },
+    {
+     "dimension": "cultural",
+     "statement": "Many children are the first generation in their family to attend school.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": "SCENARIO"
+    },
+    {
+     "dimension": "economic",
+     "statement": "State budgets can pay teachers but not remedial specialists.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": "SCENARIO"
+    },
+    {
+     "dimension": "material_geographic",
+     "statement": "Classrooms are multi-grade and teacher presence is uneven in a large rural school system.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": "SCENARIO"
+    },
+    {
+     "dimension": "political_institutional",
+     "statement": "Curricula and inspection are oriented to syllabus completion.",
+     "label": "user_claim",
+     "confidence": 0.5,
+     "source": "SCENARIO"
+    },
+    {
+     "dimension": "historical",
+     "statement": "Unknown.",
+     "label": "hypothetical",
+     "confidence": 0.5,
+     "source": null
+    }
+   ],
+   "missing_information": [
+    "Baseline reading and arithmetic data categorized by specific learning levels.",
+    "Cost estimates for NGO learning camps and mentor support."
+   ]
+  },
+  "decision": {
+   "title": "Teaching by Measured Learning Level",
+   "description": "Group children in grades 3 to 5 by measured learning level for one to two hours daily to teach foundational reading and arithmetic, regrouping as they progress.",
+   "objective": "Raise foundational reading and arithmetic at a cost states can sustain.",
+   "decision_maker": "State education departments and NGO partners",
+   "alternatives_considered": [
+    "Traditional grade-based instruction"
+   ],
+   "constraints": [
+    "No state budget for remedial specialists",
+    "Syllabus-oriented inspection systems"
+   ]
+  },
+  "mechanisms": [
+   {
+    "name": "delivery-capacity",
+    "description": "Shifting delivery from NGO learning camps to government teachers supported by on-site mentors.",
+    "domain": "operational",
+    "why_it_matters": "Determines whether the model can scale sustainably within state systems."
+   },
+   {
+    "name": "governance",
+    "description": "Realigning inspection and review meetings around simple oral assessments rather than rigid syllabus completion.",
+    "domain": "institutional",
+    "why_it_matters": "Allows teachers to focus on foundational levels without violating institutional expectations."
+   },
+   {
+    "name": "input-complementarity",
+    "description": "Combining existing teacher resources with simple oral assessments and on-site mentor support.",
+    "domain": "operational",
+    "why_it_matters": "Achieves remedial learning outcomes without hiring expensive remedial specialists."
+   }
+  ],
+  "cases": [
+   {
+    "case_id": "id-inpres-schools-1973",
+    "title": "Indonesia's Sekolah Dasar INPRES school construction programme",
+    "domain": "education infrastructure",
+    "score": 0.74,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.746,
+     "embedding": "unavailable",
+     "fused": 0.0328,
+     "title": 0.667,
+     "dimensions": 0.5,
+     "fused_rrf": 0.0492
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.75 cosine)",
+     "Title or tags use the decision's own words (education, school)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "high"
+   },
+   {
+    "case_id": "mx-progresa-1997",
+    "title": "Mexico's PROGRESA conditional cash transfer programme",
+    "domain": "social policy and cash transfers",
+    "score": 0.5977,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.359,
+     "embedding": "unavailable",
+     "fused": 0.032,
+     "title": 0.0,
+     "dimensions": 0.667,
+     "fused_rrf": 0.0484
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.36 cosine)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "high"
+   },
+   {
+    "case_id": "us-401k-auto-enrolment-2000",
+    "title": "Automatic enrolment in a US 401(k) plan",
+    "domain": "behavioural economics and retirement saving",
+    "score": 0.5528,
+    "score_breakdown": {
+     "mechanism": 0.0,
+     "lexical": 0.222,
+     "embedding": "unavailable",
+     "fused": 0.0315,
+     "title": 0.333,
+     "dimensions": 0.5,
+     "fused_rrf": 0.0474
+    },
+    "retrieval_reasons": [
+     "Overlapping wording with the proposal (0.22 cosine)",
+     "Title or tags use the decision's own words (states)"
+    ],
+    "shared_mechanisms": [],
+    "transferability": "medium",
+    "transferability_note": "No shared mechanism was detected; treat this as a structural analogy only.",
+    "evidence_quality": "high"
+   }
+  ],
+  "case_analyses": [
+   {
+    "case_id": "id-inpres-schools-1973",
+    "why_succeeded": [
+     "Fixed allocation formulas bypassed local lobbying to build schools where needed [verified: id-inpres-schools-1973]."
+    ],
+    "why_failed": [
+     "School quality and learning gains were not measured [verified: id-inpres-schools-1973]."
+    ],
+    "essential_conditions": [
+     "Unmet supply of basic schooling [verified: id-inpres-schools-1973]."
+    ],
+    "incidental_conditions": [
+     "National infrastructure push [verified: id-inpres-schools-1973]."
+    ],
+    "transferable_lessons": [
+     "Targeting resources based on actual deficits matters [verified: id-inpres-schools-1973]."
+    ],
+    "non_transferable": [
+     "Mass school construction does not equal pedagogical regrouping [verified: id-inpres-schools-1973]."
+    ]
+   },
+   {
+    "case_id": "mx-progresa-1997",
+    "why_succeeded": [
+     "Targeted cash transfers linked to verifiable attendance [verified: mx-progresa-1997]."
+    ],
+    "why_failed": [
+     "Conditions fail if local service delivery is broken [verified: mx-progresa-1997]."
+    ],
+    "essential_conditions": [
+     "Functioning local institutional capacity [verified: mx-progresa-1997]."
+    ],
+    "incidental_conditions": [
+     "Conditional cash transfers to mothers [verified: mx-progresa-1997]."
+    ],
+    "transferable_lessons": [
+     "Interventions must match institutional capacity [verified: mx-progresa-1997]."
+    ],
+    "non_transferable": [
+     "Cash incentives do not replace instructional restructuring [verified: mx-progresa-1997]."
+    ]
+   },
+   {
+    "case_id": "us-401k-auto-enrolment-2000",
+    "why_succeeded": [
+     "Default architecture removed friction for participants [verified: us-401k-auto-enrolment-2000]."
+    ],
+    "why_failed": [
+     "Suboptimal defaults created secondary risks [verified: us-401k-auto-enrolment-2000]."
+    ],
+    "essential_conditions": [
+     "Institutional control over default structures [verified: us-401k-auto-enrolment-2000]."
+    ],
+    "incidental_conditions": [
+     "Retirement savings plans [verified: us-401k-auto-enrolment-2000]."
+    ],
+    "transferable_lessons": [
+     "Altering structural defaults shapes outcomes [verified: us-401k-auto-enrolment-2000]."
+    ],
+    "non_transferable": [
+     "Financial savings inertia differs from cognitive skill acquisition [verified: us-401k-auto-enrolment-2000]."
+    ]
+   }
+  ],
+  "context_differences": [
+   {
+    "dimension": "economic",
+    "case_condition": "Infrastructure construction or financial incentives [verified: id-inpres-schools-1973, mx-progresa-1997]",
+    "current_condition": "Pedagogical regrouping by learning level [user_claim]",
+    "direction": "neutral",
+    "note": "Cases involve capital or cash, not classroom instruction [inference].",
+    "affects": []
+   }
+  ],
+  "adaptations": [
+   {
+    "change": "Measure baseline learning levels before grouping students [hypothesis].",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   },
+   {
+    "change": "Establish clear criteria for fluidly moving children between groups as they progress [hypothesis].",
+    "rationale": "",
+    "addresses_difference": "",
+    "expected_effect": "",
+    "risk": ""
+   }
+  ],
+  "prediction": {
+   "behavioural_response": "Teachers will initially resist regrouping logistics due to increased daily coordination and classroom management demands across grade boundaries. Children will experience temporary social friction as they are sorted by performance rather than peer age groups, but will engage with targeted instruction matching their current capability. State education departments will face administrative friction regarding tracking systems and assessment standardisation across multiple schools. Over time, as foundational gaps narrow, actors will adapt to fluid movement between instructional groups.",
+   "affected_groups": [
+    "Children in government primary schools",
+    "Government primary teachers",
+    "State education departments"
+   ],
+   "impacts": [
+    {
+     "group": "Children in government primary schools",
+     "level": "group",
+     "benefits": [
+      "Improved foundational literacy and numeracy as instruction targets actual learning levels."
+     ],
+     "disadvantages": [
+      "Potential stigmatization from lower-level groupings and social disruption from mixed-age sorting."
+     ],
+     "direct": [
+      "Instruction received aligns with actual cognitive capability rather than nominal age."
+     ],
+     "indirect": [
+      "Peer dynamics shift as friendships cross traditional grade boundaries."
+     ],
+     "short_term": [
+      "Confusion during transition periods and initial anxiety regarding placement."
+     ],
+     "long_term": [
+      "Accelerated foundational skill acquisition and reduced long-term dropout rates."
+     ],
+     "behavioural_responses": [
+      "Increased engagement when tasks are achievable; potential disengagement if stigma is unmanaged."
+     ],
+     "adaptation_possibilities": [
+      "Students accept flexible grouping as normal routine."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "Government primary teachers",
+     "level": "group",
+     "benefits": [
+      "Teaching becomes more manageable when student ability variance within a group is reduced."
+     ],
+     "disadvantages": [
+      "Increased workload for continuous assessment, lesson planning for varied levels, and scheduling."
+     ],
+     "direct": [
+      "Pedagogical focus shifts from grade-level curriculum to foundational remediation."
+     ],
+     "indirect": [
+      "Closer collaboration among teachers to coordinate cross-class groupings."
+     ],
+     "short_term": [
+      "High stress and resistance due to added logistical and planning burdens."
+     ],
+     "long_term": [
+      "Enhanced pedagogical skills in diagnostic teaching and targeted instruction."
+     ],
+     "behavioural_responses": [
+      "Adoption of new teaching methods supplemented by peer coaching."
+     ],
+     "adaptation_possibilities": [
+      "Development of streamlined assessment routines to reduce administrative burden."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    },
+    {
+     "group": "State education departments",
+     "level": "group",
+     "benefits": [
+      "Measurable improvements in systemic foundational learning outcomes."
+     ],
+     "disadvantages": [
+      "Administrative strain in establishing reliable diagnostic assessments and monitoring frameworks."
+     ],
+     "direct": [
+      "Mandates and training programs must be redesigned for targeted instruction."
+     ],
+     "indirect": [
+      "Shift in resource allocation toward remedial learning materials."
+     ],
+     "short_term": [
+      "Implementation bottlenecks and resistance from entrenched administrative processes."
+     ],
+     "long_term": [
+      "Institutionalized data-driven pedagogical approaches."
+     ],
+     "behavioural_responses": [
+      "Provision of support structures and periodic monitoring tools."
+     ],
+     "adaptation_possibilities": [
+      "Decentralization of grouping decisions to school-level administrators."
+     ],
+     "likelihood": "moderate",
+     "label": "inference"
+    }
+   ],
+   "branches": [
+    {
+     "name": "proposed",
+     "description": "Schools successfully implement daily targeted grouping, leading to measurable gains in foundational literacy and numeracy without disrupting overall school administration.",
+     "conditions": [
+      "Teachers receive adequate training on diagnostic assessment and targeted pedagogy [hypothesis].",
+      "School leadership actively manages scheduling and classroom space for regrouping [hypothesis]."
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "optimistic",
+     "description": "Rapid acceleration in foundational learning closes achievement gaps within two years, fostering high teacher morale and widespread community support.",
+     "conditions": [
+      "Robust, simple assessment tools are provided upfront [hypothesis].",
+      "Community and parents understand and support the pedagogical rationale for mixed-age grouping [hypothesis]."
+     ],
+     "likelihood": "low",
+     "key_risks": []
+    },
+    {
+     "name": "adverse",
+     "description": "Logistical friction and teacher resistance lead to superficial implementation, stigmatization of lower-performing students, and abandonment of the practice.",
+     "conditions": [
+      "Lack of foundational teacher training on multi-level classroom management [hypothesis].",
+      "Rigid top-down mandates imposed without necessary assessment infrastructure [hypothesis]."
+     ],
+     "likelihood": "moderate",
+     "key_risks": []
+    },
+    {
+     "name": "adapted",
+     "description": "The decision as modified by the adaptations above.",
+     "conditions": [
+      "Measure baseline learning levels before grouping students [hypothesis].",
+      "Establish clear criteria for fluidly moving children between groups as they progress [hypothesis]."
+     ],
+     "likelihood": "moderate",
+     "key_risks": [
+      ""
+     ]
+    }
+   ],
+   "confidence": 0.27,
+   "confidence_note": "Computed from: 0 of 9 claims verified against a cited source, 3 inference, 6 unverified (user claim or hypothetical); case support 0.00, dimension coverage 1.00, case-vs-current balance 0.50, unresolved items 1.00, new unverified information 0.00, verified lessons recalled 0 direct of 0. Scored 0.27 against a 0.37 baseline for the same decision with no comparable case. Model's own reading: Confidence is based on general pedagogical principles of targeted instruction, but historical data for this specific rural school system context is unknown.",
+   "confidence_components": {
+    "verified_claims": 0.0,
+    "verified_lessons": 0.0,
+    "unverified_claims": 0.667,
+    "inference_claims": 0.333,
+    "case_support": 0.0,
+    "dimension_coverage": 1.0,
+    "case_vs_current_direction": 0.5,
+    "unresolved_items": 1.0,
+    "new_unverified_information": 0.0
+   },
+   "confidence_baseline": 0.37,
+   "uncertainty_notes": [
+    "Baseline diagnostic capability of government primary teachers is unknown.",
+    "Community reaction to children being sorted by ability rather than age is unknown."
+   ],
+   "what_would_change": [
+    "Evidence of pre-existing diagnostic assessment infrastructure in state schools would increase confidence.",
+    "Confirmation of severe teacher unions opposing schedule modifications would decrease confidence."
+   ]
+  },
+  "memory_refs": [],
+  "memory_notes": [
+   "MEMORY_BACKEND=dev: labelled development adapter, not Hindsight."
+  ],
+  "guidance": "",
+  "assumptions": [
+   "Government teachers can effectively execute level-based grouping when supported by mentors.",
+   "Simple oral assessments provide sufficient data for accurate student grouping and progress tracking."
+  ],
+  "evidence_summary": {
+   "verified": 0,
+   "user_claim": 4,
+   "hypothetical": 2,
+   "hypothesis": 0,
+   "inference": 3
+  },
+  "revision": null,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "is_stub": false,
+  "latency_ms": 54071,
+  "stages": [
+   {
+    "stage": "understand",
+    "label": "Reading the situation and the decision",
+    "status": "ok",
+    "latency_ms": 14668,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "memory",
+    "label": "Retrieving prior memory",
+    "status": "ok",
+    "latency_ms": 3,
+    "retries": 0,
+    "provider": "",
+    "model": "",
+    "detail": ""
+   },
+   {
+    "stage": "transfer",
+    "label": "Analysing comparable cases and adapting the idea",
+    "status": "ok",
+    "latency_ms": 26240,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   },
+   {
+    "stage": "impact",
+    "label": "Predicting impacts and alternative futures",
+    "status": "ok",
+    "latency_ms": 13059,
+    "retries": 0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "detail": ""
+   }
+  ]
+ }
+}
