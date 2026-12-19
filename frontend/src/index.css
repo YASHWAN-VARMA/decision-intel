@@ -243,6 +243,12 @@ details.case .comps { margin-top: 12px; }
 .callNote { font-size: 14px; color: var(--faint); line-height: 1.5; flex: 1 1 100%; }
 .memSource { font-size: 14px; color: var(--text); margin: 0 0 4px; letter-spacing: 0.01em; }
 .memText { font-size: 14px; line-height: 1.55; color: var(--faint); margin: 0 0 8px; }
+/* the same test as the provenance sentence, shown as a quiet tag: a lesson's proof is not a missing line */
+.memTag {
+  margin-left: 8px; font-size: 13px; letter-spacing: 0.02em; color: rgba(194, 194, 194, 0.55);
+  border: 1px solid var(--line); border-radius: 3px; padding: 0 5px; white-space: nowrap;
+}
+.memTag.verified { color: rgba(194, 194, 194, 0.9); border-color: rgba(194, 194, 194, 0.35); }
 .memFoot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; }
 .memId {
   font-family: var(--mono); font-size: 14px; color: rgba(194, 194, 194, 0.55);

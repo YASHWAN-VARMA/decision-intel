@@ -231,10 +231,15 @@ export default function App() {
   const metaById: Record<string, any> = {};
   for (const r of (latest?.memory_refs || []) as any[]) metaById[r.memory_id] = r.metadata || {};
 
+  // one test decides both the tag and the provenance sentence, so the two can never disagree
+  const isVerifiedOutcome = (m: any): boolean => {
+    const md = m?.metadata || metaById[m?.memory_id] || {};
+    return !!md.outcome_id && (String(md.verified) === "true" || String(md.verified) === "1");
+  };
+
   const provenanceLine = (m: any): string | null => {
     const md = m?.metadata || metaById[m?.memory_id] || {};
-    if (!md.outcome_id) return null;
-    if (String(md.verified) !== "true" && String(md.verified) !== "1") return null;
+    if (!isVerifiedOutcome(m)) return null;
     const o = lessonOutcomes[md.outcome_id];
     const source = o?.source || m?.source || md.source || "a source you recorded";
     const when = o?.created_at
@@ -777,7 +782,7 @@ export default function App() {
               {latest.revision.memory_attributions.length === 0 && <p className="hint">No retrieved memory was credited with this change.</p>}
               {latest.revision.memory_attributions.map((m) => (
                 <div key={m.memory_id} className="memory">
-                  <p className="memSource">{m.source || "no source recorded"}</p>
+                  <p className="memSource">{m.source || "no source recorded"}<span className={isVerifiedOutcome(m) ? "memTag verified" : "memTag"}>{isVerifiedOutcome(m) ? "verified outcome" : "unverified"}</span></p>
                   <p className="memText clamp3">{m.text}</p>
                   {provenanceLine(m) && <p className="memProvenance">{provenanceLine(m)}</p>}
                   <div className="memFoot">
@@ -789,7 +794,7 @@ export default function App() {
               <h3>Retrieved memory</h3>
               {latest.memory_refs.map((m) => (
                 <div key={m.memory_id} className="memory small">
-                  <p className="memSource">{m.source || "no source recorded"}</p>
+                  <p className="memSource">{m.source || "no source recorded"}<span className={isVerifiedOutcome(m) ? "memTag verified" : "memTag"}>{isVerifiedOutcome(m) ? "verified outcome" : "unverified"}</span></p>
                   <p className="memText clamp3">{m.text}</p>
                   {provenanceLine(m) && <p className="memProvenance">{provenanceLine(m)}</p>}
                   <div className="memFoot">
