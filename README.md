@@ -455,7 +455,6 @@ warns.
 
 ```bash
 bash backend.sh              # only the backend, port 8010 (PORT=... moves it)
-ENV
 .venv/bin/uvicorn app.main:app --port 8010 --app-dir backend
 
 # 3. Frontend. Build it before starting the backend if you want the API to serve it.
@@ -699,7 +698,7 @@ the app.
 **What the number does not show.** All twenty-four cases are historical and well documented, so the model
 may know them from training; what is measured is retrieval, reasoning and formatting on familiar episodes,
 not forecasting novel ones. One case is not a blind test at all: `in-mgnrega-2005` is the same decision as
-`ind-mngrega-2005`, which stayed in the 47-case retrieval corpus and was retrieved as its closest
+`ind-mgnrega-2005`, which stayed in the 47-case retrieval corpus and was retrieved as its closest
 comparable. It is kept in the set and flagged rather than dropped after its result was seen, and the numbers
 are given with and without it, 11 of 24 and 10 of 23. A mechanical cross-check also scores 1 of 8 on the
 first eight, because 21 of the 24 group entries carry exactly one benefit and one disadvantage: the app
