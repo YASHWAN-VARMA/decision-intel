@@ -27,7 +27,11 @@ memory switched off?
 5. **Predicted direction.** The app's own `net_direction` on the impact whose group best matches the
    target's recorded main affected group by word overlap. No human reads the prediction.
 6. **Hit.** A run hits when that direction equals the recorded direction for B's main group
-   (`favourable`, `unfavourable` or `mixed`), exactly as the held-out scorer treats direction.
+   (`favourable`, `unfavourable` or `mixed`). The app's own vocabulary is mapped onto those three:
+   `net_positive` counts as favourable, `net_negative` as unfavourable, `mixed` as mixed. This is the
+   app's own direction call, not the frozen judge in `eval/rate.py`, which is a different and stricter
+   rule; where the two disagree the judge is the one the held-out score uses, so the aggregate below is
+   a proxy for it, not a substitute.
 7. **Reported per pair:** the off direction, the on direction, the recorded direction, whether each run hit,
    whether the lesson was cited in the on run (a memory ref whose text begins "Verified outcome"), the
    confidence and its baseline in each run, and the stage list.
@@ -50,10 +54,58 @@ memory switched off?
 Three of the five cross domains (transport pricing to public health; transport restriction to monetary
 policy; agricultural marketing to health financing). All five cross countries.
 
+## Results
+
+Run on 19 December 2026, live Hindsight, `gemini-3.5-flash-lite`, the 68-case dataset.
+
+### Did the lesson reach the decision at all?
+
+This check came after the first run, not before it: it is deterministic, needs no model calls, and it
+uses the app's own tokeniser and its own gate. `Pipeline._verified_lessons` keeps a lesson only when its
+text shares at least three non-stopword tokens with the decision query, and keeps at most two lessons.
+
+| pair | shared words | reaches B? |
+|---|---|---|
+| london-to-sugar-tax | 1 (`people`) | no |
+| hoy-to-demonetisation | 2 (`circulation`, `high`) | no |
+| kurzarbeit-to-35-hour | 6 (`cost`, `firms`, `protected`, `time`, `unemployment`, `work`) | yes |
+| flood-to-uhc | 3 (`households`, `public`, `through`) | yes |
+| basic-income-to-mgnrega | 2 (`scheme`, `small`) | no |
+
+Three of the five pairs cannot transfer in this build for a mechanical reason: the lesson never enters the
+context. That is a property of the retrieval gate, not of the lesson.
+
+### The one pair that ran end to end
+
+`london-to-sugar-tax`: the congestion charge's outcome, then Mexico's 2014 sugary-drink tax.
+
+| run | direction for low-income households | confidence | baseline | memories | cases | lesson cited |
+|---|---|---|---|---|---|---|
+| memory off | net_negative | 0.35 | 0.35 | 0 | 0 | — |
+| memory on | net_negative | 0.52 | 0.36 | 0 | 3 | no |
+
+The target's recorded direction for its main group is `favourable`. Both runs missed, in the same
+direction, and the on run retrieved no memory at all: the lesson was retained in the lessons bank (its
+guidance document is 1,067 characters) and then excluded by the three-word gate. So this pair measures
+what the case base does on its own, not what the lesson does.
+
+### What is outstanding
+
+`kurzarbeit-to-35-hour` and `flood-to-uhc` clear the gate and are the only two pairs that would actually
+test transfer. Their runs were started and did not finish: Hindsight, the memory service the app talks to,
+runs on the same 2 GB machine as the analysis and died twice mid-run (retain succeeded, then the lesson
+read failed with a refused connection, then the service was gone). Both pairs are therefore unscored.
+No transfer claim is made in either direction. The honest state of the aggregate is: one pair run, zero
+pairs that actually carried the lesson, two pairs blocked by the memory service, two pairs that cannot
+carry it under the current gate.
+
 ## What it does and does not show
 
-It shows whether one lesson, retained through the app's own path and recalled without a hand-written
-prompt, changes the direction call on a decision it was not learned from. It does not show that the app
+The measurement that matters is the one the outstanding runs would produce. As it stands this experiment
+has shown something narrower but real: the retrieval gate, not the lesson's content, decides whether a
+lesson transfers at all, and on hand-picked cross-domain pairs it refused three of five. Once those two
+runs land, the experiment shows whether a lesson that does reach the context changes the direction call
+on a decision it was not learned from. It does not show that the app
 generalises: five pairs chosen by hand are a demonstration, not a sample, and the pairs were picked because
 the transfer looked plausible to a human, which is the friendliest possible selection. It also cannot
 separate the lesson's effect from the reflection the same call produces, because the app's path produces
