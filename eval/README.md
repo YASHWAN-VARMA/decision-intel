@@ -33,6 +33,8 @@ forecast.
 | `run_eval.py` | Runs the app's own pipeline on the eight scenarios and writes the analyses. |
 | `rate.py` | The blind direction rater: one call per group entry, seeing only that entry, never the outcome. |
 | `score.py` | Applies the pre-registered rule to a run and writes `score_table*.json`. |
+| `TRANSFER-EXPERIMENT.md` | Whether a lesson learned from one decision moves a different decision: five cross-city and cross-domain pairs, each analysed with memory off and on. States the rule before the results, publishes what ran and what did not, and records the retrieval gate that decides whether a lesson can transfer at all. |
+| `run_transfer.py` | Runs those pairs through the app's own pipeline and writes `transfer/<pair>.json`. |
 | `runs/`, `ratings.json`, `score_table.json` | Run 1's analyses, ratings and score. Each later run writes `runs-<label>/`, `ratings-<label>.json`, `score_table-<label>.json` and, where actor names moved, `matching-<label>.json`. |
 
 ## Reproduce
@@ -88,3 +90,11 @@ Two failure modes are worth more than the aggregate:
   actors and the impact stage copies them.
 - **The output rarely commits.** 21 of 24 group entries carry exactly one benefit and one disadvantage,
   so direction has to be read from emphasis rather than from what the entry lists.
+
+## Memory transfer
+
+`TRANSFER-EXPERIMENT.md` is a separate, smaller experiment: not whether the app predicts the held-out
+cases, but whether a lesson retained from one decision changes the call on a different one. Its finding so
+far is negative and mechanical, and it is published there rather than in the README: the app admits a
+verified lesson only when its text shares at least three non-stopword words with the decision, which
+refused three of the five hand-picked pairs before any model was called.

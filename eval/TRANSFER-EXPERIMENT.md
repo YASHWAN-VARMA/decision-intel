@@ -99,6 +99,16 @@ No transfer claim is made in either direction. The honest state of the aggregate
 pairs that actually carried the lesson, two pairs blocked by the memory service, two pairs that cannot
 carry it under the current gate.
 
+## The fix this points at, not attempted
+
+The gate should admit a lesson on either signal, not only on word overlap: the token test it uses now, or a
+shared mechanism slug. Cases would carry a small controlled vocabulary of mechanisms (`price-elasticity`,
+`gaming-of-a-blunt-rule`, `delivery-through-local-institutions`), a lesson would inherit the slugs of the case
+it was learned from, and a decision would be matched on the slugs the retriever already infers for it. That
+admits the London lesson into the sugar-tax decision on `price-elasticity` even though the two share almost
+no words, without widening the gate for everything. It is deliberately not attempted here: it changes what
+the demo's own analysis retrieves, and therefore every frozen number the README and the video quote.
+
 ## What it does and does not show
 
 The measurement that matters is the one the outstanding runs would produce. As it stands this experiment
