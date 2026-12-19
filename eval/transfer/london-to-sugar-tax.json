@@ -1,0 +1,51 @@
+{
+ "pair": "london-to-sugar-tax",
+ "why": "a price on the behaviour cut the behaviour, and the harm predicted for the taxed market did not appear",
+ "lesson_from": {
+  "case_id": "uk-london-congestion-charge-2003",
+  "title": "London's central congestion charge",
+  "source": "Central London Congestion Charging: Impacts Monitoring, Second Annual Report, 2004",
+  "lesson": "Traffic entering the charging zone during charging hours fell by 18%, and traffic circulating within the zone fell by 15%.; Congestion measured as travel time per kilometre improved by around 20% in the first year, with the largest gains on radial approach roads."
+ },
+ "target": {
+  "case_id": "mex-sugar-tax-2014",
+  "title": "A per-litre tax on sugary drinks",
+  "domain": "fiscal public health policy",
+  "recorded_direction": "favourable",
+  "main_group": "low-income households"
+ },
+ "off": {
+  "direction": "net_negative",
+  "group": "low-income households",
+  "confidence": 0.35,
+  "baseline": 0.35,
+  "memories": 0,
+  "cases": 0,
+  "guidance": 0,
+  "stages": [
+   "ok",
+   "ok",
+   "ok",
+   "ok"
+  ]
+ },
+ "on": {
+  "direction": "net_negative",
+  "group": "Low-income households",
+  "confidence": 0.52,
+  "baseline": 0.36,
+  "memories": 0,
+  "cases": 3,
+  "guidance": 0,
+  "lesson_cited": [],
+  "stages": [
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "error",
+   "error"
+  ]
+ },
+ "seconds": 85.5
+}
